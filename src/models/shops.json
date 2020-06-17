@@ -1,0 +1,29 @@
+{
+  "shopList": [
+    {
+      "name": "Dave's DigiFarms",
+      "inventory": [
+        {
+          "name": "Home Server DigiFarm (Initial Expansion)",
+          "price": 1500,
+          "limit": 1
+        },
+        {
+          "name": "Mobile DigiFarm (Initial Expansion)",
+          "price": 6000,
+          "limit": 1
+        },
+        {
+          "name": "Home Server Capacity Upgrade",
+          "price": 1500,
+          "limit": 0
+        },
+        {
+          "name": "Mobile Capacity Upgrade",
+          "price": 2000,
+          "limit": 0
+        }
+      ]
+    }
+  ]
+}
