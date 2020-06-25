@@ -1,9 +1,9 @@
 export default interface ShopModel {
   name: string;
-  inventory: InventoryModel[];
+  inventory: ItemModel[];
 }
 
-export interface InventoryModel {
+export interface ItemModel {
   name: string;
   price: number;
   limit: number;
