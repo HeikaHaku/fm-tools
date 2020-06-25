@@ -33,7 +33,7 @@
 import { Component, Vue } from 'vue-property-decorator';
 import Item from './Item.vue';
 import Shop from './Shop.vue';
-import ShopModel from '../models/shop';
+import { ShopModel } from '../models/shop';
 
 @Component({ components: { Shop, Item } })
 export default class Shops extends Vue {

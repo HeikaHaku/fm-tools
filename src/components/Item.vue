@@ -36,7 +36,7 @@
 
 <script lang="ts">
 import { Vue, Component, Prop } from 'vue-property-decorator';
-import ItemModel from '../models/shop';
+import { ItemModel } from '../models/shop';
 
 @Component
 export default class Item extends Vue {

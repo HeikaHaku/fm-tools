@@ -1,4 +1,4 @@
-export default interface ShopModel {
+export interface ShopModel {
   name: string;
   inventory: ItemModel[];
 }
