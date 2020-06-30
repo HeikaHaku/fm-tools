@@ -1,6 +1,6 @@
 <template>
   <v-container fluid fill-height>
-    <v-row align="center" :justify="selectedShop ? 'center' : 'space-around'">
+    <v-row align="start" :justify="selectedShop ? 'center' : 'space-around'">
       <v-col :cols="selectedShop ? '5' : '12'" align="center">
         <div v-for="(i, index) in shops.shopList" :key="index">
           <Shop
