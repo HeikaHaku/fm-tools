@@ -1,7 +1,8 @@
 {
   "shopList": [
-    "name": "Cheat Codes",
-    "inventory": [
+    {
+      "name": "Cheat Codes",
+      "inventory": [
         {
           "name": "Hacker Level One: User Access Key",
           "description": "A hacker at this level has only just started developing their hacking abilities and as a result, only have access to the very surface of the Digital World's data. Hacks at this level often involve shabby equipment, throw-able projectiles, melee weapons or minor area of effect hacks. Allows the hacker to create armor capable of withstanding rookie level attacks with a hack Allows the hacker to create a weapon capable of piercing rookie level defenses with a hack Allows the hacker to hack any solid material in a 1 meter radius from the point they stand, including above and below them. Any hacks the hacker uses will last 3 turns or until the hacker cancels the hack (whichever is shorter.) A hacker may use up to 3 hacks at a time. Note that equipping oneself with a weapon counts as one hack and equipping oneself in an armor set counts as another. Area of effects attacks as well as attacks in general count as one hack.",
@@ -29,14 +30,15 @@
         {
           "name": "Hacker Level Five: Root Access Key",
           "description": "Having achieved mastery at hacking, a hacker of this level can access almost all the data in the Digital World with their abilities. What they can do with their skills is limited only by their imagination (and the hacking rules.) Allows you to create armor capable of withstanding ultra level attacks through your hacks. Allows you to create a weapon capable of piercing through ultra level defenses. Allows the hacker to hack any solid material in a 500 meter radius from the point they are standing, including above and below. Any hacks the hacker uses will last 7 turns or until the hacker cancels the hack (whichever is shorter.) A hacker may give themselves the ability of flight up to the speed of an ultra level. A hacker may use up to 6 hacks at a time. Note that equipping oneself with a weapon counts as one hack and equipping oneself in an armor set counts as another. Area of effects attacks as well as attacks in general count as one hack. Ability to fly also counts as a hack.Note: The player must have already bought Hacker Level Four for the character in question.",
-          "price": ,
+          "price": 108000,
           "limit": 0
-        },
-
+        }
       ]
-    "name": "Cutemon's DigiMemories",
-    "inventory": [
-          {
+    },
+    {
+      "name": "Cutemon's DigiMemories",
+      "inventory": [
+        {
           "name": "Agumon DigiMemory",
           "description": "Summons an Agumon to your aid. Agumon lasts two turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic.",
           "price": 2500,
@@ -200,7 +202,7 @@
         },
         {
           "name": "Kyubimon DigiMemory",
-          "description": " 	Summons a Kyubimon to your aid. Kyubimon lasts two turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic.",
+          "description": "Summons a Kyubimon to your aid. Kyubimon lasts two turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic.",
           "price": 5500,
           "limit": 0
         },
@@ -254,7 +256,7 @@
         },
         {
           "name": "Stingmon DigiMemory",
-          "description": " 	Summons a Stingmon to your aid. Stingmon lasts two turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic.",
+          "description": "Summons a Stingmon to your aid. Stingmon lasts two turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic.",
           "price": 5500,
           "limit": 0
         },
@@ -293,11 +295,12 @@
           "description": "Summons a Wormmon to your aid. Wormmon lasts two turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic.",
           "price": 2500,
           "limit": 0
-        },
-
+        }
       ]
-    "name": "Dave's DigiFarms",
-    "inventory": [
+    },
+    {
+      "name": "Dave's DigiFarms",
+      "inventory": [
         {
           "name": "Home Server DigiFarm (Initial Expansion)",
           "price": 1500,
@@ -319,9 +322,11 @@
           "limit": 0
         }
       ]
-    "name": "Level Up",
-    "inventory": [
-          {
+    },
+    {
+      "name": "Level Up",
+      "inventory": [
+        {
           "name": "Energy Point",
           "description": "Energy Points represent willpower and emotion. They are used to Digivolve Digimon in a topic to forms greater than Rookie. At the end of a topic, they are restored to the amount at the beginning of the topic and all evolutions are reset.",
           "price": 100,
@@ -356,12 +361,13 @@
           "description": "Useful for those who wish to have a Mega as a main form. Must already have Ultimate as a main form. Grants digivolution for one character from Ultimate to Mega. One time use only.",
           "price": 36000,
           "limit": 0
-        },
-
+        }
       ]
-    "name": "Overload",
-    "inventory": [
-          {
+    },
+    {
+      "name": "Overload",
+      "inventory": [
+        {
           "name": "Rookie Base: First Stage Overwrite",
           "description": "Takes a Rookie form and increases its power level to Champion. All further Digivolutions are treated one level above (So a champion is effectively an ultimate in cost and power and so forth). Applies to one digivolution line. Digivolution line caps out at Mega as a result of this upgrade.",
           "price": 6000,
@@ -420,12 +426,13 @@
           "description": "Takes a Mega form and increases its power level to Ultra.Applies to one digivolution line. This Digivolution line cannot Digivolve past Mega.",
           "price": 108000,
           "limit": 0
-        },
-
+        }
       ]
-    "name": "Shining Evolution",
-    "inventory": [
-          {
+    },
+    {
+      "name": "Shining Evolution",
+      "inventory": [
+        {
           "name": "Fresh Add on",
           "description": "Adds afresh form of your choice to a pre-existing line. The new form must be earned appropriately. Disappears once used",
           "price": 100,
@@ -498,15 +505,17 @@
           "limit": 0
         },
         {
-          "name": "Impmon Cookie"
+          "name": "Impmon Cookie",
           "description": "A cookie, with an Impmon symbol on it. When eaten, it has a 30% chance of dark digivolving the digimon to the next level for 5 turns. Form it digivolves into is a random dark digimon and may not neccessarily be a part of the Digimon's digivolution line. Does not stack with other Calumon cookies or Mischief cookies. Whether the item succeeds or fails and what the digivolution is, is chosen by a moderator or staff member.",
           "price": 800,
           "limit": 0
-        },
-      ] 
-    "name": "The Digital Estate",
-    "inventory": [
-          {
+        }
+      ]
+    },
+    {
+      "name": "The Digital Estate",
+      "inventory": [
+        {
           "name": "Caravan",
           "description": "A very small and cramped caravan, at least compared to the rest of the options on here. Designed for a person living by themselves and on a budget.",
           "price": 1000,
@@ -577,13 +586,13 @@
           "description": "Add 1 more room to an already pre-existing house. Note: Flats and caravans cannot be expanded",
           "price": 2000,
           "limit": 0
-        },
-
-
+        }
       ]
-    "name": "The Soul Shrine",
-    "inventory": [
-          {
+    },
+    {
+      "name": "The Soul Shrine",
+      "inventory": [
+        {
           "name": "Rookie Class: Basic Soul Mending",
           "description": "An attack type Digisoul. A Soul Master Julia teaches you the very basics of soul melding- the art of learning how to control the shape of your Digisoul. With this, a Tamer learns how to summon their Digisoul if they haven't learnt how to do so already, and can make small basic shapes they can use attack with, ones that are just a little bigger than the users hand. They can be any shape, such as stars, spheres, or some kind of knife shape are the typical shapes people use.",
           "price": 1500,
@@ -708,12 +717,13 @@
           "description": "The pinnacle of Combat Digisouls. A Soul Master teaches you how to pour all of your latent Digisoul out on command, creating a strong Digisoul-like aura around you continuously. While doing this all of your Digisouls are enhanced to the Ultra level, including any materialise type Digisouls. Requires Mega Class: Soul Giant",
           "price": 108000,
           "limit": 0
-        },
-
+        }
       ]
+    },
+    {
       "name": "Turbo",
       "inventory": [
-          {
+        {
           "name": "DigiBeetle (5 seater version)",
           "description": "The standard DigiBeetle. It fits 5 people in it.",
           "price": 10000,
@@ -812,7 +822,7 @@
         {
           "name": "Flight Mode",
           "description": "Equips your DigiBeetle or DigiCycle with the ability to initiate flight mode- a mode which is equipped with wings and thrusters allowing your vehicle to fly through the sky!",
-          "price": ,
+          "price": 5000,
           "limit": 0
         },
         {
@@ -850,10 +860,8 @@
           "description": "Installs a gun that can shoot shurikens at its opponent. The shurikens don't do a whole lot of damage, but can hurt in quick succession and can pierce some objects.",
           "price": 15000,
           "limit": 0
-        },
-
+        }
       ]
-      
-  
+    }
   ]
 }
