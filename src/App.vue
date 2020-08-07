@@ -7,7 +7,9 @@
             <v-icon>mdi-view-dashboard</v-icon>
           </v-list-item-action>
           <v-list-item-content>
-            <v-list-item-title>Dashboard</v-list-item-title>
+            <v-list-item-title>
+              <router-link to="/">Shops</router-link>
+            </v-list-item-title>
           </v-list-item-content>
         </v-list-item>
         <v-list-item link>
@@ -29,29 +31,26 @@
     </v-app-bar>
 
     <v-main>
-      <Shops />
+      <router-view />
     </v-main>
   </v-app>
 </template>
 
 <script lang="ts">
 import Vue from 'vue';
-import Shops from './components/Shops.vue';
 
 export default Vue.extend({
   name: 'App',
 
-  components: {
-    Shops
-  },
+  components: {},
 
   data: () => ({
     //
-    drawer: null
+    drawer: null,
   }),
 
   created() {
     this.$vuetify.theme.dark = true;
-  }
+  },
 });
 </script>

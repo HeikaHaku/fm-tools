@@ -13,7 +13,7 @@
       <v-divider vertical inset v-if="selectedShop"></v-divider>
       <v-col v-if="selectedShop" cols="5">
         <v-row justify="center">
-          <v-list style="padding: 0px; border-radius: 15px">
+          <v-list style="padding: 0px; border-radius: 15px;">
             <span v-for="(item, index) in selectedShop.inventory" :key="index">
               <v-list-item>
                 <Item :item="item" mode="shop"></Item>
@@ -42,7 +42,7 @@ export default class Shops extends Vue {
   } = require('@/models/shops.json');
   selectedShop: ShopModel | null = null;
 
-  selected(shop: ShopModel) {
+  selected(shop: ShopModel): void {
     this.selectedShop = this.selectedShop === shop ? null : shop;
   }
 }

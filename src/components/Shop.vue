@@ -48,7 +48,7 @@ export default class Shop extends Vue {
   @Prop() shop!: ShopModel;
   @Prop() selected!: boolean;
 
-  selectedEmit() {
+  selectedEmit(): void {
     this.$emit('selected', this.shop);
   }
 }

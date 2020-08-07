@@ -4,10 +4,10 @@
       <v-row
         justify="space-between"
         align="center"
-        style="padding-left: 15px; padding-right:15px;"
+        style="padding-left: 15px; padding-right: 15px;"
       >
         {{ item.name }}
-        <div style="width: 5.2em;display:inline-block">
+        <div style="width: 5.2em; display: inline-block;">
           <v-text-field
             class="no-counter shrink"
             placeholder="1"
@@ -44,7 +44,7 @@ export default class Item extends Vue {
   @Prop() mode!: string;
   num = 1;
 
-  check() {
+  check(): void {
     this.num =
       this.num < 1
         ? 1
