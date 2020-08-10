@@ -1,6 +1,5 @@
 import Vue from 'vue';
 import VueRouter, { RouteConfig } from 'vue-router';
-import Shops from '../components/Shops.vue';
 
 Vue.use(VueRouter);
 
@@ -8,7 +7,38 @@ const routes: Array<RouteConfig> = [
   {
     path: '/',
     name: 'Home',
-    component: Shops,
+    component: () => import('@/views/Home.vue'),
+    meta: { transitionName: 'slide' },
+  },
+  {
+    path: '/charapp',
+    name: 'Character App Maker',
+    component: () => import('@/views/CharApp.vue'),
+    meta: { transitionName: 'slide' },
+  },
+  {
+    path: '/epcalc',
+    name: 'EP Calc',
+    component: () => import('@/views/EPCalc.vue'),
+    meta: { transitionName: 'slide' },
+  },
+  {
+    path: '/login',
+    name: 'login',
+    component: () => import('@/views/Login.vue'),
+    meta: { transitionName: 'slide' },
+  },
+  {
+    path: '/register',
+    name: 'register',
+    component: () => import('@/views/Register.vue'),
+    meta: { transitionName: 'slide' },
+  },
+  {
+    path: '/shop',
+    name: 'Shop',
+    component: () => import('@/views/Shop.vue'),
+    meta: { transitionName: 'slide' },
   },
   //{
   //path: '/about',
@@ -22,6 +52,8 @@ const routes: Array<RouteConfig> = [
 ];
 
 const router = new VueRouter({
+  mode: 'history',
+  base: process.env.BASE_URL,
   routes,
 });
 
