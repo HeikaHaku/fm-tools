@@ -4,17 +4,18 @@
       <v-col cols="6">
         <v-card class="px-2 py-2">
           <v-form v-model="valid" style="margin-top: 70px; height: auto;" @submit.prevent="registerUser" lazy-validation="true">
-            <v-text-field id="name" placeholder="Username" v-model="register.name" :rules="nameRules" required></v-text-field>
+            <v-text-field id="name" placeholder="Username" hint="Username" v-model="register.name" :rules="nameRules" required></v-text-field>
             <v-row>
               <v-col cols="6">
-                <v-text-field type="email" id="email" placeholder="Email" v-model="register.email" :rules="emailRules" required></v-text-field>
+                <v-text-field type="email" id="email" placeholder="Email" hint="Email" v-model="register.email" :rules="emailRules" required></v-text-field>
               </v-col>
               <v-col cols="6">
                 <v-text-field
                   type="email"
-                  id="verify-email"
-                  placeholder="Verify Email"
-                  v-model="verifyEmail"
+                  id="confirm-email"
+                  placeholder="Confirm Email"
+                  hint="Confirm Email"
+                  v-model="confirmEmail"
                   :rules="[...emailRules, confirmEmailRule]"
                   required
                 ></v-text-field>
@@ -28,23 +29,23 @@
                   :append-icon="show_password ? 'mdi-eye' : 'mdi-eye-off'"
                   :type="show_password ? 'text' : 'password'"
                   placeholder="Password"
+                  hint="Password"
                   :rules="passwordRules"
                   class="mb-6"
                   @click:append="show_password = !show_password"
-                  @change="this.verifyPassword.validate()"
                 ></v-text-field>
               </v-col>
               <v-col cols="6">
                 <v-text-field
-                  id="verify-password"
-                  v-model="verifyPassword"
-                  :append-icon="show_v_password ? 'mdi-eye' : 'mdi-eye-off'"
-                  :type="show_v_password ? 'text' : 'password'"
-                  placeholder="Verify Password"
+                  id="confirm-password"
+                  v-model="confirmPassword"
+                  :append-icon="show_c_password ? 'mdi-eye' : 'mdi-eye-off'"
+                  :type="show_c_password ? 'text' : 'password'"
+                  placeholder="Confirm Password"
+                  hint="Confirm Password"
                   :rules="[...passwordRules, confirmPasswordRule]"
                   class="mb-6"
-                  @click:append="show_v_password = !show_v_password"
-                  @change="this.register.password.validate()"
+                  @click:append="show_c_password = !show_c_password"
                 ></v-text-field>
               </v-col>
             </v-row>
@@ -79,10 +80,10 @@ export default class Register extends Vue {
     email: '',
     password: '',
   };
-  verifyEmail = '';
-  verifyPassword = '';
+  confirmEmail = '';
+  confirmPassword = '';
   show_password = false;
-  show_v_password = false;
+  show_c_password = false;
 
   get confirmPasswordRule() {
     return (v: string): boolean | string => v === this.register.password || 'Password does not match.';
