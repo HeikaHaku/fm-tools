@@ -23,6 +23,6 @@ module.exports = {
         code: 240,
       },
     ],
-    'eol-last': 'always',
+    'eol-last': 0,
   },
 };
