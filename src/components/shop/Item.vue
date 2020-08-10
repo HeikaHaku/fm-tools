@@ -1,29 +1,12 @@
 <template>
   <v-list-item-content style="padding: 0;">
     <v-list-item-title>
-      <v-row
-        justify="space-between"
-        align="center"
-        style="padding-left: 15px; padding-right: 15px;"
-      >
+      <v-row justify="space-between" align="center" style="padding-left: 15px; padding-right: 15px;">
         {{ item.name }}
         <div style="width: 5.2em; display: inline-block;">
-          <v-text-field
-            class="no-counter shrink"
-            placeholder="1"
-            type="number"
-            v-model="num"
-            dense
-            style="margin-top: 0.6em;"
-            @change="check"
-          >
+          <v-text-field class="no-counter shrink" placeholder="1" type="number" v-model="num" dense style="margin-top: 0.6em;" @change="check">
             <template slot="append">
-              <v-btn
-                @click="pickCards(num)"
-                color="secondary"
-                small
-                style="margin-bottom: 0.1em; margin-top: -0.2em;"
-              >
+              <v-btn @click="pickCards(num)" color="secondary" small style="margin-bottom: 0.1em; margin-top: -0.2em;">
                 Buy
               </v-btn>
             </template>
@@ -36,7 +19,7 @@
 
 <script lang="ts">
 import { Vue, Component, Prop } from 'vue-property-decorator';
-import { ItemModel } from '../models/shop';
+import { ItemModel } from '@/models/shop';
 
 @Component
 export default class Item extends Vue {

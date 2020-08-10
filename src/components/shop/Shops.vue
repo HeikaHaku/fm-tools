@@ -3,11 +3,7 @@
     <v-row align="start" :justify="selectedShop ? 'center' : 'space-around'">
       <v-col :cols="selectedShop ? '5' : '12'" align="center">
         <div v-for="(i, index) in shops.shopList" :key="index">
-          <Shop
-            :shop="i"
-            @selected="selected"
-            :selected="selectedShop && selectedShop.name === i.name"
-          ></Shop>
+          <Shop :shop="i" @selected="selected" :selected="selectedShop && selectedShop.name === i.name"></Shop>
         </div>
       </v-col>
       <v-divider vertical inset v-if="selectedShop"></v-divider>
@@ -18,9 +14,7 @@
               <v-list-item>
                 <Item :item="item" mode="shop"></Item>
               </v-list-item>
-              <v-divider
-                v-if="index < selectedShop.inventory.length - 1"
-              ></v-divider>
+              <v-divider v-if="index < selectedShop.inventory.length - 1"></v-divider>
             </span>
           </v-list>
         </v-row>
@@ -33,7 +27,7 @@
 import { Component, Vue } from 'vue-property-decorator';
 import Item from './Item.vue';
 import Shop from './Shop.vue';
-import { ShopModel } from '../models/shop';
+import { ShopModel } from '@/models/shop';
 
 @Component({ components: { Shop, Item } })
 export default class Shops extends Vue {

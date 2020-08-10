@@ -41,7 +41,7 @@
 
 <script lang="ts">
 import { Component, Vue, Prop } from 'vue-property-decorator';
-import { ShopModel } from '../models/shop';
+import { ShopModel } from '@/models/shop';
 
 @Component
 export default class Shop extends Vue {
