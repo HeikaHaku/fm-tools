@@ -1,9 +1,7 @@
 {
-  "shopList": [
-    {
+  "shopList": [{
       "name": "Cheat Codes",
-      "inventory": [
-        {
+      "inventory": [{
           "name": "Hacker Level One: User Access Key",
           "description": "A hacker at this level has only just started developing their hacking abilities and as a result, only have access to the very surface of the Digital World's data. Hacks at this level often involve shabby equipment, throw-able projectiles, melee weapons or minor area of effect hacks. Allows the hacker to create armor capable of withstanding rookie level attacks with a hack Allows the hacker to create a weapon capable of piercing rookie level defenses with a hack Allows the hacker to hack any solid material in a 1 meter radius from the point they stand, including above and below them. Any hacks the hacker uses will last 3 turns or until the hacker cancels the hack (whichever is shorter.) A hacker may use up to 3 hacks at a time. Note that equipping oneself with a weapon counts as one hack and equipping oneself in an armor set counts as another. Area of effects attacks as well as attacks in general count as one hack.",
           "price": 3000,
@@ -37,8 +35,7 @@
     },
     {
       "name": "Cutemon's DigiMemories",
-      "inventory": [
-        {
+      "inventory": [{
           "name": "Agumon DigiMemory",
           "description": "Summons an Agumon to your aid. Agumon lasts two turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic.",
           "price": 2500,
@@ -300,8 +297,7 @@
     },
     {
       "name": "Dave's DigiFarms",
-      "inventory": [
-        {
+      "inventory": [{
           "name": "Home Server DigiFarm (Initial Expansion)",
           "price": 1500,
           "limit": 1
@@ -325,8 +321,7 @@
     },
     {
       "name": "Level Up",
-      "inventory": [
-        {
+      "inventory": [{
           "name": "Energy Point",
           "description": "Energy Points represent willpower and emotion. They are used to Digivolve Digimon in a topic to forms greater than Rookie. At the end of a topic, they are restored to the amount at the beginning of the topic and all evolutions are reset.",
           "price": 100,
@@ -366,8 +361,7 @@
     },
     {
       "name": "Overload",
-      "inventory": [
-        {
+      "inventory": [{
           "name": "Rookie Base: First Stage Overwrite",
           "description": "Takes a Rookie form and increases its power level to Champion. All further Digivolutions are treated one level above (So a champion is effectively an ultimate in cost and power and so forth). Applies to one digivolution line. Digivolution line caps out at Mega as a result of this upgrade.",
           "price": 6000,
@@ -431,8 +425,7 @@
     },
     {
       "name": "Shining Evolution",
-      "inventory": [
-        {
+      "inventory": [{
           "name": "Fresh Add on",
           "description": "Adds afresh form of your choice to a pre-existing line. The new form must be earned appropriately. Disappears once used",
           "price": 100,
@@ -514,8 +507,7 @@
     },
     {
       "name": "The Digital Estate",
-      "inventory": [
-        {
+      "inventory": [{
           "name": "Caravan",
           "description": "A very small and cramped caravan, at least compared to the rest of the options on here. Designed for a person living by themselves and on a budget.",
           "price": 1000,
@@ -591,8 +583,7 @@
     },
     {
       "name": "The Soul Shrine",
-      "inventory": [
-        {
+      "inventory": [{
           "name": "Rookie Class: Basic Soul Mending",
           "description": "An attack type Digisoul. A Soul Master Julia teaches you the very basics of soul melding- the art of learning how to control the shape of your Digisoul. With this, a Tamer learns how to summon their Digisoul if they haven't learnt how to do so already, and can make small basic shapes they can use attack with, ones that are just a little bigger than the users hand. They can be any shape, such as stars, spheres, or some kind of knife shape are the typical shapes people use.",
           "price": 1500,
@@ -722,8 +713,7 @@
     },
     {
       "name": "Turbo",
-      "inventory": [
-        {
+      "inventory": [{
           "name": "DigiBeetle (5 seater version)",
           "description": "The standard DigiBeetle. It fits 5 people in it.",
           "price": 10000,
