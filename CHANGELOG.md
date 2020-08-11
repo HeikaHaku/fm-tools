@@ -1,0 +1,72 @@
+### 0.2.0 (2020-08-11)
+
+##### Build System / Dependencies
+
+* **deps-dev:**
+  *  Bump @typescript-eslint/parser from 3.7.1 to 3.8.0 (cff80a4e)
+  *  Bump sass-loader from 9.0.2 to 9.0.3 (31929212)
+  *  Bump @typescript-eslint/eslint-plugin (3ef570b2)
+  *  Bump eslint from 7.5.0 to 7.6.0 (298c88db)
+  *  Bump @typescript-eslint/eslint-plugin (55cad721)
+  *  Bump @typescript-eslint/parser from 3.6.1 to 3.7.1 (08be8222)
+  *  Bump vue-cli-plugin-vuetify from 2.0.6 to 2.0.7 (5d07c29b)
+  *  Bump eslint from 7.4.0 to 7.5.0 (70b84006)
+  *  Bump typescript from 3.9.6 to 3.9.7 (6f157b5b)
+  *  Bump @vue/cli-plugin-eslint from 4.4.4 to 4.4.6 (0a07d313)
+  *  Bump vuetify-loader from 1.5.0 to 1.6.0 (b2dc06b0)
+  *  Bump typescript from 3.9.5 to 3.9.6 (4a4a2d5d)
+  *  Bump @vue/cli-plugin-vuex from 4.4.4 to 4.4.6 (71a14589)
+  *  Bump sass-loader from 8.0.2 to 9.0.2 (25f46824)
+  *  Bump sass from 1.26.8 to 1.26.10 (488d8afa)
+  *  Bump @vue/cli-plugin-pwa from 4.4.4 to 4.4.6 (20ed592b)
+  *  Bump @vue/cli-plugin-babel from 4.4.4 to 4.4.6 (d5d86224)
+* **deps:**
+  *  Bump vuetify from 2.3.7 to 2.3.8 (cc73a36e)
+  *  Bump vuetify from 2.3.6 to 2.3.7 (e1bdf4a6)
+  *  Bump vuetify from 2.3.4 to 2.3.6 (eaa195db)
+  *  Bump vue-class-component from 7.2.3 to 7.2.5 (2ed0a42d)
+  *  Bump vue-property-decorator from 8.5.0 to 9.0.0 (8de9ccb0)
+  *  Bump vuetify from 2.3.1 to 2.3.4 (191a2fbf)
+
+##### New Features
+
+*  Title and Favicon changes. (867cbb4f)
+*  Added Vue Router. (88e26354)
+*  Added Home Component (abcf36f3)
+*  SweetAlert2 Added. (cd168981)
+*  Added Nav Model. (c006e1fa)
+*  Added Router View Components. (5117ffe0)
+*  Merged EP Calc into FM-Shop. (830a5490)
+*  Merged Character App into FM-Shop. (24028599)
+*  Added Router. (90368d7a)
+*  Display Shops and Inventory. (e01c7d3d)
+*  Initial Shop Display Logic. (77b6559a)
+
+##### Bug Fixes
+
+*  No Implicit Any Disabled for one line. (afb3a05d)
+*  Added Return Type. (013f9113)
+*  eslint fixes. (ed1c3c35)
+*  Fixed Dest's shop typos. (ec8e250f)
+*  Fixed error. (a3597ad3)
+
+##### Other Changes
+
+*  Updated domain. (105cf52d)
+*  Dependency Updates. (7e2275fa)
+*  Updated tsconfig. (e1d03e11)
+*  Dependency Updates. (955818ec)
+*  Style Rule Changes. (71e7fc12)
+* //github.com/HeikaHaku/fm-shop (497caf3b)
+
+##### Refactors
+
+*  Moved Shop Components into subfolder. (76809671)
+
+##### Code Style Changes
+
+*  Changed variable names and text placeholders. (9c2a3351)
+*  Formatting. (52c003c7)
+*  Formatting updates to shops.json. (05f0fcdb)
+*  Align Start instead of Center. (1acf91f9)
+
