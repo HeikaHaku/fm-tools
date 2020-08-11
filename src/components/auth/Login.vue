@@ -59,7 +59,7 @@ export default class Login extends Vue {
       }
     } catch (err) {
       this.$swal('Error', 'Something Went Wrong.', 'error');
-      console.log(err.response);
+      console.log(err);
     }
   }
 }

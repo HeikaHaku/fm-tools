@@ -116,6 +116,7 @@ export default class Register extends Vue {
         this.$swal('Error', 'Something Went Wrong', 'error');
       }
     } catch (err) {
+      console.log(err);
       let error = err.response;
       if (error.status == 409) {
         this.$swal('Error', error.data.message, 'error');
