@@ -7,6 +7,7 @@ export function FormCP(...digimon: PowerLevels[]): number;
 
 export function FormCP(...digimon: number[]): number;
 
+// eslint-disable-next-line
 export function FormCP(...digimon: any[]): number {
   let sum = 0;
   for (const i of digimon) sum += i as number;
