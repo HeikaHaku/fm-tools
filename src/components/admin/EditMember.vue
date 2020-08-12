@@ -12,7 +12,7 @@
           <v-text-field v-model="user.name" id="username" class="mb-5" placeholder="Username" hint="Username" readonly></v-text-field>
           <v-text-field v-model="user.email" id="username" class="mb-5" placeholder="Username" hint="Username" readonly></v-text-field>
           <v-select v-model="user.role" :items="roles" id="Role" class="mb-5" placeholder="Member" hint="Role" :readonly="unAuth"></v-select>
-          <v-btn block color="primary" class="w-74 my-4" width="74px" type="submit" disabled>
+          <v-btn block color="primary" class="w-74 my-4" width="74px" type="submit">
             Update Member
           </v-btn>
         </v-form>
@@ -39,7 +39,7 @@ export default class AdminHome extends Vue {
 
   fetchUser(): void {
     this.$store.dispatch(ADMIN_USER_REQUEST, this.username).then(() => {
-      this.user = this.$store.getters.getUser;
+      this.user = { ...this.$store.getters.getUser };
       this.show_user = true;
     });
   }
