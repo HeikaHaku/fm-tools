@@ -32,7 +32,7 @@ import { ROLE } from '@/models/nav';
 @Component
 export default class AdminHome extends Vue {
   username = '';
-  user: { name: string; email: string; role?: string } = { name: '', email: '', role: '' };
+  user: { name: string; email: string; role: string } = { name: '', email: '', role: '' };
   show_user = false;
 
   nameRules: CallableFunction[] = [(v: string): boolean | string => !!v || 'Username is required.'];
@@ -50,7 +50,7 @@ export default class AdminHome extends Vue {
     });
   }
 
-  roles = ['', 'Staff', 'Admin', 'Root'].filter((a: string) => {
+  roles = ['Member', 'Staff', 'Admin', 'Root'].filter((a: string) => {
     if (!this.$store.getters.isAuthenticated) return false;
     if (!a) return true;
     if (this.unAuth) return true;

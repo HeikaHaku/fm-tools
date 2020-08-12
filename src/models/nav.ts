@@ -1,5 +1,6 @@
 export enum ROLE {
-  Staff = 1,
+  Member,
+  Staff,
   Admin,
   Root,
 }

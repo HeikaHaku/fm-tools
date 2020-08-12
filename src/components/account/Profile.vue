@@ -5,7 +5,7 @@
         <center>
           <v-row>Username: {{ profile.name }}</v-row>
           <v-row>Email: {{ profile.email }}</v-row>
-          <v-row v-if="profile.role"> Role: {{ profile.role }}</v-row>
+          <v-row>Role: {{ profile.role }}</v-row>
         </center>
       </v-card>
     </v-row>
