@@ -1,0 +1,70 @@
+import { AUTH_REQUEST, AUTH_ERROR, AUTH_SUCCESS, AUTH_LOGOUT } from '../actions/auth';
+import { USER_REQUEST } from '../actions/user';
+import { default as Axios } from 'axios';
+import SecureLS from 'secure-ls';
+import { setToken } from '@/plugins/axios';
+const ls = new SecureLS({ isCompression: false });
+
+const state = {
+  token: ls.get('user-token') || '',
+  status: '',
+  hasLoadedOnce: false,
+};
+
+const getters = {
+  isAuthenticated: (state: { token?: unknown }): boolean => !!state.token,
+  authStatus: (state: { status?: unknown }): unknown => state.status,
+};
+
+const actions = {
+  [AUTH_REQUEST]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }, user: unknown): Promise<unknown> =>
+    new Promise((resolve, reject) => {
+      commit(AUTH_REQUEST);
+      Axios.post('user/login', user)
+        .then((resp) => {
+          const token = resp.data.token;
+          setToken(token);
+          ls.set('user-token', token);
+          commit(AUTH_SUCCESS, token);
+          dispatch(USER_REQUEST);
+          resolve(resp);
+        })
+        .catch((err) => {
+          commit(AUTH_ERROR, err);
+          ls.remove('user-token');
+          ls.remove('jwt');
+          reject(err);
+        });
+    }),
+  [AUTH_LOGOUT]: ({ commit }: { commit: CallableFunction; dispatch: CallableFunction }): Promise<unknown> =>
+    new Promise((resolve) => {
+      commit(AUTH_LOGOUT);
+      ls.remove('user-token');
+      ls.remove('jwt');
+      sessionStorage.clear();
+      resolve();
+    }),
+};
+
+const mutations = {
+  [AUTH_REQUEST]: (state: { status: string }): void => {
+    state.status = 'loading';
+  },
+  [AUTH_SUCCESS]: (state: { status: string; token: unknown }, token: unknown): void => {
+    state.status = 'success';
+    state.token = token;
+  },
+  [AUTH_ERROR]: (state: { status: string }): void => {
+    state.status = 'error';
+  },
+  [AUTH_LOGOUT]: (state: { token: unknown }): void => {
+    state.token = '';
+  },
+};
+
+export default {
+  state,
+  getters,
+  actions,
+  mutations,
+};
