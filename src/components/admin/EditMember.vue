@@ -12,7 +12,7 @@
           <v-text-field v-model="user.name" id="username" class="mb-5" placeholder="Username" hint="Username" readonly></v-text-field>
           <v-text-field v-model="user.email" id="username" class="mb-5" placeholder="Username" hint="Username" readonly></v-text-field>
           <v-select v-model="user.role" :items="roles" id="Role" class="mb-5" placeholder="Member" hint="Role" :readonly="unAuth"></v-select>
-          <v-btn block color="primary" class="w-74 my-4" width="74px" type="submit">
+          <v-btn block color="primary" class="w-74 my-4" width="74px" type="submit" :disabled="unAuth">
             Update Member
           </v-btn>
         </v-form>
@@ -59,6 +59,7 @@ export default class AdminHome extends Vue {
   });
 
   get unAuth(): boolean {
+    if (this.user.role === 'Root') return true;
     if (!this.$store.getters.isAuthenticated) return true;
     let role = this.$store.getters.getProfile.role;
     return ROLE[this.user.role as never] > ROLE[role as never];
