@@ -65,6 +65,7 @@ import { Component, Vue, Watch } from 'vue-property-decorator';
 import { NAV, ACCOUNT, ROLE } from '@/models/nav';
 import axios from 'axios';
 import { AUTH_LOGOUT } from './store/actions/auth';
+import { USER_REQUEST } from './store/actions/user';
 const DEFAULT_TRANSITION = 'fade';
 const DEFAULT_TRANSITION_MODE = 'out-in';
 
@@ -176,6 +177,10 @@ export default class App extends Vue {
 
   get loading(): boolean {
     return this.$store.getters.authStatus === 'loading' && !this.$store.getters.isAuthenticated;
+  }
+
+  mounted(): void {
+    if (this.$store.getters.isAuthenticated) this.$store.dispatch(USER_REQUEST);
   }
 }
 </script>
