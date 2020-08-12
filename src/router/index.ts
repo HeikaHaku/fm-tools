@@ -1,5 +1,6 @@
 import Vue from 'vue';
-import VueRouter, { RouteConfig } from 'vue-router';
+import VueRouter, { RouteConfig, Route } from 'vue-router';
+import store from '../store';
 
 Vue.use(VueRouter);
 
@@ -7,38 +8,44 @@ const routes: Array<RouteConfig> = [
   {
     path: '/',
     name: 'Home',
-    component: () => import('@/views/Home.vue'),
+    component: () => import('@/components/Home.vue'),
     meta: { transitionName: 'slide' },
   },
   {
     path: '/charapp',
     name: 'Character App Maker',
-    component: () => import('@/views/CharApp.vue'),
+    component: () => import('@/components/charapp/CharApp.vue'),
     meta: { transitionName: 'slide' },
   },
   {
     path: '/epcalc',
     name: 'EP Calc',
-    component: () => import('@/views/EPCalc.vue'),
+    component: () => import('@/components/epcalc/EPCalc.vue'),
     meta: { transitionName: 'slide' },
   },
   {
     path: '/login',
     name: 'login',
-    component: () => import('@/views/Login.vue'),
-    meta: { transitionName: 'slide' },
+    component: () => import('@/components/auth/Login.vue'),
+    meta: { transitionName: 'slide', noAuth: true },
   },
   {
     path: '/register',
     name: 'register',
-    component: () => import('@/views/Register.vue'),
-    meta: { transitionName: 'slide' },
+    component: () => import('@/components/auth/Register.vue'),
+    meta: { transitionName: 'slide', noAuth: true },
   },
   {
     path: '/shop',
     name: 'Shop',
-    component: () => import('@/views/Shop.vue'),
+    component: () => import('@/components/shop/Shops.vue'),
     meta: { transitionName: 'slide' },
+  },
+  {
+    path: '/profile',
+    name: 'Profile',
+    component: () => import('@/components/account/Profile.vue'),
+    meta: { transitionName: 'slide', requiresAuth: true },
   },
   //{
   //path: '/about',
@@ -55,6 +62,30 @@ const router = new VueRouter({
   mode: 'history',
   base: process.env.BASE_URL,
   routes,
+});
+
+router.beforeEach((to: Route, from: Route, next: CallableFunction) => {
+  if (to.matched.some((record) => record.meta.requiresAuth)) {
+    if (!store.getters.isAuthenticated) {
+      next({
+        path: '/login',
+        query: { redirect: to.fullPath },
+      });
+    } else {
+      next();
+    }
+  } else if (to.matched.some((record) => record.meta.noAuth)) {
+    if (store.getters.isAuthenticated) {
+      next({
+        path: '/',
+        query: { redirect: to.fullPath },
+      });
+    } else {
+      next();
+    }
+  } else {
+    next();
+  }
 });
 
 export default router;
