@@ -53,6 +53,8 @@
 <script lang="ts">
 import { Component, Vue, Watch } from 'vue-property-decorator';
 import NAV from '@/models/nav';
+import axios from 'axios';
+import { AUTH_LOGOUT } from './store/actions/auth';
 const DEFAULT_TRANSITION = 'fade';
 const DEFAULT_TRANSITION_MODE = 'out-in';
 
@@ -63,12 +65,17 @@ export default class App extends Vue {
   drawer = null;
   nav: { icon: string; text: string; link?: string; title?: string }[] = NAV;
   account: { icon: string; text: string; link?: string; auth?: boolean }[] = [
-    { icon: 'mdi-account-key', text: 'Login', link: '/login', auth: false },
+    { icon: 'mdi-account-key', text: 'Login', link: '/login' },
     {
       icon: 'mdi-account-plus',
       text: 'Register',
       link: '/register',
-      auth: false,
+    },
+    {
+      icon: 'mdi-account',
+      text: 'Profile',
+      link: '/profile',
+      auth: true,
     },
     {
       icon: 'mdi-account-off',
@@ -87,9 +94,8 @@ export default class App extends Vue {
     link?: string;
     auth?: boolean;
   }[] {
-    return this.account.filter(function (a) {
-      let loggedIn = localStorage.getItem('jwt') != null;
-      return loggedIn == a.auth;
+    return this.account.filter((a) => {
+      return a.auth ? this.$store.getters.isAuthenticated : !this.$store.getters.isAuthenticated;
     });
   }
 
@@ -136,12 +142,30 @@ export default class App extends Vue {
 
       next();
     });
+
+    axios.interceptors.response.use(undefined, (err) => {
+      return new Promise(() => {
+        if (err.status === 401 && err.config && !err.config.__isRetryRequest) {
+          this.$store.dispatch(AUTH_LOGOUT);
+          this.$router.push('/login');
+        }
+        throw err;
+      });
+    });
   }
 
-  logout(): void {
+  /*logout(): void {
     localStorage.removeItem('jwt');
     console.log(this.accountNav());
     this.$router.push('/login');
+  }*/
+
+  logout(): void {
+    this.$store.dispatch(AUTH_LOGOUT).then(() => {
+      this.$swal('Success', 'You have been logged out successfully.', 'success').then(() => {
+        this.$router.push('/login');
+      });
+    });
   }
 }
 </script>
