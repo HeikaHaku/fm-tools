@@ -2,7 +2,7 @@ import { USER_REQUEST, USER_ERROR, USER_SUCCESS, USER_CREATE, USER_CREATE_SUCCES
 //import apiCall
 import axios from 'axios';
 import Vue from 'vue';
-import { AUTH_LOGOUT } from '../actions/auth';
+import { AUTH_LOGOUT, AUTH_REQUEST } from '../actions/auth';
 import SecureLS from 'secure-ls';
 import { setToken } from '@/plugins/axios';
 const ls = new SecureLS({ isCompression: false });
@@ -40,7 +40,7 @@ const actions = {
           setToken(token);
           ls.set('user-token', token);
           commit(USER_CREATE_SUCCESS, token);
-          dispatch(USER_REQUEST);
+          dispatch(AUTH_REQUEST, user);
           resolve(resp);
         })
         .catch((err) => {
