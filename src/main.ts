@@ -9,7 +9,10 @@ import VueSweetalert2 from 'vue-sweetalert2';
 import 'sweetalert2/dist/sweetalert2.min.css';
 import { setToken } from './plugins/axios';
 
+import Loading from '@/components/lib/Loading.vue';
+
 Vue.use(VueSweetalert2);
+Vue.component('Loading', Loading);
 
 Vue.config.productionTip = false;
 
