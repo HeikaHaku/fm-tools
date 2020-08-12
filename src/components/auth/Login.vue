@@ -35,7 +35,7 @@
 
 <script lang="ts">
 import { Vue, Component } from 'vue-property-decorator';
-import axios from 'axios';
+import { AUTH_REQUEST } from '@/store/actions/auth';
 //import Swal from 'sweetalert2';
 
 @Component
@@ -48,7 +48,7 @@ export default class Login extends Vue {
   valid = false;
   show_password = false;
 
-  async loginUser(): Promise<void> {
+  /*async loginUser(): Promise<void> {
     try {
       let response = await axios.post('https://db.fm.omnious.org/api/user/login', this.login);
       let token = response.data.token;
@@ -61,6 +61,20 @@ export default class Login extends Vue {
       this.$swal('Error', 'Something Went Wrong.', 'error');
       console.log(err);
     }
+  }*/
+
+  loginUser(): void {
+    this.$store
+      .dispatch(AUTH_REQUEST, this.login)
+      .then(() => {
+        this.$swal('Success', 'Login Successful.', 'success').then(() => {
+          this.$router.push('/');
+        });
+      })
+      .catch((err) => {
+        this.$swal('Error', 'Something Went Wrong.', 'error');
+        console.error(err);
+      });
   }
 }
 </script>
