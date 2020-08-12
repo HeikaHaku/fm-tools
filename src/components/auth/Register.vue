@@ -3,7 +3,7 @@
     <v-row align="center" justify="center">
       <v-col cols="6">
         <v-card class="px-2 py-2">
-          <v-form v-model="valid" style="margin-top: 70px; height: auto;" @submit.prevent="registerUser" lazy-validation="true">
+          <v-form style="margin-top: 70px; height: auto;" @submit.prevent="registerUser" lazy-validation>
             <v-text-field id="name" placeholder="Username" hint="Username" v-model="register.name" :rules="nameRules" required></v-text-field>
             <v-row>
               <v-col cols="6">
