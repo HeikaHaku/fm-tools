@@ -70,7 +70,7 @@
 
 <script lang="ts">
 import { Vue, Component } from 'vue-property-decorator';
-import axios from 'axios';
+import { USER_CREATE } from '@/store/actions/user';
 //import Swal from 'sweetalert2';
 
 @Component
@@ -103,7 +103,21 @@ export default class Register extends Vue {
     (v: string): boolean | string => (v && v.length >= 6) || 'Password must be at least 6 characters.',
   ];
 
-  async registerUser(): Promise<void> {
+  registerUser(): void {
+    this.$store
+      .dispatch(USER_CREATE, this.register)
+      .then(() => {
+        this.$swal('Success', 'Registration Was Successful', 'success').then(() => {
+          this.$router.push('/');
+        });
+      })
+      .catch((err) => {
+        this.$swal('Error', 'Something Went Wrong.', 'error');
+        console.error(err);
+      });
+  }
+
+  /*async registerUser(): Promise<void> {
     try {
       let response = await axios.post('https://db.fm.omnious.org/api/user/register', this.register);
       console.log(response);
@@ -124,6 +138,6 @@ export default class Register extends Vue {
         this.$swal('Error', error.data.err.message, 'error');
       }
     }
-  }
+  }*/
 }
 </script>
