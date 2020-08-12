@@ -1,4 +1,9 @@
-const NAV: { icon: string; text: string; link?: string; title?: string }[] = [
+export enum ROLE {
+  Staff = 1,
+  Admin,
+  Root,
+}
+export const NAV: { icon: string; text: string; link?: string; title?: string; auth?: ROLE }[] = [
   { icon: 'mdi-view-dashboard', text: 'Home', link: '/' },
   {
     icon: 'mdi-text-box-multiple-outline',
@@ -12,12 +17,70 @@ const NAV: { icon: string; text: string; link?: string; title?: string }[] = [
     title: 'Jogress/Xros EP Cost Calculator',
   },
   {
-    icon: 'mdi-cash-usd',
-    text: 'Shops',
+    icon: 'mdi-store',
+    text: 'Shop',
     link: '/shop',
     title: "Omni's Shop District",
   },
-  { icon: 'mdi-cog', text: 'Settings' },
+  {
+    icon: 'mdi-chart-bar',
+    text: 'Stats',
+  },
+  {
+    icon: 'mdi-cog',
+    text: 'Admin CP',
+    link: '/admin',
+    title: 'Admin CP',
+    auth: ROLE.Staff,
+  },
 ];
 
-export default NAV;
+export const ACCOUNT: { icon: string; text: string; link?: string; auth?: boolean }[] = [
+  { icon: 'mdi-account-key', text: 'Login', link: '/login' },
+  {
+    icon: 'mdi-account-plus',
+    text: 'Register',
+    link: '/register',
+  },
+  {
+    icon: 'mdi-account',
+    text: 'Profile',
+    link: '/profile',
+    auth: true,
+  },
+  {
+    icon: 'mdi-account-off',
+    text: 'Sign Out',
+    link: '#',
+    auth: true,
+  },
+];
+
+export const ADMIN_NAV: { icon: string; text: string; link?: string; auth?: ROLE }[] = [
+  {
+    icon: 'mdi-account-box',
+    text: 'Edit Member',
+    link: '/edit-member',
+    auth: ROLE.Staff,
+  },
+  {
+    icon: 'mdi-account-multiple',
+    text: 'Edit Classes',
+    auth: ROLE.Staff,
+  },
+  {
+    icon: 'mdi-function-variant',
+    text: 'Edit Formulas',
+    auth: ROLE.Staff,
+  },
+  {
+    icon: 'mdi-lightning-bolt',
+    text: 'Edit Power Levels',
+    auth: ROLE.Staff,
+  },
+  {
+    icon: 'mdi-cart',
+    text: 'Edit Shops',
+    auth: ROLE.Staff,
+  },
+];

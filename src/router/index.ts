@@ -1,6 +1,8 @@
 import Vue from 'vue';
 import VueRouter, { RouteConfig, Route } from 'vue-router';
 import store from '../store';
+import { ROLE } from '@/models/nav';
+import { ADMIN_USER_DELETE } from '@/store/actions/admin';
 
 Vue.use(VueRouter);
 
@@ -42,6 +44,23 @@ const routes: Array<RouteConfig> = [
     meta: { transitionName: 'slide' },
   },
   {
+    path: '/admin',
+    component: () => import('@/components/admin/Admin.vue'),
+    children: [
+      {
+        path: '',
+        name: 'Admin',
+        component: () => import('@/components/admin/Home.vue'),
+      },
+      {
+        path: 'edit-member',
+        name: 'Edit Member',
+        component: () => import('@/components/admin/EditMember.vue'),
+      },
+    ],
+    meta: { transitionName: 'slide', requiresRole: 'Staff' },
+  },
+  {
     path: '/profile',
     name: 'Profile',
     component: () => import('@/components/account/Profile.vue'),
@@ -65,6 +84,7 @@ const router = new VueRouter({
 });
 
 router.beforeEach((to: Route, from: Route, next: CallableFunction) => {
+  if (from.name === 'Edit Member') store.dispatch(ADMIN_USER_DELETE);
   if (to.matched.some((record) => record.meta.requiresAuth)) {
     if (!store.getters.isAuthenticated) {
       next({
@@ -78,6 +98,15 @@ router.beforeEach((to: Route, from: Route, next: CallableFunction) => {
     if (store.getters.isAuthenticated) {
       next({
         path: '/',
+        query: { redirect: to.fullPath },
+      });
+    } else {
+      next();
+    }
+  } else if (to.matched.some((record) => record.meta.requiresRole)) {
+    if (!store.getters.isAuthenticated || !store.getters.getProfile.role || ROLE[store.getters.getProfile.role] < ROLE[to.meta.requiresRole]) {
+      next({
+        path: '/login',
         query: { redirect: to.fullPath },
       });
     } else {

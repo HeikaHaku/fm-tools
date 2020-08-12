@@ -11,12 +11,21 @@
           </v-list-item-content>
         </v-list-item>
       </v-list>
+      <template v-slot:append>
+        <v-row justify="center" align="center" class="pb-5 px-auto" no-gutters>
+          <small>
+            <small>
+              <small>FM Tools Version {{ $store.getters.appVersion }}</small>
+            </small>
+          </small>
+        </v-row>
+      </template>
     </v-navigation-drawer>
 
     <v-app-bar app clipped-left>
       <v-app-bar-nav-icon @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
       <v-toolbar-title>
-        Fragmented Memories —
+        Fragmented Memories Toolkit —
         <v-slide-x-transition>
           <span>{{ currentTitle }}</span>
         </v-slide-x-transition>
@@ -32,7 +41,7 @@
           </v-btn>
         </template>
         <v-list>
-          <v-list-item v-for="(item, index) in accountNav()" :key="index" :to="item.link" @click="item.text === 'Sign Out' ? logout() : ''">
+          <v-list-item v-for="(item, index) in account" :key="index" :to="item.link" @click="item.text === 'Sign Out' ? logout() : ''">
             <v-list-item-title>
               <v-icon left>{{ item.icon }}</v-icon>
               {{ item.text }}
@@ -43,6 +52,7 @@
     </v-app-bar>
 
     <v-main>
+      <Loading v-if="loading" />
       <transition :name="transitionName" :mode="transitionMode" :enter-active-class="transitionEnterActiveClass">
         <router-view style="height: 100%;"></router-view>
       </transition>
@@ -52,7 +62,7 @@
 
 <script lang="ts">
 import { Component, Vue, Watch } from 'vue-property-decorator';
-import NAV from '@/models/nav';
+import { NAV, ACCOUNT, ROLE } from '@/models/nav';
 import axios from 'axios';
 import { AUTH_LOGOUT } from './store/actions/auth';
 const DEFAULT_TRANSITION = 'fade';
@@ -63,38 +73,25 @@ export default class App extends Vue {
   name = 'App';
 
   drawer = null;
-  nav: { icon: string; text: string; link?: string; title?: string }[] = NAV;
-  account: { icon: string; text: string; link?: string; auth?: boolean }[] = [
-    { icon: 'mdi-account-key', text: 'Login', link: '/login' },
-    {
-      icon: 'mdi-account-plus',
-      text: 'Register',
-      link: '/register',
-    },
-    {
-      icon: 'mdi-account',
-      text: 'Profile',
-      link: '/profile',
-      auth: true,
-    },
-    {
-      icon: 'mdi-account-off',
-      text: 'Sign Out',
-      link: '#',
-      auth: true,
-    },
-  ];
+
   transitionName: string | null = DEFAULT_TRANSITION;
   transitionMode: string | null = DEFAULT_TRANSITION_MODE;
   transitionEnterActiveClass: string | null = '';
   currentTitle = this.nav.find((u) => u.link === this.$route.path)?.title || this.nav.find((u) => u.link === this.$route.path)?.text || '';
-  accountNav(): {
+
+  get nav(): { icon: string; text: string; link?: string; title?: string; auth?: number | undefined }[] {
+    return NAV.filter((a) => {
+      return a.auth ? this.auth(a) : true;
+    });
+  }
+
+  get account(): {
     icon: string;
     text: string;
     link?: string;
     auth?: boolean;
   }[] {
-    return this.account.filter((a) => {
+    return ACCOUNT.filter((a) => {
       return a.auth ? this.$store.getters.isAuthenticated : !this.$store.getters.isAuthenticated;
     });
   }
@@ -166,6 +163,19 @@ export default class App extends Vue {
         this.$router.push('/login');
       });
     });
+  }
+
+  auth(link: { icon: string; text: string; link?: string; title?: string; auth?: number | undefined }): boolean {
+    if (!link.auth) return true;
+    if (!this.$store.getters.isAuthenticated) return false;
+    let role = this.$store.getters.getProfile.role;
+    if (!role) return false;
+    role = ROLE[role];
+    return role >= link.auth;
+  }
+
+  get loading(): boolean {
+    return this.$store.getters.authStatus === 'loading' && !this.$store.getters.isAuthenticated;
   }
 }
 </script>
