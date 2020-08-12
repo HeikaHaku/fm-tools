@@ -5,6 +5,7 @@ import SecureLS from 'secure-ls';
 const ls = new SecureLS({ isCompression: false });
 import user from './modules/user';
 import auth from './modules/auth';
+import admin from './modules/admin';
 
 Vue.use(Vuex);
 
@@ -20,12 +21,14 @@ export default new Vuex.Store({
       },
     }),
   ],
-  state: {},
+  state: { packageVersion: process.env.PACKAGE_VERSION || '0.0.0' },
   mutations: {},
   actions: {},
+  getters: { appVersion: (state) => state.packageVersion },
   modules: {
     user,
     auth,
+    admin,
   },
   strict: debug,
 });
