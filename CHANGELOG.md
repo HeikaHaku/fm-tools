@@ -1,3 +1,36 @@
+### 0.3.0 (2020-08-12)
+
+##### Build System / Dependencies
+
+* **deps-dev:**
+  *  Bump @vue/cli-plugin-router from 4.5.2 to 4.5.3 (e5dcca29)
+  *  Bump @vue/cli-plugin-vuex from 4.5.2 to 4.5.3 (4b4e291c)
+  *  Bump @vue/cli-plugin-babel from 4.5.2 to 4.5.3 (eee4a6d9)
+  *  Bump @vue/cli-plugin-typescript from 4.5.2 to 4.5.3 (f2a40e45)
+  *  Bump @vue/cli-plugin-pwa from 4.5.2 to 4.5.3 (cc196a1c)
+
+##### New Features
+
+*  Navigation and Authentication updates. (2eef25aa)
+*  Changed routes. (42a6dbb8)
+*  Barebones Profile page. (9d097cad)
+*  Set Axios defaults on page load. (c9f06656)
+*  Register now uses Vuex Store Authentication. (777006c2)
+*  Login now uses Vuex Store Authentication. (f9d927c9)
+*  Changed Authentication to use Vuex Store. (ee80362f)
+*  Axios defaults. (39e36d56)
+
+##### Other Changes
+
+*  Updated Dependencies. (5e9592af)
+*  Deleted Views. (e41ba0a4)
+*  Updated .gitignore (e122a2a0)
+*  New Dependencies. (67c9f206)
+
+##### Code Style Changes
+
+*  Formatting changes. (ceb2a72d)
+
 ### 0.2.0 (2020-08-11)
 
 ##### Build System / Dependencies
