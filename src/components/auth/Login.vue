@@ -4,7 +4,7 @@
       <v-col cols="6">
         <v-card class="px-2 py-2">
           <v-form v-model="valid" style="margin-top: 70px; height: auto;" @submit.prevent="loginUser">
-            <v-text-field v-model="login.username" id="username" class="mb-5" placeholder="Username" hint="Username"> </v-text-field>
+            <v-text-field v-model="login.name" id="username" class="mb-5" placeholder="Username" hint="Username"> </v-text-field>
             <v-text-field
               v-model="login.password"
               :append-icon="show_password ? 'mdi-eye' : 'mdi-eye-off'"
@@ -40,8 +40,8 @@ import { AUTH_REQUEST } from '@/store/actions/auth';
 
 @Component
 export default class Login extends Vue {
-  login: { username: string; password: string } = {
-    username: '',
+  login: { name: string; password: string } = {
+    name: '',
     password: '',
   };
 
