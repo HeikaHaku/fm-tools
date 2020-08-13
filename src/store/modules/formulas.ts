@@ -14,7 +14,7 @@ const getters = {
 };
 
 const actions = {
-  [FORMULA_REQUEST]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }, formula?: string): Promise<unknown> =>
+  [FORMULA_REQUEST]: ({ commit }: { commit: CallableFunction; dispatch: CallableFunction }, formula?: string): Promise<unknown> =>
     new Promise((resolve, reject) => {
       commit(FORMULA_REQUEST);
       Axios.get(formula ? `ep/formula/${formula}` : 'ep/all')
@@ -37,7 +37,7 @@ const actions = {
   ): void => {
     commit(FORMULA_REQUEST);
     Axios.post('ep/new', { formula: formula, name: name })
-      .then((resp) => {
+      .then(() => {
         commit(FORMULA_SUCCESS);
         dispatch(FORMULA_REQUEST);
       })
@@ -51,7 +51,7 @@ const actions = {
   ): void => {
     commit(FORMULA_REQUEST);
     Axios.post(`ep/update/${name}`, { formula: formula, name: name })
-      .then((resp) => {
+      .then(() => {
         commit(FORMULA_SUCCESS);
         dispatch(FORMULA_REQUEST);
       })
@@ -62,7 +62,7 @@ const actions = {
   [DELETE_FORMULA]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }, formula: string): void => {
     commit(FORMULA_REQUEST);
     Axios.delete(`ep/delete/${formula}`)
-      .then((resp) => {
+      .then(() => {
         commit(FORMULA_SUCCESS);
         dispatch(FORMULA_REQUEST);
       })

@@ -72,7 +72,7 @@ const mutations = {
   [ADMIN_UPDATE_USER]: (state: { status: string }): void => {
     state.status = 'loading';
   },
-  [ADMIN_UPDATE_SUCCESS]: (state: { status: string; user: unknown }, user: unknown) => {
+  [ADMIN_UPDATE_SUCCESS]: (state: { status: string; user: unknown }, user: unknown): void => {
     state.status = 'success';
     state.user = user;
   },
