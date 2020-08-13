@@ -6,6 +6,7 @@ const ls = new SecureLS({ isCompression: false });
 import user from './modules/user';
 import auth from './modules/auth';
 import admin from './modules/admin';
+import formulas from './modules/formulas';
 
 Vue.use(Vuex);
 
@@ -29,6 +30,7 @@ export default new Vuex.Store({
     user,
     auth,
     admin,
+    formulas,
   },
   strict: debug,
 });
