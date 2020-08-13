@@ -1,3 +1,21 @@
+#### 0.4.1 (2020-08-13)
+
+##### Bug Fixes
+
+*  Temporary Fix for Security issue. (636fc87b)
+*  Fixed Sorted Formulas. (e7175e65)
+*  Disabled Persistent Vuex. (c614ab7b)
+*  Fixed Linter Warnings. (b445743b)
+
+##### Other Changes
+
+*  Status Badges (45803c3c)
+*  Added Build workflow for Master Branch. (65aada5b)
+
+##### Code Style Changes
+
+*  Make Audit last, so Build can complete first. (5ccfb354)
+
 ### 0.4.0 (2020-08-13)
 
 ##### New Features
