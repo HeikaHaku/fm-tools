@@ -10,9 +10,13 @@ import 'sweetalert2/dist/sweetalert2.min.css';
 import { setToken } from './plugins/axios';
 
 import Loading from '@/components/lib/Loading.vue';
+import { PrismEditor } from 'vue-prism-editor';
+import 'vue-prism-editor/dist/prismeditor.min.css'; // import the styles
 
 Vue.use(VueSweetalert2);
 Vue.component('Loading', Loading);
+
+Vue.component('PrismEditor', PrismEditor);
 
 Vue.config.productionTip = false;
 
