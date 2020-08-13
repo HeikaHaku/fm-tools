@@ -1,3 +1,40 @@
+### 0.4.0 (2020-08-13)
+
+##### New Features
+
+*  Updated Routes. (89e6529b)
+*  Added Formula Editor. (f62d02a2)
+*  Add PrismEditor. (09658d71)
+*  Added Formulas Store Module. (da050ed2)
+*  Added Member Role. (3047439d)
+*  Nav Updates. (ef7bf786)
+*  Include Loading Component. (c687b800)
+*  Admin Component (764781f4)
+*  Loading Component Placeholder. (c021fdcc)
+*  AdminHome component. (ccc733b8)
+*  EditMember Component (6a859759)
+*  New Store Module. (6ae6fdad)
+*  Display Version Number. (6e9f924e)
+
+##### Bug Fixes
+
+*  Fix for titles of pages not in Nav object. (e77ac94e)
+*  Disable Update Member Button if Not Authorized. (3f258a21)
+*  Fixed Vue Errors. (f7271a60)
+*  Standardize data. (5fec33f0)
+*  Don't cache profile data. Re-request it on refresh. (a9f4d02b)
+*  Enabled Member Update. (b72cdde6)
+*  Registration Auto Login fix. (eb458b24)
+
+##### Other Changes
+
+*  Updated tsconfig. (548575e7)
+*  Updated Deps. (e8595ec4)
+
+##### Refactors
+
+*  Renamed EditMember to Members. (feccb812)
+
 ### 0.3.0 (2020-08-12)
 
 ##### Build System / Dependencies
