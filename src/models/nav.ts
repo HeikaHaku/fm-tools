@@ -61,7 +61,7 @@ export const ADMIN_NAV: { icon: string; text: string; link?: string; auth?: ROLE
   {
     icon: 'mdi-account-box',
     text: 'Edit Member',
-    link: '/edit-member',
+    link: '/members',
     auth: ROLE.Staff,
   },
   {
@@ -72,6 +72,7 @@ export const ADMIN_NAV: { icon: string; text: string; link?: string; auth?: ROLE
   {
     icon: 'mdi-function-variant',
     text: 'Edit Formulas',
+    link: '/formulas',
     auth: ROLE.Staff,
   },
   {

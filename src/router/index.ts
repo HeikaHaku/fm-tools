@@ -53,9 +53,14 @@ const routes: Array<RouteConfig> = [
         component: () => import('@/components/admin/Home.vue'),
       },
       {
-        path: 'edit-member',
+        path: 'members',
         name: 'Edit Member',
-        component: () => import('@/components/admin/EditMember.vue'),
+        component: () => import('@/components/admin/Members.vue'),
+      },
+      {
+        path: 'formulas',
+        name: 'Edit Formulas',
+        component: () => import('@/components/admin/Formulas.vue'),
       },
     ],
     meta: { transitionName: 'slide', requiresRole: 'Staff' },
