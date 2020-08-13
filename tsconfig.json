@@ -13,7 +13,7 @@
     "sourceMap": true,
     "baseUrl": ".",
     "typeRoots": ["./node_modules/@types", "./@node_modules/vuetify/types"],
-    "types": ["webpack-env", "vuetify", "vue-sweetalert2"],
+    "types": ["webpack-env", "vuetify", "vue-sweetalert2", "prismjs"],
     "paths": {
       "@/*": ["src/*"]
     },
