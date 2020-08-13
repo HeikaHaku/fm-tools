@@ -78,6 +78,7 @@ export const ADMIN_NAV: { icon: string; text: string; link?: string; auth?: ROLE
   {
     icon: 'mdi-lightning-bolt',
     text: 'Edit Power Levels',
+    link: '/power-levels',
     auth: ROLE.Staff,
   },
   {

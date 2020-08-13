@@ -62,6 +62,11 @@ const routes: Array<RouteConfig> = [
         name: 'Edit Formulas',
         component: () => import('@/components/admin/Formulas.vue'),
       },
+      {
+        path: 'power-levels',
+        name: 'Edit Power Levels',
+        component: () => import('@/components/admin/PowerLevels.vue'),
+      },
     ],
     meta: { transitionName: 'slide', requiresRole: 'Staff' },
   },
