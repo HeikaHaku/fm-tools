@@ -4,13 +4,20 @@ import { FORMULA_REQUEST, FORMULA_SUCCESS, FORMULA_ERROR, CREATE_FORMULA, DELETE
 
 const state = {
   status: '',
-  formulas: {},
+  formulas: [{}],
   formula: '',
 };
 
 const getters = {
-  getFormulas: (state: { formulas: unknown }): unknown => state.formulas,
+  getFormulas: (state: { formulas: unknown[] }): unknown[] => state.formulas,
   getFormula: (state: { formula: unknown }): unknown => state.formula,
+  getSortedFormulas: (state: { formulas: [{ name: string }] }): unknown[] => {
+    return [...(state.formulas as Array<unknown>)].sort((a: unknown, b: unknown) => {
+      const aname = (a as { name: string }).name;
+      const bname = (b as { name: string }).name;
+      return aname < bname ? -1 : aname > bname ? 1 : 0;
+    });
+  },
 };
 
 const actions = {

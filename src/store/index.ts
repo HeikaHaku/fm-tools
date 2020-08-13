@@ -1,8 +1,8 @@
 import Vue from 'vue';
 import Vuex from 'vuex';
-import createPersistedState from 'vuex-persistedstate';
-import SecureLS from 'secure-ls';
-const ls = new SecureLS({ isCompression: false });
+//import createPersistedState from 'vuex-persistedstate';
+//import SecureLS from 'secure-ls';
+//const ls = new SecureLS({ isCompression: false });
 import user from './modules/user';
 import auth from './modules/auth';
 import admin from './modules/admin';

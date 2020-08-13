@@ -153,11 +153,7 @@ export default class EditFormulas extends Vue {
   }
 
   get sortedList(): unknown[] {
-    return ([...this.$store.getters.getFormulas] as Array<unknown>).sort((a: unknown, b: unknown) => {
-      let aname = (a as { name: string }).name;
-      let bname = (b as { name: string }).name;
-      return aname < bname ? -1 : aname > bname ? 1 : 0;
-    });
+    return this.$store.getters.getSortedFormulas;
   }
 }
 </script>
