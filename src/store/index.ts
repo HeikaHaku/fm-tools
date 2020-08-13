@@ -14,13 +14,13 @@ const debug = process.env.NODE_ENV !== 'production';
 
 export default new Vuex.Store({
   plugins: [
-    createPersistedState({
+    /*createPersistedState({
       storage: {
         getItem: (key) => ls.get(key),
         setItem: (key, value) => ls.set(key, value),
         removeItem: (key) => ls.remove(key),
       },
-    }),
+    }),*/
   ],
   state: { packageVersion: process.env.PACKAGE_VERSION || '0.0.0' },
   mutations: {},
