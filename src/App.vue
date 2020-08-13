@@ -1,7 +1,7 @@
 <template>
   <v-app>
     <v-navigation-drawer v-model="drawer" app clipped>
-      <v-list dense>
+      <v-list>
         <v-list-item link v-for="(i, index) in nav" :key="index" :to="i.link">
           <v-list-item-action>
             <v-icon>{{ i.icon }}</v-icon>
