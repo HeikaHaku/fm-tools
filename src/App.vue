@@ -103,7 +103,7 @@ export default class App extends Vue {
       text: '',
       title: '',
     };
-    this.currentTitle = el.title || el.text;
+    this.currentTitle = el.title || el.text || this.$route.name || this.$route.path;
   }
 
   created(): void {
