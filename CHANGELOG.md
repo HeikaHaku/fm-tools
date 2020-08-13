@@ -1,3 +1,18 @@
+#### 0.4.2 (2020-08-13)
+
+##### New Features
+
+*  Power Levels Component (facd6ec9)
+*  Power Levels Store Module. (4bd3d94c)
+
+##### Refactors
+
+*  Simplified Sort, Refactored Links. (a2e85fd5)
+
+##### Code Style Changes
+
+*  Make Nav Links Bigger. (9f79a2fd)
+
 #### 0.4.1 (2020-08-13)
 
 ##### Bug Fixes
