@@ -30,7 +30,7 @@ import { ADMIN_USER_REQUEST, ADMIN_USER_DELETE, ADMIN_UPDATE_USER } from '@/stor
 import { ROLE } from '@/models/nav';
 
 @Component
-export default class AdminHome extends Vue {
+export default class EditMembers extends Vue {
   username = '';
   user: { name: string; email: string; role: string } = { name: '', email: '', role: '' };
   show_user = false;
