@@ -66,6 +66,7 @@ import { NAV, ACCOUNT, ROLE } from '@/models/nav';
 import axios from 'axios';
 import { AUTH_LOGOUT } from './store/actions/auth';
 import { USER_REQUEST } from './store/actions/user';
+import { CHECK_VERSION } from './store/actions/version';
 const DEFAULT_TRANSITION = 'fade';
 const DEFAULT_TRANSITION_MODE = 'out-in';
 
@@ -181,6 +182,7 @@ export default class App extends Vue {
 
   mounted(): void {
     if (this.$store.getters.isAuthenticated) this.$store.dispatch(USER_REQUEST);
+    this.$store.dispatch(CHECK_VERSION);
   }
 }
 </script>
