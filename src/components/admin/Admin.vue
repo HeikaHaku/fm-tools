@@ -14,8 +14,9 @@
     </v-navigation-drawer>
 
     <v-main style="padding: 0px 0px 0px 256px; height: 100%;">
-      <Loading v-if="loading" />
-      <router-view style="height: 100%;"></router-view>
+      <transition :name="transitionName" :mode="transitionMode" :enter-active-class="transitionEnterActiveClass">
+        <router-view style="height: 100%;"></router-view>
+      </transition>
     </v-main>
   </div>
 </template>
@@ -24,9 +25,17 @@
 import { Vue, Component } from 'vue-property-decorator';
 import { ADMIN_NAV, ROLE } from '@/models/nav';
 
+import axios from 'axios';
+import { AUTH_LOGOUT } from '@/store/actions/auth';
+const DEFAULT_TRANSITION = 'fade';
+const DEFAULT_TRANSITION_MODE = 'out-in';
+
 @Component
 export default class Admin extends Vue {
   drawer = null;
+  transitionName: string | null = DEFAULT_TRANSITION;
+  transitionMode: string | null = DEFAULT_TRANSITION_MODE;
+  transitionEnterActiveClass: string | null = '';
 
   get nav(): { icon: string; text: string; link?: string; auth?: number | undefined }[] {
     return ADMIN_NAV.filter((a) => {
@@ -45,6 +54,52 @@ export default class Admin extends Vue {
     if (!role) return false;
     role = ROLE[role];
     return role >= link.auth;
+  }
+
+  created(): void {
+    this.$vuetify.theme.dark = true;
+    this.$router.beforeEach((to, from, next) => {
+      let transitionName = to.meta.transitionName || from.meta.transitionName || DEFAULT_TRANSITION_MODE;
+
+      if (transitionName === 'slide') {
+        const toDepth = to.path.split('/').length;
+        const fromDepth = from.path.split('/').length;
+        transitionName = toDepth < fromDepth ? 'slide-right' : 'slide-left';
+      }
+
+      this.transitionMode = DEFAULT_TRANSITION_MODE;
+
+      this.transitionMode = DEFAULT_TRANSITION_MODE;
+      this.transitionEnterActiveClass = `${transitionName}-enter-active`;
+
+      if (to.meta.transitionName === 'zoom') {
+        this.transitionMode = 'in-out';
+        this.transitionEnterActiveClass = 'zoom-enter-active';
+        // Disable scrolling in the background.
+        document.body.style.overflow = 'hidden';
+      }
+
+      if (from.meta.transitionName === 'zoom') {
+        this.transitionMode = null;
+        this.transitionEnterActiveClass = null;
+        // Enable scrolling again.
+        document.body.style.overflow = '';
+      }
+
+      this.transitionName = transitionName;
+
+      next();
+    });
+
+    axios.interceptors.response.use(undefined, (err) => {
+      return new Promise(() => {
+        if (err.status === 401 && err.config && !err.config.__isRetryRequest) {
+          this.$store.dispatch(AUTH_LOGOUT);
+          this.$router.push('/login');
+        }
+        throw err;
+      });
+    });
   }
 }
 </script>
