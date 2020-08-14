@@ -68,7 +68,7 @@ const actions = {
       });
   },
   [EVALUATE_FORMULA]: (
-    { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
+    { commit }: { commit: CallableFunction; dispatch: CallableFunction },
     { formula, params }: { formula: string; params: unknown[] }
   ): Promise<unknown> =>
     new Promise((resolve, reject) => {
