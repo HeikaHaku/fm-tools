@@ -38,10 +38,15 @@ export default class EditMembers extends Vue {
   nameRules: CallableFunction[] = [(v: string): boolean | string => !!v || 'Username is required.'];
 
   fetchUser(): void {
-    this.$store.dispatch(ADMIN_USER_REQUEST, this.username).then(() => {
-      this.user = { ...this.$store.getters.getUser };
-      this.show_user = true;
-    });
+    this.$store
+      .dispatch(ADMIN_USER_REQUEST, this.username)
+      .then(() => {
+        this.user = { ...this.$store.getters.getUser };
+        this.show_user = true;
+      })
+      .catch(() => {
+        this.$swal('Error', 'User Not Found.', 'error');
+      });
   }
 
   updateUser(): void {
