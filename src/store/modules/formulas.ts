@@ -1,6 +1,6 @@
 import { default as Axios } from 'axios';
 import Vue from 'vue';
-import { FORMULA_REQUEST, FORMULA_SUCCESS, FORMULA_ERROR, CREATE_FORMULA, DELETE_FORMULA, UPDATE_FORMULA } from '../actions/formulas';
+import { FORMULA_REQUEST, FORMULA_SUCCESS, FORMULA_ERROR, CREATE_FORMULA, DELETE_FORMULA, UPDATE_FORMULA, EVALUATE_FORMULA } from '../actions/formulas';
 
 const state = {
   status: '',
@@ -67,6 +67,22 @@ const actions = {
         commit(FORMULA_ERROR, err);
       });
   },
+  [EVALUATE_FORMULA]: (
+    { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
+    { formula, params }: { formula: string; params: unknown[] }
+  ): Promise<unknown> =>
+    new Promise((resolve, reject) => {
+      commit(FORMULA_REQUEST);
+      Axios.post(`ep/calc/${formula}`, params)
+        .then((resp) => {
+          commit(FORMULA_SUCCESS);
+          resolve(resp.data.result);
+        })
+        .catch((err) => {
+          commit(FORMULA_ERROR);
+          reject(err);
+        });
+    }),
 };
 
 const mutations = {
