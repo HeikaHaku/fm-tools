@@ -143,7 +143,7 @@ export default class EditFormulas extends Vue {
   }
 
   deletePL(): void {
-    this.$store.dispatch(DELETE_POWER_LEVEL, this.pl).then(() => {
+    this.$store.dispatch(DELETE_POWER_LEVEL, this.pl.name).then(() => {
       this.dialog = {
         show: false,
       };
