@@ -1,3 +1,18 @@
+### 0.5.0 (2020-08-14)
+
+##### New Features
+
+*  Convert EPCalc Tool to New Version. (9519aac2)
+*  Error Popup if User Not Found. (b990164a)
+*  Evaluate Formula Store Functions. (c140afa6)
+*  Check Version on page load. (93ecaed1)
+*  Version Store Module. (bf991405)
+
+##### Bug Fixes
+
+*  Fix Delete Power Level Function. (0762d622)
+*  Missing parameter description in Shop Model. (dd11224d)
+
 #### 0.4.2 (2020-08-13)
 
 ##### New Features
