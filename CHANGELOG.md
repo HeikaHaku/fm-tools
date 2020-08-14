@@ -1,3 +1,19 @@
+#### 0.5.1 (2020-08-14)
+
+##### New Features
+
+*  Added Transitions to Admin CP Pages. (d9c3492b)
+*  Added new Loading animations. (3ed40b2d)
+*  Added Transitions to Admin CP. (d8659bfb)
+
+##### Bug Fixes
+
+*  Removed unused dispatch. (5b08c7cc)
+
+##### Other Changes
+
+*  Removed scope on App.vue SCSS. (fa04c653)
+
 ### 0.5.0 (2020-08-14)
 
 ##### New Features
