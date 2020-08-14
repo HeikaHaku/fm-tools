@@ -2,7 +2,9 @@
   <div class="admin">
     <v-navigation-drawer v-model="drawer" absolute clipped>
       <v-list dense>
+        <v-progress-circular indeterminate v-if="$store.getters.authStatus === 'loading'"></v-progress-circular>
         <v-list-item
+          v-else
           link
           v-for="(i, index) in sortedList"
           @click="
@@ -48,7 +50,8 @@
 
     <v-main style="padding: 0px 0px 0px 256px; height: 100%;">
       <v-container style="background: #2d2d2d;" fluid fill-height v-if="show_editor">
-        <v-row justify="center" style="height: 100%; position: relative;">
+        <v-progress-circular indeterminate v-if="$store.getters.authStatus === 'loading'"></v-progress-circular>
+        <v-row v-else justify="center" style="height: 100%; position: relative;">
           <PrismEditor v-model="formula" class="formula-editor py-10" :highlight="highlighter" line-numbers></PrismEditor>
           <v-btn color="primary" @click="submit">{{ newFunc ? 'Add New Formula' : 'Update Formula' }}</v-btn>
         </v-row>

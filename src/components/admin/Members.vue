@@ -1,7 +1,8 @@
 <template>
-  <v-container fluid fill-height>
+  <v-container fluid fill-height style="background: #2d2d2d;">
     <v-row align="center" justify="center">
-      <v-card class="pa-16">
+      <v-progress-circular indeterminate v-if="$store.getters.authStatus === 'loading'"></v-progress-circular>
+      <v-card v-else class="pa-16">
         <v-form v-if="!show_user" @submit.prevent="fetchUser">
           <v-text-field v-model="username" id="username" class="mb-5" placeholder="Username" hint="Username" clearable :rules="nameRules"> </v-text-field>
           <v-btn block color="primary" class="w-74 my-4" width="74px" type="submit">

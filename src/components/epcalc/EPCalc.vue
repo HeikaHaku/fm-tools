@@ -19,9 +19,15 @@
       </v-col>
     </v-row>
     <v-row align="end" justify="center" v-if="selected.length > 1">
-      <v-col cols="5" style="text-align: right;">Total: {{ cp }} CP</v-col>
+      <v-col cols="5" style="text-align: right;">
+        <v-progress-circular indeterminate v-if="$store.getters.authStatus === 'loading'"></v-progress-circular>
+        <span v-else>Total: {{ cp }} CP</span>
+      </v-col>
       <v-col cols="2" align="center">|</v-col>
-      <v-col cols="5" style="text-align: left;">EP Cost: {{ ep }}</v-col>
+      <v-col cols="5" style="text-align: left;">
+        <v-progress-circular indeterminate v-if="$store.getters.authStatus === 'loading'"></v-progress-circular>
+        <span v-else>EP Cost: {{ ep }}</span>
+      </v-col>
     </v-row>
   </div>
 </template>

@@ -1,7 +1,8 @@
 <template>
   <div class="admin">
     <v-navigation-drawer v-model="drawer" absolute clipped>
-      <v-list dense>
+      <v-progress-circular indeterminate v-if="$store.getters.authStatus === 'loading'"></v-progress-circular>
+      <v-list v-else dense>
         <v-list-item>
           <v-switch v-model="localized" label="Use Localized Names"></v-switch>
         </v-list-item>
@@ -54,7 +55,8 @@
     <v-main style="padding: 0px 0px 0px 256px; height: 100%;">
       <v-container style="background: #2d2d2d;" fluid fill-height v-if="show_form">
         <v-row justify="center" align="center" style="height: 100%; position: relative;">
-          <v-card class="pa-10">
+          <v-progress-circular indeterminate v-if="$store.getters.authStatus === 'loading'"></v-progress-circular>
+          <v-card v-else class="pa-10">
             <v-form class="pa-10">
               <v-text-field v-model="pl.name" label="Name" hint="Non-Localized" placeholder="Name (Non-Localized)" class="mb-4"></v-text-field>
               <v-text-field v-model="pl.value" label="Power Level" hint="Power Level" placeholder="PowerLevel" type="number" class="mb-4"></v-text-field>
