@@ -5,6 +5,7 @@ export interface ShopModel {
 
 export interface ItemModel {
   name: string;
+  description: string;
   price: number;
   limit: number;
 }
