@@ -190,7 +190,6 @@ export default class EditFormulas extends Vue {
   }
 
   submit(type: string): void {
-    console.log(type);
     const fn = (stat: string) => {
       this.$swal('Success', `${type} ${stat} Successfully.`, 'success').then(() => {
         this.cls = {
