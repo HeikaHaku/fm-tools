@@ -12,6 +12,7 @@ const getters = {
   getSortedFormulas: (state: { formulas: [{ name: string }] }): unknown[] => {
     return [...(state.formulas as Array<unknown>)].sort();
   },
+  getFormulaStatus: (state: { status?: unknown }): unknown => state.status,
 };
 
 const actions = {

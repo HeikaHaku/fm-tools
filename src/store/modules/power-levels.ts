@@ -19,6 +19,7 @@ const getters = {
   getSortedPLs: (state: { powerLevels: [{ name: string }] }): unknown[] => {
     return [...(state.powerLevels as Array<unknown>)].sort();
   },
+  getPLStatus: (state: { status?: unknown }): unknown => state.status,
 };
 
 const actions = {

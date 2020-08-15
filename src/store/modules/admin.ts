@@ -17,6 +17,7 @@ const state = {
 
 const getters = {
   getUser: (state: { user: unknown }): unknown => state.user,
+  getAdminStatus: (state: { status?: unknown }): unknown => state.status,
 };
 
 const actions = {
