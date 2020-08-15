@@ -1,3 +1,19 @@
+### 0.6.0 (2020-08-15)
+
+##### New Features
+
+*  Classes Admin CP Component. (3445c641)
+*  Added Classes Store Module. (feda2ac2)
+*  Added New Status Getters to Store Modules. (e85156ba)
+
+##### Refactors
+
+*  Deleted unnecessary Actions from Formula Module. (88959bab)
+
+##### Code Style Changes
+
+*  Deleted unnecessary CSS. (37d6518f)
+
 #### 0.5.2 (2020-08-15)
 
 ##### New Features
