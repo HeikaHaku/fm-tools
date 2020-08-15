@@ -71,6 +71,12 @@ const routes: Array<RouteConfig> = [
         component: () => import('@/components/admin/PowerLevels.vue'),
         meta: { transitionName: 'slide' },
       },
+      {
+        path: 'classes',
+        name: 'Edit Classes',
+        component: () => import('@/components/admin/Classes.vue'),
+        meta: { transitionName: 'slide' },
+      },
     ],
     meta: { transitionName: 'slide', requiresRole: 'Staff' },
   },

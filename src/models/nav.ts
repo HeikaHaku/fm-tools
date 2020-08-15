@@ -5,7 +5,7 @@ export enum ROLE {
   Root,
 }
 export const NAV: { icon: string; text: string; link?: string; title?: string; auth?: ROLE }[] = [
-  { icon: 'mdi-view-dashboard', text: 'Home', link: '/' },
+  { icon: 'mdi-home', text: 'Home', link: '/' },
   {
     icon: 'mdi-text-box-multiple-outline',
     text: 'Character App Maker',
@@ -67,6 +67,7 @@ export const ADMIN_NAV: { icon: string; text: string; link?: string; auth?: ROLE
   {
     icon: 'mdi-account-multiple',
     text: 'Edit Classes',
+    link: '/classes',
     auth: ROLE.Staff,
   },
   {
@@ -84,6 +85,11 @@ export const ADMIN_NAV: { icon: string; text: string; link?: string; auth?: ROLE
   {
     icon: 'mdi-cart',
     text: 'Edit Shops',
+    auth: ROLE.Staff,
+  },
+  {
+    icon: 'mdi-form-select',
+    text: 'Edit Forms',
     auth: ROLE.Staff,
   },
 ];
