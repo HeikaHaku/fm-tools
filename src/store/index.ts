@@ -7,6 +7,7 @@ import version from './modules/version';
 import user from './modules/user';
 import auth from './modules/auth';
 import admin from './modules/admin';
+import classes from './modules/classes';
 import formulas from './modules/formulas';
 import powerLevels from './modules/power-levels';
 
@@ -35,6 +36,7 @@ export default new Vuex.Store({
     admin,
     formulas,
     powerLevels,
+    classes,
   },
   strict: debug,
 });
