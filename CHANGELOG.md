@@ -1,3 +1,13 @@
+#### 0.5.2 (2020-08-15)
+
+##### New Features
+
+*  Added New Status Getters to Store Modules. (e85156ba)
+
+##### Refactors
+
+*  Deleted unnecessary Actions from Formula Module. (88959bab)
+
 #### 0.5.1 (2020-08-14)
 
 ##### New Features
