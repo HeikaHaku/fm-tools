@@ -10,7 +10,9 @@ const state = {
 const getters = {
   getFormulas: (state: { formulas: unknown[] }): unknown[] => state.formulas,
   getSortedFormulas: (state: { formulas: [{ name: string }] }): unknown[] => {
-    return [...(state.formulas as Array<unknown>)].sort();
+    return [...(state.formulas as Array<unknown>)].sort((a, b) =>
+      (a as { name: string }).name < (b as { name: string }).name ? -1 : (a as { name: string }).name > (b as { name: string }).name ? 1 : 0
+    );
   },
   getFormulaStatus: (state: { status?: unknown }): unknown => state.status,
 };

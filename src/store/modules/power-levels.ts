@@ -17,7 +17,9 @@ const state = {
 const getters = {
   getPowerLevels: (state: { powerLevels: unknown[] }): unknown[] => state.powerLevels,
   getSortedPLs: (state: { powerLevels: [{ name: string }] }): unknown[] => {
-    return [...(state.powerLevels as Array<unknown>)].sort();
+    return [...(state.powerLevels as Array<unknown>)].sort((a, b) => {
+      return (a as { value: number }).value < (b as { value: number }).value ? -1 : (a as { value: number }).value > (b as { value: number }).value ? 1 : 0;
+    });
   },
   getPLStatus: (state: { status?: unknown }): unknown => state.status,
 };
