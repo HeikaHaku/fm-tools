@@ -1,3 +1,20 @@
+#### 0.6.1 (2020-08-15)
+
+##### New Features
+
+*  Disable Non-Implemented Links. (81b5502e)
+*  Ported Human App Form to Back-end. (d42844f0)
+*  Fixed sorting for Power Levels and Formulas. (7ec1b2dd)
+
+##### Other Changes
+
+*  Update README.md (ed407562)
+
+##### Code Style Changes
+
+*  Loading Animation and Delete All Button. (6f81d93b)
+*  Remove Console log. (021a7923)
+
 ### 0.6.0 (2020-08-15)
 
 ##### New Features
