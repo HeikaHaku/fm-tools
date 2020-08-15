@@ -2,7 +2,7 @@
   <div class="admin">
     <v-navigation-drawer v-model="drawer" absolute clipped>
       <v-list dense>
-        <v-list-item link v-for="(i, index) in nav" :key="index" :to="i.link ? '/admin' + i.link : i.link">
+        <v-list-item link :disabled="!i.link" v-for="(i, index) in nav" :key="index" :to="i.link ? '/admin' + i.link : i.link">
           <v-list-item-action>
             <v-icon>{{ i.icon }}</v-icon>
           </v-list-item-action>
