@@ -28,12 +28,13 @@
         </v-text-field>
         <v-select
           v-model="human.tamerClass"
-          :items="Object.keys(classes)"
+          :items="classNames"
           label="Class"
           hint="Are you a Tamer, Hunter or Summoner? For more information about classes, please check the class information."
           required
           :suffix="human.tamerClass ? classes[human.tamerClass].description : ''"
           @change="human.subclass = ''"
+          v-if="classes"
         >
         </v-select>
         <v-select
@@ -52,7 +53,7 @@
         ></v-select>
         <v-select
           v-model="human.secondClass"
-          :items="Object.keys(classes)"
+          :items="classNames"
           label="Second Class"
           hint="Are you a Tamer, Hunter or Summoner? For more information about classes, please check the class information."
           :required="hybrid"
@@ -114,7 +115,6 @@
 <script lang="ts">
 import { Component, Prop, Vue } from 'vue-property-decorator';
 import { HumanModel } from '@/models/models';
-import * as cls from '@/models/classes.json';
 
 @Component
 export default class Human extends Vue {
@@ -127,7 +127,8 @@ export default class Human extends Vue {
       description: string;
       subclasses: { name: string; description: string }[];
     };
-  } = cls['Human'];
+  } = {};
+  classNames: string[] = [];
   hybrid = false;
 
   /*@Prop() human: HumanModel = {
@@ -145,6 +146,13 @@ export default class Human extends Vue {
 
   sendAppearance(): void {
     this.$emit('image-link');
+  }
+
+  mounted(): void {
+    for (const c of [...(this.$store.getters.getClasses as { name: string; description: string; subclasses: { name: string; description: string }[] }[])]) {
+      this.classes[c.name] = { description: c.description, subclasses: c.subclasses };
+      this.classNames.push(c.name);
+    }
   }
 }
 </script>
