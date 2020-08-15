@@ -20,14 +20,17 @@
     </v-row>
     <v-row align="end" justify="center" v-if="selected.length > 1">
       <v-col cols="5" style="text-align: right;">
-        <v-progress-circular indeterminate v-if="$store.getters.authStatus === 'loading'"></v-progress-circular>
+        <v-progress-circular indeterminate v-if="$store.getters.getFormulaStatus === 'loading'"></v-progress-circular>
         <span v-else>Total: {{ cp }} CP</span>
       </v-col>
       <v-col cols="2" align="center">|</v-col>
       <v-col cols="5" style="text-align: left;">
-        <v-progress-circular indeterminate v-if="$store.getters.authStatus === 'loading'"></v-progress-circular>
+        <v-progress-circular indeterminate v-if="$store.getters.getFormulaStatus === 'loading'"></v-progress-circular>
         <span v-else>EP Cost: {{ ep }}</span>
       </v-col>
+    </v-row>
+    <v-row justify="center" v-if="selected.length > 1" class="px-10">
+      <v-btn @click="remove()" color="red">Remove All</v-btn>
     </v-row>
   </div>
 </template>
@@ -62,7 +65,8 @@ export default class EPCalc extends Vue {
   }
 
   remove(index: number): void {
-    this.selected.splice(index, 1);
+    if (!index) this.selected = [];
+    else this.selected.splice(index, 1);
     this.calc();
   }
 
