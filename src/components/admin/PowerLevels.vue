@@ -158,33 +158,4 @@ export default class EditFormulas extends Vue {
 }
 </script>
 
-<style lang="scss">
-// required class
-.formula-editor {
-  // we dont use `language-` classes anymore so thats why we need to add background and text color manually
-  background: #2d2d2d;
-  color: #ccc;
-
-  // you must provide font-family font-size line-height. Example:
-  font-family: Fira code, Fira Mono, Consolas, Menlo, Courier, monospace;
-  font-size: 14px;
-  line-height: 1.5;
-  padding: 5px;
-
-  height: 90%;
-}
-
-.formula-editor-container {
-  background: #2d2d2d;
-  color: #ccc;
-}
-
-// optional class for removing the outline
-.prism-editor__textarea:focus {
-  outline: none;
-}
-
-.prism-editor__container {
-  height: 100%;
-}
-</style>
+<style lang="scss"></style>
