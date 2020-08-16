@@ -1,6 +1,6 @@
 <template>
-  <div class="inventory" style="height: 100%; width: 100%;">
-    <v-navigation-drawer v-model="drawer" absolute width="auto">
+  <div class="inventory" style="height: 100%; width: 100%;" ref="inventory">
+    <v-navigation-drawer v-model="drawer" absolute clipped width="auto" ref="nav">
       <v-list dense>
         <v-list-item
           link
@@ -19,7 +19,7 @@
       </v-list>
     </v-navigation-drawer>
 
-    <v-main style="padding: 0px 0px 0px 256px; height: 100%; width: 100%;">
+    <v-main :style="'padding: 0px 0px 0px ' + getPadding() + '; height: 100%;'">
       <transition :name="transitionName" :mode="transitionMode" :enter-active-class="transitionEnterActiveClass">
         <v-container fluid fill-height>
           <v-row justify="center" align="center" v-if="item.name">
@@ -57,7 +57,7 @@
 </template>
 
 <script lang="ts">
-import { Vue, Component, Prop } from 'vue-property-decorator';
+import { Vue, Component, Prop, Watch } from 'vue-property-decorator';
 
 import axios from 'axios';
 import { AUTH_LOGOUT } from '@/store/actions/auth';
@@ -84,6 +84,7 @@ export default class Admin extends Vue {
     limit: number;
   } = { name: '', description: '', price: 0, limit: 0 };
   num = 1;
+  padding = '0px';
 
   get loading(): boolean {
     return this.$store.getters.authStatus === 'loading' && !this.$store.getters.isAuthenticated;
@@ -148,6 +149,22 @@ export default class Admin extends Vue {
         throw err;
       });
     });
+  }
+
+  @Watch('inventory')
+  onInventoryChange(): void {
+    this.item = { name: '', description: '', price: 0, limit: 0 };
+  }
+
+  getPadding(): string {
+    console.log(this.$refs);
+    if (!this.$refs.nav) return '0px';
+    //console.log((this.$refs.inventory as { clientWidth: number }).clientWidth - (this.$refs.nav as { clientWidth: number }).clientWidth);
+    console.log((this.$refs.nav as Vue).$el.clientWidth);
+    console.log((this.$refs.nav as Vue).$parent.$el.clientWidth);
+    console.log(this.$refs.inventory);
+    //console.log((this.$refs.inventory as { clientWidth: number }).clientWidth - (this.$refs.nav as any).width);
+    return `${(this.$refs.nav as Vue).$el.clientWidth}px`;
   }
 }
 </script>
