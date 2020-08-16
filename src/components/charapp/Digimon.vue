@@ -34,13 +34,12 @@
         </v-text-field>
         <v-select
           v-model="digimon.subclass"
-          :items="subclasses"
+          :items="classNames"
           label="Subclass"
           hint="What type of Digimon is this?"
-          item-text="name"
-          :suffix="digimon.subclass ? subclasses.find((obj) => obj.name === digimon.subclass).description : ''"
-          v-if="subclasses"
-          :required="subclasses"
+          :suffix="digimon.subclass ? classes[digimon.subclass].description : ''"
+          v-if="classNames.length > 0"
+          :required="classNames"
         ></v-select>
         <v-select
           v-model="digimon.veteran"
@@ -98,7 +97,6 @@
 <script lang="ts">
 import { Component, Prop, Vue } from 'vue-property-decorator';
 import { DigimonModel } from '@/models/models';
-import * as cls from '@/models/classes.json';
 
 @Component
 export default class Digimon extends Vue {
@@ -120,10 +118,17 @@ export default class Digimon extends Vue {
     history: null
   };*/
   @Prop() digimon!: DigimonModel;
-  subclasses: {
+  /*subclasses: {
     name: string;
     description: string;
-  }[] = cls['Digimon'];
+  }[] = cls['Digimon'];*/
+  classes: {
+    [name: string]: {
+      description: string;
+      subclasses: { name: string; description: string }[];
+    };
+  } = {};
+  classNames: string[] = [];
 
   sendAppearance(): void {
     this.$emit('image-link');
@@ -138,6 +143,17 @@ export default class Digimon extends Vue {
     }
     if (this.image && this.digimon.appearance) this.sendAppearance();
     this.digimon.image = this.image;
+  }
+
+  mounted(): void {
+    for (const c of [
+      ...(this.$store.getters.getClasses as { name: string; type: string; description: string; subclasses: { name: string; description: string }[] }[]),
+    ]) {
+      if (c.type === 'Digimon') {
+        this.classes[c.name] = { description: c.description, subclasses: c.subclasses };
+        this.classNames.push(c.name);
+      } else continue;
+    }
   }
 }
 </script>
