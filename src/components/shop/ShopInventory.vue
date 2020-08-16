@@ -1,0 +1,166 @@
+<template>
+  <div class="inventory" style="height: 100%; width: 100%;">
+    <v-navigation-drawer v-model="drawer" absolute width="auto">
+      <v-list dense>
+        <v-list-item
+          link
+          v-for="(i, index) in inventory"
+          :key="index"
+          @click="item === i ? ((item = { name: '', description: '', price: 0, limit: 0 }), (num = 1)) : ((item = i), (num = 1))"
+          :class="item === i ? 'v-list-item--active primary--text' : ''"
+        >
+          <v-list-item-content>
+            <v-list-item-title>{{ i.name }}</v-list-item-title>
+          </v-list-item-content>
+          <v-list-item-action>
+            <v-icon right>{{ item === i ? 'mdi-chevron-left' : 'mdi-chevron-right' }}</v-icon>
+          </v-list-item-action>
+        </v-list-item>
+      </v-list>
+    </v-navigation-drawer>
+
+    <v-main style="padding: 0px 0px 0px 256px; height: 100%; width: 100%;">
+      <transition :name="transitionName" :mode="transitionMode" :enter-active-class="transitionEnterActiveClass">
+        <v-container fluid fill-height>
+          <v-row justify="center" align="center" v-if="item.name">
+            <v-col cols="9" class="pa-10">
+              <v-card class="pa-10">
+                <v-text-field readonly :value="item.name" label="Name" class="centered-input"></v-text-field>
+                <v-textarea v-if="item.description" readonly :value="item.description" label="Description" class="centered-input"></v-textarea>
+                <v-text-field
+                  readonly
+                  :value="num > 1 ? item.price * num + ' Bits ( ' + item.price + ' each )' : item.price + ' Bits'"
+                  label="Price"
+                  class="centered-input"
+                ></v-text-field>
+                <v-text-field class="no-counter shrink" placeholder="1" type="number" v-model="num" dense style="margin-top: 0.6em;" @change="check">
+                  <template slot="prepend">
+                    <v-btn
+                      disabled
+                      title="Shop is not yet Functional. Please check back later."
+                      @click="pickCards(num)"
+                      color="secondary"
+                      small
+                      style="margin-bottom: 0.1em; margin-top: -0.2em;"
+                    >
+                      Buy
+                    </v-btn>
+                  </template>
+                </v-text-field>
+              </v-card>
+            </v-col>
+          </v-row>
+        </v-container>
+      </transition>
+    </v-main>
+  </div>
+</template>
+
+<script lang="ts">
+import { Vue, Component, Prop } from 'vue-property-decorator';
+
+import axios from 'axios';
+import { AUTH_LOGOUT } from '@/store/actions/auth';
+const DEFAULT_TRANSITION = 'fade';
+const DEFAULT_TRANSITION_MODE = 'out-in';
+
+@Component
+export default class Admin extends Vue {
+  drawer = null;
+  transitionName: string | null = DEFAULT_TRANSITION;
+  transitionMode: string | null = DEFAULT_TRANSITION_MODE;
+  transitionEnterActiveClass: string | null = '';
+
+  @Prop() inventory!: {
+    name: string;
+    description: string;
+    price: number;
+    limit: number;
+  }[];
+  item: {
+    name: string;
+    description: string;
+    price: number;
+    limit: number;
+  } = { name: '', description: '', price: 0, limit: 0 };
+  num = 1;
+
+  get loading(): boolean {
+    return this.$store.getters.authStatus === 'loading' && !this.$store.getters.isAuthenticated;
+  }
+
+  check(): void {
+    this.num =
+      this.num < 1
+        ? 1
+        : this.num > this.item.limit
+        ? this.item.limit == 0
+          ? this.num > 999
+            ? 999
+            : this.num
+          : this.item.limit
+        : this.num > 999
+        ? 999
+        : this.num;
+  }
+
+  created(): void {
+    this.$vuetify.theme.dark = true;
+    this.$router.beforeEach((to, from, next) => {
+      let transitionName = to.meta.transitionName || from.meta.transitionName || DEFAULT_TRANSITION_MODE;
+
+      if (transitionName === 'slide') {
+        const toDepth = to.path.split('/').length;
+        const fromDepth = from.path.split('/').length;
+        transitionName = toDepth < fromDepth ? 'slide-right' : 'slide-left';
+      }
+
+      this.transitionMode = DEFAULT_TRANSITION_MODE;
+
+      this.transitionMode = DEFAULT_TRANSITION_MODE;
+      this.transitionEnterActiveClass = `${transitionName}-enter-active`;
+
+      if (to.meta.transitionName === 'zoom') {
+        this.transitionMode = 'in-out';
+        this.transitionEnterActiveClass = 'zoom-enter-active';
+        // Disable scrolling in the background.
+        document.body.style.overflow = 'hidden';
+      }
+
+      if (from.meta.transitionName === 'zoom') {
+        this.transitionMode = null;
+        this.transitionEnterActiveClass = null;
+        // Enable scrolling again.
+        document.body.style.overflow = '';
+      }
+
+      this.transitionName = transitionName;
+
+      next();
+    });
+
+    axios.interceptors.response.use(undefined, (err) => {
+      return new Promise(() => {
+        if (err.status === 401 && err.config && !err.config.__isRetryRequest) {
+          this.$store.dispatch(AUTH_LOGOUT);
+          this.$router.push('/login');
+        }
+        throw err;
+      });
+    });
+  }
+}
+</script>
+
+<style lang="scss">
+.centered-inputinput,
+.centered-input label {
+  text-align: center !important;
+}
+
+.no-counter input::-webkit-outer-spin-button,
+.no-counter input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+</style>

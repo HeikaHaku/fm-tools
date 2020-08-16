@@ -1,49 +1,120 @@
 <template>
-  <v-container fluid fill-height>
-    <v-row align="start" :justify="selectedShop ? 'center' : 'space-around'">
-      <v-col :cols="selectedShop ? '5' : '12'" align="center">
-        <div v-for="(i, index) in shops.shopList" :key="index">
-          <Shop :shop="i" @selected="selected" :selected="selectedShop && selectedShop.name === i.name"></Shop>
-        </div>
-      </v-col>
-      <v-divider vertical inset v-if="selectedShop"></v-divider>
-      <v-col v-if="selectedShop" cols="5">
-        <v-row justify="center">
+  <div class="shop" style="width: 100%; height: 100%;">
+    <v-navigation-drawer v-model="drawer" absolute>
+      <v-list dense>
+        <v-list-item
+          link
+          :disabled="i.inventory.length < 1"
+          v-for="(i, index) in shops.shopList"
+          :key="index"
+          @click="inventory === i.inventory ? (inventory = []) : (inventory = i.inventory)"
+          :class="inventory === i.inventory ? 'v-list-item--active primary--text' : ''"
+        >
+          <v-list-item-content>
+            <v-list-item-title>{{ i.name }}</v-list-item-title>
+          </v-list-item-content>
+          <v-list-item-action>
+            <v-icon right>{{ inventory === i.inventory ? 'mdi-chevron-left' : 'mdi-chevron-right' }}</v-icon>
+          </v-list-item-action>
+        </v-list-item>
+      </v-list>
+    </v-navigation-drawer>
+
+    <v-main style="padding: 0px 0px 0px 256px; height: 100%;">
+      <transition :name="transitionName" :mode="transitionMode" :enter-active-class="transitionEnterActiveClass">
+        <!--v-row justify="center" v-if="inventory">
           <v-list style="padding: 0px; border-radius: 15px;">
-            <span v-for="(item, index) in selectedShop.inventory" :key="index">
+            <span v-for="(item, index) in inventory" :key="index">
               <v-list-item>
                 <Item :item="item" mode="shop"></Item>
               </v-list-item>
-              <v-divider v-if="index < selectedShop.inventory.length - 1"></v-divider>
+              <v-divider v-if="index < inventory.length - 1"></v-divider>
             </span>
           </v-list>
-        </v-row>
-      </v-col>
-    </v-row>
-  </v-container>
+        </v-row-->
+        <ShopInventory :inventory="inventory" v-if="inventory"></ShopInventory>
+      </transition>
+    </v-main>
+  </div>
 </template>
 
 <script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import Item from './Item.vue';
-import Shop from './Shop.vue';
-import { ShopModel } from '@/models/shop';
+import { Vue, Component } from 'vue-property-decorator';
 
-@Component({ components: { Shop, Item } })
-export default class Shops extends Vue {
+import axios from 'axios';
+import { AUTH_LOGOUT } from '@/store/actions/auth';
+import { ShopModel } from '@/models/shop';
+const DEFAULT_TRANSITION = 'fade';
+const DEFAULT_TRANSITION_MODE = 'out-in';
+import ShopInventory from './ShopInventory.vue';
+
+@Component({ components: { ShopInventory } })
+export default class Admin extends Vue {
+  drawer = null;
+  transitionName: string | null = DEFAULT_TRANSITION;
+  transitionMode: string | null = DEFAULT_TRANSITION_MODE;
+  transitionEnterActiveClass: string | null = '';
+
   shops: {
     [key: string]: ShopModel[];
   } = require('@/models/shops.json');
-  selectedShop: ShopModel | null = null;
+  inventory: {
+    name: string;
+    description: string;
+    price: number;
+    limit: number;
+  }[] = [];
 
-  selected(shop: ShopModel): void {
-    this.selectedShop = this.selectedShop === shop ? null : shop;
+  get loading(): boolean {
+    return this.$store.getters.authStatus === 'loading' && !this.$store.getters.isAuthenticated;
+  }
+
+  created(): void {
+    this.$vuetify.theme.dark = true;
+    this.$router.beforeEach((to, from, next) => {
+      let transitionName = to.meta.transitionName || from.meta.transitionName || DEFAULT_TRANSITION_MODE;
+
+      if (transitionName === 'slide') {
+        const toDepth = to.path.split('/').length;
+        const fromDepth = from.path.split('/').length;
+        transitionName = toDepth < fromDepth ? 'slide-right' : 'slide-left';
+      }
+
+      this.transitionMode = DEFAULT_TRANSITION_MODE;
+
+      this.transitionMode = DEFAULT_TRANSITION_MODE;
+      this.transitionEnterActiveClass = `${transitionName}-enter-active`;
+
+      if (to.meta.transitionName === 'zoom') {
+        this.transitionMode = 'in-out';
+        this.transitionEnterActiveClass = 'zoom-enter-active';
+        // Disable scrolling in the background.
+        document.body.style.overflow = 'hidden';
+      }
+
+      if (from.meta.transitionName === 'zoom') {
+        this.transitionMode = null;
+        this.transitionEnterActiveClass = null;
+        // Enable scrolling again.
+        document.body.style.overflow = '';
+      }
+
+      this.transitionName = transitionName;
+
+      next();
+    });
+
+    axios.interceptors.response.use(undefined, (err) => {
+      return new Promise(() => {
+        if (err.status === 401 && err.config && !err.config.__isRetryRequest) {
+          this.$store.dispatch(AUTH_LOGOUT);
+          this.$router.push('/login');
+        }
+        throw err;
+      });
+    });
   }
 }
 </script>
 
-<style lang="scss" scoped>
-.shops {
-  height: 100%;
-}
-</style>
+<style lang="scss" scoped></style>
