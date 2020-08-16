@@ -1,3 +1,13 @@
+#### 0.6.3 (2020-08-16)
+
+##### New Features
+
+*  Ported Digimon.vue to use backend (Temporary if Data Model Changes.) (52d79c08)
+
+##### Bug Fixes
+
+*  Don't Show Digimon Classes in Human Form. (709faadc)
+
 #### 0.6.2 (2020-08-16)
 
 ##### New Features
