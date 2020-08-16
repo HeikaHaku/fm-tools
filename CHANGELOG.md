@@ -1,3 +1,13 @@
+#### 0.6.2 (2020-08-16)
+
+##### New Features
+
+*  Updated Workflow to be more efficient. (42ab2e44)
+
+##### Bug Fixes
+
+*  Query Database For Classes in Char App. (9d1eb53f)
+
 #### 0.6.1 (2020-08-15)
 
 ##### New Features
