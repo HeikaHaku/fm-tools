@@ -1,11 +1,11 @@
-name: Deploy
+name: CI
 
 on:
   push:
     branches: [deploy]
 
 jobs:
-  build:
+  Deploy:
     runs-on: ubuntu-latest
 
     steps:
@@ -41,5 +41,6 @@ jobs:
           KEY: ${{ secrets.SSHKEY }}
         with:
           source: 'dist/*'
-          target: '~/tmp'
+          target: '~/fm-tools'
           strip_components: 1
+          rm: true
