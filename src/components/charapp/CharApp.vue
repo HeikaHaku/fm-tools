@@ -148,6 +148,7 @@ import { Model } from '@/models/models';
 import { HumanModel } from '@/models/models';
 import { DigimonModel } from '@/models/models';
 import { CustomDigiModel } from '@/models/models';
+import { CLASS_REQUEST } from '@/store/actions/classes';
 
 @Component({
   components: {
@@ -406,6 +407,10 @@ export default class CharApp extends Vue {
 
   print(text: string): void {
     console.log(text);
+  }
+
+  mounted(): void {
+    this.$store.dispatch(CLASS_REQUEST);
   }
 }
 </script>
