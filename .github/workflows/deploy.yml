@@ -42,3 +42,4 @@ jobs:
         with:
           source: 'dist/*'
           target: '~/tmp'
+          strip_components: 1
