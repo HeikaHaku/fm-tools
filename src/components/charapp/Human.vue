@@ -149,9 +149,13 @@ export default class Human extends Vue {
   }
 
   mounted(): void {
-    for (const c of [...(this.$store.getters.getClasses as { name: string; description: string; subclasses: { name: string; description: string }[] }[])]) {
-      this.classes[c.name] = { description: c.description, subclasses: c.subclasses };
-      this.classNames.push(c.name);
+    for (const c of [
+      ...(this.$store.getters.getClasses as { name: string; type: string; description: string; subclasses: { name: string; description: string }[] }[]),
+    ]) {
+      if (c.type === 'Human') {
+        this.classes[c.name] = { description: c.description, subclasses: c.subclasses };
+        this.classNames.push(c.name);
+      } else continue;
     }
   }
 }
