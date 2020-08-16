@@ -1,3 +1,14 @@
+#### 0.6.4 (2020-08-16)
+
+##### New Features
+
+*  Shop Revision. (59ceea10)
+
+##### Code Style Changes
+
+*  Centered Item Descriptions. (c78c78b4)
+*  Background Color for Shop. (84858be9)
+
 #### 0.6.3 (2020-08-16)
 
 ##### New Features
