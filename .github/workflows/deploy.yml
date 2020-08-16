@@ -11,12 +11,26 @@ jobs:
     steps:
       - uses: actions/checkout@v1
 
-      - name: Install Dependencies
-        run: npm ci
-      - name: Run Linter
-        run: npm run lint
-      - name: Build
-        run: npm run build
+      - name: Download artifact
+        uses: dawidd6/action-download-artifact@v2
+        with:
+          # Optional, GitHub token
+          github_token: ${{secrets.GITHUB_TOKEN}}
+          # Required, workflow file name or ID
+          workflow: build.yml
+          # Optional, will get head commit SHA
+          pr: ${{github.event.pull_request.number}}
+          # Optional, no need to specify if PR is
+          commit: ${{github.event.pull_request.head.sha}}
+          # Optional, will use the branch
+          branch: master
+          # Optional, uploaded artifact name,
+          # will download all artifacts if not specified
+          # and extract them in respective subdirectories
+          # https://github.com/actions/download-artifact#download-all-artifacts
+          name: fm-tools
+          # Optional, directory where to extract artifact
+          path: dist
       - name: Create Tarball
         run: tar -czvf fm-tools.tar.gz dist
 
@@ -29,7 +43,7 @@ jobs:
           KEY: ${{ secrets.SSHKEY }}
         with:
           source: 'fm-tools.tar.gz'
-          target: '~/fm-tools'
+          target: '~/tmp'
 
       - name: Extract Tarball
         uses: appleboy/ssh-action@master
@@ -38,4 +52,4 @@ jobs:
           USERNAME: ${{ secrets.USERNAME }}
           PORT: ${{ secrets.PORT }}
           KEY: ${{ secrets.SSHKEY }}
-          script: cd fm-tools && tar -zxvf fm-tools.tar.gz --strip-components=1 && rm fm-tools.tar.gz
+          script: cd tmp && tar -zxvf fm-tools.tar.gz --strip-components=1 && rm fm-tools.tar.gz
