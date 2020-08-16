@@ -15,7 +15,12 @@ jobs:
         run: npm ci
       - name: Run Linter
         run: npm run lint
-      - name: Build
-        run: npm run build
       - name: Run NPM Audit
         run: npm audit
+      - name: Build
+        run: npm run build
+      - name: Upload Build Artifact.
+        uses: actions/upload-artifact@v2
+        with:
+          name: fm-tools
+          path: dist
