@@ -294,4 +294,9 @@ export default class App extends Vue {
   transform: translateX(10px);
   opacity: 0;
 }
+
+.ps {
+  height: 100%;
+  max-width: 100%;
+}
 </style>

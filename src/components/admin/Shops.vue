@@ -3,120 +3,124 @@
     <v-navigation-drawer v-model="drawer" clipped absolute>
       <v-tabs v-model="tab" class="elevation-2 edit-shop" dark grow style="height: 100%;">
         <v-tab-item value="tab-Shops">
-          <v-list dense>
-            <v-list-item
-              link
-              v-for="(i, index) in list"
-              :key="index"
-              @click="
-                shop = i;
-                show_items = true;
-                show_form = true;
-                new_form = false;
-                form = 'Shop';
-                tab = 'tab-Items';
-                original = shop.name;
-              "
-            >
-              <v-list-item-content>
-                <v-list-item-title>{{ i.name }}</v-list-item-title>
-              </v-list-item-content>
-              <v-list-item-action>
-                <v-icon right>mdi-chevron-right</v-icon>
-              </v-list-item-action>
-            </v-list-item>
-            <v-list-item
-              link
-              @click="
-                show_form = true;
-                newForm = true;
-                shop = {
-                  name: '',
-                  inventory: [],
-                  visiblity: '',
-                  currency: '',
-                  image: '',
-                };
-                form = 'Shop';
-              "
-              class="pl-8"
-            >
-              <v-list-item-content>
-                <v-list-item-title>Add New Shop</v-list-item-title>
-              </v-list-item-content>
-            </v-list-item>
-          </v-list>
+          <perfect-scrollbar>
+            <v-list dense>
+              <v-list-item
+                link
+                v-for="(i, index) in list"
+                :key="index"
+                @click="
+                  shop = i;
+                  show_items = true;
+                  show_form = true;
+                  new_form = false;
+                  form = 'Shop';
+                  tab = 'tab-Items';
+                  original = shop.name;
+                "
+              >
+                <v-list-item-content>
+                  <v-list-item-title>{{ i.name }}</v-list-item-title>
+                </v-list-item-content>
+                <v-list-item-action>
+                  <v-icon right>mdi-chevron-right</v-icon>
+                </v-list-item-action>
+              </v-list-item>
+              <v-list-item
+                link
+                @click="
+                  show_form = true;
+                  newForm = true;
+                  shop = {
+                    name: '',
+                    inventory: [],
+                    visiblity: '',
+                    currency: '',
+                    image: '',
+                  };
+                  form = 'Shop';
+                "
+                class="pl-8"
+              >
+                <v-list-item-content>
+                  <v-list-item-title>Add New Shop</v-list-item-title>
+                </v-list-item-content>
+              </v-list-item>
+            </v-list>
+          </perfect-scrollbar>
         </v-tab-item>
         <v-tab-item value="tab-Items">
-          <v-list dense>
-            <v-list-item
-              link
-              @click="
-                show_items = false;
-                show_form = false;
-                tab = 'tab-Shops';
-              "
-            >
-              <v-list-item-action>
-                <v-icon>mdi-chevron-left</v-icon>
-              </v-list-item-action>
-              <v-list-item-content>
-                <v-list-item-title>Go Back</v-list-item-title>
-              </v-list-item-content>
-            </v-list-item>
-            <v-list-item
-              link
-              @click="
-                show_form = true;
-                newForm = false;
-                form = 'Shop';
-                original = shop.name;
-              "
-            >
-              <v-list-item-content>
-                <v-list-item-title>{{ shop.name }}</v-list-item-title>
-              </v-list-item-content>
-            </v-list-item>
-            <v-list-item
-              link
-              v-for="(i, index) in shop.inventory"
-              :key="index"
-              class="pl-8"
-              @click="
-                show_form = true;
-                newForm = false;
-                item = i;
-                item.shop = shop.name;
-                original = item.name;
-                form = 'Item';
-              "
-            >
-              <v-list-item-content>
-                <v-list-item-title>{{ i.name }}</v-list-item-title>
-              </v-list-item-content>
-            </v-list-item>
-            <v-list-item
-              link
-              @click="
-                show_form = true;
-                newForm = true;
-                item = {
-                  name: '',
-                  description: '',
-                  price: 0,
-                  limit: 0,
-                  image: '',
-                  shop: shop.name,
-                };
-                form = 'Item';
-              "
-              class="pl-8"
-            >
-              <v-list-item-content>
-                <v-list-item-title>Add New Item</v-list-item-title>
-              </v-list-item-content>
-            </v-list-item>
-          </v-list>
+          <perfect-scrollbar>
+            <v-list dense>
+              <v-list-item
+                link
+                @click="
+                  show_items = false;
+                  show_form = false;
+                  tab = 'tab-Shops';
+                "
+              >
+                <v-list-item-action>
+                  <v-icon>mdi-chevron-left</v-icon>
+                </v-list-item-action>
+                <v-list-item-content>
+                  <v-list-item-title>Go Back</v-list-item-title>
+                </v-list-item-content>
+              </v-list-item>
+              <v-list-item
+                link
+                @click="
+                  show_form = true;
+                  newForm = false;
+                  form = 'Shop';
+                  original = shop.name;
+                "
+              >
+                <v-list-item-content>
+                  <v-list-item-title>{{ shop.name }}</v-list-item-title>
+                </v-list-item-content>
+              </v-list-item>
+              <v-list-item
+                link
+                v-for="(i, index) in shop.inventory"
+                :key="index"
+                class="pl-8"
+                @click="
+                  show_form = true;
+                  newForm = false;
+                  item = i;
+                  item.shop = shop.name;
+                  original = item.name;
+                  form = 'Item';
+                "
+              >
+                <v-list-item-content>
+                  <v-list-item-title>{{ i.name }}</v-list-item-title>
+                </v-list-item-content>
+              </v-list-item>
+              <v-list-item
+                link
+                @click="
+                  show_form = true;
+                  newForm = true;
+                  item = {
+                    name: '',
+                    description: '',
+                    price: 0,
+                    limit: 0,
+                    image: '',
+                    shop: shop.name,
+                  };
+                  form = 'Item';
+                "
+                class="pl-8"
+              >
+                <v-list-item-content>
+                  <v-list-item-title>Add New Item</v-list-item-title>
+                </v-list-item-content>
+              </v-list-item>
+            </v-list>
+          </perfect-scrollbar>
         </v-tab-item>
       </v-tabs>
     </v-navigation-drawer>

@@ -1,23 +1,25 @@
 <template>
   <div class="shop" style="width: 100%; height: 100%;">
     <v-navigation-drawer v-model="drawer" clipped absolute>
-      <v-list dense>
-        <v-list-item
-          link
-          :disabled="i.inventory.length < 1"
-          v-for="(i, index) in shops.shopList"
-          :key="index"
-          @click="inventory === i.inventory ? (inventory = []) : (inventory = i.inventory)"
-          :class="inventory === i.inventory ? 'v-list-item--active primary--text' : ''"
-        >
-          <v-list-item-content>
-            <v-list-item-title>{{ i.name }}</v-list-item-title>
-          </v-list-item-content>
-          <v-list-item-action>
-            <v-icon right>{{ inventory === i.inventory ? 'mdi-chevron-left' : 'mdi-chevron-right' }}</v-icon>
-          </v-list-item-action>
-        </v-list-item>
-      </v-list>
+      <perfect-scrollbar>
+        <v-list dense>
+          <v-list-item
+            link
+            :disabled="i.inventory.length < 1"
+            v-for="(i, index) in shops.shopList"
+            :key="index"
+            @click="inventory === i.inventory ? (inventory = []) : (inventory = i.inventory)"
+            :class="inventory === i.inventory ? 'v-list-item--active primary--text' : ''"
+          >
+            <v-list-item-content>
+              <v-list-item-title>{{ i.name }}</v-list-item-title>
+            </v-list-item-content>
+            <v-list-item-action>
+              <v-icon right>{{ inventory === i.inventory ? 'mdi-chevron-left' : 'mdi-chevron-right' }}</v-icon>
+            </v-list-item-action>
+          </v-list-item>
+        </v-list>
+      </perfect-scrollbar>
     </v-navigation-drawer>
 
     <v-main style="padding: 0px 0px 0px 256px; height: 100%; background: #2d2d2d;">

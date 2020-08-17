@@ -12,7 +12,12 @@ import { setToken } from './plugins/axios';
 import { PrismEditor } from 'vue-prism-editor';
 import 'vue-prism-editor/dist/prismeditor.min.css'; // import the styles
 
+import PerfectScrollbar from 'vue2-perfect-scrollbar';
+import 'vue2-perfect-scrollbar/dist/vue2-perfect-scrollbar.css';
+
 Vue.use(VueSweetalert2);
+
+Vue.use(PerfectScrollbar);
 
 Vue.component('PrismEditor', PrismEditor);
 
