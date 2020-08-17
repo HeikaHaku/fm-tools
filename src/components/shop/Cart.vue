@@ -173,6 +173,7 @@ export default class Cart extends Vue {
   remove(item: unknown): void {
     this.$store.commit(REMOVE_FROM_CART, item);
     this.format();
+    if (this.formattedCart.length < 1) this.closed();
   }
 
   mounted(): void {
