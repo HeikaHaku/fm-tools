@@ -60,7 +60,7 @@ export default class Cart extends Vue {
   ];
   itemsPerPage = 5;
   numQty = 0;
-  formattedCart: { name: string; price: number; num: number; currency: string; base: number; item: unknown }[] = [];
+  formattedCart: { name: string; price: number; num: number; currency: string; base: number; limit: number; item: unknown }[] = [];
 
   get cart(): {
     name: string;
@@ -122,7 +122,7 @@ export default class Cart extends Vue {
   format(): void {
     let ret = [];
     for (const i of this.cart) {
-      ret.push({ name: i.name, price: this.sum(i), num: this.num(i), currency: i.price.currency, base: i.price.base, item: i });
+      ret.push({ name: i.name, price: this.sum(i), num: this.num(i), currency: i.price.currency, base: i.price.base, limit: i.limit, item: i });
     }
     this.formattedCart = ret;
   }
@@ -137,9 +137,8 @@ export default class Cart extends Vue {
     console.log(...text);
   }
 
-  save(item: { name: string; price: number; num: number; currency: string; base: number; item: unknown }): void {
-    //item;
-    if (this.numQty <= 0) return;
+  save(item: { name: string; price: number; num: number; currency: string; base: number; limit: number; item: unknown }): void {
+    if (this.numQty <= 0 || (item.limit > 0 && this.numQty > item.limit)) return;
     else {
       let ret = {
         name: item.name,

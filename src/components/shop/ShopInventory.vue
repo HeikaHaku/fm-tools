@@ -194,6 +194,7 @@ export default class Admin extends Vue {
         currency: 'Bits',
       },
       type: 'Misc',
+      limit: item.limit,
     };
     this.$store.commit(ADD_TO_CART, cItem);
   }
