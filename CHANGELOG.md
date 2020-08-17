@@ -1,3 +1,24 @@
+### 0.8.0 (2020-08-17)
+
+##### New Features
+
+*  Added Shop Cart. (8222a7a0)
+*  Empty Cart on Logout. (091babb0)
+*  Added Cart Store Module. (b16ff540)
+
+##### Bug Fixes
+
+*  Fixed Original Name variable. (6d1e5fd0)
+
+##### Refactors
+
+*  Fixed Component Name of Shop. (09ba9d3f)
+*  Deleted Loading.vue (cf719478)
+
+##### Code Style Changes
+
+*  Added back Shopping Cart Title. (9f0b477d)
+
 ### 0.7.0 (2020-08-17)
 
 ##### New Features
