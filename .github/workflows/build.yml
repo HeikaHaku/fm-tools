@@ -15,8 +15,9 @@ jobs:
         run: npm ci
       - name: Run Linter
         run: npm run lint
-      - name: Run NPM Audit
-        run: npm audit
+      # Disabling NPM Audit until Vue Updates.
+      #- name: Run NPM Audit
+      #  run: npm audit
       - name: Build
         run: npm run build
       - name: Upload Build Artifact.
