@@ -11,6 +11,7 @@ import classes from './modules/classes';
 import formulas from './modules/formulas';
 import powerLevels from './modules/power-levels';
 import shops from './modules/shops';
+import cart from './modules/cart';
 
 Vue.use(Vuex);
 
@@ -39,6 +40,7 @@ export default new Vuex.Store({
     powerLevels,
     classes,
     shops,
+    cart,
   },
   strict: debug,
 });
