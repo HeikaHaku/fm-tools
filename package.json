@@ -7,9 +7,9 @@
     "build": "vue-cli-service build",
     "lint": "vue-cli-service lint",
     "gh-pages-deploy": "node scripts/gh-pages-deploy.js",
-    "major": "npm version major",
-    "minor": "npm version minor",
-    "patch": "npm version patch",
+    "major": "npm version major -s",
+    "minor": "npm version minor -s",
+    "patch": "npm version patch -s",
     "release:major": "changelog -M && git add CHANGELOG.md && git commit -S -m \"updated CHANGELOG.md\" && npm version major -s",
     "release:minor": "changelog -m && git add CHANGELOG.md && git commit -S -m \"updated CHANGELOG.md\" && npm version minor -s",
     "release:patch": "changelog -p && git add CHANGELOG.md && git commit -S -m \"updated CHANGELOG.md\" && npm version patch -s"
