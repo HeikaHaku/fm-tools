@@ -1,3 +1,19 @@
+### 0.7.0 (2020-08-17)
+
+##### New Features
+
+*  Updated Nav Links. (409dd996)
+*  Added Edit Shops Component to Admin CP. (88474795)
+*  Added Shops Store Module. (f005ee43)
+
+##### Other Changes
+
+*  Updated Scripts. (7afb6b88)
+
+##### Refactors
+
+*  Renamed Shops.vue to Shop.vue (b68fdd58)
+
 #### 0.6.4 (2020-08-16)
 
 ##### New Features
