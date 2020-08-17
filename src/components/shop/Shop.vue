@@ -49,7 +49,7 @@ const DEFAULT_TRANSITION_MODE = 'out-in';
 import ShopInventory from './ShopInventory.vue';
 
 @Component({ components: { ShopInventory } })
-export default class Admin extends Vue {
+export default class Shop extends Vue {
   drawer = null;
   transitionName: string | null = DEFAULT_TRANSITION;
   transitionMode: string | null = DEFAULT_TRANSITION_MODE;
