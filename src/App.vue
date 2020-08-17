@@ -52,7 +52,6 @@
     </v-app-bar>
 
     <v-main>
-      <Loading v-if="loading" />
       <transition :name="transitionName" :mode="transitionMode" :enter-active-class="transitionEnterActiveClass">
         <router-view style="height: 100%;"></router-view>
       </transition>
