@@ -1,3 +1,20 @@
+#### 0.8.4 (2020-08-17)
+
+##### Build System / Dependencies
+
+* **deps-dev:**  Bump eslint from 7.6.0 to 7.7.0 (e5a9d102)
+* **deps:**  Bump vue-prism-editor from 1.2.0 to 1.2.2 (75c1431b)
+
+##### New Features
+
+*  Upload Shops Button and Style Fixes. (1de307a8)
+*  Upload Shops.json Action in Store. (2e551ad6)
+
+##### Other Changes
+
+* //github.com/HeikaHaku/fm-shop (0e0d3b50)
+*  Temporarily disabled NPM Audit until Vue updates to fix security issue. (41f900a1)
+
 #### 0.8.3 (2020-08-17)
 
 ##### New Features
