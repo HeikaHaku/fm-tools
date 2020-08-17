@@ -3,6 +3,7 @@ import { USER_REQUEST } from '../actions/user';
 import { default as Axios } from 'axios';
 import SecureLS from 'secure-ls';
 import { setToken } from '@/plugins/axios';
+import { EMPTY_CART } from '../actions/cart';
 const ls = new SecureLS({ isCompression: false });
 
 const state = {
@@ -42,6 +43,7 @@ const actions = {
       ls.remove('user-token');
       ls.remove('jwt');
       sessionStorage.clear();
+      commit(EMPTY_CART);
       resolve();
     }),
 };
