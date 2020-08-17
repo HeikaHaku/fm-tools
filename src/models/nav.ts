@@ -85,6 +85,7 @@ export const ADMIN_NAV: { icon: string; text: string; link?: string; auth?: ROLE
   {
     icon: 'mdi-cart',
     text: 'Edit Shops',
+    link: '/shops',
     auth: ROLE.Staff,
   },
   {

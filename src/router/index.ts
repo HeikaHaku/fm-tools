@@ -40,7 +40,7 @@ const routes: Array<RouteConfig> = [
   {
     path: '/shop',
     name: 'Shop',
-    component: () => import('@/components/shop/Shops.vue'),
+    component: () => import('@/components/shop/Shop.vue'),
     meta: { transitionName: 'slide' },
   },
   {
@@ -75,6 +75,12 @@ const routes: Array<RouteConfig> = [
         path: 'classes',
         name: 'Edit Classes',
         component: () => import('@/components/admin/Classes.vue'),
+        meta: { transitionName: 'slide' },
+      },
+      {
+        path: 'shops',
+        name: 'Edit Shops',
+        component: () => import('@/components/admin/Shops.vue'),
         meta: { transitionName: 'slide' },
       },
     ],
