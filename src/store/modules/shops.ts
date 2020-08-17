@@ -8,6 +8,7 @@ import {
   CREATE_SHOP_ITEM,
   UPDATE_SHOP_ITEM,
   DELETE_SHOP_ITEM,
+  UPLOAD_SHOP_JSON,
 } from '../actions/shops';
 import { default as Axios } from 'axios';
 import Vue from 'vue';
@@ -125,6 +126,19 @@ const actions = {
           reject(err);
         });
     }),
+  [UPLOAD_SHOP_JSON]: async ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }): Promise<void> => {
+    commit(SHOP_REQUEST);
+    const json = await (await import('@/models/shops.json')).shopList;
+    console.log(json);
+    Axios.post('shop/upload', json)
+      .then(() => {
+        commit(SHOP_SUCCESS);
+        dispatch(SHOP_REQUEST);
+      })
+      .catch((err) => {
+        commit(SHOP_ERROR, err);
+      });
+  },
 };
 
 const mutations = {
