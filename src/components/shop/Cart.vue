@@ -1,6 +1,7 @@
 <template>
   <v-dialog v-model="show" width="800">
     <v-card>
+      <v-card-title>Shopping Cart</v-card-title>
       <v-card-text>
         <v-data-table :headers="headers" :items.sync="formattedCart" :items-per-page="itemsPerPage">
           <template v-slot:[`item.num`]="props">
