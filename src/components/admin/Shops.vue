@@ -280,7 +280,8 @@ export default class EditFormulas extends Vue {
             currency: '',
             image: '',
           };
-          if (type === 'Shop') this.original === this.shop.name;
+          if (type === 'Shop') this.original = this.shop.name;
+          else this.original = this.item.name;
         }
         this.item = {
           name: '',
