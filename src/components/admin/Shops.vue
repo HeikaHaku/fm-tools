@@ -17,6 +17,7 @@
                   form = 'Shop';
                   tab = 'tab-Items';
                   original = shop.name;
+                  selected = shop.name;
                 "
               >
                 <v-list-item-content>
@@ -40,11 +41,13 @@
                   };
                   form = 'Shop';
                 "
-                class="pl-8"
               >
                 <v-list-item-content>
                   <v-list-item-title>Add New Shop</v-list-item-title>
                 </v-list-item-content>
+                <v-list-item-action>
+                  <v-icon right>mdi-plus</v-icon>
+                </v-list-item-action>
               </v-list-item>
             </v-list>
           </perfect-scrollbar>
@@ -74,7 +77,9 @@
                   newForm = false;
                   form = 'Shop';
                   original = shop.name;
+                  selected === shop.name ? (selected = '') : (selected = shop.name);
                 "
+                :class="selected === shop.name ? 'v-list-item--active primary--text' : ''"
               >
                 <v-list-item-content>
                   <v-list-item-title>{{ shop.name }}</v-list-item-title>
@@ -84,7 +89,7 @@
                 link
                 v-for="(i, index) in shop.inventory"
                 :key="index"
-                class="pl-8"
+                :class="'pl-8 ' + (selected === i.name ? 'v-list-item--active primary--text' : '')"
                 @click="
                   show_form = true;
                   newForm = false;
@@ -92,8 +97,13 @@
                   item.shop = shop.name;
                   original = item.name;
                   form = 'Item';
+                  selected === i.name ? (selected = '') : (selected = i.name);
+                  print(selected, i.name, selected === i.name);
                 "
               >
+                <v-list-item-action class="mr-1">
+                  <v-icon small>mdi-subdirectory-arrow-right</v-icon>
+                </v-list-item-action>
                 <v-list-item-content>
                   <v-list-item-title>{{ i.name }}</v-list-item-title>
                 </v-list-item-content>
@@ -113,11 +123,13 @@
                   };
                   form = 'Item';
                 "
-                class="pl-8"
               >
                 <v-list-item-content>
                   <v-list-item-title>Add New Item</v-list-item-title>
                 </v-list-item-content>
+                <v-list-item-action>
+                  <v-icon right>mdi-plus</v-icon>
+                </v-list-item-action>
               </v-list-item>
             </v-list>
           </perfect-scrollbar>
@@ -244,6 +256,7 @@ export default class EditFormulas extends Vue {
   original = '';
   show_items = false;
   tab = 'tab-Shops';
+  selected = '';
 
   mounted(): void {
     //Implement
@@ -351,6 +364,10 @@ export default class EditFormulas extends Vue {
 
   get list(): { name: string; inventory: never[]; visibility: string; currency: string; image: string }[] {
     return this.$store.getters.getSortedShops;
+  }
+
+  print(...things: unknown[]): void {
+    console.log(...things);
   }
 }
 </script>
