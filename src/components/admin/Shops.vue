@@ -2,7 +2,7 @@
   <div class="shop" style="width: 100%; height: 100%;">
     <v-navigation-drawer v-model="drawer" clipped absolute>
       <v-tabs v-model="tab" class="elevation-2 edit-shop" dark grow style="height: 100%;">
-        <v-tab-item value="tab-Shops">
+        <v-tab-item value="tab-Shops" style="height: 100%;">
           <perfect-scrollbar>
             <v-list dense>
               <v-list-item
@@ -49,10 +49,18 @@
                   <v-icon right>mdi-plus</v-icon>
                 </v-list-item-action>
               </v-list-item>
+              <v-list-item link @click="upload_shops()">
+                <v-list-item-content>
+                  <v-list-item-title>Upload Shops</v-list-item-title>
+                </v-list-item-content>
+                <v-list-item-action>
+                  <v-icon right>mdi-upload</v-icon>
+                </v-list-item-action>
+              </v-list-item>
             </v-list>
           </perfect-scrollbar>
         </v-tab-item>
-        <v-tab-item value="tab-Items">
+        <v-tab-item value="tab-Items" style="height: 100%;">
           <perfect-scrollbar>
             <v-list dense>
               <v-list-item
@@ -164,24 +172,11 @@
                 </center>
               </v-form>
               <v-form class="pa-10" v-else style="width: 100%;">
-                <v-text-field v-model="item.name" label="Name" hint="Name" placeholder="Name" class="mb-4"></v-text-field>
-                <v-textarea
-                  v-model="item.description"
-                  label="Description"
-                  hint="A Description Of This Item"
-                  placeholder="Describe This Item"
-                  class="mb-4"
-                ></v-textarea>
-                <v-text-field v-model="item.price" label="Price" hint="Price" placeholder="0" type="Number" class="mb-4"></v-text-field>
-                <v-text-field v-model="item.limit" label="Limit" hint="Limit" placeholder="0" type="Number" class="mb-4"></v-text-field>
-                <v-text-field
-                  v-model="item.image"
-                  label="Image"
-                  placeholder="Image"
-                  hint="Image"
-                  class="mb-6"
-                  title="To be replaced with File Upload"
-                ></v-text-field>
+                <v-text-field dense v-model="item.name" label="Name" placeholder="Name" class="mb-4"></v-text-field>
+                <v-textarea dense rows="1" auto-grow v-model="item.description" label="Description" placeholder="Describe This Item"></v-textarea>
+                <v-text-field dense v-model="item.price" label="Price" placeholder="0" type="Number"></v-text-field>
+                <v-text-field dense v-model="item.limit" label="Limit" placeholder="0" type="Number"></v-text-field>
+                <v-text-field dense v-model="item.image" label="Image" placeholder="Image" title="To be replaced with File Upload"></v-text-field>
                 <center>
                   <v-btn block color="primary" @click="submit('Item')" :disabled="!item.name || !item.description">
                     {{ newForm ? 'Add New Item' : 'Update Item' }}
@@ -224,7 +219,16 @@
 
 <script lang="ts">
 import { Vue, Component } from 'vue-property-decorator';
-import { SHOP_REQUEST, UPDATE_SHOP, CREATE_SHOP, UPDATE_SHOP_ITEM, CREATE_SHOP_ITEM, DELETE_SHOP, DELETE_SHOP_ITEM } from '@/store/actions/shops';
+import {
+  SHOP_REQUEST,
+  UPDATE_SHOP,
+  CREATE_SHOP,
+  UPDATE_SHOP_ITEM,
+  CREATE_SHOP_ITEM,
+  DELETE_SHOP,
+  DELETE_SHOP_ITEM,
+  UPLOAD_SHOP_JSON,
+} from '@/store/actions/shops';
 
 @Component
 export default class EditFormulas extends Vue {
@@ -364,6 +368,10 @@ export default class EditFormulas extends Vue {
 
   get list(): { name: string; inventory: never[]; visibility: string; currency: string; image: string }[] {
     return this.$store.getters.getSortedShops;
+  }
+
+  upload_shops(): void {
+    this.$store.dispatch(UPLOAD_SHOP_JSON);
   }
 
   print(...things: unknown[]): void {
