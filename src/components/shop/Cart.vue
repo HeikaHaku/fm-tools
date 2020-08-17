@@ -16,6 +16,13 @@
           <template v-slot:[`item.remove`]="{ item }">
             <v-btn icon color="red" @click="remove(item)"><v-icon>mdi-delete</v-icon></v-btn>
           </template>
+          <template v-slot:[`body.append`]>
+            <tr>
+              <td>Total</td>
+              <td>{{ totalNum }}</td>
+              <td>{{ total }} Bits</td>
+            </tr>
+          </template>
         </v-data-table>
       </v-card-text>
       <v-divider></v-divider>
@@ -116,6 +123,24 @@ export default class Cart extends Vue {
     for (const i of item.price.adjusted) {
       sum += i.quantity;
     }
+    return sum;
+  }
+
+  get totalNum(): number {
+    let sum = 0;
+    for (const item of this.formattedCart) {
+      sum += item.num;
+    }
+
+    return sum;
+  }
+
+  get total(): number {
+    let sum = 0;
+    for (const item of this.formattedCart) {
+      sum += item.price;
+    }
+
     return sum;
   }
 
