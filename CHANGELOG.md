@@ -1,3 +1,9 @@
+#### 0.8.2 (2020-08-17)
+
+##### New Features
+
+*  Total Number and Price in Cart. (4be24882)
+
 #### 0.8.1 (2020-08-17)
 
 ##### New Features
