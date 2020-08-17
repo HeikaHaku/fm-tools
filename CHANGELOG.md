@@ -1,3 +1,14 @@
+#### 0.8.3 (2020-08-17)
+
+##### New Features
+
+*  Added Perfect Scrollbar to some components. (d369747a)
+
+##### Code Style Changes
+
+*  Massive Improvements to Styling of Edit Shops Component. (6a1122d3)
+*  Hide Scrollbar unless needed. (25ad4039)
+
 #### 0.8.2 (2020-08-17)
 
 ##### New Features
