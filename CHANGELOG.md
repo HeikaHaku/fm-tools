@@ -1,3 +1,10 @@
+#### 0.8.1 (2020-08-17)
+
+##### New Features
+
+*  Can't Edit Cart Quantity Above Item Limit. (25b33a95)
+*  Close Cart if Empty. (c450e910)
+
 ### 0.8.0 (2020-08-17)
 
 ##### New Features
