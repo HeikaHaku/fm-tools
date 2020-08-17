@@ -52,6 +52,13 @@
     </v-app-bar>
 
     <v-main>
+      <v-btn v-if="cart.length > 0" absolute fab top right color="primary" @click="show_cart = true" class="mt-10">
+        <v-badge bordered bottom color="red" :content="cartSize"><v-icon>mdi-cart</v-icon></v-badge>
+      </v-btn>
+      <Cart v-if="show_cart && $store.getters.isAuthenticated" @closed="show_cart = false"></Cart>
+      <v-overlay :value="loading">
+        <v-progress-circular indeterminate size="64"></v-progress-circular>
+      </v-overlay>
       <transition :name="transitionName" :mode="transitionMode" :enter-active-class="transitionEnterActiveClass">
         <router-view style="height: 100%;"></router-view>
       </transition>
@@ -62,6 +69,7 @@
 <script lang="ts">
 import { Component, Vue, Watch } from 'vue-property-decorator';
 import { NAV, ACCOUNT, ROLE } from '@/models/nav';
+import Cart from '@/components/shop/Cart.vue';
 import axios from 'axios';
 import { AUTH_LOGOUT } from './store/actions/auth';
 import { USER_REQUEST } from './store/actions/user';
@@ -69,11 +77,12 @@ import { CHECK_VERSION } from './store/actions/version';
 const DEFAULT_TRANSITION = 'fade';
 const DEFAULT_TRANSITION_MODE = 'out-in';
 
-@Component
+@Component({ components: { Cart } })
 export default class App extends Vue {
   name = 'App';
 
   drawer = null;
+  show_cart = false;
 
   transitionName: string | null = DEFAULT_TRANSITION;
   transitionMode: string | null = DEFAULT_TRANSITION_MODE;
@@ -95,6 +104,17 @@ export default class App extends Vue {
     return ACCOUNT.filter((a) => {
       return a.auth ? this.$store.getters.isAuthenticated : !this.$store.getters.isAuthenticated;
     });
+  }
+
+  get loading(): boolean {
+    return (
+      (this.$store.getters.authStatus === 'loading' && !this.$store.getters.isAuthenticated) ||
+      this.$store.getters.getShopStatus === 'loading' ||
+      this.$store.getters.getAdminStatus === 'loading' ||
+      this.$store.getters.getClassStatus === 'loading' ||
+      this.$store.getters.getFormulaStatus === 'loading' ||
+      this.$store.getters.getPLStatus === 'loading'
+    );
   }
 
   @Watch('$route.path')
@@ -175,13 +195,31 @@ export default class App extends Vue {
     return role >= link.auth;
   }
 
-  get loading(): boolean {
-    return this.$store.getters.authStatus === 'loading' && !this.$store.getters.isAuthenticated;
-  }
-
   mounted(): void {
     if (this.$store.getters.isAuthenticated) this.$store.dispatch(USER_REQUEST);
     this.$store.dispatch(CHECK_VERSION);
+  }
+
+  get cart(): {
+    name: string;
+    description: string;
+    price: {
+      base: number;
+      adjusted: {
+        price: number;
+        quantity: number;
+      }[];
+      currency: string;
+    };
+    image?: string;
+    type: string;
+    restriction?: string;
+  }[] {
+    return this.$store.getters.getCart;
+  }
+
+  get cartSize(): number {
+    return this.cart.length;
   }
 }
 </script>

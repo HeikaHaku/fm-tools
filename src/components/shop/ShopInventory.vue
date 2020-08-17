@@ -36,14 +36,13 @@
                 <v-text-field class="no-counter shrink" placeholder="1" type="number" v-model="num" dense style="margin-top: 0.6em;" @change="check">
                   <template slot="prepend">
                     <v-btn
-                      disabled
-                      title="Shop is not yet Functional. Please check back later."
-                      @click="pickCards(num)"
+                      :disabled="!$store.getters.isAuthenticated"
                       color="secondary"
                       small
                       style="margin-bottom: 0.1em; margin-top: -0.2em;"
+                      @click="addToCart(item, num)"
                     >
-                      Buy
+                      Add To Cart
                     </v-btn>
                   </template>
                 </v-text-field>
@@ -61,6 +60,7 @@ import { Vue, Component, Prop, Watch } from 'vue-property-decorator';
 
 import axios from 'axios';
 import { AUTH_LOGOUT } from '@/store/actions/auth';
+import { ADD_TO_CART } from '@/store/actions/cart';
 const DEFAULT_TRANSITION = 'fade';
 const DEFAULT_TRANSITION_MODE = 'out-in';
 
@@ -103,6 +103,7 @@ export default class Admin extends Vue {
         : this.num > 999
         ? 999
         : this.num;
+    if (typeof this.num === 'string') this.num = parseInt(this.num);
   }
 
   created(): void {
@@ -157,14 +158,44 @@ export default class Admin extends Vue {
   }
 
   getPadding(): string {
-    console.log(this.$refs);
+    //console.log(this.$refs);
     if (!this.$refs.nav) return '0px';
     //console.log((this.$refs.inventory as { clientWidth: number }).clientWidth - (this.$refs.nav as { clientWidth: number }).clientWidth);
-    console.log((this.$refs.nav as Vue).$el.clientWidth);
-    console.log((this.$refs.nav as Vue).$parent.$el.clientWidth);
-    console.log(this.$refs.inventory);
+    //console.log((this.$refs.nav as Vue).$el.clientWidth);
+    //console.log((this.$refs.nav as Vue).$parent.$el.clientWidth);
+    //console.log(this.$refs.inventory);
     //console.log((this.$refs.inventory as { clientWidth: number }).clientWidth - (this.$refs.nav as any).width);
     return `${(this.$refs.nav as Vue).$el.clientWidth}px`;
+  }
+
+  addToCart(item: { name: string; description: string; price: number; limit: number }, num: number): void {
+    /*
+      {
+    name: string;
+    description: string;
+    price: {
+      base: number;
+      adjusted: {
+        price: number;
+        quantity: number;
+      }[];
+      currency: string;
+    };
+    image?: string;
+    type: string;
+    restriction?: string;
+  }[]*/
+    let cItem = {
+      name: item.name,
+      description: item.description,
+      price: {
+        base: item.price,
+        adjusted: { quantity: num, paid: item.price },
+        currency: 'Bits',
+      },
+      type: 'Misc',
+    };
+    this.$store.commit(ADD_TO_CART, cItem);
   }
 }
 </script>
