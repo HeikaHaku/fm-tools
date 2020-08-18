@@ -24,7 +24,7 @@ const actions = {};
 const mutations = {
   [ADD_TO_CART]: (
     state: { status: string; cart: unknown[] },
-    item: { name: string; price: { base: number; adjusted: { quantity: number; paid: number } } }
+    item: { name: string; price: { base: number; adjusted: { quantity: number; paid: number } }; limit: number }
   ): void => {
     //state.cart.push(item);
     //Vue.set(state, 'cart', state.cart);
@@ -32,7 +32,11 @@ const mutations = {
       if (i.name === item.name) {
         for (const a of [...i.price.adjusted]) {
           if (item.price.adjusted.paid == a.paid) {
-            a.quantity += item.price.adjusted.quantity;
+            const num = item.price.adjusted.quantity;
+            let qty = a.quantity;
+            const limit = item.limit || 999;
+            qty = num + qty > limit ? limit : num + qty > 999 ? 999 : num + qty;
+            a.quantity = qty;
             return;
           }
         }
