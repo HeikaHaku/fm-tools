@@ -1,3 +1,14 @@
+#### 0.8.5 (2020-08-18)
+
+##### New Features
+
+*  Convert Shop Page to use back-end data. (81110b06)
+*  Add Restriction Field to Edit Shop. (392c71bc)
+
+##### Bug Fixes
+
+*  Fixed Cart Item Limits. (21454738)
+
 #### 0.8.4 (2020-08-17)
 
 ##### Build System / Dependencies
