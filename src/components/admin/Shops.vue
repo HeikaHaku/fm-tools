@@ -347,6 +347,7 @@ export default class EditFormulas extends Vue {
         currency: '',
         image: '',
       };
+      this.show_form = false;
     });
   }
 
@@ -357,7 +358,6 @@ export default class EditFormulas extends Vue {
         show: false,
         type: '',
       };
-      console.log(this.shop);
       this.shop = this.list.find((shop) => shop.name === this.shop.name) || {
         name: '',
         inventory: [],
@@ -365,7 +365,7 @@ export default class EditFormulas extends Vue {
         currency: '',
         image: '',
       };
-      console.log(this.shop);
+      this.show_form = false;
     });
   }
 
