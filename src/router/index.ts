@@ -41,7 +41,7 @@ const routes: Array<RouteConfig> = [
     path: '/shop',
     name: 'Shop',
     component: () => import('@/components/shop/Shop.vue'),
-    meta: { transitionName: 'slide' },
+    meta: { transitionName: 'slide', requiresRole: 'Staff' },
   },
   {
     path: '/admin',
