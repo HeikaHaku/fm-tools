@@ -52,15 +52,17 @@ const mutations = {
   },
   [EDIT_IN_CART]: (
     state: { status: string; cart: { name: string; price: { base: number; adjusted: { quantity: number; paid: number }[] } }[] },
-    item: { name: string; price: { base: number; adjusted: { quantity: number; paid: number } } }
+    item: { name: string; price: { base: number; adjusted: { quantity: number; paid: number } }; limit: number }
   ): void => {
     const cartItem = state.cart.find((it: { name: string }) => it.name === item.name);
     if (!cartItem) return;
     console.log(cartItem, item);
     for (const a of [...cartItem.price.adjusted]) {
       if (item.price.adjusted.paid == a.paid) {
-        console.log(a);
-        a.quantity = item.price.adjusted.quantity;
+        let num = item.price.adjusted.quantity;
+        const limit = item.limit || 999;
+        num = num < 0 ? 1 : num > limit ? limit : num > 999 ? 999 : num;
+        a.quantity = num;
         return;
       }
     }

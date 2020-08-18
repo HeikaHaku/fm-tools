@@ -8,7 +8,16 @@
             <v-edit-dialog @save="save(props.item)" @cancel="cancel" @open="open(props.item)" @close="close">
               {{ props.item.num }}
               <template v-slot:input>
-                <v-text-field v-model="numQty" label="Edit" type="number" autofocus single-line></v-text-field>
+                <v-text-field
+                  class="no-counter"
+                  v-model="numQty"
+                  label="Edit"
+                  type="number"
+                  min="1"
+                  :max="props.item.limit || 999"
+                  autofocus
+                  single-line
+                ></v-text-field>
               </template>
             </v-edit-dialog>
           </template>
@@ -167,6 +176,7 @@ export default class Cart extends Vue {
             paid: item.base,
           },
         },
+        limit: item.limit,
       };
       this.$store.commit(EDIT_IN_CART, ret);
     }
