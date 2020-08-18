@@ -177,6 +177,7 @@
                 <v-text-field dense v-model="item.price" label="Price" placeholder="0" type="Number"></v-text-field>
                 <v-text-field dense v-model="item.limit" label="Limit" placeholder="0" type="Number"></v-text-field>
                 <v-text-field dense v-model="item.image" label="Image" placeholder="Image" title="To be replaced with File Upload"></v-text-field>
+                <v-text-field dense v-model="item.restriction" label="Restriction" placeholder="Restriction"></v-text-field>
                 <center>
                   <v-btn block color="primary" @click="submit('Item')" :disabled="!item.name || !item.description">
                     {{ newForm ? 'Add New Item' : 'Update Item' }}
@@ -248,6 +249,7 @@ export default class EditFormulas extends Vue {
     limit: 0,
     image: '',
     shop: '',
+    restriction: '',
   };
   currencies = ['Bits', 'Digitokens'];
   show_form = false;
@@ -311,6 +313,7 @@ export default class EditFormulas extends Vue {
           limit: 0,
           image: '',
           shop: '',
+          restriction: '',
         };
       });
     };
