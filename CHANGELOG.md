@@ -1,3 +1,13 @@
+#### 0.8.6 (2020-08-18)
+
+##### Bug Fixes
+
+*  Hide Form After Deleting Shop or Item. (9b825aed)
+
+##### Other Changes
+
+*  No Counter on Edit, and more Limit Fixes. (5e4b95e2)
+
 #### 0.8.5 (2020-08-18)
 
 ##### New Features
