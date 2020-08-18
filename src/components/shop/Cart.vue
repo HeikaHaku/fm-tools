@@ -17,10 +17,10 @@
             <v-btn icon color="red" @click="remove(item)"><v-icon>mdi-delete</v-icon></v-btn>
           </template>
           <template v-slot:[`body.append`]>
-            <tr>
+            <tr v-for="currency of total" :key="currency.name">
               <td>Total</td>
-              <td>{{ totalNum }}</td>
-              <td>{{ total }} Bits</td>
+              <td>{{ currency.num }}</td>
+              <td>{{ currency.sum }} {{ currency.name }}</td>
             </tr>
           </template>
         </v-data-table>
@@ -126,22 +126,15 @@ export default class Cart extends Vue {
     return sum;
   }
 
-  get totalNum(): number {
-    let sum = 0;
+  get total(): { [currency: string]: { name: string; num: number; sum: number } } {
+    let sums: { [currency: string]: { name: string; num: number; sum: number } } = {};
     for (const item of this.formattedCart) {
-      sum += item.num;
+      if (!sums[item.currency]) sums[item.currency] = { name: item.currency, num: 0, sum: 0 };
+      sums[item.currency].sum += item.price;
+      sums[item.currency].num += item.num;
     }
 
-    return sum;
-  }
-
-  get total(): number {
-    let sum = 0;
-    for (const item of this.formattedCart) {
-      sum += item.price;
-    }
-
-    return sum;
+    return sums;
   }
 
   format(): void {

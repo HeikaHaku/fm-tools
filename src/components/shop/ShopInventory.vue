@@ -7,7 +7,7 @@
             link
             v-for="(i, index) in inventory"
             :key="index"
-            @click="item === i ? ((item = { name: '', description: '', price: 0, limit: 0 }), (num = 1)) : ((item = i), (num = 1))"
+            @click="item === i ? ((item = { name: '', description: '', price: 0, limit: 0, restriction: '' }), (num = 1)) : ((item = i), (num = 1))"
             :class="item === i ? 'v-list-item--active primary--text' : ''"
           >
             <v-list-item-content>
@@ -31,7 +31,7 @@
                 <v-textarea v-if="item.description" readonly :value="item.description" label="Description" class="centered-input"></v-textarea>
                 <v-text-field
                   readonly
-                  :value="num > 1 ? item.price * num + ' Bits ( ' + item.price + ' each )' : item.price + ' Bits'"
+                  :value="num > 1 ? `${item.price * num} ${currency} ( ${item.price} each )` : `${item.price} ${currency}`"
                   label="Price"
                   class="centered-input"
                 ></v-text-field>
@@ -73,18 +73,21 @@ export default class Admin extends Vue {
   transitionMode: string | null = DEFAULT_TRANSITION_MODE;
   transitionEnterActiveClass: string | null = '';
 
+  @Prop() currency!: string;
   @Prop() inventory!: {
     name: string;
     description: string;
     price: number;
     limit: number;
+    restriction: string;
   }[];
   item: {
     name: string;
     description: string;
     price: number;
     limit: number;
-  } = { name: '', description: '', price: 0, limit: 0 };
+    restriction: string;
+  } = { name: '', description: '', price: 0, limit: 0, restriction: '' };
   num = 1;
   padding = '0px';
 
@@ -156,7 +159,7 @@ export default class Admin extends Vue {
 
   @Watch('inventory')
   onInventoryChange(): void {
-    this.item = { name: '', description: '', price: 0, limit: 0 };
+    this.item = { name: '', description: '', price: 0, limit: 0, restriction: '' };
   }
 
   getPadding(): string {
@@ -170,7 +173,7 @@ export default class Admin extends Vue {
     return `${(this.$refs.nav as Vue).$el.clientWidth}px`;
   }
 
-  addToCart(item: { name: string; description: string; price: number; limit: number }, num: number): void {
+  addToCart(item: { name: string; description: string; price: number; limit: number; restriction: string }, num: number): void {
     /*
       {
     name: string;
@@ -193,10 +196,11 @@ export default class Admin extends Vue {
       price: {
         base: item.price,
         adjusted: { quantity: num, paid: item.price },
-        currency: 'Bits',
+        currency: this.currency,
       },
       type: 'Misc',
       limit: item.limit,
+      restriction: item.restriction,
     };
     this.$store.commit(ADD_TO_CART, cItem);
   }

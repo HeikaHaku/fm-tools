@@ -6,9 +6,9 @@
           <v-list-item
             link
             :disabled="i.inventory.length < 1"
-            v-for="(i, index) in shops.shopList"
+            v-for="(i, index) in shops"
             :key="index"
-            @click="inventory === i.inventory ? (inventory = []) : (inventory = i.inventory)"
+            @click="inventory === i.inventory ? (inventory = []) : ((inventory = i.inventory), (currency = i.currency))"
             :class="inventory === i.inventory ? 'v-list-item--active primary--text' : ''"
           >
             <v-list-item-content>
@@ -34,7 +34,7 @@
             </span>
           </v-list>
         </v-row-->
-        <ShopInventory :inventory="inventory" v-if="inventory"></ShopInventory>
+        <ShopInventory :inventory="inventory" :currency="currency" v-if="inventory"></ShopInventory>
       </transition>
     </v-main>
   </div>
@@ -45,7 +45,7 @@ import { Vue, Component } from 'vue-property-decorator';
 
 import axios from 'axios';
 import { AUTH_LOGOUT } from '@/store/actions/auth';
-import { ShopModel } from '@/models/shop';
+//import { ShopModel } from '@/models/shop';
 const DEFAULT_TRANSITION = 'fade';
 const DEFAULT_TRANSITION_MODE = 'out-in';
 import ShopInventory from './ShopInventory.vue';
@@ -57,15 +57,28 @@ export default class Shop extends Vue {
   transitionMode: string | null = DEFAULT_TRANSITION_MODE;
   transitionEnterActiveClass: string | null = '';
 
-  shops: {
+  /*shops: {
     [key: string]: ShopModel[];
-  } = require('@/models/shops.json');
+  } = require('@/models/shops.json');*/
   inventory: {
     name: string;
     description: string;
     price: number;
     limit: number;
+    image: string;
+    restriction: string;
   }[] = [];
+  currency = '';
+
+  /*item = {
+    name: '',
+    description: '',
+    price: 0,
+    limit: 0,
+    image: '',
+    shop: '',
+    restriction: '',
+  };*/
 
   get loading(): boolean {
     return this.$store.getters.authStatus === 'loading' && !this.$store.getters.isAuthenticated;
@@ -115,6 +128,23 @@ export default class Shop extends Vue {
         throw err;
       });
     });
+  }
+
+  get shops(): {
+    name: string;
+    inventory: {
+      name: string;
+      description: string;
+      price: number;
+      limit: number;
+      image: string;
+      restriction: string;
+    }[];
+    visibility: string;
+    currency: string;
+    image: string;
+  }[] {
+    return this.$store.getters.getSortedShops;
   }
 }
 </script>
