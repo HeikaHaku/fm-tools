@@ -28,7 +28,15 @@
             <v-col cols="9" class="pa-10">
               <v-card class="pa-10">
                 <v-text-field readonly :value="item.name" label="Name" class="centered-input"></v-text-field>
-                <v-textarea v-if="item.description" readonly :value="item.description" label="Description" class="centered-input"></v-textarea>
+                <v-textarea
+                  rows="1"
+                  auto-grow
+                  v-if="item.description"
+                  readonly
+                  :value="item.description"
+                  label="Description"
+                  class="centered-input"
+                ></v-textarea>
                 <v-text-field
                   readonly
                   :value="num > 1 ? `${item.price * num} ${currency} ( ${item.price} each )` : `${item.price} ${currency}`"

@@ -74,7 +74,7 @@
             >
               Copy To Clipboard
             </v-btn>
-            <v-textarea id="normal" v-if="getOutput()" :value="getOutput()" readonly></v-textarea>
+            <v-textarea rows="1" auto-grow id="normal" v-if="getOutput()" :value="getOutput()" readonly class="px-4"></v-textarea>
             <v-btn
               v-if="getCustomDigiOutput()"
               block
@@ -86,7 +86,7 @@
             >
               Copy Custom Digimon To Clipboard
             </v-btn>
-            <v-textarea id="custom" v-if="getCustomDigiOutput()" :value="getCustomDigiOutput()" readonly></v-textarea>
+            <v-textarea rows="1" auto-grow id="custom" v-if="getCustomDigiOutput()" :value="getCustomDigiOutput()" readonly class="px-4"></v-textarea>
             <v-snackbar v-model="snackbar">
               {{ snackbarText }}
               <v-btn text @click="snackbar = false">

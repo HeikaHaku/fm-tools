@@ -84,6 +84,8 @@
           :required="veteran"
         ></v-select>
         <v-textarea
+          rows="1"
+          auto-grow
           v-model="human.appearance"
           label="Appearance"
           hint="Requires a description of what your character looks like. You may include a reference picture if you have one."
@@ -94,6 +96,8 @@
         <v-text-field v-model="human.line" label="Digivolution Line" hint="Only include this bit if you are a spirit user." v-if="line" :required="line">
         </v-text-field>
         <v-textarea
+          rows="1"
+          auto-grow
           v-model="human.personality"
           label="Personality"
           hint="Tell us about what your character is like. Requires a minimum of a paragraph."
@@ -101,6 +105,8 @@
         >
         </v-textarea>
         <v-textarea
+          rows="1"
+          auto-grow
           v-model="human.history"
           label="History"
           hint="Tell us about how your character got to this point in their lives. This can include events from their childhood as well as how they became a Tamer. Requires a paragraph minimum."

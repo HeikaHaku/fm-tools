@@ -18,6 +18,8 @@
     >
     </v-text-field>
     <v-textarea
+      rows="1"
+      auto-grow
       v-model="custom.appearance"
       label="Appearance"
       hint="How the Digimon looks. You may provide a picture as well, but please provide a word description as well."
@@ -26,6 +28,8 @@
     >
     </v-textarea>
     <v-textarea
+      rows="1"
+      auto-grow
       v-model="custom.attacks"
       label="Attacks"
       hint="The special attacks of your custom Digimon. Please give a description of what the attack does and looks like."
@@ -33,7 +37,7 @@
     >
     </v-textarea>
     <v-text-field v-model="custom.abilities" label="Abilities" hint="Any other abilities they may have. e.g, fly, teleport etc." required> </v-text-field>
-    <v-textarea v-model="custom.other" label="Other" hint="Any other information that might need to be known." required> </v-textarea>
+    <v-textarea rows="1" auto-grow v-model="custom.other" label="Other" hint="Any other information that might need to be known." required> </v-textarea>
   </div>
 </template>
 

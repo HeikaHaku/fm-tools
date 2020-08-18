@@ -68,6 +68,8 @@
           @blur="sendAppearance"
         ></v-text-field>
         <v-textarea
+          rows="1"
+          auto-grow
           v-model="digimon.defining"
           label="Defining Marks"
           hint="Optional. Does your Digimon have any marks or unusual characteristics in any of its forms? Mention those here."
@@ -76,6 +78,8 @@
         >
         </v-textarea>
         <v-textarea
+          rows="1"
+          auto-grow
           v-model="digimon.personality"
           label="Personality"
           hint="Tell us about what your Digimon is like. Requires a minimum of a paragraph."
@@ -83,6 +87,8 @@
         >
         </v-textarea>
         <v-textarea
+          rows="1"
+          auto-grow
           v-model="digimon.history"
           label="History"
           hint="Tell us how your Digimon got to where they are today. Possible points of interest include how they met their Tamer if they have one."
