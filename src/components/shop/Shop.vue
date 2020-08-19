@@ -49,6 +49,7 @@ import { AUTH_LOGOUT } from '@/store/actions/auth';
 const DEFAULT_TRANSITION = 'fade';
 const DEFAULT_TRANSITION_MODE = 'out-in';
 import ShopInventory from './ShopInventory.vue';
+import { SHOP_REQUEST } from '@/store/actions/shops';
 
 @Component({ components: { ShopInventory } })
 export default class Shop extends Vue {
@@ -80,8 +81,8 @@ export default class Shop extends Vue {
     restriction: '',
   };*/
 
-  get loading(): boolean {
-    return this.$store.getters.authStatus === 'loading' && !this.$store.getters.isAuthenticated;
+  mounted(): void {
+    this.$store.dispatch(SHOP_REQUEST);
   }
 
   created(): void {
