@@ -3,6 +3,7 @@ import VueRouter, { RouteConfig, Route } from 'vue-router';
 import store from '../store';
 import { ROLE } from '@/models/nav';
 import { ADMIN_USER_DELETE } from '@/store/actions/admin';
+import { SET_EDIT_CHARACTER } from '@/store/actions/characters';
 
 Vue.use(VueRouter);
 
@@ -97,6 +98,12 @@ const routes: Array<RouteConfig> = [
         component: () => import('@/components/account/Account.vue'),
         meta: { transitionName: 'slide' },
       },
+      {
+        path: 'edit-character',
+        name: 'Edit Character',
+        component: () => import('@/components/account/EditCharacter.vue'),
+        meta: { transitionName: 'slide' },
+      },
     ],
   },
   //{
@@ -118,6 +125,7 @@ const router = new VueRouter({
 
 router.beforeEach((to: Route, from: Route, next: CallableFunction) => {
   if (from.name === 'Edit Member') store.dispatch(ADMIN_USER_DELETE);
+  if (from.name === 'Edit Character') store.commit(SET_EDIT_CHARACTER, null);
   if (to.matched.some((record) => record.meta.requiresAuth)) {
     if (!store.getters.isAuthenticated) {
       next({

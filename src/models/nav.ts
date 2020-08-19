@@ -96,10 +96,16 @@ export const ADMIN_NAV: { icon: string; text: string; link?: string; auth?: ROLE
   },
 ];
 
-export const PROFILE_NAV: { icon: string; text: string; link?: string; title?: string; auth?: ROLE }[] = [
+export const PROFILE_NAV: { icon: string; text: string; link?: string; title?: string; tab?: string; auth?: ROLE }[] = [
   {
     icon: '',
     text: 'Profile',
     title: 'My Profile',
+    link: '/profile',
+  },
+  {
+    icon: '',
+    text: 'My Characters',
+    tab: 'tab-Characters',
   },
 ];
