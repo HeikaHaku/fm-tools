@@ -35,6 +35,49 @@
 
       <v-menu offset-y>
         <template v-slot:activator="{ on, attrs }">
+          <v-btn
+            v-bind="attrs"
+            v-on="on"
+            text
+            v-if="$store.getters.isAuthenticated && characters && characters.length > 0"
+            :title="activeCharacter ? 'Select Character' : ''"
+          >
+            <v-icon left>{{
+              activeCharacter ? (activeCharacter.partners.length > 0 ? 'mdi-account-multiple' : 'mdi-account') : 'mdi-account-multiple-outline'
+            }}</v-icon>
+            {{ activeCharacter ? activeCharacter.name.first + (activeCharacter.name.last ? ' ' + activeCharacter.name.last : '') : 'Select Character' }}
+          </v-btn>
+          <v-btn @click="show_new_character = true" v-bind="attrs" v-on="on" text v-else-if="$store.getters.isAuthenticated">
+            <v-icon left>mdi-account-multiple-plus</v-icon>
+            New Character
+          </v-btn>
+        </template>
+        <v-list v-if="$store.getters.isAuthenticated && characters && characters.length > 0">
+          <v-list-item
+            link
+            v-for="(character, index) in characters"
+            :key="index"
+            :title="isActive(character) ? 'Unselect This Character' : 'Select This Character'"
+            @click="isActive(character) ? setCharacter(null) : setCharacter(character)"
+          >
+            <v-list-item-title>{{ character.name.first + (character.name.last ? ' ' + character.name.last : '') }}</v-list-item-title>
+            <v-list-item-action>
+              <v-icon>{{ character.partners.length > 0 ? 'mdi-account-multiple' : 'mdi-account' }}</v-icon>
+            </v-list-item-action>
+          </v-list-item>
+          <v-list-item link @click="show_new_character = true">
+            <v-list-item-title>
+              New Character
+            </v-list-item-title>
+            <v-list-item-action>
+              <v-icon>mdi-account-multiple-plus</v-icon>
+            </v-list-item-action>
+          </v-list-item>
+        </v-list>
+      </v-menu>
+
+      <v-menu offset-y>
+        <template v-slot:activator="{ on, attrs }">
           <v-btn v-bind="attrs" v-on="on" text>
             <v-icon left>mdi-account-circle</v-icon>
             Account
@@ -56,6 +99,7 @@
         <v-badge bordered bottom color="red" :content="cartSize"><v-icon>mdi-cart</v-icon></v-badge>
       </v-btn>
       <Cart v-if="show_cart && $store.getters.isAuthenticated" @closed="show_cart = false"></Cart>
+      <Character v-if="show_new_character" @closed="show_new_character = false"></Character>
       <v-overlay :value="loading">
         <v-progress-circular indeterminate size="64"></v-progress-circular>
       </v-overlay>
@@ -70,19 +114,22 @@
 import { Component, Vue, Watch } from 'vue-property-decorator';
 import { NAV, ACCOUNT, ROLE } from '@/models/nav';
 import Cart from '@/components/shop/Cart.vue';
+import Character from '@/components/account/Character.vue';
 import axios from 'axios';
 import { AUTH_LOGOUT } from './store/actions/auth';
 import { USER_REQUEST } from './store/actions/user';
 import { CHECK_VERSION } from './store/actions/version';
+import { SET_ACTIVE_CHARACTER } from './store/actions/characters';
 const DEFAULT_TRANSITION = 'fade';
 const DEFAULT_TRANSITION_MODE = 'out-in';
 
-@Component({ components: { Cart } })
+@Component({ components: { Cart, Character } })
 export default class App extends Vue {
   name = 'App';
 
   drawer = null;
   show_cart = false;
+  show_new_character = false;
 
   transitionName: string | null = DEFAULT_TRANSITION;
   transitionMode: string | null = DEFAULT_TRANSITION_MODE;
@@ -115,6 +162,14 @@ export default class App extends Vue {
       this.$store.getters.getFormulaStatus === 'loading' ||
       this.$store.getters.getPLStatus === 'loading'
     );
+  }
+
+  get characters(): unknown[] {
+    return this.$store.getters.getCharacters;
+  }
+
+  get activeCharacter(): unknown {
+    return this.$store.getters.getCharacter;
   }
 
   @Watch('$route.path')
@@ -198,6 +253,7 @@ export default class App extends Vue {
   mounted(): void {
     if (this.$store.getters.isAuthenticated) this.$store.dispatch(USER_REQUEST);
     this.$store.dispatch(CHECK_VERSION);
+    //console.log(this.$store.getters.getCharacters);
   }
 
   get cart(): {
@@ -220,6 +276,19 @@ export default class App extends Vue {
 
   get cartSize(): number {
     return this.cart.length;
+  }
+
+  print(...item: unknown[]): void {
+    console.log(...item);
+  }
+
+  setCharacter(character: unknown): void {
+    this.$store.commit(SET_ACTIVE_CHARACTER, character);
+  }
+
+  isActive(character: { _id: unknown }): boolean {
+    if (this.activeCharacter) return (this.activeCharacter as { _id: unknown })._id === character._id;
+    return false;
   }
 }
 </script>
