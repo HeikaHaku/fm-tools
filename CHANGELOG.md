@@ -1,3 +1,42 @@
+### 0.9.0 (2020-08-19)
+
+##### Build System / Dependencies
+
+* **deps-dev:**
+  *  Bump @vue/cli-plugin-eslint from 4.5.3 to 4.5.4 (4dbcb9c2)
+  *  Bump @vue/cli-plugin-vuex from 4.5.3 to 4.5.4 (c67542c8)
+  *  Bump @typescript-eslint/eslint-plugin (7fd74444)
+  *  Bump @vue/cli-plugin-pwa from 4.5.3 to 4.5.4 (e4736a4e)
+  *  Bump @vue/cli-plugin-babel from 4.5.3 to 4.5.4 (530dab94)
+
+##### New Features
+
+*  Added Character Selector to Main App Bar. (98ebc919)
+*  Added New Character Modal. (3a595889)
+*  Handle Redirect on Login Properly. (b9757d6f)
+*  Added Characters Store Module. (a2026768)
+
+##### Bug Fixes
+
+*  Load Shop Properly. (b009becd)
+
+##### Other Changes
+
+*  Renabled NPM Audit. (ad557eef)
+* //github.com/HeikaHaku/fm-shop (dd18d23e)
+*  Change Message On Home Component. (99575641)
+*  Cleanup of Admin Store Module. (def4e68e)
+*  Disabled Shop for Maintenance. (6c4ca8cb)
+
+##### Refactors
+
+*  Cleanup of User Store Module. (6f4d5b28)
+
+##### Code Style Changes
+
+*  Broke up Profile into Router View, updated Nav Links. (f0ffee55)
+*  Changed all Text Areas to Auto Grow. (11d1724b)
+
 #### 0.8.6 (2020-08-18)
 
 ##### Bug Fixes
