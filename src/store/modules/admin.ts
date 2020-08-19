@@ -1,13 +1,5 @@
 import { default as Axios } from 'axios';
-import {
-  ADMIN_USER_REQUEST,
-  ADMIN_USER_SUCCESS,
-  ADMIN_USER_ERROR,
-  ADMIN_USER_DELETE,
-  ADMIN_UPDATE_USER,
-  ADMIN_UPDATE_SUCCESS,
-  ADMIN_UPDATE_ERROR,
-} from '../actions/admin';
+import { ADMIN_USER_REQUEST, ADMIN_USER_SUCCESS, ADMIN_USER_ERROR, ADMIN_USER_DELETE, ADMIN_UPDATE_USER } from '../actions/admin';
 import Vue from 'vue';
 
 const state = {
@@ -45,11 +37,11 @@ const actions = {
       Axios.post(`admin/user/update/${username}`, user)
         .then((resp) => {
           const user = resp.data.user;
-          commit(ADMIN_UPDATE_SUCCESS, user);
+          commit(ADMIN_USER_SUCCESS, user);
           resolve(resp);
         })
         .catch((err) => {
-          commit(ADMIN_UPDATE_ERROR, err);
+          commit(ADMIN_USER_ERROR, err);
           reject(err);
         });
     }),
@@ -72,13 +64,6 @@ const mutations = {
   },
   [ADMIN_UPDATE_USER]: (state: { status: string }): void => {
     state.status = 'loading';
-  },
-  [ADMIN_UPDATE_SUCCESS]: (state: { status: string; user: unknown }, user: unknown): void => {
-    state.status = 'success';
-    state.user = user;
-  },
-  [ADMIN_UPDATE_ERROR]: (state: { status: string }): void => {
-    state.status = 'error';
   },
 };
 
