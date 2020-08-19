@@ -33,65 +33,9 @@
 
       <v-spacer> </v-spacer>
 
-      <v-menu offset-y>
-        <template v-slot:activator="{ on, attrs }">
-          <v-btn
-            v-bind="attrs"
-            v-on="on"
-            text
-            v-if="$store.getters.isAuthenticated && characters && characters.length > 0"
-            :title="activeCharacter ? 'Select Character' : ''"
-          >
-            <v-icon left>{{
-              activeCharacter ? (activeCharacter.partners.length > 0 ? 'mdi-account-multiple' : 'mdi-account') : 'mdi-account-multiple-outline'
-            }}</v-icon>
-            {{ activeCharacter ? activeCharacter.name.first + (activeCharacter.name.last ? ' ' + activeCharacter.name.last : '') : 'Select Character' }}
-          </v-btn>
-          <v-btn @click="show_new_character = true" v-bind="attrs" v-on="on" text v-else-if="$store.getters.isAuthenticated">
-            <v-icon left>mdi-account-multiple-plus</v-icon>
-            New Character
-          </v-btn>
-        </template>
-        <v-list v-if="$store.getters.isAuthenticated && characters && characters.length > 0">
-          <v-list-item
-            link
-            v-for="(character, index) in characters"
-            :key="index"
-            :title="isActive(character) ? 'Unselect This Character' : 'Select This Character'"
-            @click="isActive(character) ? setCharacter(null) : setCharacter(character)"
-          >
-            <v-list-item-title>{{ character.name.first + (character.name.last ? ' ' + character.name.last : '') }}</v-list-item-title>
-            <v-list-item-action>
-              <v-icon>{{ character.partners.length > 0 ? 'mdi-account-multiple' : 'mdi-account' }}</v-icon>
-            </v-list-item-action>
-          </v-list-item>
-          <v-list-item link @click="show_new_character = true">
-            <v-list-item-title>
-              New Character
-            </v-list-item-title>
-            <v-list-item-action>
-              <v-icon>mdi-account-multiple-plus</v-icon>
-            </v-list-item-action>
-          </v-list-item>
-        </v-list>
-      </v-menu>
+      <CharacterSelect @show-new-character="show_new_character = true"></CharacterSelect>
 
-      <v-menu offset-y>
-        <template v-slot:activator="{ on, attrs }">
-          <v-btn v-bind="attrs" v-on="on" text>
-            <v-icon left>mdi-account-circle</v-icon>
-            Account
-          </v-btn>
-        </template>
-        <v-list>
-          <v-list-item v-for="(item, index) in account" :key="index" :to="item.link" @click="item.text === 'Sign Out' ? logout() : ''">
-            <v-list-item-title>
-              <v-icon left>{{ item.icon }}</v-icon>
-              {{ item.text }}
-            </v-list-item-title>
-          </v-list-item>
-        </v-list>
-      </v-menu>
+      <AccountNav></AccountNav>
     </v-app-bar>
 
     <v-main>
@@ -115,6 +59,8 @@ import { Component, Vue, Watch } from 'vue-property-decorator';
 import { NAV, ACCOUNT, ROLE } from '@/models/nav';
 import Cart from '@/components/shop/Cart.vue';
 import Character from '@/components/account/Character.vue';
+import CharacterSelect from '@/components/nav/CharacterSelect.vue';
+import AccountNav from '@/components/nav/AccountNav.vue';
 import axios from 'axios';
 import { AUTH_LOGOUT } from './store/actions/auth';
 import { USER_REQUEST } from './store/actions/user';
@@ -123,7 +69,7 @@ import { SET_ACTIVE_CHARACTER } from './store/actions/characters';
 const DEFAULT_TRANSITION = 'fade';
 const DEFAULT_TRANSITION_MODE = 'out-in';
 
-@Component({ components: { Cart, Character } })
+@Component({ components: { Cart, Character, CharacterSelect, AccountNav } })
 export default class App extends Vue {
   name = 'App';
 
