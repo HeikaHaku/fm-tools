@@ -88,9 +88,16 @@ const routes: Array<RouteConfig> = [
   },
   {
     path: '/profile',
-    name: 'Profile',
     component: () => import('@/components/account/Profile.vue'),
     meta: { transitionName: 'slide', requiresAuth: true },
+    children: [
+      {
+        path: '',
+        name: 'Profile',
+        component: () => import('@/components/account/Account.vue'),
+        meta: { transitionName: 'slide' },
+      },
+    ],
   },
   //{
   //path: '/about',

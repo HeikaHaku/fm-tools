@@ -22,6 +22,7 @@ export const NAV: { icon: string; text: string; link?: string; title?: string; a
     text: 'Shop',
     link: '/shop',
     title: "Omni's Shop District",
+    auth: ROLE.Staff,
   },
   {
     icon: 'mdi-chart-bar',
@@ -92,5 +93,13 @@ export const ADMIN_NAV: { icon: string; text: string; link?: string; auth?: ROLE
     icon: 'mdi-form-select',
     text: 'Edit Forms',
     auth: ROLE.Staff,
+  },
+];
+
+export const PROFILE_NAV: { icon: string; text: string; link?: string; title?: string; auth?: ROLE }[] = [
+  {
+    icon: '',
+    text: 'Profile',
+    title: 'My Profile',
   },
 ];

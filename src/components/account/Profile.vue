@@ -1,25 +1,48 @@
 <template>
-  <v-container fluid fill-height>
-    <v-row align="center" justify="center" no-gutters>
-      <v-card class="pa-16">
-        <center>
-          <v-row>Username: {{ profile.name }}</v-row>
-          <v-row>Email: {{ profile.email }}</v-row>
-          <v-row>Role: {{ profile.role }}</v-row>
-        </center>
-      </v-card>
-    </v-row>
-  </v-container>
+  <div class="admin">
+    <v-navigation-drawer v-model="drawer" absolute clipped>
+      <v-list dense>
+        <v-list-item
+          link
+          :disabled="i.text === selected"
+          v-for="(i, index) in nav"
+          :key="index"
+          :to="i.link ? i.link : ''"
+          :class="i.text === selected ? 'v-list-item--active primary--text' : ''"
+        >
+          <v-list-item-action>
+            <v-icon>{{ i.icon }}</v-icon>
+          </v-list-item-action>
+          <v-list-item-content>
+            <v-list-item-title>{{ i.title || i.text }}</v-list-item-title>
+          </v-list-item-content>
+        </v-list-item>
+      </v-list>
+    </v-navigation-drawer>
+
+    <v-main style="padding: 0px 0px 0px 256px; height: 100%;">
+      <router-view style="height: 100%;"></router-view>
+    </v-main>
+  </div>
 </template>
 
 <script lang="ts">
 import { Vue, Component } from 'vue-property-decorator';
-import { mapState } from 'vuex';
+import { PROFILE_NAV } from '@/models/nav';
 
-@Component({
-  computed: mapState({ profile: (state) => (state as { user: { profile: unknown } }).user.profile }),
-})
-export default class Home extends Vue {}
+@Component
+export default class Home extends Vue {
+  drawer = true;
+  get profile(): unknown {
+    return this.$store.getters.getProfile;
+  }
+
+  get selected(): string | null | undefined {
+    return this.$route.name;
+  }
+
+  nav = PROFILE_NAV;
+}
 </script>
 
 <style scoped lang="scss"></style>
