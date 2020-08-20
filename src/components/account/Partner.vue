@@ -47,7 +47,7 @@
               ${class1}
                uses.`"
           required
-          v-if="class1 && classes[class1].subclasses.length"
+          v-if="partner.type === 'Human' && class1 && classes[class1].subclasses.length"
           :suffix="subclass1 ? classes[class1].subclasses.find((obj) => obj.name === subclass1).description : ''"
           autofocus
           @change="subclass2 = subclass1 === subclass2 ? '' : subclass2"
@@ -60,7 +60,7 @@
           label="Second Class"
           hint="Are you a Tamer, Hunter or Summoner? For more information about classes, please check the class information."
           :required="hybrid"
-          v-if="hybrid && class1 && subclass1 && (edit || class2)"
+          v-if="partner.type === 'Human' && hybrid && class1 && subclass1 && (edit || class2)"
           :suffix="class2 ? classes[class2].description : ''"
           @change="subclass2 = ''"
         >
@@ -75,7 +75,7 @@
           :hint="`Please specify the second subclass your ${class1}/${class2}
                uses.`"
           required
-          v-if="hybrid && class2 && subclass1 && classes[class2].subclasses.length && (edit || subclass2)"
+          v-if="partner.type === 'Human' && hybrid && class2 && subclass1 && classes[class2].subclasses.length && (edit || subclass2)"
           :suffix="edit && subclass2 ? classes[class2].subclasses.find((obj) => obj.name === subclass2).description : ''"
           autofocus
         ></v-select>
@@ -133,10 +133,7 @@ export default class partner extends Vue {
   setupClasses(): void {
     this.classes = {};
     this.classNames = [];
-    for (const c of [
-      ...(this.$store.getters.getClasses as { name: string; type: string; description: string; subclasses: { name: string; description: string }[] }[]),
-    ]) {
-      //console.log((this.partner as { type: string }).type, c.type === (this.partner as { type: string }).type);
+    for (const c of [...(this.all_classes as { name: string; type: string; description: string; subclasses: { name: string; description: string }[] }[])]) {
       if (c.type === (this.partner as { type: string }).type) {
         this.classes[c.name] = { description: c.description, subclasses: c.subclasses };
         this.classNames.push(c.name);
@@ -146,6 +143,10 @@ export default class partner extends Vue {
 
   get editPartner(): unknown {
     return this.$store.getters.getEditPartner;
+  }
+
+  get all_classes(): unknown[] {
+    return this.$store.getters.getClasses;
   }
 
   submit(): void {
@@ -165,7 +166,6 @@ export default class partner extends Vue {
     this.$store
       .dispatch(this.editPartner ? UPDATE_PARTNER : NEW_PARTNER, { character: this.$store.getters.getEditCharacter._id, partner: this.partner })
       .then((data) => {
-        console.log(data.partner);
         this.$store.commit(SET_EDIT_PARTNER, data.partner);
         this.setupPartner();
         this.edit = false;
@@ -196,6 +196,7 @@ export default class partner extends Vue {
     this.class2 = '';
     this.subclass1 = '';
     this.subclass2 = '';
+    this.edit = false;
     if (this.editPartner) {
       this.partner = JSON.parse(JSON.stringify(this.editPartner));
       const c = this.partner as { classes: { class: string; subclass?: string }[] };
@@ -213,6 +214,7 @@ export default class partner extends Vue {
       .then(() => {
         this.dialog.show = false;
         this.$store.commit(SET_EDIT_PARTNER, null);
+        this.$emit('deleted');
       });
   }
 }

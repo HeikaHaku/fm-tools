@@ -73,6 +73,7 @@ const actions = {
       Axios.post(`characters/new/partner/${character}`, partner)
         .then((resp) => {
           commit(USER_SUCCESS);
+          commit(NEW_PARTNER, partner);
           dispatch(USER_REQUEST).then(() => resolve(resp.data));
         })
         .catch((err) => {
@@ -104,6 +105,7 @@ const actions = {
     Axios.delete(`characters/delete/partner/${character}/${partner}`)
       .then(() => {
         commit(USER_SUCCESS);
+        commit(DELETE_PARTNER, partner);
         dispatch(USER_REQUEST);
       })
       .catch((err) => {
@@ -113,14 +115,20 @@ const actions = {
 };
 
 const mutations = {
-  [SET_ACTIVE_CHARACTER]: (state: { character: string }, character: unknown): void => {
+  [SET_ACTIVE_CHARACTER]: (state: { character: unknown }, character: unknown): void => {
     Vue.set(state, 'character', character);
   },
-  [SET_EDIT_CHARACTER]: (state: { editCharacter: string }, character: unknown): void => {
+  [SET_EDIT_CHARACTER]: (state: { editCharacter: unknown }, character: unknown): void => {
     Vue.set(state, 'editCharacter', character);
   },
-  [SET_EDIT_PARTNER]: (state: { editPartner: string }, partner: unknown): void => {
+  [SET_EDIT_PARTNER]: (state: { editPartner: unknown }, partner: unknown): void => {
     Vue.set(state, 'editPartner', partner);
+  },
+  [NEW_PARTNER]: (state: { character: unknown }, partner: unknown): void => {
+    (state.character as { partners: unknown[] }).partners.push(partner);
+  },
+  [DELETE_PARTNER]: (state: { character: { partners: { _id: string }[] } }, partner: { _id: string }): void => {
+    state.character.partners = state.character.partners.filter((prtnr) => prtnr._id !== partner._id);
   },
 };
 

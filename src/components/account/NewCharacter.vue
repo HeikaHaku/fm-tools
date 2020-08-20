@@ -139,21 +139,12 @@ export default class NewCharacter extends Vue {
       };
       this.character.classes.push(class2);
     }
-    //console.log(this.character);
-    //console.log(this.character.classes.Hunter);
-    /*for (const c of Object.entries(this.character.classes)) {
-      console.log(c);
-    }*/
     this.$store.dispatch(NEW_CHARACTER, this.character);
     this.$store.commit(SET_ACTIVE_CHARACTER, null);
     this.show = false;
   }
 
   invalid(): boolean {
-    //if (this.character.name.first && this.character.type && this.class1 && this.subclass1) return true;
-    //return false;
-    //return true;
-    //console.log(this.classes, this.classNames);
     return (
       !(this.character.name.first && this.character.type && this.character.type === 'Human' && this.class1 && this.subclass1) &&
       !(this.character.name.first && this.character.type && this.character.type === 'Digimon')

@@ -1,6 +1,6 @@
 <template>
   <div class="shop" style="width: 100%; height: 100%;">
-    <v-navigation-drawer v-model="drawer" clipped absolute>
+    <v-navigation-drawer v-model="drawer" clipped absolute v-if="character">
       <perfect-scrollbar>
         <v-list dense>
           <v-list-item
@@ -24,19 +24,47 @@
 
     <v-main style="padding: 0px 0px 0px 256px; height: 100%; background: #2d2d2d;">
       <transition :name="transitionName" :mode="transitionMode" :enter-active-class="transitionEnterActiveClass">
-        <!--v-row justify="center" v-if="inventory">
-          <v-list style="padding: 0px; border-radius: 15px;">
-            <span v-for="(item, index) in inventory" :key="index">
-              <v-list-item>
-                <Item :item="item" mode="shop"></Item>
-              </v-list-item>
-              <v-divider v-if="index < inventory.length - 1"></v-divider>
-            </span>
-          </v-list>
-        </v-row-->
         <ShopInventory :inventory="inventory" :currency="currency" v-if="inventory"></ShopInventory>
       </transition>
     </v-main>
+
+    <v-dialog v-model="dialog.show" width="400">
+      <v-card>
+        <v-card-title class="headline lighten-2" primary-title>
+          Select Character
+        </v-card-title>
+        <v-card-text>
+          <v-row align="center" justify="center">
+            Please Select a Character to Enter the Shopping District.
+            <v-select
+              class="px-8 mt-6"
+              v-model="selectedCharacter"
+              :items="characters"
+              :hint="`${selectedCharacter.name.first}${selectedCharacter.name.last ? ' ' + selectedCharacter.name.last : ''}`"
+              item-text="name.first"
+              placeholder="Select a Character"
+              label="Select a Character"
+              return-object
+            ></v-select>
+          </v-row>
+        </v-card-text>
+        <v-divider></v-divider>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="primary" :disabled="!selectedCharacter" text @click="setCharacter()">
+            Select
+          </v-btn>
+          <v-btn
+            text
+            @click="
+              dialog.show = false;
+              $router.push('/');
+            "
+            >Cancel</v-btn
+          >
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
@@ -50,6 +78,7 @@ const DEFAULT_TRANSITION = 'fade';
 const DEFAULT_TRANSITION_MODE = 'out-in';
 import ShopInventory from './ShopInventory.vue';
 import { SHOP_REQUEST } from '@/store/actions/shops';
+import { SET_ACTIVE_CHARACTER } from '@/store/actions/characters';
 
 @Component({ components: { ShopInventory } })
 export default class Shop extends Vue {
@@ -57,6 +86,9 @@ export default class Shop extends Vue {
   transitionName: string | null = DEFAULT_TRANSITION;
   transitionMode: string | null = DEFAULT_TRANSITION_MODE;
   transitionEnterActiveClass: string | null = '';
+
+  dialog = { show: false };
+  selectedCharacter = { name: { first: '', last: '' } };
 
   /*shops: {
     [key: string]: ShopModel[];
@@ -82,7 +114,8 @@ export default class Shop extends Vue {
   };*/
 
   mounted(): void {
-    this.$store.dispatch(SHOP_REQUEST);
+    if (!this.character) this.dialog.show = true;
+    else this.$store.dispatch(SHOP_REQUEST);
   }
 
   created(): void {
@@ -146,6 +179,20 @@ export default class Shop extends Vue {
     image: string;
   }[] {
     return this.$store.getters.getSortedShops;
+  }
+
+  get character(): unknown {
+    return this.$store.getters.getCharacter;
+  }
+
+  get characters(): unknown[] {
+    return this.$store.getters.getCharacters;
+  }
+
+  setCharacter(): void {
+    this.$store.dispatch(SHOP_REQUEST);
+    this.$store.commit(SET_ACTIVE_CHARACTER, this.selectedCharacter);
+    this.dialog.show = false;
   }
 }
 </script>

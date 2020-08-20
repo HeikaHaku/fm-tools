@@ -48,21 +48,6 @@ export default class Login extends Vue {
   valid = false;
   show_password = false;
 
-  /*async loginUser(): Promise<void> {
-    try {
-      let response = await axios.post('https://db.fm.omnious.org/api/user/login', this.login);
-      let token = response.data.token;
-      localStorage.setItem('jwt', token);
-      if (token) {
-        this.$swal('Success', 'Login Successful.', 'success');
-        this.$router.push('/');
-      }
-    } catch (err) {
-      this.$swal('Error', 'Something Went Wrong.', 'error');
-      console.log(err);
-    }
-  }*/
-
   loginUser(): void {
     this.$store
       .dispatch(AUTH_REQUEST, this.login)

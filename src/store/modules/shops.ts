@@ -129,7 +129,6 @@ const actions = {
   [UPLOAD_SHOP_JSON]: async ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }): Promise<void> => {
     commit(SHOP_REQUEST);
     const json = await (await import('@/models/shops.json')).shopList;
-    console.log(json);
     Axios.post('shop/upload', json)
       .then(() => {
         commit(SHOP_SUCCESS);

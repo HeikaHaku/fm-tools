@@ -116,28 +116,5 @@ export default class Register extends Vue {
         console.error(err);
       });
   }
-
-  /*async registerUser(): Promise<void> {
-    try {
-      let response = await axios.post('https://db.fm.omnious.org/api/user/register', this.register);
-      console.log(response);
-      let token = response.data.token;
-      if (token) {
-        localStorage.setItem('jwt', token);
-        this.$router.push('/login');
-        this.$swal('Success', 'Registration Was Successful', 'success');
-      } else {
-        this.$swal('Error', 'Something Went Wrong', 'error');
-      }
-    } catch (err) {
-      console.log(err);
-      let error = err.response;
-      if (error.status == 409) {
-        this.$swal('Error', error.data.message, 'error');
-      } else {
-        this.$swal('Error', error.data.err.message, 'error');
-      }
-    }
-  }*/
 }
 </script>

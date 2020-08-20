@@ -1,4 +1,4 @@
-import { USER_REQUEST, USER_ERROR, USER_SUCCESS, USER_CREATE } from '../actions/user';
+import { USER_REQUEST, USER_ERROR, USER_SUCCESS, USER_CREATE, USER_REQUEST_ALL } from '../actions/user';
 //import apiCall
 import axios from 'axios';
 import Vue from 'vue';
@@ -48,6 +48,20 @@ const actions = {
           commit(USER_ERROR, err);
           ls.remove('user-token');
           ls.remove('jwt');
+          reject(err);
+        });
+    }),
+  [USER_REQUEST_ALL]: ({ commit }: { commit: CallableFunction; dispatch: CallableFunction }): Promise<unknown> =>
+    new Promise((resolve, reject) => {
+      commit(USER_REQUEST);
+      axios
+        .get('user/all/users')
+        .then((resp) => {
+          commit(USER_SUCCESS);
+          resolve(resp.data.users);
+        })
+        .catch((err) => {
+          commit(USER_ERROR, err);
           reject(err);
         });
     }),
