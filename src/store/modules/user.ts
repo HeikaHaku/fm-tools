@@ -51,7 +51,7 @@ const actions = {
           reject(err);
         });
     }),
-  [USER_REQUEST_ALL]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }, user: unknown): Promise<unknown> =>
+  [USER_REQUEST_ALL]: ({ commit }: { commit: CallableFunction; dispatch: CallableFunction }): Promise<unknown> =>
     new Promise((resolve, reject) => {
       commit(USER_REQUEST);
       axios
