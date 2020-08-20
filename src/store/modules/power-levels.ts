@@ -40,7 +40,6 @@ const actions = {
     }),
   [CREATE_POWER_LEVEL]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }, pl: unknown): void => {
     commit(POWER_LEVEL_REQUEST);
-    console.log(pl);
     Axios.post('ep/new/pl', pl)
       .then(() => {
         commit(POWER_LEVEL_SUCCESS);

@@ -75,17 +75,6 @@ export default class EPCalc extends Vue {
   }
 
   calc(): void {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    //const power: any[] = [];
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    //for (const i of this.selected) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    //const j: any = i as keyof typeof PowerLevels;
-    //power.push(this.powers[j]);
-    //}
-    //this.cp = this.CP(...power);
-    //this.calcEP();
-    console.log(this.selected.map((pl) => pl.value));
     if (this.selected.length > 1)
       this.$store
         .dispatch(EVALUATE_FORMULA, {

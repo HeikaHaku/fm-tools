@@ -173,12 +173,6 @@ export default class App extends Vue {
     });
   }
 
-  /*logout(): void {
-    localStorage.removeItem('jwt');
-    console.log(this.accountNav());
-    this.$router.push('/login');
-  }*/
-
   logout(): void {
     this.$store.dispatch(AUTH_LOGOUT).then(() => {
       this.$swal('Success', 'You have been logged out successfully.', 'success').then(() => {
@@ -199,7 +193,6 @@ export default class App extends Vue {
   mounted(): void {
     if (this.$store.getters.isAuthenticated) this.$store.dispatch(USER_REQUEST);
     this.$store.dispatch(CHECK_VERSION);
-    //console.log(this.$store.getters.getCharacters);
   }
 
   get cart(): {

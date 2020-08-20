@@ -56,7 +56,6 @@ const mutations = {
   ): void => {
     const cartItem = state.cart.find((it: { name: string }) => it.name === item.name);
     if (!cartItem) return;
-    console.log(cartItem, item);
     for (const a of [...cartItem.price.adjusted]) {
       if (item.price.adjusted.paid == a.paid) {
         let num = item.price.adjusted.quantity;

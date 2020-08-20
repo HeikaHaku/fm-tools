@@ -134,7 +134,6 @@ export default class partner extends Vue {
     this.classes = {};
     this.classNames = [];
     for (const c of [...(this.all_classes as { name: string; type: string; description: string; subclasses: { name: string; description: string }[] }[])]) {
-      //console.log((this.partner as { type: string }).type, c.type === (this.partner as { type: string }).type);
       if (c.type === (this.partner as { type: string }).type) {
         this.classes[c.name] = { description: c.description, subclasses: c.subclasses };
         this.classNames.push(c.name);
@@ -167,7 +166,6 @@ export default class partner extends Vue {
     this.$store
       .dispatch(this.editPartner ? UPDATE_PARTNER : NEW_PARTNER, { character: this.$store.getters.getEditCharacter._id, partner: this.partner })
       .then((data) => {
-        console.log(data.partner);
         this.$store.commit(SET_EDIT_PARTNER, data.partner);
         this.setupPartner();
         this.edit = false;

@@ -171,13 +171,7 @@ export default class Admin extends Vue {
   }
 
   getPadding(): string {
-    //console.log(this.$refs);
     if (!this.$refs.nav) return '0px';
-    //console.log((this.$refs.inventory as { clientWidth: number }).clientWidth - (this.$refs.nav as { clientWidth: number }).clientWidth);
-    //console.log((this.$refs.nav as Vue).$el.clientWidth);
-    //console.log((this.$refs.nav as Vue).$parent.$el.clientWidth);
-    //console.log(this.$refs.inventory);
-    //console.log((this.$refs.inventory as { clientWidth: number }).clientWidth - (this.$refs.nav as any).width);
     return `${(this.$refs.nav as Vue).$el.clientWidth}px`;
   }
 
