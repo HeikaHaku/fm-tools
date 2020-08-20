@@ -77,7 +77,7 @@ import { NEW_CHARACTER, SET_ACTIVE_CHARACTER } from '@/store/actions/characters'
 import { CLASS_REQUEST } from '@/store/actions/classes';
 
 @Component
-export default class Character extends Vue {
+export default class NewCharacter extends Vue {
   form = null;
   show = true;
   character: {

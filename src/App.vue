@@ -43,7 +43,7 @@
         <v-badge bordered bottom color="red" :content="cartSize"><v-icon>mdi-cart</v-icon></v-badge>
       </v-btn>
       <Cart v-if="show_cart && $store.getters.isAuthenticated" @closed="show_cart = false"></Cart>
-      <Character v-if="show_new_character" @closed="show_new_character = false"></Character>
+      <NewCharacter v-if="show_new_character" @closed="show_new_character = false"></NewCharacter>
       <v-overlay :value="loading">
         <v-progress-circular indeterminate size="64"></v-progress-circular>
       </v-overlay>
@@ -58,7 +58,7 @@
 import { Component, Vue, Watch } from 'vue-property-decorator';
 import { NAV, ACCOUNT, ROLE } from '@/models/nav';
 import Cart from '@/components/shop/Cart.vue';
-import Character from '@/components/account/Character.vue';
+import NewCharacter from '@/components/account/NewCharacter.vue';
 import CharacterSelect from '@/components/nav/CharacterSelect.vue';
 import AccountNav from '@/components/nav/AccountNav.vue';
 import axios from 'axios';
@@ -69,7 +69,7 @@ import { SET_ACTIVE_CHARACTER } from './store/actions/characters';
 const DEFAULT_TRANSITION = 'fade';
 const DEFAULT_TRANSITION_MODE = 'out-in';
 
-@Component({ components: { Cart, Character, CharacterSelect, AccountNav } })
+@Component({ components: { Cart, NewCharacter, CharacterSelect, AccountNav } })
 export default class App extends Vue {
   name = 'App';
 
