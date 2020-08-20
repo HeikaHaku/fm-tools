@@ -1,5 +1,13 @@
 import { default as Axios } from 'axios';
-import { NEW_CHARACTER, SET_ACTIVE_CHARACTER, SET_EDIT_CHARACTER, UPDATE_CHARACTER } from '../actions/characters';
+import {
+  NEW_CHARACTER,
+  SET_ACTIVE_CHARACTER,
+  SET_EDIT_CHARACTER,
+  UPDATE_CHARACTER,
+  SET_EDIT_PARTNER,
+  NEW_PARTNER,
+  UPDATE_PARTNER,
+} from '../actions/characters';
 import Vue from 'vue';
 import { USER_REQUEST, USER_SUCCESS, USER_ERROR } from '../actions/user';
 
@@ -7,11 +15,13 @@ const state = {
   status: '',
   character: null,
   editCharacter: null,
+  editPartner: null,
 };
 
 const getters = {
   getCharacter: (state: { character: unknown }): unknown => state.character,
   getEditCharacter: (state: { editCharacter: unknown }): unknown => state.editCharacter,
+  getEditPartner: (state: { editPartner: unknown }): unknown => state.editPartner,
 };
 
 const actions = {
@@ -40,6 +50,37 @@ const actions = {
           reject(err);
         });
     }),
+  [NEW_PARTNER]: (
+    { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
+    { partner, character }: { partner: unknown; character: string }
+  ): void => {
+    commit(USER_REQUEST);
+    Axios.post(`characters/new/partner/${character}`, partner)
+      .then(() => {
+        commit(USER_SUCCESS);
+        dispatch(USER_REQUEST);
+      })
+      .catch((err) => {
+        commit(USER_ERROR, err);
+      });
+  },
+  [UPDATE_PARTNER]: (
+    { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
+    { partner, character }: { partner: unknown; character: string }
+  ): Promise<unknown> =>
+    new Promise((resolve, reject) => {
+      commit(USER_REQUEST);
+      Axios.post(`characters/update/partner/${character}/${(partner as { _id: unknown })._id}`, partner)
+        .then((resp) => {
+          commit(USER_SUCCESS);
+          dispatch(USER_REQUEST);
+          resolve(resp.data);
+        })
+        .catch((err) => {
+          commit(USER_ERROR, err);
+          reject(err);
+        });
+    }),
 };
 
 const mutations = {
@@ -48,6 +89,9 @@ const mutations = {
   },
   [SET_EDIT_CHARACTER]: (state: { editCharacter: string }, character: unknown): void => {
     Vue.set(state, 'editCharacter', character);
+  },
+  [SET_EDIT_PARTNER]: (state: { editPartner: string }, partner: unknown): void => {
+    Vue.set(state, 'editPartner', partner);
   },
 };
 
