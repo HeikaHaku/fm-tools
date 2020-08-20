@@ -102,7 +102,7 @@
               </v-list-item-content>
             </v-list-item>
             <v-list-item
-              v-for="(partner, index) in editCharacter.partners"
+              v-for="(partner, index) in partners"
               :key="index"
               @click="setEditPartner(partner)"
               :class="partner._id === editPartner._id ? 'v-list-item--active primary--text' : ''"
@@ -130,7 +130,7 @@
     </v-navigation-drawer>
 
     <v-main style="padding: 0px 0px 0px 256px; height: 100%; background: #2d2d2d;">
-      <router-view style="height: 100%;"></router-view>
+      <router-view style="height: 100%;" @deleted="reset"></router-view>
     </v-main>
   </div>
 </template>
@@ -151,6 +151,15 @@ export default class Home extends Vue {
 
   get characters(): unknown[] {
     return this.$store.getters.getCharacters;
+  }
+
+  get partners(): unknown[] {
+    if (!this.editCharacter) return [];
+    let character = (this.characters as { _id: string; partners: unknown[] }[]).find(
+      (character) => character._id === (this.editCharacter as { _id: string })._id
+    );
+    if (character) return character.partners;
+    return [];
   }
 
   get selected(): string | null | undefined {
@@ -195,6 +204,11 @@ export default class Home extends Vue {
         : this.$route.name === 'My Partners'
         ? 'tab-Partners'
         : '';
+  }
+
+  reset(): void {
+    this.$router.push('/profile');
+    this.tab = 'tab-Characters';
   }
 }
 </script>
