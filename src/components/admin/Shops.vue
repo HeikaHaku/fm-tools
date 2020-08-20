@@ -352,7 +352,7 @@ export default class EditFormulas extends Vue {
   }
 
   deleteItem(): void {
-    console.log(this.original);
+    //console.log(this.original);
     this.$store.dispatch(DELETE_SHOP_ITEM, { shop: this.item.shop, name: this.original }).then(() => {
       this.dialog = {
         show: false,

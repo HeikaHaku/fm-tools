@@ -3,6 +3,7 @@ import VueRouter, { RouteConfig, Route } from 'vue-router';
 import store from '../store';
 import { ROLE } from '@/models/nav';
 import { ADMIN_USER_DELETE } from '@/store/actions/admin';
+import { SET_EDIT_CHARACTER, SET_EDIT_PARTNER } from '@/store/actions/characters';
 
 Vue.use(VueRouter);
 
@@ -88,9 +89,28 @@ const routes: Array<RouteConfig> = [
   },
   {
     path: '/profile',
-    name: 'Profile',
     component: () => import('@/components/account/Profile.vue'),
     meta: { transitionName: 'slide', requiresAuth: true },
+    children: [
+      {
+        path: '',
+        name: 'Profile',
+        component: () => import('@/components/account/Account.vue'),
+        meta: { transitionName: 'slide' },
+      },
+      {
+        path: 'character',
+        name: 'My Characters',
+        component: () => import('@/components/account/Character.vue'),
+        meta: { transitionName: 'slide' },
+      },
+      {
+        path: 'partner',
+        name: 'My Partners',
+        component: () => import('@/components/account/Partner.vue'),
+        meta: { transitionName: 'slide', requiresEditChar: true },
+      },
+    ],
   },
   //{
   //path: '/about',
@@ -111,6 +131,9 @@ const router = new VueRouter({
 
 router.beforeEach((to: Route, from: Route, next: CallableFunction) => {
   if (from.name === 'Edit Member') store.dispatch(ADMIN_USER_DELETE);
+  if ((from.name === 'My Characters' && to.name !== 'My Partners') || (from.name === 'My Partners' && to.name !== 'My Characters'))
+    store.commit(SET_EDIT_CHARACTER, null);
+  if (from.name === 'My Partners') store.commit(SET_EDIT_PARTNER, null);
   if (to.matched.some((record) => record.meta.requiresAuth)) {
     if (!store.getters.isAuthenticated) {
       next({
@@ -120,7 +143,8 @@ router.beforeEach((to: Route, from: Route, next: CallableFunction) => {
     } else {
       next();
     }
-  } else if (to.matched.some((record) => record.meta.noAuth)) {
+  }
+  if (to.matched.some((record) => record.meta.noAuth)) {
     if (store.getters.isAuthenticated) {
       next({
         path: '/',
@@ -129,7 +153,8 @@ router.beforeEach((to: Route, from: Route, next: CallableFunction) => {
     } else {
       next();
     }
-  } else if (to.matched.some((record) => record.meta.requiresRole)) {
+  }
+  if (to.matched.some((record) => record.meta.requiresRole)) {
     if (!store.getters.isAuthenticated || !store.getters.getProfile.role || ROLE[store.getters.getProfile.role] < ROLE[to.meta.requiresRole]) {
       next({
         path: '/login',
@@ -138,9 +163,17 @@ router.beforeEach((to: Route, from: Route, next: CallableFunction) => {
     } else {
       next();
     }
-  } else {
-    next();
   }
+
+  if (to.matched.some((record) => record.meta.requiresEditChar)) {
+    if (!store.getters.getEditCharacter)
+      next({
+        path: '/profile',
+      });
+    else next();
+  }
+
+  next();
 });
 
 export default router;

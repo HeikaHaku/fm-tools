@@ -68,7 +68,8 @@ export default class Login extends Vue {
       .dispatch(AUTH_REQUEST, this.login)
       .then(() => {
         this.$swal('Success', 'Login Successful.', 'success').then(() => {
-          this.$router.push('/');
+          const redirect = this.$route.query.redirect || '/';
+          this.$router.push(redirect.toString());
         });
       })
       .catch((err) => {

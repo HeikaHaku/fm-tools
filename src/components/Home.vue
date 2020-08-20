@@ -8,6 +8,12 @@
           </p>
           Select a tool from the Navbar or click
           <a href="http://fragmentedmemories.jcink.net">Here</a> to return to the forum.
+          <p>
+            <br />
+            (Note that since I don't have access to the database for the forum,
+            <br />
+            you'll need to register here separately to use these tools.)
+          </p>
         </center>
       </v-card>
     </v-row>

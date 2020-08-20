@@ -33,22 +33,9 @@
 
       <v-spacer> </v-spacer>
 
-      <v-menu offset-y>
-        <template v-slot:activator="{ on, attrs }">
-          <v-btn v-bind="attrs" v-on="on" text>
-            <v-icon left>mdi-account-circle</v-icon>
-            Account
-          </v-btn>
-        </template>
-        <v-list>
-          <v-list-item v-for="(item, index) in account" :key="index" :to="item.link" @click="item.text === 'Sign Out' ? logout() : ''">
-            <v-list-item-title>
-              <v-icon left>{{ item.icon }}</v-icon>
-              {{ item.text }}
-            </v-list-item-title>
-          </v-list-item>
-        </v-list>
-      </v-menu>
+      <CharacterSelect @show-new-character="show_new_character = true"></CharacterSelect>
+
+      <AccountNav></AccountNav>
     </v-app-bar>
 
     <v-main>
@@ -56,6 +43,7 @@
         <v-badge bordered bottom color="red" :content="cartSize"><v-icon>mdi-cart</v-icon></v-badge>
       </v-btn>
       <Cart v-if="show_cart && $store.getters.isAuthenticated" @closed="show_cart = false"></Cart>
+      <NewCharacter v-if="show_new_character" @closed="show_new_character = false"></NewCharacter>
       <v-overlay :value="loading">
         <v-progress-circular indeterminate size="64"></v-progress-circular>
       </v-overlay>
@@ -70,19 +58,24 @@
 import { Component, Vue, Watch } from 'vue-property-decorator';
 import { NAV, ACCOUNT, ROLE } from '@/models/nav';
 import Cart from '@/components/shop/Cart.vue';
+import NewCharacter from '@/components/account/NewCharacter.vue';
+import CharacterSelect from '@/components/nav/CharacterSelect.vue';
+import AccountNav from '@/components/nav/AccountNav.vue';
 import axios from 'axios';
 import { AUTH_LOGOUT } from './store/actions/auth';
 import { USER_REQUEST } from './store/actions/user';
 import { CHECK_VERSION } from './store/actions/version';
+import { SET_ACTIVE_CHARACTER } from './store/actions/characters';
 const DEFAULT_TRANSITION = 'fade';
 const DEFAULT_TRANSITION_MODE = 'out-in';
 
-@Component({ components: { Cart } })
+@Component({ components: { Cart, NewCharacter, CharacterSelect, AccountNav } })
 export default class App extends Vue {
   name = 'App';
 
   drawer = null;
   show_cart = false;
+  show_new_character = false;
 
   transitionName: string | null = DEFAULT_TRANSITION;
   transitionMode: string | null = DEFAULT_TRANSITION_MODE;
@@ -115,6 +108,14 @@ export default class App extends Vue {
       this.$store.getters.getFormulaStatus === 'loading' ||
       this.$store.getters.getPLStatus === 'loading'
     );
+  }
+
+  get characters(): unknown[] {
+    return this.$store.getters.getCharacters;
+  }
+
+  get activeCharacter(): unknown {
+    return this.$store.getters.getCharacter;
   }
 
   @Watch('$route.path')
@@ -198,6 +199,7 @@ export default class App extends Vue {
   mounted(): void {
     if (this.$store.getters.isAuthenticated) this.$store.dispatch(USER_REQUEST);
     this.$store.dispatch(CHECK_VERSION);
+    //console.log(this.$store.getters.getCharacters);
   }
 
   get cart(): {
@@ -220,6 +222,19 @@ export default class App extends Vue {
 
   get cartSize(): number {
     return this.cart.length;
+  }
+
+  print(...item: unknown[]): void {
+    console.log(...item);
+  }
+
+  setCharacter(character: unknown): void {
+    this.$store.commit(SET_ACTIVE_CHARACTER, character);
+  }
+
+  isActive(character: { _id: unknown }): boolean {
+    if (this.activeCharacter) return (this.activeCharacter as { _id: unknown })._id === character._id;
+    return false;
   }
 }
 </script>
