@@ -33,7 +33,7 @@
 
       <v-spacer> </v-spacer>
 
-      <CharacterSelect @show-new-character="show_new_character = true"></CharacterSelect>
+      <CharacterSelect v-if="isAuthenticated && characters !== undefined" @show-new-character="show_new_character = true"></CharacterSelect>
 
       <AccountNav></AccountNav>
     </v-app-bar>
@@ -235,6 +235,10 @@ export default class App extends Vue {
   isActive(character: { _id: unknown }): boolean {
     if (this.activeCharacter) return (this.activeCharacter as { _id: unknown })._id === character._id;
     return false;
+  }
+
+  get isAuthenticated(): boolean {
+    return this.$store.getters.isAuthenticated;
   }
 }
 </script>

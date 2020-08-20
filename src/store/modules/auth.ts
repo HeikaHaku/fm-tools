@@ -5,6 +5,7 @@ import SecureLS from 'secure-ls';
 import { setToken } from '@/plugins/axios';
 import { EMPTY_CART } from '../actions/cart';
 const ls = new SecureLS({ isCompression: false });
+import Vue from 'vue';
 
 const state = {
   token: ls.get('user-token') || '',
@@ -54,7 +55,7 @@ const mutations = {
   },
   [AUTH_SUCCESS]: (state: { status: string; token: unknown }, token: unknown): void => {
     state.status = 'success';
-    state.token = token;
+    Vue.set(state, 'token', token);
   },
   [AUTH_ERROR]: (state: { status: string }): void => {
     state.status = 'error';
