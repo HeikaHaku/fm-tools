@@ -113,6 +113,8 @@ export default class NewCharacter extends Vue {
 
   @Watch('character.type')
   setupClasses(): void {
+    this.classes = {};
+    this.classNames = [];
     for (const c of [
       ...(this.$store.getters.getClasses as { name: string; type: string; description: string; subclasses: { name: string; description: string }[] }[]),
     ]) {
