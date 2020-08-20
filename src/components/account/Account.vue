@@ -45,7 +45,6 @@ export default class Account extends Vue {
         currency: c[1] as number,
       });
     }
-    console.log(this.currencies);
   }
 }
 </script>
