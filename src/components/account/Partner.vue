@@ -198,6 +198,7 @@ export default class partner extends Vue {
     this.class2 = '';
     this.subclass1 = '';
     this.subclass2 = '';
+    this.edit = false;
     if (this.editPartner) {
       this.partner = JSON.parse(JSON.stringify(this.editPartner));
       const c = this.partner as { classes: { class: string; subclass?: string }[] };
