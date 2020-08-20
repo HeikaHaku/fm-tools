@@ -131,10 +131,9 @@ const router = new VueRouter({
 
 router.beforeEach((to: Route, from: Route, next: CallableFunction) => {
   if (from.name === 'Edit Member') store.dispatch(ADMIN_USER_DELETE);
-  if ((from.name === 'My Characters' && to.name !== 'My Partners') || (from.name === 'My Partners' && to.name !== 'My Characters')) {
+  if ((from.name === 'My Characters' && to.name !== 'My Partners') || (from.name === 'My Partners' && to.name !== 'My Characters'))
     store.commit(SET_EDIT_CHARACTER, null);
-    store.commit(SET_EDIT_PARTNER, null);
-  }
+  if (from.name === 'My Partners') store.commit(SET_EDIT_PARTNER, null);
   if (to.matched.some((record) => record.meta.requiresAuth)) {
     if (!store.getters.isAuthenticated) {
       next({
