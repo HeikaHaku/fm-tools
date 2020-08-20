@@ -99,9 +99,9 @@ const routes: Array<RouteConfig> = [
         meta: { transitionName: 'slide' },
       },
       {
-        path: 'edit-character',
-        name: 'Edit Character',
-        component: () => import('@/components/account/EditCharacter.vue'),
+        path: 'character',
+        name: 'My Characters',
+        component: () => import('@/components/account/UpdateCharacter.vue'),
         meta: { transitionName: 'slide' },
       },
     ],
