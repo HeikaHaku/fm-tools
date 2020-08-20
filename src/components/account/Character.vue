@@ -74,6 +74,7 @@
 <script lang="ts">
 import { Vue, Component, Watch } from 'vue-property-decorator';
 import { NEW_CHARACTER, SET_ACTIVE_CHARACTER } from '@/store/actions/characters';
+import { CLASS_REQUEST } from '@/store/actions/classes';
 
 @Component
 export default class Character extends Vue {
@@ -160,6 +161,10 @@ export default class Character extends Vue {
   @Watch('show')
   closed(): void {
     this.$emit('closed');
+  }
+
+  mounted(): void {
+    this.$store.dispatch(CLASS_REQUEST);
   }
 
   /*mounted(): void {
