@@ -87,7 +87,8 @@
 
 <script lang="ts">
 import { Vue, Component, Watch } from 'vue-property-decorator';
-import { SET_ACTIVE_CHARACTER, EDIT_CHARACTER } from '@/store/actions/characters';
+import { UPDATE_CHARACTER, SET_EDIT_CHARACTER } from '@/store/actions/characters';
+import { CLASS_REQUEST } from '@/store/actions/classes';
 
 @Component
 export default class Character extends Vue {
@@ -137,25 +138,22 @@ export default class Character extends Vue {
       };
       (this.character as { classes: unknown[] }).classes.push(class2);
     }
-    //console.log(this.character);
-    //console.log(this.character.classes.Hunter);
-    /*for (const c of Object.entries(this.character.classes)) {
-      console.log(c);
-    }*/
-    this.$store.dispatch(EDIT_CHARACTER, this.character);
-    this.$store.commit(SET_ACTIVE_CHARACTER, null);
+    this.$store.dispatch(UPDATE_CHARACTER, this.character).then((data) => {
+      console.log(data.character);
+      this.$store.commit(SET_EDIT_CHARACTER, data.character);
+      this.setupCharacter();
+      this.edit = false;
+    });
+    //this.$store.commit(SET_ACTIVE_CHARACTER, null);
   }
 
   invalid(): boolean {
-    //if (this.character.name.first && this.character.type && this.class1 && this.subclass1) return true;
-    //return false;
-    //return true;
-    //console.log(this.classes, this.classNames);
     const c = this.character as { name: { first: string; last?: string }; type: string };
     return !(c.name.first && c.type && c.type === 'Human' && this.class1 && this.subclass1) && !(c.name.first && c.type && c.type === 'Digimon');
   }
 
   mounted(): void {
+    this.$store.dispatch(CLASS_REQUEST).then(() => this.setupClasses());
     this.setupCharacter();
   }
 
