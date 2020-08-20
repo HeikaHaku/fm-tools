@@ -7,6 +7,8 @@ import {
   SET_EDIT_PARTNER,
   NEW_PARTNER,
   UPDATE_PARTNER,
+  DELETE_CHARACTER,
+  DELETE_PARTNER,
 } from '../actions/characters';
 import Vue from 'vue';
 import { USER_REQUEST, USER_SUCCESS, USER_ERROR } from '../actions/user';
@@ -25,37 +27,35 @@ const getters = {
 };
 
 const actions = {
-  [NEW_CHARACTER]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }, character: unknown): void => {
-    commit(USER_REQUEST);
-    Axios.post('characters/new/character', character)
-      .then(() => {
-        commit(USER_SUCCESS);
-        dispatch(USER_REQUEST);
-      })
-      .catch((err) => {
-        commit(USER_ERROR, err);
-      });
-  },
-  [UPDATE_CHARACTER]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }, character: unknown): Promise<unknown> =>
+  [NEW_CHARACTER]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }, character: unknown): Promise<unknown> =>
     new Promise((resolve, reject) => {
       commit(USER_REQUEST);
-      Axios.post(`characters/update/character/${(character as { _id: unknown })._id}`, character)
+      Axios.post('characters/new/character', character)
         .then((resp) => {
           commit(USER_SUCCESS);
-          dispatch(USER_REQUEST);
-          resolve(resp.data);
+          dispatch(USER_REQUEST).then(() => resolve(resp.data));
         })
         .catch((err) => {
           commit(USER_ERROR, err);
           reject(err);
         });
     }),
-  [NEW_PARTNER]: (
-    { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
-    { partner, character }: { partner: unknown; character: string }
-  ): void => {
+  [UPDATE_CHARACTER]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }, character: unknown): Promise<unknown> =>
+    new Promise((resolve, reject) => {
+      commit(USER_REQUEST);
+      Axios.post(`characters/update/character/${(character as { _id: unknown })._id}`, character)
+        .then((resp) => {
+          commit(USER_SUCCESS);
+          dispatch(USER_REQUEST).then(() => resolve(resp.data));
+        })
+        .catch((err) => {
+          commit(USER_ERROR, err);
+          reject(err);
+        });
+    }),
+  [DELETE_CHARACTER]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }, character: unknown): void => {
     commit(USER_REQUEST);
-    Axios.post(`characters/new/partner/${character}`, partner)
+    Axios.delete(`characters/delete/character/${(character as { _id: unknown })._id}`)
       .then(() => {
         commit(USER_SUCCESS);
         dispatch(USER_REQUEST);
@@ -64,6 +64,22 @@ const actions = {
         commit(USER_ERROR, err);
       });
   },
+  [NEW_PARTNER]: (
+    { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
+    { partner, character }: { partner: unknown; character: string }
+  ): Promise<unknown> =>
+    new Promise((resolve, reject) => {
+      commit(USER_REQUEST);
+      Axios.post(`characters/new/partner/${character}`, partner)
+        .then((resp) => {
+          commit(USER_SUCCESS);
+          dispatch(USER_REQUEST).then(() => resolve(resp.data));
+        })
+        .catch((err) => {
+          commit(USER_ERROR, err);
+          reject(err);
+        });
+    }),
   [UPDATE_PARTNER]: (
     { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
     { partner, character }: { partner: unknown; character: string }
@@ -73,14 +89,27 @@ const actions = {
       Axios.post(`characters/update/partner/${character}/${(partner as { _id: unknown })._id}`, partner)
         .then((resp) => {
           commit(USER_SUCCESS);
-          dispatch(USER_REQUEST);
-          resolve(resp.data);
+          dispatch(USER_REQUEST).then(() => resolve(resp.data));
         })
         .catch((err) => {
           commit(USER_ERROR, err);
           reject(err);
         });
     }),
+  [DELETE_PARTNER]: (
+    { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
+    { character, partner }: { character: string; partner: string }
+  ): void => {
+    commit(USER_REQUEST);
+    Axios.delete(`characters/delete/partner/${character}/${partner}`)
+      .then(() => {
+        commit(USER_SUCCESS);
+        dispatch(USER_REQUEST);
+      })
+      .catch((err) => {
+        commit(USER_ERROR, err);
+      });
+  },
 };
 
 const mutations = {
