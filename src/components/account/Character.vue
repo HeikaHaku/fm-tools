@@ -60,7 +60,7 @@
           label="Second Class"
           hint="Are you a Tamer, Hunter or Summoner? For more information about classes, please check the class information."
           :required="hybrid"
-          v-if="hybrid && class1 && subclass1"
+          v-if="hybrid && class1 && subclass1 && (edit || class2)"
           :suffix="class2 ? classes[class2].description : ''"
           @change="subclass2 = ''"
         >
@@ -75,19 +75,43 @@
           :hint="`Please specify the evolution method your ${class1}/${class2}
                will be starting out with.`"
           required
-          v-if="hybrid && class2 && subclass1 && classes[class2].subclasses.length"
+          v-if="hybrid && class2 && subclass1 && classes[class2].subclasses.length && (edit || subclass2)"
           :suffix="subclass2 ? classes[class2].subclasses.find((obj) => obj.name === subclass2).description : ''"
           autofocus
         ></v-select>
         <v-btn v-if="edit" :disabled="invalid()" block @click="submit()" color="primary">Submit</v-btn>
+        <v-btn v-if="editCharacter && edit" block @click="dialog.show = true" color="red" class="mt-4">Delete</v-btn>
       </v-form>
     </v-card>
+
+    <v-dialog v-model="dialog.show" width="500">
+      <v-card>
+        <v-card-title class="headline lighten-2" primary-title>
+          Delete Character
+        </v-card-title>
+        <v-card-text>
+          Are you sure you want to delete this character?
+          <br />
+          This cannot be undone, and will also delete your EP and Partners.
+          <br />
+          Make sure to record this data before you delete this character.
+        </v-card-text>
+        <v-divider></v-divider>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="red" text @click="deleteCharacter()">
+            Delete
+          </v-btn>
+          <v-btn text @click="dialog.show = false">Cancel</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </v-row>
 </template>
 
 <script lang="ts">
 import { Vue, Component, Watch } from 'vue-property-decorator';
-import { UPDATE_CHARACTER, SET_EDIT_CHARACTER, NEW_CHARACTER } from '@/store/actions/characters';
+import { UPDATE_CHARACTER, SET_EDIT_CHARACTER, NEW_CHARACTER, DELETE_CHARACTER } from '@/store/actions/characters';
 import { CLASS_REQUEST } from '@/store/actions/classes';
 
 @Component
@@ -107,6 +131,7 @@ export default class Character extends Vue {
   subclass1 = '';
   subclass2 = '';
   hybrid = true;
+  dialog = { show: false };
 
   @Watch('character.type')
   setupClasses(): void {
@@ -153,8 +178,10 @@ export default class Character extends Vue {
   }
 
   mounted(): void {
-    this.$store.dispatch(CLASS_REQUEST).then(() => this.setupClasses());
-    this.setupCharacter();
+    this.$store.dispatch(CLASS_REQUEST).then(() => {
+      this.setupClasses();
+      this.setupCharacter();
+    });
   }
 
   @Watch('editCharacter')
@@ -162,16 +189,14 @@ export default class Character extends Vue {
     if (!this.editCharacter) {
       this.edit = true;
       this.character = { name: { first: '', last: '' }, type: '' };
-      this.classes = {};
-      this.classNames = [];
-      this.class1 = '';
-      this.class2 = '';
-      this.subclass1 = '';
-      this.subclass2 = '';
     } else this.setupCharacter();
   }
 
   setupCharacter(): void {
+    this.class1 = '';
+    this.class2 = '';
+    this.subclass1 = '';
+    this.subclass2 = '';
     if (this.editCharacter) {
       this.edit = false;
       this.character = JSON.parse(JSON.stringify(this.editCharacter));
@@ -182,6 +207,14 @@ export default class Character extends Vue {
         if (c.classes.length > 1) (this.class2 = c.classes[1].class), (this.subclass2 = c.classes[1].subclass || '');
       }
     } else this.setupNewCharacter();
+  }
+
+  deleteCharacter(): void {
+    this.$store.dispatch(DELETE_CHARACTER, this.character).then(() => {
+      this.dialog.show = false;
+      this.$store.commit(SET_EDIT_CHARACTER, null);
+      this.$emit('deleted');
+    });
   }
 }
 </script>
