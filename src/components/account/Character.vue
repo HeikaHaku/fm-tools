@@ -3,7 +3,7 @@
     <v-card class="pa-8 elevation-2">
       <v-row align="center" justify="center">
         <center>
-          <v-switch v-model="edit" label="Edit" @change="!edit ? setupCharacter() : false"></v-switch>
+          <v-switch v-if="editCharacter" v-model="edit" label="Edit" @change="!edit ? setupCharacter() : false"></v-switch>
         </center>
       </v-row>
       <v-form v-model="form" style="min-width: 800px;">
@@ -87,7 +87,7 @@
 
 <script lang="ts">
 import { Vue, Component, Watch } from 'vue-property-decorator';
-import { UPDATE_CHARACTER, SET_EDIT_CHARACTER } from '@/store/actions/characters';
+import { UPDATE_CHARACTER, SET_EDIT_CHARACTER, NEW_CHARACTER } from '@/store/actions/characters';
 import { CLASS_REQUEST } from '@/store/actions/classes';
 
 @Component
@@ -110,6 +110,8 @@ export default class Character extends Vue {
 
   @Watch('character.type')
   setupClasses(): void {
+    this.classes = {};
+    this.classNames = [];
     for (const c of [
       ...(this.$store.getters.getClasses as { name: string; type: string; description: string; subclasses: { name: string; description: string }[] }[]),
     ]) {
@@ -138,11 +140,9 @@ export default class Character extends Vue {
       };
       (this.character as { classes: unknown[] }).classes.push(class2);
     }
-    this.$store.dispatch(UPDATE_CHARACTER, this.character).then((data) => {
-      console.log(data.character);
+    this.$store.dispatch(this.editCharacter ? UPDATE_CHARACTER : NEW_CHARACTER, this.character).then((data) => {
       this.$store.commit(SET_EDIT_CHARACTER, data.character);
       this.setupCharacter();
-      this.edit = false;
     });
     //this.$store.commit(SET_ACTIVE_CHARACTER, null);
   }
@@ -157,15 +157,30 @@ export default class Character extends Vue {
     this.setupCharacter();
   }
 
+  @Watch('editCharacter')
+  setupNewCharacter(): void {
+    if (!this.editCharacter) {
+      this.edit = true;
+      this.character = { name: { first: '', last: '' }, type: '' };
+      this.classes = {};
+      this.classNames = [];
+      this.class1 = '';
+      this.class2 = '';
+      this.subclass1 = '';
+      this.subclass2 = '';
+    } else this.setupCharacter();
+  }
+
   setupCharacter(): void {
     if (this.editCharacter) {
+      this.edit = false;
       this.character = JSON.parse(JSON.stringify(this.editCharacter));
       const c = this.character as { classes: { class: string; subclass?: string }[] };
       (this.class1 = c.classes[0].class),
         (this.class2 = c.classes[1].class),
         (this.subclass1 = c.classes[0].subclass || ''),
         (this.subclass2 = c.classes[1].subclass || '');
-    }
+    } else this.setupNewCharacter();
   }
 }
 </script>
