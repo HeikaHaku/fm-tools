@@ -29,7 +29,13 @@
         </v-tab-item>
         <v-tab-item value="tab-Characters" style="height: 100%;">
           <v-list dense>
-            <v-list-item link @click="tab = 'tab-Main'">
+            <v-list-item
+              link
+              @click="
+                tab = 'tab-Main';
+                if ($route.path !== '/profile') $router.push('/profile');
+              "
+            >
               <v-list-item-action>
                 <v-icon left small>mdi-chevron-left</v-icon>
               </v-list-item-action>
@@ -40,13 +46,82 @@
             <v-list-item
               v-for="(character, index) in characters"
               :key="index"
-              @click="setEditCharacter(character)"
+              @click="
+                setEditCharacter(character);
+                tab = 'tab-Partners';
+              "
               :class="character._id === editCharacter._id ? 'v-list-item--active primary--text' : ''"
             >
               <v-list-item-action><v-icon></v-icon></v-list-item-action>
               <v-list-item-content>
                 <v-list-item-title>{{ formatName(character) }}</v-list-item-title>
               </v-list-item-content>
+              <v-list-item-action>
+                <v-icon small right>mdi-chevron-right</v-icon>
+              </v-list-item-action>
+            </v-list-item>
+            <v-list-item link @click="setEditCharacter(null)">
+              <v-list-item-action>
+                <v-icon left small></v-icon>
+              </v-list-item-action>
+              <v-list-item-content>
+                <v-list-item-title>New Character</v-list-item-title>
+              </v-list-item-content>
+              <v-list-item-action>
+                <v-icon right small>mdi-plus</v-icon>
+              </v-list-item-action>
+            </v-list-item>
+          </v-list>
+        </v-tab-item>
+        <v-tab-item value="tab-Partners" style="height: 100%;" v-if="editCharacter">
+          <v-list dense>
+            <v-list-item
+              link
+              @click="
+                tab = 'tab-Characters';
+                if ($route.path !== '/profile/character') $router.push('/profile/character');
+              "
+            >
+              <v-list-item-action>
+                <v-icon left small>mdi-chevron-left</v-icon>
+              </v-list-item-action>
+              <v-list-item-content>
+                <v-list-item-title>Back to Characters</v-list-item-title>
+              </v-list-item-content>
+            </v-list-item>
+            <v-list-item
+              link
+              :class="$route.path === '/profile/character' ? 'v-list-item--active primary--text' : ''"
+              @click="$router.push('/profile/character')"
+            >
+              <v-list-item-action>
+                <v-icon left small></v-icon>
+              </v-list-item-action>
+              <v-list-item-content>
+                <v-list-item-title>{{ formatName(editCharacter) }}</v-list-item-title>
+              </v-list-item-content>
+            </v-list-item>
+            <v-list-item
+              v-for="(partners, index) in editCharacter.partners"
+              :key="index"
+              @click="setEditPartner(partner)"
+              :class="partner._id === editPartner._id ? 'v-list-item--active primary--text' : ''"
+            >
+              <v-list-item-action><v-icon></v-icon></v-list-item-action>
+              <v-list-item-content>
+                <v-list-item-title>{{ formatName(partner) }}</v-list-item-title>
+              </v-list-item-content>
+            </v-list-item>
+            <v-list-item link to="/profile/partner">
+              <v-list-item-action>
+                <v-icon left small></v-icon>
+              </v-list-item-action>
+              <v-list-item-content>
+                <v-list-item-title>New Partner</v-list-item-title>
+              </v-list-item-content>
+              <v-list-item-action>
+                <v-icon right small>mdi-plus</v-icon>
+              </v-list-item-action>
             </v-list-item>
           </v-list>
         </v-tab-item>
@@ -62,7 +137,7 @@
 <script lang="ts">
 import { Vue, Component } from 'vue-property-decorator';
 import { PROFILE_NAV } from '@/models/nav';
-import { SET_EDIT_CHARACTER } from '@/store/actions/characters';
+import { SET_EDIT_CHARACTER, SET_EDIT_PARTNER } from '@/store/actions/characters';
 
 @Component
 export default class Home extends Vue {
@@ -90,6 +165,15 @@ export default class Home extends Vue {
     if (this.$route.path !== '/profile/character') this.$router.push('/profile/character');
   }
 
+  get editPartner(): unknown {
+    return this.$store.getters.getEditPartner || { _id: null };
+  }
+
+  setEditPartner(partner: unknown): void {
+    this.$store.commit(SET_EDIT_PARTNER, partner);
+    if (this.$route.path !== '/profile/partner') this.$router.push('/profile/partner');
+  }
+
   nav = PROFILE_NAV;
 
   print(...items: unknown[]): void {
@@ -97,7 +181,19 @@ export default class Home extends Vue {
   }
 
   formatName(character: { name: { first: string; last?: string } }): string {
+    if (!character || !character.name) return '';
     return character.name.first + (character.name.last ? ' ' + character.name.last : '');
+  }
+
+  mounted(): void {
+    this.tab =
+      this.$route.name === 'Profile'
+        ? 'tab-Main'
+        : this.$route.name === 'My Characters'
+        ? 'tab-Characters'
+        : this.$route.name === 'My Partners'
+        ? 'tab-Partners'
+        : '';
   }
 }
 </script>
