@@ -1,4 +1,4 @@
-### 0.9.0 (2020-08-19)
+### 0.9.0 (2020-08-20)
 
 ##### Build System / Dependencies
 
@@ -11,6 +11,16 @@
 
 ##### New Features
 
+*  Character/Partner Deletion Store Modules. (32cc9276)
+*  Partner Deletion. (a581ee0f)
+*  Character Deletion. (64c4d9fb)
+*  Partners Profile Section. (cc1b1a03)
+*  Partner Creation and Editing. (239b0014)
+*  Update Character. (94a4e4f2)
+*  Enhanced Profile Page. (e7254e94)
+*  Basic View Member Page. (aff3e500)
+*  Edit Character Component (4c8eb90a)
+*  Edit Character Tracked in Store. (3813f922)
 *  Added Character Selector to Main App Bar. (98ebc919)
 *  Added New Character Modal. (3a595889)
 *  Handle Redirect on Login Properly. (b9757d6f)
@@ -18,11 +28,21 @@
 
 ##### Bug Fixes
 
+*  Fix Misc Errors. (81acdeef)
+*  Unset Partner on navigation properly. (624a4730)
+*  Null Reference fix. (eef73b7b)
+*  Fixed Typo on Profile. (cd40946e)
+*  Reset classes when changing type. (4f8fcbd7)
+*  Update Character Fixes. (fe1edb6b)
+*  Make Sure Classes are Loaded. (d7152661)
+*  Don't push route if you're already on the page. (d933abcc)
 *  Load Shop Properly. (b009becd)
 
 ##### Other Changes
 
-*  Renabled NPM Audit. (ad557eef)
+*  Removed Console Log. (36a78944)
+*  Remove Console Log. (bff820ef)
+*  Updated Nav Links. (8e707683)
 * //github.com/HeikaHaku/fm-shop (dd18d23e)
 *  Change Message On Home Component. (99575641)
 *  Cleanup of Admin Store Module. (def4e68e)
@@ -30,6 +50,10 @@
 
 ##### Refactors
 
+*  Renamed UpdateCharacter to Character, and allow Creating Characters. (5a2c95ad)
+*  Renamed Character to NewCharacter. (6f386c6c)
+*  Renamed EditCharacter to UpdateCharacter. (84ffa9d7)
+*  Split Nav Bar Stuff into Components. (77ea382d)
 *  Cleanup of User Store Module. (6f4d5b28)
 
 ##### Code Style Changes
@@ -415,4 +439,3 @@
 *  Formatting. (52c003c7)
 *  Formatting updates to shops.json. (05f0fcdb)
 *  Align Start instead of Center. (1acf91f9)
-
