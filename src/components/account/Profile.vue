@@ -87,7 +87,7 @@ export default class Home extends Vue {
 
   setEditCharacter(character: unknown): void {
     this.$store.commit(SET_EDIT_CHARACTER, character);
-    this.$router.push('/profile/edit-character');
+    if (this.$route.path !== '/profile/edit-character') this.$router.push('/profile/edit-character');
   }
 
   nav = PROFILE_NAV;
