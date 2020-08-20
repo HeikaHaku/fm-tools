@@ -176,10 +176,11 @@ export default class Character extends Vue {
       this.edit = false;
       this.character = JSON.parse(JSON.stringify(this.editCharacter));
       const c = this.character as { classes: { class: string; subclass?: string }[] };
-      (this.class1 = c.classes[0].class),
-        (this.class2 = c.classes[1].class),
-        (this.subclass1 = c.classes[0].subclass || ''),
-        (this.subclass2 = c.classes[1].subclass || '');
+      if (c.classes.length < 1) (this.class1 = ''), (this.class2 = ''), (this.subclass1 = ''), (this.subclass2 = '');
+      else {
+        (this.class1 = c.classes[0].class), (this.subclass1 = c.classes[0].subclass || '');
+        if (c.classes.length > 1) (this.class2 = c.classes[1].class), (this.subclass2 = c.classes[1].subclass || '');
+      }
     } else this.setupNewCharacter();
   }
 }
