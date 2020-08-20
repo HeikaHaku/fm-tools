@@ -60,7 +60,7 @@
           label="Second Class"
           hint="Are you a Tamer, Hunter or Summoner? For more information about classes, please check the class information."
           :required="hybrid"
-          v-if="hybrid && class1 && subclass1"
+          v-if="hybrid && class1 && subclass1 && (edit || class2)"
           :suffix="class2 ? classes[class2].description : ''"
           @change="subclass2 = ''"
         >
@@ -75,19 +75,39 @@
           :hint="`Please specify the second subclass your ${class1}/${class2}
                uses.`"
           required
-          v-if="hybrid && class2 && subclass1 && classes[class2].subclasses.length"
-          :suffix="subclass2 ? classes[class2].subclasses.find((obj) => obj.name === subclass2).description : ''"
+          v-if="hybrid && class2 && subclass1 && classes[class2].subclasses.length && (edit || subclass2)"
+          :suffix="edit && subclass2 ? classes[class2].subclasses.find((obj) => obj.name === subclass2).description : ''"
           autofocus
         ></v-select>
         <v-btn v-if="edit" :disabled="invalid()" block @click="submit()" color="primary">Submit</v-btn>
+        <v-btn v-if="editPartner && edit" block @click="dialog.show = true" color="red" class="mt-4">Delete</v-btn>
       </v-form>
     </v-card>
+
+    <v-dialog v-model="dialog.show" width="400">
+      <v-card>
+        <v-card-title class="headline lighten-2" primary-title>
+          Delete Partner
+        </v-card-title>
+        <v-card-text>
+          Are you sure you want to delete this partner? This cannot be undone.
+        </v-card-text>
+        <v-divider></v-divider>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="red" text @click="deletePartner()">
+            Delete
+          </v-btn>
+          <v-btn text @click="dialog.show = false">Cancel</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </v-row>
 </template>
 
 <script lang="ts">
 import { Vue, Component, Watch } from 'vue-property-decorator';
-import { UPDATE_PARTNER, SET_EDIT_PARTNER, NEW_PARTNER } from '@/store/actions/characters';
+import { UPDATE_PARTNER, SET_EDIT_PARTNER, NEW_PARTNER, DELETE_PARTNER } from '@/store/actions/characters';
 import { CLASS_REQUEST } from '@/store/actions/classes';
 
 @Component
@@ -107,6 +127,7 @@ export default class partner extends Vue {
   subclass1 = '';
   subclass2 = '';
   hybrid = true;
+  dialog = { show: false };
 
   @Watch('partner.type')
   setupClasses(): void {
@@ -167,16 +188,14 @@ export default class partner extends Vue {
     if (!this.editPartner) {
       this.edit = true;
       this.partner = { name: { first: '', last: '' }, type: '' };
-      this.classes = {};
-      this.classNames = [];
-      this.class1 = '';
-      this.class2 = '';
-      this.subclass1 = '';
-      this.subclass2 = '';
     } else this.setupPartner();
   }
 
   setupPartner(): void {
+    this.class1 = '';
+    this.class2 = '';
+    this.subclass1 = '';
+    this.subclass2 = '';
     if (this.editPartner) {
       this.partner = JSON.parse(JSON.stringify(this.editPartner));
       const c = this.partner as { classes: { class: string; subclass?: string }[] };
@@ -186,6 +205,15 @@ export default class partner extends Vue {
         if (c.classes.length > 1) (this.class2 = c.classes[1].class), (this.subclass2 = c.classes[1].subclass || '');
       }
     } else this.setupNewPartner();
+  }
+
+  deletePartner(): void {
+    this.$store
+      .dispatch(DELETE_PARTNER, { character: this.$store.getters.getEditCharacter._id, partner: (this.editPartner as { _id: unknown })._id })
+      .then(() => {
+        this.dialog.show = false;
+        this.$store.commit(SET_EDIT_PARTNER, null);
+      });
   }
 }
 </script>
