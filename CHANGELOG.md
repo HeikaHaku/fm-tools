@@ -1,3 +1,22 @@
+#### 0.9.1 (2020-08-20)
+
+##### New Features
+
+*  Prompt for Character Selection before entering shop. closes #100 (53282c46)
+*  Member List in Edit Member Component. (255bd773)
+*  Fetch All Members Store Action. (4de51fe0)
+
+##### Bug Fixes
+
+*  Fix Character Select not showing up or changing. closes #98 (3ac74665)
+*  Disable Edit when switching from New Partner. (045fd4ee)
+*  Fixed Deletion Bug. closes #99 (d5018bf6)
+*  Linter Errors. (23da5922)
+
+##### Code Style Changes
+
+*  Deleted Console Logs. (c5e5f7cc)
+
 ### 0.9.0 (2020-08-20)
 
 ##### Build System / Dependencies
