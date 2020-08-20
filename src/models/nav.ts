@@ -96,6 +96,17 @@ export const ADMIN_NAV: { icon: string; text: string; link?: string; auth?: ROLE
   },
 ];
 
+export const ADMIN_MEMBER_NAV: { icon: string; text: string }[] = [
+  {
+    icon: '',
+    text: 'Find Member',
+  },
+  {
+    icon: '',
+    text: 'Member List',
+  },
+];
+
 export const PROFILE_NAV: { icon: string; text: string; link?: string; title?: string; tab?: string; auth?: ROLE }[] = [
   {
     icon: '',
