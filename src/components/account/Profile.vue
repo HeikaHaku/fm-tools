@@ -92,7 +92,7 @@
             <v-list-item
               link
               :class="$route.path === '/profile/character' ? 'v-list-item--active primary--text' : ''"
-              @click="$router.push('/profile/character')"
+              @click="$route.path !== '/profile/character' ? $router.push('/profile/character') : ''"
             >
               <v-list-item-action>
                 <v-icon left small></v-icon>
@@ -130,7 +130,7 @@
     </v-navigation-drawer>
 
     <v-main style="padding: 0px 0px 0px 256px; height: 100%; background: #2d2d2d;">
-      <router-view style="height: 100%;" @deleted="reset"></router-view>
+      <router-view style="height: 100%;" @deleted="reset" @created="tab = 'tab-Partners'"></router-view>
     </v-main>
   </div>
 </template>
@@ -207,8 +207,10 @@ export default class Home extends Vue {
   }
 
   reset(): void {
-    this.$router.push('/profile');
-    this.tab = 'tab-Characters';
+    if (this.$route.path === '/profile/character') {
+      this.$router.push('/profile');
+      this.tab = 'tab-Characters';
+    } else if (this.$route.path === '/profile/partner') this.$router.push('/profile/character');
   }
 }
 </script>
