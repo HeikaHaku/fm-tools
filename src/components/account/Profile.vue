@@ -102,17 +102,18 @@
               </v-list-item-content>
             </v-list-item>
             <v-list-item
-              v-for="(partners, index) in editCharacter.partners"
+              v-for="(partner, index) in editCharacter.partners"
               :key="index"
               @click="setEditPartner(partner)"
               :class="partner._id === editPartner._id ? 'v-list-item--active primary--text' : ''"
             >
               <v-list-item-action><v-icon></v-icon></v-list-item-action>
+              <v-list-item-action class="pl-2"><v-icon small left>mdi-subdirectory-arrow-right</v-icon></v-list-item-action>
               <v-list-item-content>
                 <v-list-item-title>{{ formatName(partner) }}</v-list-item-title>
               </v-list-item-content>
             </v-list-item>
-            <v-list-item link to="/profile/partner">
+            <v-list-item link @click="setEditPartner(null)">
               <v-list-item-action>
                 <v-icon left small></v-icon>
               </v-list-item-action>
