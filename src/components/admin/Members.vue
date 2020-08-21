@@ -50,8 +50,38 @@
                       <v-form @submit.prevent="updateUser" v-if="user">
                         <v-text-field v-model="user.name" id="username" class="mb-5" placeholder="Username" hint="Username" readonly></v-text-field>
                         <v-text-field v-model="user.email" id="email" class="mb-5" placeholder="Email" hint="Email" readonly></v-text-field>
-                        <v-select v-model="user.role" :items="roles" id="Role" class="mb-5" placeholder="Member" hint="Role" :readonly="unAuth"></v-select>
-                        <v-btn block color="primary" class="w-74 my-4" type="submit" :disabled="unAuth">
+                        <v-select
+                          v-model="user.role"
+                          :items="roles"
+                          id="Role"
+                          class="mb-5"
+                          placeholder="Member"
+                          hint="Role"
+                          :disabled="unAuth"
+                          :readonly="unAuth"
+                        ></v-select>
+                        <v-divider></v-divider>
+                        <center class="pt-2">Currency</center>
+                        <v-data-table :headers="currencyHeaders" :items="currencies" hide-default-header :hide-default-footer="currencies.length < 10">
+                          <template v-slot:[`item.currency`]="props">
+                            <v-edit-dialog @save="save(props.item)" @cancel="cancel" @open="open(props.item)" @close="close">
+                              {{ props.item.currency }}
+                              {{ props.item.currency != originalCurrencies[props.item.name] ? '(Current: ' + originalCurrencies[props.item.name] + ')' : '' }}
+                              <template v-slot:input>
+                                <v-text-field
+                                  class="no-counter"
+                                  v-model="props.item.currency"
+                                  label="Edit"
+                                  type="number"
+                                  min="0"
+                                  autofocus
+                                  single-line
+                                ></v-text-field>
+                              </template>
+                            </v-edit-dialog>
+                          </template>
+                        </v-data-table>
+                        <v-btn block color="primary" class="w-74 my-4" type="submit">
                           Update Member
                         </v-btn>
                       </v-form>
@@ -101,35 +131,23 @@
                       <v-col cols="9" class="pa-4">
                         <!--v-card class="pa-4"-->
                         <v-form v-model="form" v-if="user && user.characters && character">
-                          <v-text-field
-                            :disabled="!edit"
-                            :readonly="!edit"
-                            v-model="character.name.first"
-                            label="First Name"
-                            placeholder="Character's First Name"
-                          ></v-text-field>
-                          <v-text-field
-                            :disabled="!edit"
-                            :readonly="!edit"
-                            v-model="character.name.last"
-                            label="Surname"
-                            placeholder="Character's Last Name (Optional)"
-                          ></v-text-field>
+                          <v-row justify="center" no-gutters v-if="character.form_type === 'Character'">
+                            <v-switch dense v-model="character.veteran" label="Veteran Character"></v-switch>
+                          </v-row>
+                          <v-text-field v-model="character.name.first" label="First Name" placeholder="Character's First Name" dense></v-text-field>
+                          <v-text-field v-model="character.name.last" label="Surname" placeholder="Character's Last Name (Optional)" dense></v-text-field>
                           <v-select
-                            :disabled="!edit"
-                            :readonly="!edit"
+                            dense
                             :items="['Human', 'Digimon']"
                             v-model="character.type"
                             label="Type of Character"
                             placeholder="Is this a Human or Digimon?"
                           ></v-select>
                           <v-select
-                            :disabled="!edit"
-                            :readonly="!edit"
+                            dense
                             v-model="class1"
                             :items="classNames"
                             label="Class"
-                            hint="Are you a Tamer, Hunter or Summoner? For more information about classes, please check the class information."
                             :required="classNames.length > 0"
                             v-if="classNames.length > 0"
                             :suffix="class1 ? classes[class1].description : ''"
@@ -137,15 +155,11 @@
                           >
                           </v-select>
                           <v-select
-                            :disabled="!edit"
-                            :readonly="!edit"
+                            dense
                             v-model="subclass1"
                             label="Subclass"
                             :items="classes[class1].subclasses"
                             item-text="name"
-                            :hint="`Please specify the evolution method your 
-              ${class1}
-               will be starting out with.`"
                             required
                             v-if="character.type === 'Human' && class1 && classes[class1].subclasses.length"
                             :suffix="subclass1 ? classes[class1].subclasses.find((obj) => obj.name === subclass1).description : ''"
@@ -153,12 +167,10 @@
                             @change="subclass2 = subclass1 === subclass2 ? '' : subclass2"
                           ></v-select>
                           <v-select
-                            :disabled="!edit"
-                            :readonly="!edit"
+                            dense
                             v-model="class2"
                             :items="classNames"
                             label="Second Class"
-                            hint="Are you a Tamer, Hunter or Summoner? For more information about classes, please check the class information."
                             :required="hybrid"
                             v-if="character.type === 'Human' && hybrid && class1 && subclass1 && (edit || class2)"
                             :suffix="class2 ? classes[class2].description : ''"
@@ -166,20 +178,17 @@
                           >
                           </v-select>
                           <v-select
-                            :disabled="!edit"
-                            :readonly="!edit"
+                            dense
                             v-model="subclass2"
                             label="Second Subclass"
                             :items="classes[class2].subclasses.filter((obj) => obj.name !== subclass1)"
                             item-text="name"
-                            :hint="`Please specify the evolution method your ${class1}/${class2}
-               will be starting out with.`"
                             required
                             v-if="character.type === 'Human' && hybrid && class2 && subclass1 && classes[class2].subclasses.length && (edit || subclass2)"
                             :suffix="subclass2 ? classes[class2].subclasses.find((obj) => obj.name === subclass2).description : ''"
                             autofocus
                           ></v-select>
-                          <v-btn v-if="edit" :disabled="invalid()" block @click="submit()" color="primary">Submit</v-btn>
+                          <v-btn :disabled="invalid()" block @click="submit()" color="primary">Submit</v-btn>
                           <v-btn block color="red" class="w-74 my-4" @click="reset()">
                             Go Back
                           </v-btn>
@@ -229,7 +238,7 @@ export default class EditMembers extends Vue {
   username = '';
   user: unknown = { name: '', email: '', role: '' };
   users: unknown[] = [];
-  character: unknown = { name: { first: '', last: '' }, type: '', form_type: '' };
+  character: unknown = { name: { first: '', last: '' }, type: '', form_type: '', veteran: false };
   classes: {
     [name: string]: {
       description: string;
@@ -273,11 +282,33 @@ export default class EditMembers extends Vue {
     },
   ];
 
+  currencyHeaders: unknown = [
+    {
+      text: 'Qty',
+      align: 'start',
+      value: 'currency',
+    },
+    {
+      text: 'Currency Name',
+      align: 'end',
+      value: 'name',
+    },
+  ];
+  currencies: { name: string; currency: number }[] = [];
+  originalCurrencies: { [name: string]: number } = {};
+
   fetchUser(): void {
     this.$store
       .dispatch(ADMIN_USER_REQUEST, this.username)
       .then((resp) => {
         this.user = resp.data.user;
+        for (const c of Object.entries((this.user as { currencies: unknown[] }).currencies)) {
+          this.currencies.push({
+            name: (c[0] as string).charAt(0).toUpperCase() + (c[0] as string).slice(1),
+            currency: c[1] as number,
+          });
+          this.originalCurrencies[(c[0] as string).charAt(0).toUpperCase() + (c[0] as string).slice(1)] = c[1] as number;
+        }
         this.memberTab = 'tab-Edit Member';
       })
       .catch(() => {
@@ -286,7 +317,10 @@ export default class EditMembers extends Vue {
   }
 
   updateUser(): void {
-    this.$store.dispatch(ADMIN_UPDATE_USER, { username: this.username, user: this.user }).then(() => {
+    for (const c of this.currencies) {
+      (this.user as { currencies: unknown[] }).currencies[c.name.toLowerCase() as never] = c.currency;
+    }
+    this.$store.dispatch(ADMIN_UPDATE_USER, this.user).then(() => {
       this.$swal('Success', `Member ${(this.user as { name: string }).name} Updated Successfully.`, 'success').then(() => this.reset());
     });
   }
@@ -323,13 +357,18 @@ export default class EditMembers extends Vue {
   }
 
   edit(member: Record<string, unknown>): void {
-    console.log(member);
     for (const c of member.characters as { name: unknown; partners: { name: unknown }[] }[]) {
       (c as { original?: unknown }).original = JSON.parse(JSON.stringify(c.name));
       for (const p of c.partners) {
         (p as { original?: unknown }).original = JSON.parse(JSON.stringify(p.name));
       }
-      console.log(c);
+    }
+    for (const c of Object.entries((member as { currencies: unknown[] }).currencies)) {
+      this.currencies.push({
+        name: (c[0] as string).charAt(0).toUpperCase() + (c[0] as string).slice(1),
+        currency: c[1] as number,
+      });
+      this.originalCurrencies[(c[0] as string).charAt(0).toUpperCase() + (c[0] as string).slice(1)] = c[1] as number;
     }
     this.user = member;
     this.tab = 'tab-Edit Member';
@@ -337,7 +376,7 @@ export default class EditMembers extends Vue {
 
   @Watch('user')
   toggle(): void {
-    this.drawer = !this.user;
+    this.drawer = !(this.user && (this.user as { name: string }).name);
   }
 
   @Watch('character.type')
@@ -386,6 +425,7 @@ export default class EditMembers extends Vue {
         this.edit(data.user);
         let character = (this.user as { characters: { _id: string }[] }).characters.find((character) => character._id === data.character._id);
         if (character) this.setupCharacter(character, 'Character');
+        this.$swal('Success', 'You have successfully updated this Character', 'success');
         /*let newF = this.new_form;
         this.setupCharacter(data.character, 'Character');
         if (newF) {
@@ -410,6 +450,7 @@ export default class EditMembers extends Vue {
           let partner;
           if (character) partner = character.partners.find((partner) => partner._id === data.partner._id);
           if (partner) this.setupCharacter(partner, 'Partner', character);
+          this.$swal('Success', 'You have successfully updated this Partner', 'success');
           /*let newF = this.new_form;
         let _id = (this.character as { character_id: string }).character_id;
         let character = (this.user as { characters: { _id: string; partners: unknown[] }[] }).characters.find((character) => character._id === _id);
@@ -447,7 +488,6 @@ export default class EditMembers extends Vue {
     this.class2 = '';
     this.subclass1 = '';
     this.subclass2 = '';
-    console.log(character);
     if (character) {
       this.character = character;
       //this.character = JSON.parse(JSON.stringify(character));
@@ -464,6 +504,26 @@ export default class EditMembers extends Vue {
       }
     }
   }
+
+  save(item: { name: string; currency: number }): void {
+    //console.log(item, typeof item.currency);
+    item.currency = parseInt(item.currency + '');
+    //let currency = this.currencies.find((currency) => currency.name === item.name);
+    //if (currency) currency.currency = item.currency;
+    return;
+  }
+
+  cancel(): void {
+    return;
+  }
+
+  open(): void {
+    return;
+  }
+
+  close(): void {
+    return;
+  }
 }
 </script>
 
@@ -478,5 +538,11 @@ export default class EditMembers extends Vue {
 
 [id='tab-Edit Characters'] .v-text-field__suffix {
   font-size: small;
+}
+
+.no-counter input::-webkit-outer-spin-button,
+.no-counter input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 </style>
