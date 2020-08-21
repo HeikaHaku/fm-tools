@@ -9,7 +9,17 @@
         :title="activeCharacter ? 'Select Character' : ''"
       >
         <v-icon left>{{
-          activeCharacter ? (activeCharacter.partners.length > 0 ? 'mdi-account-multiple' : 'mdi-account') : 'mdi-account-multiple-outline'
+          activeCharacter
+            ? activeCharacter.partners.length > 1
+              ? 'mdi-account-group'
+              : activeCharacter.partners.length > 0
+              ? 'mdi-account-multiple'
+              : 'mdi-account'
+            : characters.length > 2
+            ? 'mdi-account-group-outline'
+            : characters.length > 1
+            ? 'mdi-account-multiple-outline'
+            : 'mdi-account-outline'
         }}</v-icon>
         {{ activeCharacter ? activeCharacter.name.first + (activeCharacter.name.last ? ' ' + activeCharacter.name.last : '') : 'Select Character' }}
       </v-btn>
@@ -28,7 +38,7 @@
       >
         <v-list-item-title>{{ character.name.first + (character.name.last ? ' ' + character.name.last : '') }}</v-list-item-title>
         <v-list-item-action>
-          <v-icon>{{ character.partners.length > 0 ? 'mdi-account-multiple' : 'mdi-account' }}</v-icon>
+          <v-icon>{{ character.partners.length > 1 ? 'mdi-account-group' : character.partners.length > 0 ? 'mdi-account-multiple' : 'mdi-account' }}</v-icon>
         </v-list-item-action>
       </v-list-item>
       <v-list-item link @click="showNewCharacter()">
