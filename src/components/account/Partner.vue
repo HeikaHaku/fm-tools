@@ -204,6 +204,10 @@ export default class partner extends Vue {
     if (!this.editPartner) {
       this.edit = true;
       this.partner = { name: { first: '', last: '' }, type: '' };
+      this.class1 = '';
+      this.class2 = '';
+      this.subclass1 = '';
+      this.subclass2 = '';
     } else this.setupPartner();
   }
 

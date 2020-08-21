@@ -9,6 +9,7 @@ import {
   UPDATE_PARTNER,
   DELETE_CHARACTER,
   DELETE_PARTNER,
+  EDIT_CHARACTER,
 } from '../actions/characters';
 import Vue from 'vue';
 import { USER_REQUEST, USER_SUCCESS, USER_ERROR } from '../actions/user';
@@ -124,8 +125,9 @@ const mutations = {
   [SET_EDIT_PARTNER]: (state: { editPartner: unknown }, partner: unknown): void => {
     Vue.set(state, 'editPartner', partner);
   },
-  [NEW_PARTNER]: (state: { character: unknown }, partner: unknown): void => {
-    (state.character as { partners: unknown[] }).partners.push(partner);
+  [NEW_PARTNER]: (state: { character: { _id: string; partners: unknown[] }; editCharacter: { _id: string; partners: unknown[] } }, partner: unknown): void => {
+    state.editCharacter?.partners?.push(partner);
+    if (state.character && state.character._id === state.editCharacter._id) state.character.partners?.push(partner);
   },
   [DELETE_PARTNER]: (state: { character: { partners: { _id: string }[] } }, partner: { _id: string }): void => {
     state.character.partners = state.character.partners.filter((prtnr) => prtnr._id !== partner._id);

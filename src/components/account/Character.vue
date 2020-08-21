@@ -204,6 +204,10 @@ export default class Character extends Vue {
     if (!this.editCharacter) {
       this.edit = true;
       this.character = { name: { first: '', last: '' }, type: '' };
+      this.class1 = '';
+      this.class2 = '';
+      this.subclass1 = '';
+      this.subclass2 = '';
     } else this.setupCharacter();
   }
 
