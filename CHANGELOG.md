@@ -1,3 +1,18 @@
+#### 0.9.5 (2020-08-21)
+
+##### New Features
+
+*  Create Character/Partners for Members. (0f65f121)
+*  More Changing Select Character Icons. (9fa395e2)
+
+##### Bug Fixes
+
+*  Fixed Profile Bug. closes #111 (4bcc4eca)
+
+##### Other Changes
+
+*  Updated scripts. (1df8bc70)
+
 #### 0.9.4 (2020-08-21)
 
 ##### New Features
