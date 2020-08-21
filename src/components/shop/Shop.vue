@@ -51,7 +51,7 @@
         <v-divider></v-divider>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="primary" :disabled="!selectedCharacter" text @click="setCharacter()">
+          <v-btn color="primary" :disabled="!selectedCharacter.name.first" text @click="setCharacter()">
             Select
           </v-btn>
           <v-btn
