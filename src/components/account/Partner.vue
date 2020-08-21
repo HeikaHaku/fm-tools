@@ -109,6 +109,7 @@
 import { Vue, Component, Watch } from 'vue-property-decorator';
 import { UPDATE_PARTNER, SET_EDIT_PARTNER, NEW_PARTNER, DELETE_PARTNER } from '@/store/actions/characters';
 import { CLASS_REQUEST } from '@/store/actions/classes';
+import { ROLE } from '@/models/nav';
 
 @Component
 export default class partner extends Vue {
@@ -133,12 +134,27 @@ export default class partner extends Vue {
   setupClasses(): void {
     this.classes = {};
     this.classNames = [];
-    for (const c of [...(this.all_classes as { name: string; type: string; description: string; subclasses: { name: string; description: string }[] }[])]) {
-      if (c.type === (this.partner as { type: string }).type) {
-        this.classes[c.name] = { description: c.description, subclasses: c.subclasses };
+    for (const c of [
+      ...(this.$store.getters.getClasses as {
+        name: string;
+        type: string;
+        description: string;
+        hidden: boolean;
+        subclasses: { name: string; description: string; hidden: boolean }[];
+      }[]),
+    ]) {
+      if ((!c.hidden || ROLE[(this.me as { role: string }).role as never] >= ROLE['Staff' as never]) && c.type === (this.partner as { type: string }).type) {
+        this.classes[c.name] = {
+          description: c.description,
+          subclasses: c.subclasses.filter((subclass) => !subclass.hidden || ROLE[(this.me as { role: string }).role as never] >= ROLE['Staff' as never]),
+        };
         this.classNames.push(c.name);
       } else continue;
     }
+  }
+
+  get me(): unknown {
+    return this.$store.getters.getProfile;
   }
 
   get editPartner(): unknown {

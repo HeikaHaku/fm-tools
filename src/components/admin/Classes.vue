@@ -50,6 +50,7 @@
                     name: '',
                     description: '',
                     class: c.name,
+                    hidden: false,
                   };
                   form = 'Subclass';
                 "
@@ -70,6 +71,7 @@
                 name: '',
                 type: t,
                 description: '',
+                hidden: false,
               };
               form = 'Class';
             "
@@ -89,6 +91,7 @@
           <v-progress-circular indeterminate v-if="$store.getters.getClassStatus === 'loading'"></v-progress-circular>
           <v-card v-else class="pa-10" style="width: 70%; position: relative;">
             <v-form class="pa-10" v-if="form === 'Class'" style="width: 100%;">
+              <v-row justify="center"><v-switch v-model="cls.hidden" label="Hidden Class"></v-switch></v-row>
               <v-text-field v-model="cls.name" label="Class Name" hint="Class Name" placeholder="Class Name" class="mb-4"></v-text-field>
               <v-text-field
                 v-model="cls.description"
@@ -106,6 +109,7 @@
               </center>
             </v-form>
             <v-form class="pa-10" v-else style="width: 100%;">
+              <v-row justify="center"><v-switch v-model="subclass.hidden" label="Hidden Subclass"></v-switch></v-row>
               <v-text-field v-model="subclass.name" label="Subclass Name" hint="Subclass Name" placeholder="Subclass Name" class="mb-4"></v-text-field>
               <v-text-field
                 v-model="subclass.description"
@@ -164,11 +168,13 @@ export default class EditFormulas extends Vue {
     name: '',
     type: '',
     description: '',
+    hidden: false,
   };
   subclass = {
     name: '',
     description: '',
     class: '',
+    hidden: false,
   };
   show_form = false;
   newForm = false;
@@ -196,11 +202,13 @@ export default class EditFormulas extends Vue {
           name: '',
           type: '',
           description: '',
+          hidden: false,
         };
         this.subclass = {
           name: '',
           description: '',
           class: '',
+          hidden: false,
         };
         this.show_form = false;
         this.newForm = false;
@@ -241,7 +249,7 @@ export default class EditFormulas extends Vue {
   }
 
   get list(): unknown[] {
-    return [...this.$store.getters.getClasses];
+    return JSON.parse(JSON.stringify(this.$store.getters.getClasses));
   }
 }
 </script>
