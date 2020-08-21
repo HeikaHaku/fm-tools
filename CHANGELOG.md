@@ -1,3 +1,17 @@
+#### 0.9.2 (2020-08-21)
+
+##### New Features
+
+*  Massive re-write of Edit Members component. (b4bdfb9e)
+
+##### Other Changes
+
+*  Updated dependencies. (bdb06c8f)
+
+##### Code Style Changes
+
+*  Background color by default. (2401afa6)
+
 #### 0.9.1 (2020-08-20)
 
 ##### New Features

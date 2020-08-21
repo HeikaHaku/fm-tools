@@ -13,7 +13,7 @@
       </v-list>
     </v-navigation-drawer>
 
-    <v-main style="padding: 0px 0px 0px 256px; height: 100%;">
+    <v-main style="padding: 0px 0px 0px 256px; height: 100%; background: #2d2d2d;">
       <transition :name="transitionName" :mode="transitionMode" :enter-active-class="transitionEnterActiveClass">
         <router-view style="height: 100%;"></router-view>
       </transition>

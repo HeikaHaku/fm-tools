@@ -1,10 +1,8 @@
 import { default as Axios } from 'axios';
-import { ADMIN_USER_REQUEST, ADMIN_USER_SUCCESS, ADMIN_USER_ERROR, ADMIN_USER_DELETE, ADMIN_UPDATE_USER } from '../actions/admin';
-import Vue from 'vue';
+import { ADMIN_USER_REQUEST, ADMIN_USER_SUCCESS, ADMIN_USER_ERROR, ADMIN_UPDATE_USER, ADMIN_UPDATE_CHARACTER, ADMIN_UPDATE_PARTNER } from '../actions/admin';
 
 const state = {
   status: '',
-  user: '',
 };
 
 const getters = {
@@ -27,7 +25,6 @@ const actions = {
           reject(err);
         });
     }),
-  [ADMIN_USER_DELETE]: ({ commit }: { commit: CallableFunction; dispatch: CallableFunction }): void => commit(ADMIN_USER_DELETE),
   [ADMIN_UPDATE_USER]: (
     { commit }: { commit: CallableFunction; dispatch: CallableFunction },
     { username, user }: { username: string; user: { name: string } }
@@ -36,9 +33,40 @@ const actions = {
       commit(ADMIN_UPDATE_USER);
       Axios.post(`admin/user/update/${username}`, user)
         .then((resp) => {
-          const user = resp.data.user;
-          commit(ADMIN_USER_SUCCESS, user);
+          commit(ADMIN_USER_SUCCESS);
           resolve(resp);
+        })
+        .catch((err) => {
+          commit(ADMIN_USER_ERROR, err);
+          reject(err);
+        });
+    }),
+  [ADMIN_UPDATE_CHARACTER]: (
+    { commit }: { commit: CallableFunction; dispatch: CallableFunction },
+    { user, character }: { user: { name: string }; character: { _id: string } }
+  ): Promise<unknown> =>
+    new Promise((resolve, reject) => {
+      commit(ADMIN_USER_REQUEST);
+      Axios.post(`/characters/modify/character/${user.name}/${character._id}`, character)
+        .then((resp) => {
+          commit(ADMIN_USER_SUCCESS);
+          resolve(resp.data);
+        })
+        .catch((err) => {
+          commit(ADMIN_USER_ERROR, err);
+          reject(err);
+        });
+    }),
+  [ADMIN_UPDATE_PARTNER]: (
+    { commit }: { commit: CallableFunction; dispatch: CallableFunction },
+    { user, character, partner }: { user: { name: string }; character: { _id: string }; partner: { _id: string } }
+  ): Promise<unknown> =>
+    new Promise((resolve, reject) => {
+      commit(ADMIN_USER_REQUEST);
+      Axios.post(`/characters/modify/partner/${user.name}/${character._id}/${partner._id}`, partner)
+        .then((resp) => {
+          commit(ADMIN_USER_SUCCESS);
+          resolve(resp.data);
         })
         .catch((err) => {
           commit(ADMIN_USER_ERROR, err);
@@ -51,16 +79,11 @@ const mutations = {
   [ADMIN_USER_REQUEST]: (state: { status: string }): void => {
     state.status = 'loading';
   },
-  [ADMIN_USER_SUCCESS]: (state: { status: string; user: unknown }, user: unknown): void => {
+  [ADMIN_USER_SUCCESS]: (state: { status: string; user: unknown }): void => {
     state.status = 'success';
-    Vue.set(state, 'user', user);
   },
   [ADMIN_USER_ERROR]: (state: { status: string }): void => {
     state.status = 'error';
-  },
-  [ADMIN_USER_DELETE]: (state: { status: string }): void => {
-    state.status = 'deleting';
-    Vue.set(state, 'user', { name: '', email: '', role: '' });
   },
   [ADMIN_UPDATE_USER]: (state: { status: string }): void => {
     state.status = 'loading';
