@@ -59,6 +59,7 @@ const actions = {
     Axios.delete(`characters/delete/character/${(character as { _id: unknown })._id}`)
       .then(() => {
         commit(USER_SUCCESS);
+        if (((state.character as unknown) as { _id: string })?._id === (character as { _id: string })._id) commit(SET_ACTIVE_CHARACTER, null);
         dispatch(USER_REQUEST);
       })
       .catch((err) => {
