@@ -2,7 +2,6 @@ import Vue from 'vue';
 import VueRouter, { RouteConfig, Route } from 'vue-router';
 import store from '../store';
 import { ROLE } from '@/models/nav';
-import { ADMIN_USER_DELETE } from '@/store/actions/admin';
 import { SET_EDIT_CHARACTER, SET_EDIT_PARTNER } from '@/store/actions/characters';
 
 Vue.use(VueRouter);
@@ -130,7 +129,6 @@ const router = new VueRouter({
 });
 
 router.beforeEach((to: Route, from: Route, next: CallableFunction) => {
-  if (from.name === 'Edit Member') store.dispatch(ADMIN_USER_DELETE);
   if ((from.name === 'My Characters' && to.name !== 'My Partners') || (from.name === 'My Partners' && to.name !== 'My Characters'))
     store.commit(SET_EDIT_CHARACTER, null);
   if (from.name === 'My Partners') store.commit(SET_EDIT_PARTNER, null);

@@ -6,8 +6,8 @@
           link
           v-for="(i, index) in nav"
           :key="index"
-          @click="selected = i.text"
-          :class="i.text === selected ? 'v-list-item--active primary--text' : ''"
+          @click="tab = 'tab-' + i.text"
+          :class="'tab-' + i.text === tab ? 'v-list-item--active primary--text' : ''"
         >
           <v-list-item-action>
             <v-icon>{{ i.icon }}</v-icon>
@@ -19,41 +19,192 @@
       </v-list>
     </v-navigation-drawer>
 
-    <v-main style="padding: 0px 0px 0px 256px; height: 100%; background: #2d2d2d;">
+    <v-main :style="`padding: 0px 0px 0px ${drawer ? '256px' : '0px'}; height: 100%; background: #2d2d2d;`">
       <perfect-scrollbar>
-        <v-container v-if="selected === 'Find Member'" fluid fill-height>
-          <v-row align="center" justify="center">
-            <v-progress-circular indeterminate v-if="$store.getters.authStatus === 'loading'"></v-progress-circular>
-            <v-card v-else class="pa-16">
-              <v-form v-if="!show_user" @submit.prevent="fetchUser">
-                <v-text-field v-model="username" id="username" class="mb-5" placeholder="Username" hint="Username" clearable> </v-text-field>
-                <v-btn block color="primary" class="w-74 my-4" width="74px" type="submit" :disabled="!username">
-                  Find Member
-                </v-btn>
-              </v-form>
-              <v-form v-else @submit.prevent="updateUser">
-                <v-text-field v-model="user.name" id="username" class="mb-5" placeholder="Username" hint="Username" readonly></v-text-field>
-                <v-text-field v-model="user.email" id="username" class="mb-5" placeholder="Username" hint="Username" readonly></v-text-field>
-                <v-select v-model="user.role" :items="roles" id="Role" class="mb-5" placeholder="Member" hint="Role" :readonly="unAuth"></v-select>
-                <v-btn block color="primary" class="w-74 my-4" width="74px" type="submit" :disabled="unAuth">
-                  Update Member
-                </v-btn>
-              </v-form>
-              <v-btn v-if="show_user" block color="red" class="w-74 my-4" width="74px" @click="reset">
-                Go Back
-              </v-btn>
-            </v-card>
-          </v-row>
-        </v-container>
-        <v-container v-if="selected === 'Member List' && !!users" fluid fill-height>
-          <v-row align="center" justify="center">
-            <v-data-table :headers="headers" :items="users">
-              <template v-slot:[`item.edit`]="{ item }">
-                <v-btn icon color="green" @click="edit(item)"><v-icon>mdi-account-edit</v-icon></v-btn>
-              </template>
-            </v-data-table>
-          </v-row>
-        </v-container>
+        <v-tabs v-model="tab" class="elevation-2 admin-nav px-16" dark grow style="height: 100%;">
+          <v-tab-item value="tab-Find Member" style="height: 100%;">
+            <v-container fluid fill-height>
+              <v-row align="center" justify="center">
+                <v-progress-circular indeterminate v-if="$store.getters.authStatus === 'loading'"></v-progress-circular>
+                <v-card v-else class="pa-16">
+                  <v-form @submit.prevent="fetchUser">
+                    <v-text-field v-model="username" id="username" class="mb-5" placeholder="Username" hint="Username" clearable> </v-text-field>
+                    <v-btn block color="primary" class="w-74 my-4" type="submit" :disabled="!username">
+                      Find Member
+                    </v-btn>
+                  </v-form>
+                </v-card>
+              </v-row>
+            </v-container>
+          </v-tab-item>
+          <v-tab-item value="tab-Edit Member" style="height: 100%;">
+            <v-container fluid fill-height>
+              <v-row align="center" justify="center">
+                <v-tabs v-model="memberTab" class="elevation-2 admin-member-nav" dark grow style="height: 100%;">
+                  <v-tab href="#tab-Edit User">Edit User</v-tab>
+                  <v-tab href="#tab-Edit Characters">Edit Characters</v-tab>
+                  <!--v-tab href="#tab-Edit Inventory">Edit Inventory</v-tab-->
+                  <v-tab-item value="tab-Edit User" style="height: 100%;">
+                    <v-progress-circular indeterminate v-if="$store.getters.authStatus === 'loading'"></v-progress-circular>
+                    <v-card v-else class="pa-16">
+                      <v-form @submit.prevent="updateUser" v-if="user">
+                        <v-text-field v-model="user.name" id="username" class="mb-5" placeholder="Username" hint="Username" readonly></v-text-field>
+                        <v-text-field v-model="user.email" id="email" class="mb-5" placeholder="Email" hint="Email" readonly></v-text-field>
+                        <v-select v-model="user.role" :items="roles" id="Role" class="mb-5" placeholder="Member" hint="Role" :readonly="unAuth"></v-select>
+                        <v-btn block color="primary" class="w-74 my-4" type="submit" :disabled="unAuth">
+                          Update Member
+                        </v-btn>
+                      </v-form>
+                      <v-btn block color="red" class="w-74 my-4" @click="reset">
+                        Go Back
+                      </v-btn>
+                    </v-card>
+                  </v-tab-item>
+                  <v-tab-item value="tab-Edit Characters" style="height: 100%; background-color: #1e1e1e;">
+                    <v-row align="start" justify="center" style="height: 100%;" no-gutters v-if="user && user.characters">
+                      <v-col style="height: 100%;" cols="3">
+                        <v-list dense style="height: 100%;">
+                          <v-list-group
+                            link
+                            v-for="(character, index) of user.characters"
+                            :key="index"
+                            style="height: 100%;"
+                            @click="setupCharacter(character, 'Character')"
+                          >
+                            <template v-slot:activator>
+                              <v-list-item-action><v-icon></v-icon></v-list-item-action>
+                              <v-list-item-content>
+                                <v-list-item-title
+                                  v-text="character.original.first + (character.original.last ? ' ' + character.original.last : '')"
+                                ></v-list-item-title>
+                              </v-list-item-content>
+                            </template>
+                            <v-list dense v-if="character.partners" style="height: 100%;">
+                              <v-list-item
+                                link
+                                v-for="(partner, index) of character.partners"
+                                :key="index"
+                                @click="setupCharacter(partner, 'Partner', character)"
+                              >
+                                <v-list-item-action><v-icon></v-icon></v-list-item-action>
+                                <v-list-item-action class="pl-2">
+                                  <v-icon small left>mdi-subdirectory-arrow-right</v-icon>
+                                </v-list-item-action>
+                                <v-list-item-content>
+                                  {{ partner.original.first + (partner.original.last ? ' ' + partner.original.last : '') }}
+                                </v-list-item-content>
+                              </v-list-item>
+                            </v-list>
+                          </v-list-group>
+                        </v-list>
+                      </v-col>
+                      <v-col cols="9" class="pa-4">
+                        <!--v-card class="pa-4"-->
+                        <v-form v-model="form" v-if="user && user.characters && character">
+                          <v-text-field
+                            :disabled="!edit"
+                            :readonly="!edit"
+                            v-model="character.name.first"
+                            label="First Name"
+                            placeholder="Character's First Name"
+                          ></v-text-field>
+                          <v-text-field
+                            :disabled="!edit"
+                            :readonly="!edit"
+                            v-model="character.name.last"
+                            label="Surname"
+                            placeholder="Character's Last Name (Optional)"
+                          ></v-text-field>
+                          <v-select
+                            :disabled="!edit"
+                            :readonly="!edit"
+                            :items="['Human', 'Digimon']"
+                            v-model="character.type"
+                            label="Type of Character"
+                            placeholder="Is this a Human or Digimon?"
+                          ></v-select>
+                          <v-select
+                            :disabled="!edit"
+                            :readonly="!edit"
+                            v-model="class1"
+                            :items="classNames"
+                            label="Class"
+                            hint="Are you a Tamer, Hunter or Summoner? For more information about classes, please check the class information."
+                            :required="classNames.length > 0"
+                            v-if="classNames.length > 0"
+                            :suffix="class1 ? classes[class1].description : ''"
+                            @change="subclass1 = ''"
+                          >
+                          </v-select>
+                          <v-select
+                            :disabled="!edit"
+                            :readonly="!edit"
+                            v-model="subclass1"
+                            label="Subclass"
+                            :items="classes[class1].subclasses"
+                            item-text="name"
+                            :hint="`Please specify the evolution method your 
+              ${class1}
+               will be starting out with.`"
+                            required
+                            v-if="character.type === 'Human' && class1 && classes[class1].subclasses.length"
+                            :suffix="subclass1 ? classes[class1].subclasses.find((obj) => obj.name === subclass1).description : ''"
+                            autofocus
+                            @change="subclass2 = subclass1 === subclass2 ? '' : subclass2"
+                          ></v-select>
+                          <v-select
+                            :disabled="!edit"
+                            :readonly="!edit"
+                            v-model="class2"
+                            :items="classNames"
+                            label="Second Class"
+                            hint="Are you a Tamer, Hunter or Summoner? For more information about classes, please check the class information."
+                            :required="hybrid"
+                            v-if="character.type === 'Human' && hybrid && class1 && subclass1 && (edit || class2)"
+                            :suffix="class2 ? classes[class2].description : ''"
+                            @change="subclass2 = ''"
+                          >
+                          </v-select>
+                          <v-select
+                            :disabled="!edit"
+                            :readonly="!edit"
+                            v-model="subclass2"
+                            label="Second Subclass"
+                            :items="classes[class2].subclasses.filter((obj) => obj.name !== subclass1)"
+                            item-text="name"
+                            :hint="`Please specify the evolution method your ${class1}/${class2}
+               will be starting out with.`"
+                            required
+                            v-if="character.type === 'Human' && hybrid && class2 && subclass1 && classes[class2].subclasses.length && (edit || subclass2)"
+                            :suffix="subclass2 ? classes[class2].subclasses.find((obj) => obj.name === subclass2).description : ''"
+                            autofocus
+                          ></v-select>
+                          <v-btn v-if="edit" :disabled="invalid()" block @click="submit()" color="primary">Submit</v-btn>
+                          <v-btn block color="red" class="w-74 my-4" @click="reset()">
+                            Go Back
+                          </v-btn>
+                          <!--v-btn v-if="editCharacter && edit" block @click="dialog.show = true" color="red" class="mt-4">Delete</v-btn-->
+                        </v-form>
+                        <!--/v-card-->
+                      </v-col>
+                    </v-row>
+                  </v-tab-item>
+                </v-tabs>
+              </v-row>
+            </v-container>
+          </v-tab-item>
+          <v-tab-item value="tab-Member List" style="height: 100%;">
+            <v-container v-if="!!users" fluid fill-height>
+              <v-row align="center" justify="center">
+                <v-data-table :headers="headers" :items="users" multi-sort>
+                  <template v-slot:[`item.edit`]="{ item }">
+                    <v-btn icon color="green" @click="edit(item)"><v-icon>mdi-account-edit</v-icon></v-btn>
+                  </template>
+                </v-data-table>
+              </v-row>
+            </v-container>
+          </v-tab-item>
+        </v-tabs>
       </perfect-scrollbar>
     </v-main>
   </div>
@@ -61,19 +212,45 @@
 
 <script lang="ts">
 import { Vue, Component, Watch } from 'vue-property-decorator';
-import { ADMIN_USER_REQUEST, ADMIN_USER_DELETE, ADMIN_UPDATE_USER } from '@/store/actions/admin';
+import {
+  ADMIN_USER_REQUEST,
+  ADMIN_UPDATE_USER,
+  ADMIN_NEW_CHARACTER,
+  ADMIN_UPDATE_CHARACTER,
+  ADMIN_NEW_PARTNER,
+  ADMIN_UPDATE_PARTNER,
+} from '@/store/actions/admin';
 import { ROLE, ADMIN_MEMBER_NAV } from '@/models/nav';
 import { USER_REQUEST_ALL } from '@/store/actions/user';
+import { CLASS_REQUEST } from '@/store/actions/classes';
 
 @Component
 export default class EditMembers extends Vue {
   username = '';
-  user: { name: string; email: string; role: string } = { name: '', email: '', role: '' };
+  user: unknown = { name: '', email: '', role: '' };
   users: unknown[] = [];
-  show_user = false;
+  character: unknown = { name: { first: '', last: '' }, type: '', form_type: '' };
+  classes: {
+    [name: string]: {
+      description: string;
+      subclasses: { name: string; description: string }[];
+    };
+  } = {};
+  classNames: string[] = [];
   selected = '';
   nav = ADMIN_MEMBER_NAV;
   drawer = true;
+  drawer2 = true;
+  tab = '';
+  memberTab = 'tab-Main';
+  form = null;
+  hybrid = true;
+  new_form = false;
+
+  class1 = '';
+  class2 = '';
+  subclass1 = '';
+  subclass2 = '';
 
   headers: unknown = [
     {
@@ -92,15 +269,16 @@ export default class EditMembers extends Vue {
     {
       text: 'Edit',
       value: 'edit',
+      sortable: false,
     },
   ];
 
   fetchUser(): void {
     this.$store
       .dispatch(ADMIN_USER_REQUEST, this.username)
-      .then(() => {
-        this.user = { ...this.$store.getters.getUser };
-        this.show_user = true;
+      .then((resp) => {
+        this.user = resp.data.user;
+        this.memberTab = 'tab-Edit Member';
       })
       .catch(() => {
         this.$swal('Error', 'User Not Found.', 'error');
@@ -109,7 +287,7 @@ export default class EditMembers extends Vue {
 
   updateUser(): void {
     this.$store.dispatch(ADMIN_UPDATE_USER, { username: this.username, user: this.user }).then(() => {
-      this.$swal('Success', `Member ${this.user.name} Updated Successfully.`, 'success').then(() => this.reset());
+      this.$swal('Success', `Member ${(this.user as { name: string }).name} Updated Successfully.`, 'success').then(() => this.reset());
     });
   }
 
@@ -122,31 +300,165 @@ export default class EditMembers extends Vue {
   });
 
   get unAuth(): boolean {
-    if (this.user.role === 'Root') return true;
+    if ((this.user as { role: string }).role === 'Root') return true;
     if (!this.$store.getters.isAuthenticated) return true;
     let role = this.$store.getters.getProfile.role;
-    return ROLE[this.user.role as never] > ROLE[role as never];
+    return ROLE[(this.user as { role: string }).role as never] > ROLE[role as never];
   }
 
   reset(): void {
+    this.tab = 'tab-Find Member';
     this.username = '';
-    this.$store.dispatch(ADMIN_USER_DELETE);
-    this.show_user = false;
+    this.memberTab = '';
+    this.user = { name: '', email: '', role: '' };
   }
 
-  @Watch('selected')
+  @Watch('tab')
   load_users(): void {
-    if (this.selected === 'Member List')
+    if (this.tab === 'tab-Member List')
       this.$store.dispatch(USER_REQUEST_ALL).then((users) => {
         this.users = users;
       });
     else this.users = [];
   }
 
-  edit(item: unknown): void {
-    console.log(item);
+  edit(member: Record<string, unknown>): void {
+    console.log(member);
+    for (const c of member.characters as { name: unknown; partners: { name: unknown }[] }[]) {
+      (c as { original?: unknown }).original = JSON.parse(JSON.stringify(c.name));
+      for (const p of c.partners) {
+        (p as { original?: unknown }).original = JSON.parse(JSON.stringify(p.name));
+      }
+      console.log(c);
+    }
+    this.user = member;
+    this.tab = 'tab-Edit Member';
+  }
+
+  @Watch('user')
+  toggle(): void {
+    this.drawer = !this.user;
+  }
+
+  @Watch('character.type')
+  setupClasses(): void {
+    this.classes = {};
+    this.classNames = [];
+    for (const c of [
+      ...(this.$store.getters.getClasses as { name: string; type: string; description: string; subclasses: { name: string; description: string }[] }[]),
+    ]) {
+      if (c.type === (this.character as { type: string }).type) {
+        this.classes[c.name] = { description: c.description, subclasses: c.subclasses };
+        this.classNames.push(c.name);
+      } else continue;
+    }
+  }
+
+  submit(): void {
+    (this.character as { classes: unknown[] }).classes = [];
+    const class1 = {
+      class: this.class1,
+      subclass: this.subclass1 || undefined,
+    };
+    (this.character as { classes: unknown[] }).classes.push(class1);
+    if (this.class2) {
+      const class2 = {
+        class: this.class2,
+        subclass: this.subclass2 || undefined,
+      };
+      (this.character as { classes: unknown[] }).classes.push(class2);
+    }
+    if ((this.character as { form_type: string }).form_type === 'Character') {
+      this.$store.dispatch(this.new_form ? ADMIN_NEW_CHARACTER : ADMIN_UPDATE_CHARACTER, this.character).then((data) => {
+        this.edit(data.user);
+        let character = (this.user as { characters: { _id: string }[] }).characters.find((character) => character._id === data.character._id);
+        if (character) this.setupCharacter(character, 'Character');
+        /*let newF = this.new_form;
+        this.setupCharacter(data.character, 'Character');
+        if (newF) {
+          (this.user as { characters: unknown[] }).characters.push(data.character);
+        } else {
+          let character = (this.user as { characters: { _id: string }[] }).characters.find((character) => character._id === data.charater._id);
+          character = Object.assign(character, data.character);
+          character;
+        }*/
+      });
+    } else if ((this.character as { form_type: string }).form_type === 'Partner') {
+      this.$store.dispatch(this.new_form ? ADMIN_NEW_PARTNER : ADMIN_UPDATE_PARTNER, this.character).then((data) => {
+        this.edit(data.user);
+        let character = (this.user as { characters: { _id: string; partners: { _id: string }[] }[] }).characters.find(
+          (character) => character._id === data.character._id
+        );
+        let partner;
+        if (character) partner = character.partners.find((partner) => partner._id === data.partner._id);
+        if (partner) this.setupCharacter(partner, 'Partner', character);
+        /*let newF = this.new_form;
+        let _id = (this.character as { character_id: string }).character_id;
+        let character = (this.user as { characters: { _id: string; partners: unknown[] }[] }).characters.find((character) => character._id === _id);
+        this.setupCharacter(data.partner, 'Partner');
+        if (newF) {
+          if (character) character.partners.push(data.partner);
+        } else {
+          let character = (this.user as { characters: { _id: string; partners: { _id: string }[] }[] }).characters.find((character) => character._id === _id);
+          let partner;
+          if (character) partner = character.partners.find((partner) => partner._id === data.partner._id);
+          if (partner) partner = Object.assign(partner, data.partner);
+        }
+        (this.character as { character_id: string }).character_id = _id;*/
+      });
+    }
+    /*this.$store.dispatch(this.editCharacter ? UPDATE_CHARACTER : NEW_CHARACTER, this.character).then((data) => {
+      this.$store.commit(SET_EDIT_CHARACTER, data.character);
+      this.setupCharacter();
+      this.$emit('created');
+    });*/
+    //this.$store.commit(SET_ACTIVE_CHARACTER, null);
+  }
+
+  invalid(): boolean {
+    const c = this.character as { name: { first: string; last?: string }; type: string };
+    return !(c.name.first && c.type && c.type === 'Human' && this.class1 && this.subclass1) && !(c.name.first && c.type && c.type === 'Digimon');
+  }
+
+  mounted(): void {
+    this.$store.dispatch(CLASS_REQUEST); //.then(() => {});
+  }
+
+  setupCharacter(character: unknown, type: string, character_id?: { _id: string }): void {
+    this.class1 = '';
+    this.class2 = '';
+    this.subclass1 = '';
+    this.subclass2 = '';
+    console.log(character);
+    if (character) {
+      this.character = character;
+      //this.character = JSON.parse(JSON.stringify(character));
+      (this.character as { form_type: string }).form_type = type;
+      if (type === 'Partner' && character_id) {
+        (this.character as { character_id: string }).character_id = character_id._id;
+      }
+      this.setupClasses();
+      const c = this.character as { classes: { class: string; subclass?: string }[] };
+      if (c.classes.length < 1) (this.class1 = ''), (this.class2 = ''), (this.subclass1 = ''), (this.subclass2 = '');
+      else {
+        (this.class1 = c.classes[0].class), (this.subclass1 = c.classes[0].subclass || '');
+        if (c.classes.length > 1) (this.class2 = c.classes[1].class), (this.subclass2 = c.classes[1].subclass || '');
+      }
+    }
   }
 }
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss">
+.admin-nav > .v-tabs-bar {
+  height: fit-content;
+}
+.admin-nav .v-tabs-items {
+  height: 100%;
+  background: #2d2d2d;
+}
+
+[id='tab-Edit Characters'] .v-text-field__suffix {
+  font-size: small;
+}
+</style>
