@@ -1,3 +1,19 @@
+#### 0.9.4 (2020-08-21)
+
+##### New Features
+
+*  Edit Currency and Veteran Status. (06fe189d)
+
+##### Bug Fixes
+
+*  Modify User fix. (fe540a74)
+*  Fixed Update Character/Partner in Admin CP. (ff109144)
+*  Bugfix on Shop Entry Character Selection. (19b7dff7)
+
+##### Other Changes
+
+*  Added Dependency. (fd17dba5)
+
 #### 0.9.3 (2020-08-21)
 
 ##### New Features
