@@ -121,6 +121,7 @@
 <script lang="ts">
 import { Component, Prop, Vue } from 'vue-property-decorator';
 import { HumanModel } from '@/models/models';
+import { ROLE } from '@/models/nav';
 
 @Component
 export default class Human extends Vue {
@@ -156,13 +157,26 @@ export default class Human extends Vue {
 
   mounted(): void {
     for (const c of [
-      ...(this.$store.getters.getClasses as { name: string; type: string; description: string; subclasses: { name: string; description: string }[] }[]),
+      ...(this.$store.getters.getClasses as {
+        name: string;
+        type: string;
+        description: string;
+        hidden: boolean;
+        subclasses: { name: string; description: string; hidden: boolean }[];
+      }[]),
     ]) {
-      if (c.type === 'Human') {
-        this.classes[c.name] = { description: c.description, subclasses: c.subclasses };
+      if ((!c.hidden || ROLE[(this.me as { role: string }).role as never] >= ROLE['Staff' as never]) && c.type === 'Human') {
+        this.classes[c.name] = {
+          description: c.description,
+          subclasses: c.subclasses.filter((subclass) => !subclass.hidden || ROLE[(this.me as { role: string }).role as never] >= ROLE['Staff' as never]),
+        };
         this.classNames.push(c.name);
-      } else continue;
+      }
     }
+  }
+
+  get me(): unknown {
+    return (this.$store.getters.isAuthenticated && this.$store.getters.getProfile) || { role: 'Member' };
   }
 }
 </script>

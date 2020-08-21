@@ -1,3 +1,9 @@
+#### 0.9.3 (2020-08-21)
+
+##### New Features
+
+*  Hidden Classes. closes #94 (6d4c148a)
+
 #### 0.9.2 (2020-08-21)
 
 ##### New Features
