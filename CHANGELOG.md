@@ -1,3 +1,9 @@
+#### 0.9.6 (2020-08-21)
+
+##### Bug Fixes
+
+*  Unset Deleted Character if Selected. (4466232a)
+
 #### 0.9.5 (2020-08-21)
 
 ##### New Features
