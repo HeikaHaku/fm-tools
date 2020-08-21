@@ -102,7 +102,6 @@
                             @click="setupCharacter(character, 'Character')"
                           >
                             <template v-slot:activator>
-                              <v-list-item-action><v-icon></v-icon></v-list-item-action>
                               <v-list-item-content>
                                 <v-list-item-title
                                   v-text="character.original.first + (character.original.last ? ' ' + character.original.last : '')"
@@ -116,7 +115,6 @@
                                 :key="index"
                                 @click="setupCharacter(partner, 'Partner', character)"
                               >
-                                <v-list-item-action><v-icon></v-icon></v-list-item-action>
                                 <v-list-item-action class="pl-2">
                                   <v-icon small left>mdi-subdirectory-arrow-right</v-icon>
                                 </v-list-item-action>
@@ -124,8 +122,38 @@
                                   {{ partner.original.first + (partner.original.last ? ' ' + partner.original.last : '') }}
                                 </v-list-item-content>
                               </v-list-item>
+                              <v-list-item
+                                link
+                                dense
+                                @click="
+                                  new_form = true;
+                                  resetForm('Partner', character);
+                                "
+                              >
+                                <v-list-item-content class="pl-2">
+                                  <v-list-item-title>Add New Partner</v-list-item-title>
+                                </v-list-item-content>
+                                <v-list-item-action>
+                                  <v-icon right small>mdi-plus</v-icon>
+                                </v-list-item-action>
+                              </v-list-item>
                             </v-list>
                           </v-list-group>
+                          <v-list-item
+                            link
+                            dense
+                            @click="
+                              new_form = true;
+                              resetForm('Character');
+                            "
+                          >
+                            <v-list-item-content>
+                              <v-list-item-title>Add New Character</v-list-item-title>
+                            </v-list-item-content>
+                            <v-list-item-action>
+                              <v-icon right small>mdi-plus</v-icon>
+                            </v-list-item-action>
+                          </v-list-item>
                         </v-list>
                       </v-col>
                       <v-col cols="9" class="pa-4">
@@ -347,6 +375,11 @@ export default class EditMembers extends Vue {
     this.user = { name: '', email: '', role: '' };
   }
 
+  resetForm(type: string, character?: { _id: string }): void {
+    this.character = { name: { first: '', last: '' }, type: '', form_type: type, veteran: false, character_id: character?._id };
+    (this.class1 = ''), (this.class2 = ''), (this.subclass1 = ''), (this.subclass2 = '');
+  }
+
   @Watch('tab')
   load_users(): void {
     if (this.tab === 'tab-Member List')
@@ -407,6 +440,7 @@ export default class EditMembers extends Vue {
   }
 
   submit(): void {
+    console.log('submitted');
     (this.character as { classes: unknown[] }).classes = [];
     const class1 = {
       class: this.class1,
@@ -488,6 +522,7 @@ export default class EditMembers extends Vue {
     this.class2 = '';
     this.subclass1 = '';
     this.subclass2 = '';
+    this.new_form = false;
     if (character) {
       this.character = character;
       //this.character = JSON.parse(JSON.stringify(character));
