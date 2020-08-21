@@ -382,7 +382,7 @@ export default class EditMembers extends Vue {
       (this.character as { classes: unknown[] }).classes.push(class2);
     }
     if ((this.character as { form_type: string }).form_type === 'Character') {
-      this.$store.dispatch(this.new_form ? ADMIN_NEW_CHARACTER : ADMIN_UPDATE_CHARACTER, this.character).then((data) => {
+      this.$store.dispatch(this.new_form ? ADMIN_NEW_CHARACTER : ADMIN_UPDATE_CHARACTER, { user: this.user, character: this.character }).then((data) => {
         this.edit(data.user);
         let character = (this.user as { characters: { _id: string }[] }).characters.find((character) => character._id === data.character._id);
         if (character) this.setupCharacter(character, 'Character');
@@ -397,15 +397,20 @@ export default class EditMembers extends Vue {
         }*/
       });
     } else if ((this.character as { form_type: string }).form_type === 'Partner') {
-      this.$store.dispatch(this.new_form ? ADMIN_NEW_PARTNER : ADMIN_UPDATE_PARTNER, this.character).then((data) => {
-        this.edit(data.user);
-        let character = (this.user as { characters: { _id: string; partners: { _id: string }[] }[] }).characters.find(
-          (character) => character._id === data.character._id
-        );
-        let partner;
-        if (character) partner = character.partners.find((partner) => partner._id === data.partner._id);
-        if (partner) this.setupCharacter(partner, 'Partner', character);
-        /*let newF = this.new_form;
+      let character = (this.user as { characters: { _id: string }[] }).characters.find(
+        (character) => character._id === (this.character as { character_id: string }).character_id
+      );
+      this.$store
+        .dispatch(this.new_form ? ADMIN_NEW_PARTNER : ADMIN_UPDATE_PARTNER, { user: this.user, character: character, partner: this.character })
+        .then((data) => {
+          this.edit(data.user);
+          let character = (this.user as { characters: { _id: string; partners: { _id: string }[] }[] }).characters.find(
+            (character) => character._id === data.character._id
+          );
+          let partner;
+          if (character) partner = character.partners.find((partner) => partner._id === data.partner._id);
+          if (partner) this.setupCharacter(partner, 'Partner', character);
+          /*let newF = this.new_form;
         let _id = (this.character as { character_id: string }).character_id;
         let character = (this.user as { characters: { _id: string; partners: unknown[] }[] }).characters.find((character) => character._id === _id);
         this.setupCharacter(data.partner, 'Partner');
@@ -418,7 +423,7 @@ export default class EditMembers extends Vue {
           if (partner) partner = Object.assign(partner, data.partner);
         }
         (this.character as { character_id: string }).character_id = _id;*/
-      });
+        });
     }
     /*this.$store.dispatch(this.editCharacter ? UPDATE_CHARACTER : NEW_CHARACTER, this.character).then((data) => {
       this.$store.commit(SET_EDIT_CHARACTER, data.character);
