@@ -9,7 +9,6 @@ import {
   UPDATE_PARTNER,
   DELETE_CHARACTER,
   DELETE_PARTNER,
-  EDIT_CHARACTER,
 } from '../actions/characters';
 import Vue from 'vue';
 import { USER_REQUEST, USER_SUCCESS, USER_ERROR } from '../actions/user';
