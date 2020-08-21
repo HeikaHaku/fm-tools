@@ -25,13 +25,10 @@ const actions = {
           reject(err);
         });
     }),
-  [ADMIN_UPDATE_USER]: (
-    { commit }: { commit: CallableFunction; dispatch: CallableFunction },
-    { username, user }: { username: string; user: { name: string } }
-  ): Promise<unknown> =>
+  [ADMIN_UPDATE_USER]: ({ commit }: { commit: CallableFunction; dispatch: CallableFunction }, user: { name: string }): Promise<unknown> =>
     new Promise((resolve, reject) => {
       commit(ADMIN_UPDATE_USER);
-      Axios.post(`admin/user/update/${username}`, user)
+      Axios.post(`admin/user/update/${user.name}`, user)
         .then((resp) => {
           commit(ADMIN_USER_SUCCESS);
           resolve(resp);
