@@ -10,9 +10,9 @@
     "major": "npm version major -s",
     "minor": "npm version minor -s",
     "patch": "npm version patch -s",
-    "release:major": "changelog -M && git add CHANGELOG.md && git commit -S -m 'updated CHANGELOG.md' && npm version major -s && push origin --tags",
-    "release:minor": "changelog -m && git add CHANGELOG.md && git commit -S -m 'updated CHANGELOG.md' && npm version minor -s && push origin --tags",
-    "release:patch": "changelog -p && git add CHANGELOG.md && git commit -S -m 'updated CHANGELOG.md' && npm version patch -s && push origin --tags",
+    "release:major": "changelog -M && git add CHANGELOG.md && git commit -S -m 'updated CHANGELOG.md' && npm version major -s && git push origin --tags",
+    "release:minor": "changelog -m && git add CHANGELOG.md && git commit -S -m 'updated CHANGELOG.md' && npm version minor -s && git push origin --tags",
+    "release:patch": "changelog -p && git add CHANGELOG.md && git commit -S -m 'updated CHANGELOG.md' && npm version patch -s && git push origin --tags",
     "changes:major": "changelog -M && git add CHANGELOG.md && git commit -S -m 'updated CHANGELOG.md'",
     "changes:minor": "changelog -m && git add CHANGELOG.md && git commit -S -m 'updated CHANGELOG.md'",
     "changes:patch": "changelog -p && git add CHANGELOG.md && git commit -S -m 'updated CHANGELOG.md'"
