@@ -158,70 +158,102 @@
                       </v-col>
                       <v-col cols="9" class="pa-4">
                         <!--v-card class="pa-4"-->
-                        <v-form v-model="form" v-if="user && user.characters && character">
-                          <v-row justify="center" no-gutters v-if="character.form_type === 'Character'">
-                            <v-switch dense v-model="character.veteran" label="Veteran Character"></v-switch>
-                          </v-row>
-                          <v-text-field v-model="character.name.first" label="First Name" placeholder="Character's First Name" dense></v-text-field>
-                          <v-text-field v-model="character.name.last" label="Surname" placeholder="Character's Last Name (Optional)" dense></v-text-field>
-                          <v-select
-                            dense
-                            :items="['Human', 'Digimon']"
-                            v-model="character.type"
-                            label="Type of Character"
-                            placeholder="Is this a Human or Digimon?"
-                          ></v-select>
-                          <v-select
-                            dense
-                            v-model="class1"
-                            :items="classNames"
-                            label="Class"
-                            :required="classNames.length > 0"
-                            v-if="classNames.length > 0"
-                            :suffix="class1 ? classes[class1].description : ''"
-                            @change="subclass1 = ''"
-                          >
-                          </v-select>
-                          <v-select
-                            dense
-                            v-model="subclass1"
-                            label="Subclass"
-                            :items="classes[class1].subclasses"
-                            item-text="name"
-                            required
-                            v-if="character.type === 'Human' && class1 && classes[class1].subclasses.length"
-                            :suffix="subclass1 ? classes[class1].subclasses.find((obj) => obj.name === subclass1).description : ''"
-                            autofocus
-                            @change="subclass2 = subclass1 === subclass2 ? '' : subclass2"
-                          ></v-select>
-                          <v-select
-                            dense
-                            v-model="class2"
-                            :items="classNames"
-                            label="Second Class"
-                            :required="hybrid"
-                            v-if="character.type === 'Human' && hybrid && class1 && subclass1 && (edit || class2)"
-                            :suffix="class2 ? classes[class2].description : ''"
-                            @change="subclass2 = ''"
-                          >
-                          </v-select>
-                          <v-select
-                            dense
-                            v-model="subclass2"
-                            label="Second Subclass"
-                            :items="classes[class2].subclasses.filter((obj) => obj.name !== subclass1)"
-                            item-text="name"
-                            required
-                            v-if="character.type === 'Human' && hybrid && class2 && subclass1 && classes[class2].subclasses.length && (edit || subclass2)"
-                            :suffix="subclass2 ? classes[class2].subclasses.find((obj) => obj.name === subclass2).description : ''"
-                            autofocus
-                          ></v-select>
-                          <v-btn :disabled="invalid()" block @click="submit()" color="primary">Submit</v-btn>
-                          <v-btn block color="red" class="w-74 my-4" @click="reset()">
-                            Go Back
-                          </v-btn>
-                          <!--v-btn v-if="editCharacter && edit" block @click="dialog.show = true" color="red" class="mt-4">Delete</v-btn-->
-                        </v-form>
+                        <v-tabs v-model="characterTab" class="elevation-2" dark grow style="height: 100%;">
+                          <v-tab href="#tab-Info" v-if="character.name.first">Info</v-tab>
+                          <v-tab href="#tab-Inventory" v-if="character.name.first">Inventory</v-tab>
+                          <v-tab-item value="tab-Info" class="pa-2">
+                            <v-form class="pa-2" v-model="form" v-if="user && user.characters && character">
+                              <v-row justify="center" no-gutters v-if="character.form_type === 'Character'">
+                                <v-switch dense v-model="character.veteran" label="Veteran Character"></v-switch>
+                              </v-row>
+                              <v-text-field v-model="character.name.first" label="First Name" placeholder="Character's First Name" dense></v-text-field>
+                              <v-text-field v-model="character.name.last" label="Surname" placeholder="Character's Last Name (Optional)" dense></v-text-field>
+                              <v-select
+                                dense
+                                :items="['Human', 'Digimon']"
+                                v-model="character.type"
+                                label="Type of Character"
+                                placeholder="Is this a Human or Digimon?"
+                              ></v-select>
+                              <v-select
+                                dense
+                                v-model="class1"
+                                :items="classNames"
+                                label="Class"
+                                :required="classNames.length > 0"
+                                v-if="classNames.length > 0"
+                                :suffix="class1 ? classes[class1].description : ''"
+                                @change="subclass1 = ''"
+                              >
+                              </v-select>
+                              <v-select
+                                dense
+                                v-model="subclass1"
+                                label="Subclass"
+                                :items="classes[class1].subclasses"
+                                item-text="name"
+                                required
+                                v-if="character.type === 'Human' && class1 && classes[class1].subclasses.length"
+                                :suffix="subclass1 ? classes[class1].subclasses.find((obj) => obj.name === subclass1).description : ''"
+                                autofocus
+                                @change="subclass2 = subclass1 === subclass2 ? '' : subclass2"
+                              ></v-select>
+                              <v-select
+                                dense
+                                v-model="class2"
+                                :items="classNames"
+                                label="Second Class"
+                                :required="hybrid"
+                                v-if="character.type === 'Human' && hybrid && class1 && subclass1 && (edit || class2)"
+                                :suffix="class2 ? classes[class2].description : ''"
+                                @change="subclass2 = ''"
+                              >
+                              </v-select>
+                              <v-select
+                                dense
+                                v-model="subclass2"
+                                label="Second Subclass"
+                                :items="classes[class2].subclasses.filter((obj) => obj.name !== subclass1)"
+                                item-text="name"
+                                required
+                                v-if="character.type === 'Human' && hybrid && class2 && subclass1 && classes[class2].subclasses.length && (edit || subclass2)"
+                                :suffix="subclass2 ? classes[class2].subclasses.find((obj) => obj.name === subclass2).description : ''"
+                                autofocus
+                              ></v-select>
+                              <v-btn :disabled="invalid()" block @click="submit()" color="primary">Submit</v-btn>
+                              <v-btn block color="red" class="w-74 my-4" @click="reset()">
+                                Go Back
+                              </v-btn>
+                              <!--v-btn v-if="editCharacter && edit" block @click="dialog.show = true" color="red" class="mt-4">Delete</v-btn-->
+                            </v-form>
+                          </v-tab-item>
+                          <v-tab-item value="tab-Inventory" v-if="character.name.first">
+                            <v-data-table
+                              style="border-radius: 0px;"
+                              :headers="characterHeaders"
+                              :items.sync="inventory"
+                              single-expand
+                              item-key="name"
+                              :expanded.sync="expanded"
+                              show-expand
+                              :hide-default-footer="inventory.length < 10"
+                            >
+                              <template v-slot:[`item.remove`]="{ item }">
+                                <v-btn icon color="red" @click="removeItem(item)"><v-icon>mdi-close</v-icon></v-btn>
+                              </template>
+                              <template v-slot:expanded-item="{ headers, item }">
+                                <td :colspan="headers.length">{{ item.description }}</td>
+                              </template>
+                              <template v-slot:[`footer`]>
+                                <v-row align="center" justify="space-around">
+                                  <v-btn text dense @click="item_dialog = { show: true, shop: Object, item: Object, num: 0, price: 0 }">Add Item</v-btn>
+                                  <v-btn text dense>Add Credit</v-btn>
+                                  <v-btn text dense>Add Coupon</v-btn>
+                                </v-row>
+                              </template>
+                            </v-data-table>
+                          </v-tab-item>
+                        </v-tabs>
                         <!--/v-card-->
                       </v-col>
                     </v-row>
@@ -244,6 +276,57 @@
         </v-tabs>
       </perfect-scrollbar>
     </v-main>
+
+    <v-dialog v-model="item_dialog.show" v-if="item_dialog.show" width="500">
+      <v-card>
+        <v-card-title class="headline lighten-2" primary-title>
+          Add Item
+        </v-card-title>
+        <v-card-text>
+          <v-form>
+            <v-select v-model="item_dialog.shop" label="Shop" return-object :items="$store.getters.getShops" item-text="name"></v-select>
+            <v-select
+              v-model="item_dialog.item"
+              v-if="Object.keys(item_dialog.shop).length"
+              return-object
+              :items="item_dialog.shop.inventory"
+              item-text="name"
+              label="Item"
+              @change="
+                item_dialog.price = item_dialog.item.price;
+                item_dialog.num = 1;
+              "
+            ></v-select>
+            <v-text-field
+              v-model="item_dialog.num"
+              v-if="Object.keys(item_dialog.item).length"
+              type="number"
+              label="Qty"
+              class="no-counter"
+              value="1"
+              min="1"
+              max="999"
+            ></v-text-field>
+            <v-text-field
+              v-if="Object.keys(item_dialog.item).length"
+              type="number"
+              label="Price"
+              class="no-counter"
+              v-model="item_dialog.price"
+              :value="character.veteran && item_dialog.item.veteran ? Math.round(item_dialog.item.price * 0.8) : item_dialog.item.price"
+            ></v-text-field>
+          </v-form>
+        </v-card-text>
+        <v-divider></v-divider>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="green" text @click="add_item">
+            Submit
+          </v-btn>
+          <v-btn text @click="item_dialog = { show: false, shop: Object, item: Object, num: 0, price: 0 }">Cancel</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
@@ -260,6 +343,7 @@ import {
 import { ROLE, ADMIN_MEMBER_NAV } from '@/models/nav';
 import { USER_REQUEST_ALL } from '@/store/actions/user';
 import { CLASS_REQUEST } from '@/store/actions/classes';
+import { SHOP_REQUEST } from '@/store/actions/shops';
 
 @Component
 export default class EditMembers extends Vue {
@@ -280,9 +364,12 @@ export default class EditMembers extends Vue {
   drawer2 = true;
   tab = '';
   memberTab = 'tab-Main';
+  characterTab = 'tab-Info';
   form = null;
   hybrid = true;
   new_form = false;
+
+  item_dialog = { show: false, shop: Object, item: Object, num: 0, price: 0 };
 
   class1 = '';
   class2 = '';
@@ -322,8 +409,40 @@ export default class EditMembers extends Vue {
       value: 'name',
     },
   ];
+
+  characterHeaders = [
+    {
+      text: 'Qty',
+      align: 'start',
+      value: 'num',
+    },
+    {
+      text: 'Name',
+      value: 'name',
+    },
+    /*{
+      text: 'Description',
+      sortable: false,
+      value: 'description',
+    },*/
+    {
+      text: 'Value',
+      value: 'price',
+    },
+    {
+      text: 'Remove',
+      value: 'remove',
+      align: 'center',
+      sortable: false,
+    },
+    { text: '', value: 'data-table-expand' },
+  ];
+
+  expanded = [];
   currencies: { name: string; currency: number }[] = [];
   originalCurrencies: { [name: string]: number } = {};
+
+  inventory: unknown[] = [];
 
   fetchUser(): void {
     this.$store
@@ -407,6 +526,14 @@ export default class EditMembers extends Vue {
     this.tab = 'tab-Edit Member';
   }
 
+  removeItem(item: { name: string }): void {
+    (this.character as { inventory: { name: string }[] }).inventory = (this.character as { inventory: { name: string }[] }).inventory.filter(
+      (itm) => itm.name !== item.name
+    );
+    this.setupInventory(null, item);
+    this.$nextTick();
+  }
+
   @Watch('user')
   toggle(): void {
     this.drawer = !(this.user && (this.user as { name: string }).name);
@@ -440,7 +567,6 @@ export default class EditMembers extends Vue {
   }
 
   submit(): void {
-    console.log('submitted');
     (this.character as { classes: unknown[] }).classes = [];
     const class1 = {
       class: this.class1,
@@ -459,7 +585,7 @@ export default class EditMembers extends Vue {
         this.edit(data.user);
         let character = (this.user as { characters: { _id: string }[] }).characters.find((character) => character._id === data.character._id);
         if (character) this.setupCharacter(character, 'Character');
-        this.$swal('Success', 'You have successfully updated this Character', 'success');
+        this.$swal('Success', `You have successfully ${this.new_form ? 'created a' : 'updated this'} Character`, 'success');
         /*let newF = this.new_form;
         this.setupCharacter(data.character, 'Character');
         if (newF) {
@@ -484,7 +610,7 @@ export default class EditMembers extends Vue {
           let partner;
           if (character) partner = character.partners.find((partner) => partner._id === data.partner._id);
           if (partner) this.setupCharacter(partner, 'Partner', character);
-          this.$swal('Success', 'You have successfully updated this Partner', 'success');
+          this.$swal('Success', `You have successfully ${this.new_form ? 'created a' : 'updated this'} Partner`, 'success');
           /*let newF = this.new_form;
         let _id = (this.character as { character_id: string }).character_id;
         let character = (this.user as { characters: { _id: string; partners: unknown[] }[] }).characters.find((character) => character._id === _id);
@@ -515,6 +641,7 @@ export default class EditMembers extends Vue {
 
   mounted(): void {
     this.$store.dispatch(CLASS_REQUEST); //.then(() => {});
+    this.$store.dispatch(SHOP_REQUEST);
   }
 
   setupCharacter(character: unknown, type: string, character_id?: { _id: string }): void {
@@ -529,6 +656,8 @@ export default class EditMembers extends Vue {
       (this.character as { form_type: string }).form_type = type;
       if (type === 'Partner' && character_id) {
         (this.character as { character_id: string }).character_id = character_id._id;
+      } else if (type === 'Character') {
+        this.setupInventory(character);
       }
       this.setupClasses();
       const c = this.character as { classes: { class: string; subclass?: string }[] };
@@ -537,6 +666,35 @@ export default class EditMembers extends Vue {
         (this.class1 = c.classes[0].class), (this.subclass1 = c.classes[0].subclass || '');
         if (c.classes.length > 1) (this.class2 = c.classes[1].class), (this.subclass2 = c.classes[1].subclass || '');
       }
+    }
+  }
+
+  setupInventory(character: unknown = this.character, splice?: unknown): void {
+    if (!splice) {
+      let inv = [];
+      for (const i of (character as { inventory: unknown[] }).inventory as {
+        name: string;
+        description: string;
+        price: { base: number; adjusted: { quantity: number; paid: number }[] };
+      }[]) {
+        let sum = 0;
+        let qty = 0;
+        for (const item of i.price.adjusted) {
+          sum += item.quantity * item.paid;
+          qty += item.quantity;
+        }
+
+        inv.push({
+          num: qty,
+          name: i.name,
+          description: i.description,
+          price: sum,
+        });
+      }
+      this.inventory = inv;
+    } else {
+      const index = this.inventory.indexOf(splice);
+      this.inventory.splice(index, 1);
     }
   }
 
@@ -558,6 +716,58 @@ export default class EditMembers extends Vue {
 
   close(): void {
     return;
+  }
+
+  add_item(): void {
+    let item = (this.character as { inventory: { name: string }[] }).inventory.find((item) => item.name === (this.item_dialog.item as { name: string }).name);
+    if (item) {
+      let it = (item as unknown) as { price: { base: number; adjusted: { quantity: number; paid: number }[] } };
+      let num = 0;
+      let added = false;
+      for (const price of it.price.adjusted) {
+        num += price.quantity;
+        if (price.paid == this.item_dialog.price) (price.quantity += this.item_dialog.num), (added = true);
+      }
+      if (!added) it.price.adjusted.push({ paid: this.item_dialog.price, quantity: this.item_dialog.num }), (num += this.item_dialog.num);
+      if (num > 999) {
+        let i = it.price.adjusted.find((item) => item.paid === this.item_dialog.price);
+        if (i) i.quantity -= num - 999;
+      }
+      let inv = this.inventory.find((itm) => (itm as { name: string }).name === item?.name);
+      if (inv) {
+        let i = it.price.adjusted.find((item) => item.paid === this.item_dialog.price);
+        if (i) {
+          (inv as { num: number }).num += this.item_dialog.num;
+          (inv as { price: number }).price += this.item_dialog.num * this.item_dialog.price;
+        }
+      }
+    } else {
+      let it = (this.item_dialog.item as unknown) as { name: string; description: string; price: number; image: string; restriction: string };
+      let item = {
+        name: it.name,
+        description: it.description,
+        price: {
+          base: it.price,
+          adjusted: [{ paid: this.item_dialog.price, quantity: this.item_dialog.num }],
+          currency: ((this.item_dialog.shop as unknown) as { currency: string }).currency,
+          image: it.image,
+          restriction: it.restriction,
+        },
+      };
+      (this.character as { inventory: unknown[] }).inventory.push(item);
+      console.log(this.item_dialog);
+      this.inventory.push({
+        num: this.item_dialog.num,
+        name: (item as { name: string }).name,
+        description: (item as { description: string }).description,
+        price: this.item_dialog.price * this.item_dialog.num,
+      });
+    }
+    this.item_dialog = { show: false, shop: Object, item: Object, num: 0, price: 0 };
+  }
+
+  print(...items: unknown[]): void {
+    console.log(...items);
   }
 }
 </script>

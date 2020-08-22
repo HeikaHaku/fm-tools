@@ -1,3 +1,27 @@
+## 1.0.0 (2020-08-22)
+
+##### New Features
+
+*  Add or Remove Items from Member's Characters. (6d09f04f)
+*  Purchasing Items in Cart. (9568ec3f)
+*  Display Inventory. (a19311f8)
+*  Veteran Toggle on items. (e24a0f82)
+*  Show Veteran Discount. (36d87a97)
+*  Buying Items. (9ffab626)
+
+##### Bug Fixes
+
+*  Update Active Character when reloading Profile. (765faebd)
+*  Linter Warning. (18850cf9)
+
+##### Other Changes
+
+*  Updated Home Message. (8acc95ec)
+
+##### Code Style Changes
+
+*  Smaller Icon. (32e0dd7d)
+
 #### 0.9.6 (2020-08-21)
 
 ##### Bug Fixes

@@ -10,14 +10,14 @@
                 v-for="(i, index) in list"
                 :key="index"
                 @click="
-                  shop = i;
+                  shop = JSON.parse(JSON.stringify(i));
                   show_items = true;
                   show_form = true;
                   new_form = false;
                   form = 'Shop';
                   tab = 'tab-Items';
-                  original = shop.name;
-                  selected = shop.name;
+                  original = i.name;
+                  selected = i.name;
                 "
               >
                 <v-list-item-content>
@@ -101,12 +101,11 @@
                 @click="
                   show_form = true;
                   newForm = false;
-                  item = i;
+                  item = JSON.parse(JSON.stringify(i));
                   item.shop = shop.name;
-                  original = item.name;
+                  original = i.name;
                   form = 'Item';
                   selected === i.name ? (selected = '') : (selected = i.name);
-                  print(selected, i.name, selected === i.name);
                 "
               >
                 <v-list-item-action class="mr-1">
@@ -151,7 +150,7 @@
           <v-row justify="center" align="center" style="height: 100%; position: relative;">
             <v-progress-circular indeterminate v-if="$store.getters.getShopStatus === 'loading'"></v-progress-circular>
             <v-card v-else class="pa-10" style="width: 70%; position: relative;">
-              <v-form class="pa-10" v-if="form === 'Shop'" style="width: 100%;">
+              <v-form class="pa-4" v-if="form === 'Shop'" style="width: 100%;">
                 <v-text-field v-model="shop.name" label="Name" placeholder="Name" hint="Name" class="mb-6"></v-text-field>
                 <v-text-field v-model="shop.visibility" label="Visibility" placeholder="Visibility" hint="Visibility" class="mb-6"></v-text-field>
                 <v-select v-model="shop.currency" :items="currencies" label="Currency" hint="Currency" placeholder="Currency" class="mb-6"></v-select>
@@ -171,7 +170,10 @@
                   <v-btn block color="red" @click="dialog = { show: true, type: 'Shop' }" v-if="!newForm">Delete Shop</v-btn>
                 </center>
               </v-form>
-              <v-form class="pa-10" v-else style="width: 100%;">
+              <v-form class="px-4 py-2" v-else style="width: 100%;">
+                <v-row justify="center" no-gutters>
+                  <v-switch dense v-model="item.veteran" label="Veteran Discount"></v-switch>
+                </v-row>
                 <v-text-field dense v-model="item.name" label="Name" placeholder="Name" class="mb-4"></v-text-field>
                 <v-textarea dense rows="1" auto-grow v-model="item.description" label="Description" placeholder="Describe This Item"></v-textarea>
                 <v-text-field dense v-model="item.price" label="Price" placeholder="0" type="Number"></v-text-field>
@@ -276,6 +278,7 @@ export default class EditFormulas extends Vue {
   submit(type: string): void {
     const fn = (stat: string) => {
       this.$swal('Success', `${type} ${stat} Successfully.`, 'success').then(() => {
+        this.selected = '';
         if (this.newForm) {
           if (type === 'Shop')
             this.shop = {

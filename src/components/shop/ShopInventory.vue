@@ -14,7 +14,7 @@
               <v-list-item-title>{{ i.name }}</v-list-item-title>
             </v-list-item-content>
             <v-list-item-action>
-              <v-icon right>{{ item === i ? 'mdi-chevron-left' : 'mdi-chevron-right' }}</v-icon>
+              <v-icon dense right>{{ item === i ? 'mdi-chevron-left' : 'mdi-chevron-right' }}</v-icon>
             </v-list-item-action>
           </v-list-item>
         </v-list>
@@ -39,11 +39,23 @@
                 ></v-textarea>
                 <v-text-field
                   readonly
-                  :value="num > 1 ? `${item.price * num} ${currency} ( ${item.price} each )` : `${item.price} ${currency}`"
+                  :value="getPrice(num, item.price, currency, item.veteran)"
                   label="Price"
+                  :hint="item.veteran && me.veteran ? `${item.price} each without Veteran Discount` : ''"
+                  :persistent-hint="item.veteran && me.veteran"
                   class="centered-input"
                 ></v-text-field>
-                <v-text-field class="no-counter shrink" placeholder="1" type="number" v-model="num" dense style="margin-top: 0.6em;" @change="check">
+                <v-text-field
+                  class="no-counter shrink"
+                  placeholder="1"
+                  type="number"
+                  min="1"
+                  max="999"
+                  v-model="num"
+                  dense
+                  style="margin-top: 0.6em;"
+                  @change="check"
+                >
                   <template slot="prepend">
                     <v-btn
                       :disabled="!$store.getters.isAuthenticated"
@@ -75,7 +87,7 @@ const DEFAULT_TRANSITION = 'fade';
 const DEFAULT_TRANSITION_MODE = 'out-in';
 
 @Component
-export default class Admin extends Vue {
+export default class ShopInventory extends Vue {
   drawer = null;
   transitionName: string | null = DEFAULT_TRANSITION;
   transitionMode: string | null = DEFAULT_TRANSITION_MODE;
@@ -175,7 +187,17 @@ export default class Admin extends Vue {
     return `${(this.$refs.nav as Vue).$el.clientWidth}px`;
   }
 
-  addToCart(item: { name: string; description: string; price: number; limit: number; restriction: string }, num: number): void {
+  getPrice(num: number, price: number, currency: string, veteran: boolean): string {
+    return veteran && this.me.veteran
+      ? num > 1
+        ? `${Math.round(price * num * 0.8)} ${currency} ( ${Math.round(price * 0.8)} each )`
+        : `${Math.round(price * 0.8)} ${currency}`
+      : num > 1
+      ? `${price * num} ${currency} ( ${price} each )`
+      : `${price} ${currency}`;
+  }
+
+  addToCart(item: { name: string; description: string; price: number; limit: number; restriction: string; veteran: boolean }, num: number): void {
     /*
       {
     name: string;
@@ -192,19 +214,25 @@ export default class Admin extends Vue {
     type: string;
     restriction?: string;
   }[]*/
+    const price = item.veteran && this.me.veteran ? Math.round(item.price * 0.8) : item.price;
     let cItem = {
       name: item.name,
       description: item.description,
       price: {
         base: item.price,
-        adjusted: { quantity: num, paid: item.price },
+        adjusted: { quantity: num, paid: price },
         currency: this.currency,
       },
       type: 'Misc',
       limit: item.limit,
       restriction: item.restriction,
+      veteran: item.veteran,
     };
     this.$store.commit(ADD_TO_CART, cItem);
+  }
+
+  get me(): { veteran: boolean } {
+    return this.$store.getters.getCharacter;
   }
 }
 </script>
