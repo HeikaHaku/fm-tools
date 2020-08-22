@@ -76,6 +76,7 @@
               form = 'Class';
             "
             class="pl-8"
+            style="margin-top: -8px;"
           >
             <v-list-item-content>
               <v-list-item-title>Add New Class</v-list-item-title>
