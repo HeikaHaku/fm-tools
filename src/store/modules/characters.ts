@@ -9,6 +9,7 @@ import {
   UPDATE_PARTNER,
   DELETE_CHARACTER,
   DELETE_PARTNER,
+  BUY_ITEMS,
 } from '../actions/characters';
 import Vue from 'vue';
 import { USER_REQUEST, USER_SUCCESS, USER_ERROR } from '../actions/user';
@@ -113,6 +114,22 @@ const actions = {
         commit(USER_ERROR, err);
       });
   },
+  [BUY_ITEMS]: (
+    { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
+    { character, cart, total }: { character: string; cart: unknown; total: unknown }
+  ): Promise<unknown> =>
+    new Promise((resolve, reject) => {
+      commit(USER_REQUEST);
+      Axios.post(`characters/buy/items/${character}`, { cart: cart, total: total })
+        .then((resp) => {
+          commit(USER_SUCCESS);
+          dispatch(USER_REQUEST).then(() => resolve(resp.data));
+        })
+        .catch((err) => {
+          commit(err);
+          reject(err);
+        });
+    }),
 };
 
 const mutations = {
@@ -127,7 +144,6 @@ const mutations = {
   },
   [NEW_PARTNER]: (state: { character: { _id: string; partners: unknown[] }; editCharacter: { _id: string; partners: unknown[] } }, partner: unknown): void => {
     state.editCharacter?.partners?.push(partner);
-    if (state.character && state.character._id === state.editCharacter._id) state.character.partners?.push(partner);
   },
   [DELETE_PARTNER]: (state: { character: { partners: { _id: string }[] } }, partner: { _id: string }): void => {
     state.character.partners = state.character.partners.filter((prtnr) => prtnr._id !== partner._id);
