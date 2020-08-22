@@ -12,7 +12,7 @@
             <br />
             (Note that since I don't have access to the database for the forum,
             <br />
-            you'll need to register here separately to use these tools.)
+            you'll need to register here separately to use some of these tools.)
           </p>
         </center>
       </v-card>
