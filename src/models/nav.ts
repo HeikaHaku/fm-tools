@@ -69,30 +69,30 @@ export const ADMIN_NAV: { icon: string; text: string; link?: string; auth?: ROLE
     icon: 'mdi-account-multiple',
     text: 'Edit Classes',
     link: '/classes',
-    auth: ROLE.Staff,
+    auth: ROLE.Admin,
   },
   {
     icon: 'mdi-function-variant',
     text: 'Edit Formulas',
     link: '/formulas',
-    auth: ROLE.Staff,
+    auth: ROLE.Admin,
   },
   {
     icon: 'mdi-lightning-bolt',
     text: 'Edit Power Levels',
     link: '/power-levels',
-    auth: ROLE.Staff,
+    auth: ROLE.Admin,
   },
   {
     icon: 'mdi-cart',
     text: 'Edit Shops',
     link: '/shops',
-    auth: ROLE.Staff,
+    auth: ROLE.Admin,
   },
   {
     icon: 'mdi-form-select',
     text: 'Edit Forms',
-    auth: ROLE.Staff,
+    auth: ROLE.Admin,
   },
 ];
 
