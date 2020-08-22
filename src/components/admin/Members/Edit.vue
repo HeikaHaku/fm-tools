@@ -104,74 +104,19 @@
             </v-col>
             <v-col cols="9" class="pa-4">
               <!--v-card class="pa-4"-->
-              <v-tabs v-model="characterTab" class="elevation-2" dark grow style="height: 100%;">
+              <v-tabs v-model="characterTab" class="elevation-2" dark grow style="height: 100%;" v-if="!new_form">
                 <v-tab href="#tab-Info" v-if="character.name.first">Info</v-tab>
                 <v-tab href="#tab-Inventory" v-if="character.name.first">Inventory</v-tab>
                 <v-tab-item value="tab-Info" class="pa-2">
-                  <v-form class="pa-2" v-model="form" v-if="user && user.characters && character">
-                    <v-row justify="center" no-gutters v-if="character.form_type === 'Character'">
-                      <v-switch dense v-model="character.veteran" label="Veteran Character"></v-switch>
-                    </v-row>
-                    <v-text-field v-model="character.name.first" label="First Name" placeholder="Character's First Name" dense></v-text-field>
-                    <v-text-field v-model="character.name.last" label="Surname" placeholder="Character's Last Name (Optional)" dense></v-text-field>
-                    <v-select
-                      dense
-                      :items="['Human', 'Digimon']"
-                      v-model="character.type"
-                      label="Type of Character"
-                      placeholder="Is this a Human or Digimon?"
-                    ></v-select>
-                    <v-select
-                      dense
-                      v-model="class1"
-                      :items="classNames"
-                      label="Class"
-                      :required="classNames.length > 0"
-                      v-if="classNames.length > 0"
-                      :suffix="class1 ? classes[class1].description : ''"
-                      @change="subclass1 = ''"
-                    >
-                    </v-select>
-                    <v-select
-                      dense
-                      v-model="subclass1"
-                      label="Subclass"
-                      :items="classes[class1].subclasses"
-                      item-text="name"
-                      required
-                      v-if="character.type === 'Human' && class1 && classes[class1].subclasses.length"
-                      :suffix="subclass1 ? classes[class1].subclasses.find((obj) => obj.name === subclass1).description : ''"
-                      autofocus
-                      @change="subclass2 = subclass1 === subclass2 ? '' : subclass2"
-                    ></v-select>
-                    <v-select
-                      dense
-                      v-model="class2"
-                      :items="classNames"
-                      label="Second Class"
-                      :required="hybrid"
-                      v-if="character.type === 'Human' && hybrid && class1 && subclass1 && (edit || class2)"
-                      :suffix="class2 ? classes[class2].description : ''"
-                      @change="subclass2 = ''"
-                    >
-                    </v-select>
-                    <v-select
-                      dense
-                      v-model="subclass2"
-                      label="Second Subclass"
-                      :items="classes[class2].subclasses.filter((obj) => obj.name !== subclass1)"
-                      item-text="name"
-                      required
-                      v-if="character.type === 'Human' && hybrid && class2 && subclass1 && classes[class2].subclasses.length && (edit || subclass2)"
-                      :suffix="subclass2 ? classes[class2].subclasses.find((obj) => obj.name === subclass2).description : ''"
-                      autofocus
-                    ></v-select>
-                    <v-btn :disabled="invalid()" block @click="submit()" color="primary">Submit</v-btn>
-                    <v-btn block color="red" class="w-74 my-4" @click="reset()">
-                      Go Back
-                    </v-btn>
-                    <!--v-btn v-if="editCharacter && edit" block @click="dialog.show = true" color="red" class="mt-4">Delete</v-btn-->
-                  </v-form>
+                  <EditCharacter
+                    v-if="user && user.characters && character"
+                    :character="character"
+                    :user="user"
+                    :classes="classes"
+                    :classNames="classNames"
+                    @classes="[class1, class2, subclass1, subclass2] = $event"
+                    @setup="setupCharacter"
+                  ></EditCharacter>
                 </v-tab-item>
                 <v-tab-item value="tab-Inventory" v-if="character.name.first">
                   <v-data-table
@@ -200,6 +145,16 @@
                   </v-data-table>
                 </v-tab-item>
               </v-tabs>
+              <EditCharacter
+                v-else-if="user && user.characters && character"
+                :character="character"
+                :user="user"
+                :classes="classes"
+                :classNames="classNames"
+                @classes="[class1, class2, subclass1, subclass2] = $event"
+                @setup="setupCharacter"
+                style="background-color: #2d2d2d;"
+              ></EditCharacter>
               <!--/v-card-->
             </v-col>
           </v-row>
@@ -262,10 +217,11 @@
 
 <script lang="ts">
 import { Vue, Component, Watch, Prop } from 'vue-property-decorator';
-import { ADMIN_UPDATE_USER, ADMIN_NEW_CHARACTER, ADMIN_UPDATE_CHARACTER, ADMIN_NEW_PARTNER, ADMIN_UPDATE_PARTNER } from '@/store/actions/admin';
+import { ADMIN_UPDATE_USER } from '@/store/actions/admin';
 import { ROLE } from '@/models/nav';
+import EditCharacter from './Character.vue';
 
-@Component
+@Component({ components: { EditCharacter } })
 export default class EditMember extends Vue {
   item_dialog = { show: false, shop: Object, item: Object, num: 0, price: 0 };
   tab = 'tab-Main';
@@ -286,7 +242,6 @@ export default class EditMember extends Vue {
   subclass2 = '';
   hybrid = true;
   new_form = false;
-  form = null;
   @Prop() user!: unknown;
   @Prop() currencies!: { name: string; currency: number }[];
   @Prop() originalCurrencies!: { [name: string]: number };
@@ -408,79 +363,6 @@ export default class EditMember extends Vue {
       this.originalCurrencies[(c[0] as string).charAt(0).toUpperCase() + (c[0] as string).slice(1)] = c[1] as number;
     }
     this.$emit('user', this.user);
-  }
-
-  submit(): void {
-    (this.character as { classes: unknown[] }).classes = [];
-    const class1 = {
-      class: this.class1,
-      subclass: this.subclass1 || undefined,
-    };
-    (this.character as { classes: unknown[] }).classes.push(class1);
-    if (this.class2) {
-      const class2 = {
-        class: this.class2,
-        subclass: this.subclass2 || undefined,
-      };
-      (this.character as { classes: unknown[] }).classes.push(class2);
-    }
-    if ((this.character as { form_type: string }).form_type === 'Character') {
-      this.$store.dispatch(this.new_form ? ADMIN_NEW_CHARACTER : ADMIN_UPDATE_CHARACTER, { user: this.user, character: this.character }).then((data) => {
-        this.edit(data.user);
-        let character = (this.user as { characters: { _id: string }[] }).characters.find((character) => character._id === data.character._id);
-        if (character) this.setupCharacter(character, 'Character');
-        this.$swal('Success', `You have successfully ${this.new_form ? 'created a' : 'updated this'} Character`, 'success');
-        /*let newF = this.new_form;
-        this.setupCharacter(data.character, 'Character');
-        if (newF) {
-          (this.user as { characters: unknown[] }).characters.push(data.character);
-        } else {
-          let character = (this.user as { characters: { _id: string }[] }).characters.find((character) => character._id === data.charater._id);
-          character = Object.assign(character, data.character);
-          character;
-        }*/
-      });
-    } else if ((this.character as { form_type: string }).form_type === 'Partner') {
-      let character = (this.user as { characters: { _id: string }[] }).characters.find(
-        (character) => character._id === (this.character as { character_id: string }).character_id
-      );
-      this.$store
-        .dispatch(this.new_form ? ADMIN_NEW_PARTNER : ADMIN_UPDATE_PARTNER, { user: this.user, character: character, partner: this.character })
-        .then((data) => {
-          this.edit(data.user);
-          let character = (this.user as { characters: { _id: string; partners: { _id: string }[] }[] }).characters.find(
-            (character) => character._id === data.character._id
-          );
-          let partner;
-          if (character) partner = character.partners.find((partner) => partner._id === data.partner._id);
-          if (partner) this.setupCharacter(partner, 'Partner', character);
-          this.$swal('Success', `You have successfully ${this.new_form ? 'created a' : 'updated this'} Partner`, 'success');
-          /*let newF = this.new_form;
-        let _id = (this.character as { character_id: string }).character_id;
-        let character = (this.user as { characters: { _id: string; partners: unknown[] }[] }).characters.find((character) => character._id === _id);
-        this.setupCharacter(data.partner, 'Partner');
-        if (newF) {
-          if (character) character.partners.push(data.partner);
-        } else {
-          let character = (this.user as { characters: { _id: string; partners: { _id: string }[] }[] }).characters.find((character) => character._id === _id);
-          let partner;
-          if (character) partner = character.partners.find((partner) => partner._id === data.partner._id);
-          if (partner) partner = Object.assign(partner, data.partner);
-        }
-        (this.character as { character_id: string }).character_id = _id;*/
-        });
-    }
-    /*this.$store.dispatch(this.editCharacter ? UPDATE_CHARACTER : NEW_CHARACTER, this.character).then((data) => {
-      this.$store.commit(SET_EDIT_CHARACTER, data.character);
-      this.setupCharacter();
-      this.$emit('created');
-    });*/
-    //this.$store.commit(SET_ACTIVE_CHARACTER, null);
-  }
-
-  invalid(): boolean {
-    const c = this.character as { name: { first: string; last?: string }; type: string };
-    return !(c.name.first && c.type && c.type === 'Human' && this.class1 && this.subclass1) && !(c.name.first && c.type && c.type === 'Digimon');
   }
 
   setupCharacter(character: unknown, type: string, character_id?: { _id: string }): void {
