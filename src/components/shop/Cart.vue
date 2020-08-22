@@ -30,6 +30,9 @@
               <td>Total</td>
               <td>{{ currency.num }}</td>
               <td>{{ currency.sum }} {{ currency.name }}</td>
+              <td style="font-size: small;" :class="invalid ? 'red--text' : 'green--text'">
+                {{ me.currencies[currency.name.toLowerCase()] - currency.sum }} {{ currency.name }} Left
+              </td>
             </tr>
           </template>
         </v-data-table>
@@ -37,7 +40,7 @@
       <v-divider></v-divider>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="primary" text>
+        <v-btn color="primary" text :disabled="invalid" @click="submit">
           Purchase
         </v-btn>
         <v-btn text @click="closed">Continue Shopping</v-btn>
@@ -48,7 +51,8 @@
 
 <script lang="ts">
 import { Vue, Component, Watch } from 'vue-property-decorator';
-import { REMOVE_FROM_CART, EDIT_IN_CART } from '@/store/actions/cart';
+import { REMOVE_FROM_CART, EDIT_IN_CART, EMPTY_CART } from '@/store/actions/cart';
+import { BUY_ITEMS } from '@/store/actions/characters';
 
 @Component
 export default class Cart extends Vue {
@@ -76,7 +80,7 @@ export default class Cart extends Vue {
   ];
   itemsPerPage = 5;
   numQty = 0;
-  formattedCart: { name: string; price: number; num: number; currency: string; base: number; limit: number; item: unknown }[] = [];
+  formattedCart: { name: string; price: number; num: number; currency: string; base: number; limit: number; item: unknown; veteran: boolean }[] = [];
 
   get cart(): {
     name: string;
@@ -93,6 +97,7 @@ export default class Cart extends Vue {
     type: string;
     restriction?: string;
     limit: number;
+    veteran: boolean;
   }[] {
     return this.$store.getters.getCart;
   }
@@ -146,10 +151,34 @@ export default class Cart extends Vue {
     return sums;
   }
 
+  get me(): { currencies: { [name: string]: number } } {
+    return this.$store.getters.getProfile;
+  }
+
+  get active(): { _id: string; veteran: boolean } {
+    return this.$store.getters.getCharacter;
+  }
+
+  get invalid(): boolean {
+    for (const currency of Object.values(this.total)) {
+      if (currency.sum > this.me.currencies[currency.name.toLowerCase()]) return true;
+    }
+    return false;
+  }
+
   format(): void {
     let ret = [];
     for (const i of this.cart) {
-      ret.push({ name: i.name, price: this.sum(i), num: this.num(i), currency: i.price.currency, base: i.price.base, limit: i.limit, item: i });
+      ret.push({
+        name: i.name,
+        price: this.sum(i),
+        num: this.num(i),
+        currency: i.price.currency,
+        base: i.price.base,
+        limit: i.limit,
+        item: i,
+        veteran: i.veteran,
+      });
     }
     this.formattedCart = ret;
   }
@@ -164,19 +193,22 @@ export default class Cart extends Vue {
     console.log(...text);
   }
 
-  save(item: { name: string; price: number; num: number; currency: string; base: number; limit: number; item: unknown }): void {
+  save(item: { name: string; price: number; num: number; currency: string; base: number; limit: number; item: unknown; veteran: boolean }): void {
     if (this.numQty <= 0 || (item.limit > 0 && this.numQty > item.limit)) return;
     else {
+      const price = item.veteran && this.active.veteran ? Math.round(item.base * 0.8) : item.base;
+      console.log(price, item, item.veteran);
       let ret = {
         name: item.name,
         price: {
           base: item.base,
           adjusted: {
             quantity: parseInt(this.numQty + ''),
-            paid: item.base,
+            paid: price,
           },
         },
         limit: item.limit,
+        veteran: item.veteran,
       };
       this.$store.commit(EDIT_IN_CART, ret);
     }
@@ -205,6 +237,16 @@ export default class Cart extends Vue {
 
   mounted(): void {
     this.format();
+  }
+
+  submit(): void {
+    this.$store.dispatch(BUY_ITEMS, { character: this.active._id, cart: this.formattedCart, total: this.total }).then((data) => {
+      this.$swal('Success', 'You have successfully purchased these items!', 'success').then(() => {
+        console.log(data);
+        this.$store.commit(EMPTY_CART);
+        this.show = false;
+      });
+    });
   }
 }
 </script>
