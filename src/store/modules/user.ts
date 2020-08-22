@@ -71,9 +71,15 @@ const mutations = {
   [USER_REQUEST]: (state: { status: string }): void => {
     state.status = 'loading';
   },
-  [USER_SUCCESS]: (state: { status: string }, resp?: { token?: unknown }): void => {
+  [USER_SUCCESS]: (state: { status: string; profile: { characters: { _id: string }[] }; character: { _id: string } }, resp?: { token?: unknown }): void => {
     state.status = 'success';
-    if (resp) Vue.set(state, 'profile', resp);
+    if (resp) {
+      Vue.set(state, 'profile', resp);
+      if (state.character) {
+        const character = state.profile.characters.find((character) => character._id === state.character._id);
+        if (character) state.character = character;
+      }
+    }
     if (resp && resp.token) Vue.set(state, 'token', resp.token);
   },
   [USER_ERROR]: (state: { status: string }): void => {
