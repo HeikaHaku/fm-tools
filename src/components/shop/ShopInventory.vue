@@ -198,22 +198,6 @@ export default class ShopInventory extends Vue {
   }
 
   addToCart(item: { name: string; description: string; price: number; limit: number; restriction: string; veteran: boolean }, num: number): void {
-    /*
-      {
-    name: string;
-    description: string;
-    price: {
-      base: number;
-      adjusted: {
-        price: number;
-        quantity: number;
-      }[];
-      currency: string;
-    };
-    image?: string;
-    type: string;
-    restriction?: string;
-  }[]*/
     const price = item.veteran && this.me.veteran ? Math.round(item.price * 0.8) : item.price;
     let cItem = {
       name: item.name,
