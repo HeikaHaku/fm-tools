@@ -15,7 +15,6 @@ const state = {
 };
 
 const getters = {
-  getUser: (state: { user: unknown }): unknown => state.user,
   getAdminStatus: (state: { status?: unknown }): unknown => state.status,
 };
 
@@ -122,9 +121,6 @@ const mutations = {
   },
   [ADMIN_USER_ERROR]: (state: { status: string }): void => {
     state.status = 'error';
-  },
-  [ADMIN_UPDATE_USER]: (state: { status: string }): void => {
-    state.status = 'loading';
   },
 };
 

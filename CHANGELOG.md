@@ -1,3 +1,15 @@
+#### 1.0.1 (2020-08-22)
+
+##### Refactors
+
+*  Split EditCharacter into two Components. (dfe4b276)
+*  Split Members.Vue into three components. (1be89b0a)
+*  Removed Admin User mutation. (7b2f4f97)
+
+##### Code Style Changes
+
+*  Added background color to App. (f18c08b4)
+
 ## 1.0.0 (2020-08-22)
 
 ##### New Features
