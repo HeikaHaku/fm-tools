@@ -38,7 +38,7 @@
       <AccountNav></AccountNav>
     </v-app-bar>
 
-    <v-main>
+    <v-main style="background: #2d2d2d;">
       <v-btn v-if="cart.length > 0" absolute fab top right color="primary" @click="show_cart = true" class="mt-10">
         <v-badge bordered bottom color="red" :content="cartSize"><v-icon>mdi-cart</v-icon></v-badge>
       </v-btn>
