@@ -15,7 +15,7 @@
               <v-list-item-title>{{ i.name }}</v-list-item-title>
             </v-list-item-content>
             <v-list-item-action>
-              <v-icon right>{{ inventory === i.inventory ? 'mdi-chevron-left' : 'mdi-chevron-right' }}</v-icon>
+              <v-icon dense right>{{ inventory === i.inventory ? 'mdi-chevron-left' : 'mdi-chevron-right' }}</v-icon>
             </v-list-item-action>
           </v-list-item>
         </v-list>
