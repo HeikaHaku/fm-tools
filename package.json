@@ -1,6 +1,6 @@
 {
   "name": "fm-tools",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve",
@@ -29,6 +29,7 @@
     "vue-jwt-decode": "^0.1.0",
     "vue-prism-editor": "^1.2.2",
     "vue-property-decorator": "^9.0.0",
+    "vue-quill-editor": "^3.0.6",
     "vue-router": "^3.4.3",
     "vue-sweetalert2": "^3.0.6",
     "vue2-perfect-scrollbar": "^1.5.0",

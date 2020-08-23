@@ -119,6 +119,8 @@
                     @classes="[class1, class2, subclass1, subclass2] = $event"
                     @setup="setupCharacter"
                     @edit="edit"
+                    @reset="reset"
+                    style="background-color: #2d2d2d;"
                   ></EditCharacter>
                 </v-tab-item>
                 <v-tab-item value="tab-Inventory" v-if="character.name.first">
@@ -158,6 +160,8 @@
                 :new_form="new_form"
                 @classes="[class1, class2, subclass1, subclass2] = $event"
                 @setup="setupCharacter"
+                @edit="edit"
+                @reset="reset"
                 style="background-color: #2d2d2d;"
               ></EditCharacter>
               <!--/v-card-->
@@ -318,6 +322,7 @@ export default class EditMember extends Vue {
 
   reset(): void {
     this.tab = '';
+    this.character = { name: { first: '', last: '' }, type: '', form_type: '', veteran: false };
     this.$emit('reset');
   }
 
