@@ -1,6 +1,6 @@
 <template>
-  <div class="inventory" style="height: 100%; width: 100%;" ref="inventory">
-    <v-navigation-drawer v-model="drawer" absolute clipped width="auto" ref="nav">
+  <div class="inventory" style="height: 100%; width: 100%;">
+    <v-navigation-drawer v-model="drawer" absolute clipped width="auto">
       <perfect-scrollbar>
         <v-list dense>
           <v-list-item
@@ -13,15 +13,12 @@
             <v-list-item-content>
               <v-list-item-title>{{ i.name }}</v-list-item-title>
             </v-list-item-content>
-            <v-list-item-action>
-              <v-icon dense right>{{ item === i ? 'mdi-chevron-left' : 'mdi-chevron-right' }}</v-icon>
-            </v-list-item-action>
           </v-list-item>
         </v-list>
       </perfect-scrollbar>
     </v-navigation-drawer>
 
-    <v-main :style="'padding: 0px 0px 0px ' + getPadding() + '; height: 100%;'">
+    <v-main class="pt-0" style="height: 100%;">
       <transition :name="transitionName" :mode="transitionMode" :enter-active-class="transitionEnterActiveClass">
         <v-container fluid fill-height>
           <v-row justify="center" align="center" v-if="item.name">
@@ -29,7 +26,8 @@
               <v-card class="pa-10">
                 <v-text-field readonly :value="item.name" label="Name" class="centered-input"></v-text-field>
                 <v-textarea
-                  rows="1"
+                  rows="100"
+                  :key="item.description"
                   auto-grow
                   v-if="item.description"
                   readonly
@@ -109,7 +107,6 @@ export default class ShopInventory extends Vue {
     restriction: string;
   } = { name: '', description: '', price: 0, limit: 0, restriction: '' };
   num = 1;
-  padding = '0px';
 
   get loading(): boolean {
     return this.$store.getters.authStatus === 'loading' && !this.$store.getters.isAuthenticated;
@@ -180,11 +177,6 @@ export default class ShopInventory extends Vue {
   @Watch('inventory')
   onInventoryChange(): void {
     this.item = { name: '', description: '', price: 0, limit: 0, restriction: '' };
-  }
-
-  getPadding(): string {
-    if (!this.$refs.nav) return '0px';
-    return `${(this.$refs.nav as Vue).$el.clientWidth}px`;
   }
 
   getPrice(num: number, price: number, currency: string, veteran: boolean): string {
