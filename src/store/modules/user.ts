@@ -24,6 +24,11 @@ const actions = {
     axios
       .get('user/me')
       .then((resp) => {
+        const token = resp.data.token;
+        if (token) {
+          setToken(token);
+          ls.set('user-token', token);
+        }
         commit(USER_SUCCESS, resp.data);
       })
       .catch(() => {
