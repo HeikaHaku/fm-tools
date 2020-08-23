@@ -15,11 +15,18 @@ import 'vue-prism-editor/dist/prismeditor.min.css'; // import the styles
 import PerfectScrollbar from 'vue2-perfect-scrollbar';
 import 'vue2-perfect-scrollbar/dist/vue2-perfect-scrollbar.css';
 
+import VueQuillEditor from 'vue-quill-editor';
+import 'quill/dist/quill.core.css'; // import styles
+import 'quill/dist/quill.snow.css'; // for snow theme
+import 'quill/dist/quill.bubble.css'; // for bubble theme
+
 Vue.use(VueSweetalert2);
 
 Vue.use(PerfectScrollbar);
 
 Vue.component('PrismEditor', PrismEditor);
+
+Vue.use(VueQuillEditor /* { default global options } */);
 
 Vue.config.productionTip = false;
 
