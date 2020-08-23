@@ -32,8 +32,9 @@
       </v-toolbar-title>
 
       <v-spacer> </v-spacer>
+      <v-btn @click="show_new_character = true" text v-if="isAuthenticated"><v-icon left>mdi-account-plus</v-icon>New Character</v-btn>
 
-      <CharacterSelect v-if="isAuthenticated && characters !== undefined" @show-new-character="show_new_character = true"></CharacterSelect>
+      <CharacterSelect v-if="isAuthenticated && characters !== undefined && characters.length > 0"></CharacterSelect>
 
       <AccountNav></AccountNav>
     </v-app-bar>
