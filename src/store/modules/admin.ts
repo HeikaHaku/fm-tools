@@ -35,7 +35,7 @@ const actions = {
     }),
   [ADMIN_UPDATE_USER]: ({ commit }: { commit: CallableFunction; dispatch: CallableFunction }, user: { name: string }): Promise<unknown> =>
     new Promise((resolve, reject) => {
-      commit(ADMIN_UPDATE_USER);
+      commit(ADMIN_USER_REQUEST);
       Axios.post(`admin/user/update/${user.name}`, user)
         .then((resp) => {
           commit(ADMIN_USER_SUCCESS);
