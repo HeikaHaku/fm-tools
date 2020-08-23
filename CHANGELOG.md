@@ -1,3 +1,18 @@
+#### 1.0.3 (2020-08-23)
+
+##### New Features
+
+*  Swapped Textarea with Quill Editor for Shop Item Description. (dbe3bac0)
+
+##### Bug Fixes
+
+*  Go Back Button fix on Edit Characters. (87108c1e)
+*  Fixed Edit Character Form New Character/Partner. (4fae97ed)
+
+##### Other Changes
+
+*  Added Vue-Quill-Editor as a dependency. (bfc421f3)
+
 #### 1.0.2 (2020-08-23)
 
 ##### New Features
