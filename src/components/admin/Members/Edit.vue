@@ -114,8 +114,10 @@
                     :user="user"
                     :classes="classes"
                     :classNames="classNames"
+                    :cls="[class1, class2, subclass1, subclass2]"
                     @classes="[class1, class2, subclass1, subclass2] = $event"
                     @setup="setupCharacter"
+                    @edit="edit"
                   ></EditCharacter>
                 </v-tab-item>
                 <v-tab-item value="tab-Inventory" v-if="character.name.first">
@@ -151,6 +153,7 @@
                 :user="user"
                 :classes="classes"
                 :classNames="classNames"
+                :cls="[class1, class2, subclass1, subclass2]"
                 @classes="[class1, class2, subclass1, subclass2] = $event"
                 @setup="setupCharacter"
                 style="background-color: #2d2d2d;"
@@ -476,7 +479,6 @@ export default class EditMember extends Vue {
         },
       };
       (this.character as { inventory: unknown[] }).inventory.push(item);
-      console.log(this.item_dialog);
       this.inventory.push({
         num: this.item_dialog.num,
         name: (item as { name: string }).name,

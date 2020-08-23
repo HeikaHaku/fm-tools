@@ -9,7 +9,7 @@
               <v-list-item-title v-text="t"></v-list-item-title>
             </v-list-item-content>
           </template>
-          <v-list dense class="pl-4">
+          <v-list dense>
             <v-list-group
               v-for="(c, index) in list.filter((c) => c.type === t)"
               :key="index"
@@ -22,7 +22,7 @@
               "
             >
               <template v-slot:activator>
-                <v-list-item-content>
+                <v-list-item-content class="pl-4">
                   <v-list-item-title v-text="c.name"></v-list-item-title>
                 </v-list-item-content>
               </template>
@@ -37,7 +37,7 @@
                   show_form = true;
                   form = 'Subclass';
                 "
-                class="pl-8"
+                class="pl-12"
               >
                 <v-list-item-title v-text="s.name"></v-list-item-title>
               </v-list-item>
@@ -54,7 +54,7 @@
                   };
                   form = 'Subclass';
                 "
-                class="pl-8"
+                class="pl-12"
               >
                 <v-list-item-content>
                   <v-list-item-title>Add New Subclass</v-list-item-title>
@@ -76,6 +76,7 @@
               form = 'Class';
             "
             class="pl-8"
+            style="margin-top: -8px;"
           >
             <v-list-item-content>
               <v-list-item-title>Add New Class</v-list-item-title>

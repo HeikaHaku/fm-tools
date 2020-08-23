@@ -116,6 +116,8 @@ export default class EditMembers extends Vue {
   }
 
   edit(member: Record<string, unknown>): void {
+    this.currencies = [];
+    this.originalCurrencies = {};
     for (const c of member.characters as { name: unknown; partners: { name: unknown }[] }[]) {
       (c as { original?: unknown }).original = JSON.parse(JSON.stringify(c.name));
       for (const p of c.partners) {
