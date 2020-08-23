@@ -25,7 +25,7 @@
             <v-col cols="9" class="pa-10">
               <v-card class="pa-10">
                 <v-text-field readonly :value="item.name" label="Name" class="centered-input"></v-text-field>
-                <v-textarea
+                <!--v-textarea
                   rows="100"
                   :key="item.description"
                   auto-grow
@@ -34,7 +34,25 @@
                   :value="item.description"
                   label="Description"
                   class="centered-input"
-                ></v-textarea>
+                ></v-textarea-->
+                <div class="description-wrapper" style="position: relative;">
+                  <label
+                    for="description"
+                    class="v-label v-label--active theme--dark mb-4"
+                    style="left: 0px; right: auto; position: absolute; transform: translate(-10px, -18px) scale(0.75);"
+                  >
+                    Description
+                  </label>
+                  <quill-editor
+                    id="description"
+                    class="pa-0 my-2"
+                    v-model="item.description"
+                    ref="descriptionQuill"
+                    disabled
+                    :options="editorOptions"
+                  ></quill-editor>
+                  <v-divider style="border-color: rgba(255, 255, 255, 0.7);" class="mb-4"></v-divider>
+                </div>
                 <v-text-field
                   readonly
                   :value="getPrice(num, item.price, currency, item.veteran)"
@@ -90,6 +108,14 @@ export default class ShopInventory extends Vue {
   transitionName: string | null = DEFAULT_TRANSITION;
   transitionMode: string | null = DEFAULT_TRANSITION_MODE;
   transitionEnterActiveClass: string | null = '';
+
+  editorOptions = {
+    readOnly: true,
+    modules: {
+      toolbar: false,
+    },
+    theme: 'bubble',
+  };
 
   @Prop() currency!: string;
   @Prop() inventory!: {
@@ -223,5 +249,9 @@ export default class ShopInventory extends Vue {
 .no-counter input::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
+}
+
+#description .ql-editor {
+  padding: 1px;
 }
 </style>

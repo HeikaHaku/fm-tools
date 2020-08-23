@@ -175,7 +175,17 @@
                   <v-switch dense v-model="item.veteran" label="Veteran Discount"></v-switch>
                 </v-row>
                 <v-text-field dense v-model="item.name" label="Name" placeholder="Name" class="mb-4"></v-text-field>
-                <v-textarea dense rows="1" auto-grow v-model="item.description" label="Description" placeholder="Describe This Item"></v-textarea>
+                <!--v-textarea dense rows="1" auto-grow v-model="item.description" label="Description" placeholder="Describe This Item"></v-textarea-->
+                <div class="description-wrapper mb-6" style="position: relative;">
+                  <label
+                    for="description"
+                    class="v-label v-label--active theme--dark mb-4"
+                    style="left: 0px; right: auto; position: absolute; transform: translate(-10px, -18px) scale(0.75);"
+                  >
+                    Description
+                  </label>
+                  <quill-editor ref="descriptionQuill" :options="quillOptions" v-model="item.description"></quill-editor>
+                </div>
                 <v-text-field dense v-model="item.price" label="Price" placeholder="0" type="Number"></v-text-field>
                 <v-text-field dense v-model="item.limit" label="Limit" placeholder="0" type="Number"></v-text-field>
                 <v-text-field dense v-model="item.image" label="Image" placeholder="Image" title="To be replaced with File Upload"></v-text-field>
@@ -265,6 +275,7 @@ export default class EditFormulas extends Vue {
   show_items = false;
   tab = 'tab-Shops';
   selected = '';
+  quillOptions = {};
 
   mounted(): void {
     //Implement
@@ -405,5 +416,9 @@ export default class EditFormulas extends Vue {
 }
 .edit-shop .v-tabs-items {
   height: 100%;
+}
+
+.ql-editor {
+  min-height: 100px;
 }
 </style>
