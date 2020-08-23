@@ -35,7 +35,7 @@
                   label="Description"
                   class="centered-input"
                 ></v-textarea-->
-                <div class="description-wrapper" style="position: relative;">
+                <div class="description-wrapper" style="position: relative;" v-if="item.description">
                   <label
                     for="description"
                     class="v-label v-label--active theme--dark mb-4"
