@@ -1,3 +1,23 @@
+#### 1.0.2 (2020-08-23)
+
+##### New Features
+
+*  Hide Unauthorized Staff from Admin CP Sections. (ce725549)
+
+##### Bug Fixes
+
+*  Update User Details on refresh properly. (cbe96048)
+*  Fixed Store Commit. (2d3dc1ab)
+*  Shop Inventory Resizing fix. (9842d33c)
+*  Fixed Character Edit in Admin CP. (3750e088)
+*  Reset Currencies. (09df579e)
+
+##### Code Style Changes
+
+*  Fixed padding issue. (fa1fb86e)
+*  Deleted old comments. (affb97f5)
+*  Fixed Padding on Edit Classes Component. (924363dd)
+
 #### 1.0.1 (2020-08-22)
 
 ##### Refactors
