@@ -1,13 +1,16 @@
 <template>
   <div class="inventory" style="height: 100%; width: 100%;">
-    <v-navigation-drawer v-model="drawer" absolute clipped width="auto">
+    <v-navigation-drawer v-model="drawer" absolute clipped width="auto" ref="itemNav">
       <perfect-scrollbar>
         <v-list dense>
           <v-list-item
             link
             v-for="(i, index) in inventory"
             :key="index"
-            @click="item === i ? ((item = { name: '', description: '', price: 0, limit: 0, restriction: '' }), (num = 1)) : ((item = i), (num = 1))"
+            @click="
+              item.name === i.name ? (item = { name: '', description: '', price: 0, limit: 0, restriction: '' }) : (item = { ...i });
+              num = 1;
+            "
             :class="item === i ? 'v-list-item--active primary--text' : ''"
           >
             <v-list-item-content>
@@ -18,7 +21,7 @@
       </perfect-scrollbar>
     </v-navigation-drawer>
 
-    <v-main class="pt-0 shop-inventory" style="height: 100%;">
+    <v-main class="pt-0 shop-inventory" :style="'height: 100%; --padding-left: ' + width + 'px;'">
       <transition :name="transitionName" :mode="transitionMode" :enter-active-class="transitionEnterActiveClass">
         <v-container fluid fill-height>
           <v-row justify="center" align="center" v-if="item.name">
@@ -108,6 +111,8 @@ export default class ShopInventory extends Vue {
   transitionName: string | null = DEFAULT_TRANSITION;
   transitionMode: string | null = DEFAULT_TRANSITION_MODE;
   transitionEnterActiveClass: string | null = '';
+
+  width = 0;
 
   editorOptions = {
     readOnly: true,
@@ -201,6 +206,7 @@ export default class ShopInventory extends Vue {
   }
 
   @Watch('inventory')
+  @Watch('drawer')
   onInventoryChange(): void {
     this.item = { name: '', description: '', price: 0, limit: 0, restriction: '' };
   }
@@ -236,6 +242,11 @@ export default class ShopInventory extends Vue {
   get me(): { veteran: boolean } {
     return this.$store.getters.getCharacter;
   }
+
+  @Watch('item')
+  setWidth(): void {
+    this.width = (this.$refs.itemNav as Vue)?.$el.clientWidth || 0;
+  }
 }
 </script>
 
@@ -259,7 +270,7 @@ export default class ShopInventory extends Vue {
   padding-left: 0px !important;
 
   .v-main__wrap {
-    padding-left: 256px !important;
+    padding-left: var(--padding-left) !important;
   }
 }
 </style>
