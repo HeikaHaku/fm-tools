@@ -1,5 +1,5 @@
 <template>
-  <v-menu offset-y>
+  <v-menu offset-y left open-on-hover transition="slide-y-transition">
     <template v-slot:activator="{ on, attrs }">
       <v-btn v-bind="attrs" v-on="on" text>
         <v-icon left>mdi-account-circle</v-icon>
