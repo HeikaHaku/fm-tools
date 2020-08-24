@@ -18,7 +18,7 @@
       </perfect-scrollbar>
     </v-navigation-drawer>
 
-    <v-main class="pt-0" style="height: 100%;">
+    <v-main class="pt-0 shop-inventory" style="height: 100%;">
       <transition :name="transitionName" :mode="transitionMode" :enter-active-class="transitionEnterActiveClass">
         <v-container fluid fill-height>
           <v-row justify="center" align="center" v-if="item.name">
@@ -253,5 +253,13 @@ export default class ShopInventory extends Vue {
 
 #description .ql-editor {
   padding: 1px;
+}
+
+.v-main.shop-inventory {
+  padding-left: 0px !important;
+
+  .v-main__wrap {
+    padding-left: 256px !important;
+  }
 }
 </style>
