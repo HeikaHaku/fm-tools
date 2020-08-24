@@ -191,7 +191,7 @@
                 <v-text-field dense v-model="item.image" label="Image" placeholder="Image" title="To be replaced with File Upload"></v-text-field>
                 <v-text-field dense v-model="item.restriction" label="Restriction" placeholder="Restriction"></v-text-field>
                 <center>
-                  <v-btn block color="primary" @click="submit('Item')" :disabled="!item.name || !item.description">
+                  <v-btn block color="primary" @click="submit('Item')" :disabled="!item.name">
                     {{ newForm ? 'Add New Item' : 'Update Item' }}
                   </v-btn>
                   <br />
