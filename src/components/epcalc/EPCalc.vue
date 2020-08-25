@@ -17,12 +17,7 @@
       </v-col>
     </v-row>
     <v-row align="end" justify="center" v-if="selected.length > 1">
-      <v-col cols="5" style="text-align: right">
-        <v-progress-circular indeterminate v-if="$store.getters.getFormulaStatus === 'loading'"></v-progress-circular>
-        <span v-else>Total: {{ cp }} CP</span>
-      </v-col>
-      <v-col cols="2" align="center">|</v-col>
-      <v-col cols="5" style="text-align: left">
+      <v-col style="text-align: center">
         <v-progress-circular indeterminate v-if="$store.getters.getFormulaStatus === 'loading'"></v-progress-circular>
         <span v-else>EP Cost: {{ ep }}</span>
       </v-col>
@@ -38,23 +33,11 @@ import { Component, Vue } from 'vue-property-decorator';
 import Form from './Form.vue';
 import { POWER_LEVEL_REQUEST } from '@/store/actions/power-levels';
 import { EVALUATE_FORMULA } from '@/store/actions/formulas';
-//import { PowerLevels } from '@/models/powerlevels';
-//import { Names } from '@/models/names';
-//import * as funcs from '@/models/formulas';
 
 @Component({ components: { Form } })
 export default class EPCalc extends Vue {
-  //names = Names;
-  //powers = PowerLevels;
-  //levels = Object.keys(this.powers)
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  //.map((key: any) => this.powers[key])
-  //.filter((value) => typeof value === 'string') as string[];
-  //EP = funcs.EPCost;
-  //CP = funcs.FormCP;
   local = true;
   selected: { name: string; value: number; localized: string }[] = [];
-  cp = 0;
   ep = 0;
 
   added(pl: { name: string; value: number; localized: string }): void {
@@ -76,19 +59,12 @@ export default class EPCalc extends Vue {
     if (this.selected.length > 1)
       this.$store
         .dispatch(EVALUATE_FORMULA, {
-          formula: 'FormCP',
+          formula: 'EPCost',
           params: this.selected.map((pl) => pl.value),
         })
         .then((res) => {
-          this.cp = res;
-          this.$store.dispatch(EVALUATE_FORMULA, { formula: 'EPCost', params: [this.cp] }).then((res2) => {
-            this.ep = res2;
-          });
+          this.ep = res;
         });
-  }
-
-  calcEP(): void {
-    //this.ep = this.EP(this.cp);
   }
 }
 </script>
