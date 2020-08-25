@@ -1,4 +1,14 @@
-import { AUTH_REQUEST, AUTH_ERROR, AUTH_SUCCESS, AUTH_LOGOUT, RESET_PASSWORD, VERIFY_RESET_PASSWORD } from '../actions/auth';
+import {
+  AUTH_REQUEST,
+  AUTH_ERROR,
+  AUTH_SUCCESS,
+  AUTH_LOGOUT,
+  RESET_PASSWORD,
+  VERIFY_RESET_PASSWORD,
+  CHANGE_PASSWORD,
+  CHANGE_EMAIL,
+  VERIFY_CHANGE_EMAIL,
+} from '../actions/auth';
 import { USER_REQUEST } from '../actions/user';
 import { default as Axios } from 'axios';
 import SecureLS from 'secure-ls';
@@ -67,6 +77,54 @@ const actions = {
     new Promise((resolve, reject) => {
       commit(AUTH_REQUEST);
       Axios.post('reset/verify/password', { username: username, token: token, password: password })
+        .then((resp) => {
+          commit(AUTH_SUCCESS);
+          resolve(resp);
+        })
+        .catch((err) => {
+          commit(AUTH_ERROR, err);
+          reject(err);
+        });
+    }),
+  [CHANGE_PASSWORD]: (
+    { commit }: { commit: CallableFunction; dispatch: CallableFunction },
+    { password, new_password }: { password: string; new_password: string }
+  ): Promise<void> =>
+    new Promise((resolve, reject) => {
+      commit(AUTH_REQUEST);
+      Axios.post('user/change/password', { password: password, new_password: new_password })
+        .then(() => {
+          commit(AUTH_SUCCESS);
+          resolve();
+        })
+        .catch((err) => {
+          commit(AUTH_ERROR, err);
+          reject(err);
+        });
+    }),
+  [CHANGE_EMAIL]: (
+    { commit }: { commit: CallableFunction; dispatch: CallableFunction },
+    { password, new_email }: { password: string; new_email: string }
+  ): Promise<void> =>
+    new Promise((resolve, reject) => {
+      commit(AUTH_REQUEST);
+      Axios.post('user/change/email', { password: password, new_email: new_email })
+        .then(() => {
+          commit(AUTH_SUCCESS);
+          resolve();
+        })
+        .catch((err) => {
+          commit(AUTH_ERROR, err);
+          reject(err);
+        });
+    }),
+  [VERIFY_CHANGE_EMAIL]: (
+    { commit }: { commit: CallableFunction; dispatch: CallableFunction },
+    { username, token }: { username: string; token: string }
+  ): Promise<unknown> =>
+    new Promise((resolve, reject) => {
+      commit(AUTH_REQUEST);
+      Axios.post('user/verify/change/email', { username: username, token: token })
         .then((resp) => {
           commit(AUTH_SUCCESS);
           resolve(resp);
