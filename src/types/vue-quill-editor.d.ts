@@ -1,4 +1,4 @@
 declare module 'vue-quill-editor' {
-  const VueQuillEditor: any;
-  const install: any;
+  const VueQuillEditor: never;
+  const install: never;
 }
