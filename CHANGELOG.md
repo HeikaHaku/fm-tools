@@ -1,3 +1,31 @@
+#### 1.0.4 (2020-08-25)
+
+##### New Features
+
+*  Added Reset State on Page Reload. (ef33d471)
+*  Added ResetPass Nav Links. (bbdf838a)
+*  Reset Password Component. (f97fa819)
+*  Password Reset Store Actions. (a8683148)
+*  Added similar behavior to Account Menu as Select Menu. (ca46b42c)
+
+##### Bug Fixes
+
+*  Type changes. (63af3155)
+*  Allow items with no descriptions. (4090461d)
+*  Disable Quill Editor if no description. (f1ffde45)
+
+##### Other Changes
+
+*  Updated Linter. (2d7f8139)
+
+##### Code Style Changes
+
+*  More Linter fixes. (73384624)
+*  Linter fixes. (cfe34785)
+*  Fixed issues with ShopInventory styling. (8c6d4d97)
+*  Fixes for shop when closing the drawer. (50e1d595)
+*  Moved New Character out of Character Select. (d7db475d)
+
 #### 1.0.3 (2020-08-23)
 
 ##### New Features
