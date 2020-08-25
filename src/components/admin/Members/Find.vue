@@ -3,9 +3,9 @@
     <v-row align="center" justify="center">
       <v-progress-circular indeterminate v-if="$store.getters.authStatus === 'loading'"></v-progress-circular>
       <v-card v-else class="pa-16">
-        <v-form>
+        <v-form ref="form" @submit.prevent="fetchUser">
           <v-text-field v-model="username" id="username" class="mb-5" placeholder="Username" hint="Username" clearable> </v-text-field>
-          <v-btn block color="primary" class="w-74 my-4" @click="fetchUser" :disabled="!username"> Find Member </v-btn>
+          <v-btn block color="primary" class="w-74 my-4" type="submit" :disabled="!username"> Find Member </v-btn>
         </v-form>
       </v-card>
     </v-row>
@@ -26,6 +26,7 @@ export default class FindMember extends Vue {
     this.$store
       .dispatch(ADMIN_USER_REQUEST, this.username)
       .then((resp) => {
+        (this.$refs.form as HTMLFormElement).reset();
         this.user = resp.data.user;
         for (const c of (this.user as { characters: unknown[] }).characters as { name: unknown; partners: { name: unknown }[] }[]) {
           (c as { original?: unknown }).original = JSON.parse(JSON.stringify(c.name));
@@ -45,7 +46,6 @@ export default class FindMember extends Vue {
         this.$emit('currencies', this.currencies);
         this.$emit('original', this.originalCurrencies);
         this.$emit('submit', 'tab-Edit Member');
-        console.log('Test');
       })
       .catch((err) => {
         console.log(err);
