@@ -38,6 +38,12 @@ const routes: Array<RouteConfig> = [
     meta: { transitionName: 'slide', noAuth: true },
   },
   {
+    path: '/reset/password',
+    name: 'Reset Password',
+    component: () => import('@/components/auth/ResetPassword.vue'),
+    meta: { transitionName: 'slide', noAuth: true },
+  },
+  {
     path: '/shop',
     name: 'Shop',
     component: () => import('@/components/shop/Shop.vue'),
@@ -146,7 +152,6 @@ router.beforeEach((to: Route, from: Route, next: CallableFunction) => {
     if (store.getters.isAuthenticated) {
       next({
         path: '/',
-        query: { redirect: to.fullPath },
       });
     } else {
       next();
