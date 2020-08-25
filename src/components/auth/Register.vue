@@ -3,7 +3,7 @@
     <v-row align="center" justify="center">
       <v-col cols="6">
         <v-card class="px-2 py-2">
-          <v-form style="margin-top: 70px; height: auto;" @submit.prevent="registerUser" lazy-validation>
+          <v-form style="margin-top: 70px; height: auto" @submit.prevent="registerUser" lazy-validation>
             <v-text-field id="name" placeholder="Username" hint="Username" v-model="register.name" :rules="nameRules" required></v-text-field>
             <v-row>
               <v-col cols="6">
@@ -51,14 +51,10 @@
             </v-row>
             <p>
               Already have an account?
-              <router-link class="pl-2" to="/register">
-                Sign In
-              </router-link>
+              <router-link class="pl-2" to="/register"> Sign In </router-link>
               <!-- Sign in button -->
               <center>
-                <v-btn block color="primary" class="w-74 my-4" width="74px" type="submit">
-                  Sign up
-                </v-btn>
+                <v-btn block color="primary" class="w-74 my-4" width="74px" type="submit"> Sign up </v-btn>
               </center>
             </p>
           </v-form>
