@@ -1,3 +1,19 @@
+#### 1.0.5 (2020-08-25)
+
+##### New Features
+
+*  Verify Email Change. (8368a6d4)
+*  Change Password and Email in Account. (09f46d5d)
+*  Change Email Store Actions. (372d2dc0)
+
+##### Bug Fixes
+
+*  Reset Form after Finding User. (e63bd735)
+
+##### Other Changes
+
+*  Added Sorting Dependency. (4eb156d4)
+
 #### 1.0.4 (2020-08-25)
 
 ##### New Features
