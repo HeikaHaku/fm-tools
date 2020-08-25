@@ -1,3 +1,9 @@
+#### 1.0.6 (2020-08-25)
+
+##### New Features
+
+*  Updated EPCalc to use the new EP Formula. (1f342b76)
+
 #### 1.0.5 (2020-08-25)
 
 ##### New Features
