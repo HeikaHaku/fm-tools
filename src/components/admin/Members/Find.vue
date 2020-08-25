@@ -5,9 +5,7 @@
       <v-card v-else class="pa-16">
         <v-form>
           <v-text-field v-model="username" id="username" class="mb-5" placeholder="Username" hint="Username" clearable> </v-text-field>
-          <v-btn block color="primary" class="w-74 my-4" @click="fetchUser" :disabled="!username">
-            Find Member
-          </v-btn>
+          <v-btn block color="primary" class="w-74 my-4" @click="fetchUser" :disabled="!username"> Find Member </v-btn>
         </v-form>
       </v-card>
     </v-row>

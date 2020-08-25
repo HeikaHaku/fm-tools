@@ -5,9 +5,7 @@
         <v-tab v-for="i in types" :key="i" :href="`#tab-${i}`" @click="snackbar = false">
           {{ i }}
         </v-tab>
-        <v-tab v-if="humans.length + digimon.length + customDigi.length > 0" href="#tab-Output">
-          Output
-        </v-tab>
+        <v-tab v-if="humans.length + digimon.length + customDigi.length > 0" href="#tab-Output"> Output </v-tab>
 
         <v-tab-item v-for="i in tabs" :key="i" :value="'tab-' + i">
           <v-card flat tile v-if="i !== 'Output'">
@@ -89,9 +87,7 @@
             <v-textarea rows="1" auto-grow id="custom" v-if="getCustomDigiOutput()" :value="getCustomDigiOutput()" readonly class="px-4"></v-textarea>
             <v-snackbar v-model="snackbar">
               {{ snackbarText }}
-              <v-btn text @click="snackbar = false">
-                Close
-              </v-btn>
+              <v-btn text @click="snackbar = false"> Close </v-btn>
             </v-snackbar>
           </v-card>
         </v-tab-item>
@@ -99,12 +95,8 @@
     </v-form>
     <v-dialog v-model="dialog.show" width="400">
       <v-card>
-        <v-card-title class="headline lighten-2" primary-title>
-          Delete Profile
-        </v-card-title>
-        <v-card-text>
-          Are you sure you want to delete this profile? This cannot be undone.
-        </v-card-text>
+        <v-card-title class="headline lighten-2" primary-title> Delete Profile </v-card-title>
+        <v-card-text> Are you sure you want to delete this profile? This cannot be undone. </v-card-text>
         <v-divider></v-divider>
         <v-card-actions>
           <v-spacer></v-spacer>

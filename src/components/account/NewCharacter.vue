@@ -4,7 +4,7 @@
       <v-card-title>New Character</v-card-title>
       <v-card-text>
         <v-row align="center" justify="center" no-gutters>
-          <v-form v-model="form" style="min-width: 800px;">
+          <v-form v-model="form" style="min-width: 800px">
             <v-text-field v-model="character.name.first" label="First Name" placeholder="Character's First Name"></v-text-field>
             <v-text-field v-model="character.name.last" label="Surname" placeholder="Character's Last Name (Optional)"></v-text-field>
             <v-select :items="['Human', 'Digimon']" v-model="character.type" label="Type of Character" placeholder="Is this a Human or Digimon?"></v-select>
@@ -62,9 +62,7 @@
       <v-divider></v-divider>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="primary" text @click="submit()">
-          Submit
-        </v-btn>
+        <v-btn color="primary" text @click="submit()"> Submit </v-btn>
         <v-btn text @click="closed">Cancel</v-btn>
       </v-card-actions>
     </v-card>

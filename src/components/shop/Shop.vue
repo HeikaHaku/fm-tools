@@ -1,5 +1,5 @@
 <template>
-  <div class="shop" style="width: 100%; height: 100%;">
+  <div class="shop" style="width: 100%; height: 100%">
     <v-navigation-drawer v-model="drawer" clipped absolute v-if="character">
       <perfect-scrollbar>
         <v-list dense>
@@ -22,7 +22,7 @@
       </perfect-scrollbar>
     </v-navigation-drawer>
 
-    <v-main style="padding: 0px 0px 0px 256px; height: 100%; background: #2d2d2d;">
+    <v-main style="padding: 0px 0px 0px 256px; height: 100%; background: #2d2d2d">
       <transition :name="transitionName" :mode="transitionMode" :enter-active-class="transitionEnterActiveClass">
         <ShopInventory :inventory="inventory" :currency="currency" v-if="inventory"></ShopInventory>
       </transition>
@@ -30,9 +30,7 @@
 
     <v-dialog v-model="dialog.show" width="400">
       <v-card>
-        <v-card-title class="headline lighten-2" primary-title>
-          Select Character
-        </v-card-title>
+        <v-card-title class="headline lighten-2" primary-title> Select Character </v-card-title>
         <v-card-text>
           <v-row align="center" justify="center">
             Please Select a Character to Enter the Shopping District.
@@ -51,9 +49,7 @@
         <v-divider></v-divider>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="primary" :disabled="!selectedCharacter.name.first" text @click="setCharacter()">
-            Select
-          </v-btn>
+          <v-btn color="primary" :disabled="!selectedCharacter.name.first" text @click="setCharacter()"> Select </v-btn>
           <v-btn
             text
             @click="

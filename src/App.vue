@@ -39,7 +39,7 @@
       <AccountNav></AccountNav>
     </v-app-bar>
 
-    <v-main style="background: #2d2d2d;">
+    <v-main style="background: #2d2d2d">
       <v-btn v-if="cart.length > 0" absolute fab top right color="primary" @click="show_cart = true" class="mt-10">
         <v-badge bordered bottom color="red" :content="cartSize"><v-icon>mdi-cart</v-icon></v-badge>
       </v-btn>
@@ -49,7 +49,7 @@
         <v-progress-circular indeterminate size="64"></v-progress-circular>
       </v-overlay>
       <transition :name="transitionName" :mode="transitionMode" :enter-active-class="transitionEnterActiveClass">
-        <router-view style="height: 100%;"></router-view>
+        <router-view style="height: 100%"></router-view>
       </transition>
     </v-main>
   </v-app>
@@ -67,6 +67,7 @@ import { AUTH_LOGOUT } from './store/actions/auth';
 import { USER_REQUEST } from './store/actions/user';
 import { CHECK_VERSION } from './store/actions/version';
 import { SET_ACTIVE_CHARACTER } from './store/actions/characters';
+import { RESET_STATE } from './store';
 const DEFAULT_TRANSITION = 'fade';
 const DEFAULT_TRANSITION_MODE = 'out-in';
 
@@ -192,6 +193,7 @@ export default class App extends Vue {
   }
 
   mounted(): void {
+    this.$store.commit(RESET_STATE);
     if (this.$store.getters.isAuthenticated) this.$store.dispatch(USER_REQUEST);
     this.$store.dispatch(CHECK_VERSION);
   }

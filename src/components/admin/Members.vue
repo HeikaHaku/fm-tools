@@ -21,14 +21,14 @@
 
     <v-main :style="`padding: 0px 0px 0px ${drawer ? '256px' : '0px'}; height: 100%; background: #2d2d2d;`">
       <perfect-scrollbar>
-        <v-tabs v-model="tab" class="elevation-2 admin-nav px-16" dark grow style="height: 100%;">
-          <v-tab-item value="tab-Find Member" style="height: 100%;">
+        <v-tabs v-model="tab" class="elevation-2 admin-nav px-16" dark grow style="height: 100%">
+          <v-tab-item value="tab-Find Member" style="height: 100%">
             <FindMember @currencies="currencies = $event" @user="user = $event" @original="originalCurrencies = $event" @submit="tab = $event"></FindMember>
           </v-tab-item>
-          <v-tab-item value="tab-Edit Member" style="height: 100%;">
+          <v-tab-item value="tab-Edit Member" style="height: 100%">
             <EditMember :user="user" :currencies="currencies" :originalCurrencies="originalCurrencies" @reset="reset" @user="user = $event"></EditMember>
           </v-tab-item>
-          <v-tab-item value="tab-Member List" style="height: 100%;">
+          <v-tab-item value="tab-Member List" style="height: 100%">
             <v-container v-if="!!users" fluid fill-height>
               <v-row align="center" justify="center">
                 <v-data-table :headers="headers" :items="users" multi-sort>

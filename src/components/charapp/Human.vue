@@ -1,9 +1,9 @@
 <template>
   <div class="human">
     <v-row align="center" justify="space-around">
-      <v-switch v-model="veteran" label="Veteran Character" style="padding-right: 1em;"></v-switch>
-      <v-switch v-model="line" label="Spirit/Biomerge Line" style="padding-right: 1em;"></v-switch>
-      <v-switch v-model="hybrid" label="Hybrid" style="padding-right: 1em;"> </v-switch>
+      <v-switch v-model="veteran" label="Veteran Character" style="padding-right: 1em"></v-switch>
+      <v-switch v-model="line" label="Spirit/Biomerge Line" style="padding-right: 1em"></v-switch>
+      <v-switch v-model="hybrid" label="Hybrid" style="padding-right: 1em"> </v-switch>
     </v-row>
     <v-row>
       <v-col>

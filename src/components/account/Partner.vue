@@ -6,7 +6,7 @@
           <v-switch v-if="editPartner" v-model="edit" label="Edit" @change="!edit ? setupPartner() : false"></v-switch>
         </center>
       </v-row>
-      <v-form v-model="form" style="min-width: 800px;">
+      <v-form v-model="form" style="min-width: 800px">
         <v-text-field :disabled="!edit" :readonly="!edit" v-model="partner.name.first" label="First Name" placeholder="Partner's First Name"></v-text-field>
         <v-text-field
           :disabled="!edit"
@@ -86,18 +86,12 @@
 
     <v-dialog v-model="dialog.show" width="400">
       <v-card>
-        <v-card-title class="headline lighten-2" primary-title>
-          Delete Partner
-        </v-card-title>
-        <v-card-text>
-          Are you sure you want to delete this partner? This cannot be undone.
-        </v-card-text>
+        <v-card-title class="headline lighten-2" primary-title> Delete Partner </v-card-title>
+        <v-card-text> Are you sure you want to delete this partner? This cannot be undone. </v-card-text>
         <v-divider></v-divider>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="red" text @click="deletePartner()">
-            Delete
-          </v-btn>
+          <v-btn color="red" text @click="deletePartner()"> Delete </v-btn>
           <v-btn text @click="dialog.show = false">Cancel</v-btn>
         </v-card-actions>
       </v-card>

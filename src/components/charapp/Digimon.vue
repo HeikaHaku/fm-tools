@@ -1,14 +1,14 @@
 <template>
   <div class="digimon">
     <v-row align="center" justify="space-around">
-      <v-switch v-model="appearance" label="Include Appearance" style="padding-right: 1em;" @change="image = appearance ? image : false"></v-switch>
-      <v-switch v-model="image" v-if="appearance" label="Include Image" style="padding-right: 1em;" @change="toggle"></v-switch>
+      <v-switch v-model="appearance" label="Include Appearance" style="padding-right: 1em" @change="image = appearance ? image : false"></v-switch>
+      <v-switch v-model="image" v-if="appearance" label="Include Image" style="padding-right: 1em" @change="toggle"></v-switch>
       <v-switch
         v-model="veteran"
         label="Veteran Digimon"
         hint="Not needed if this digimon is a Partner Digimon."
         persistent-hint
-        style="padding-right: 1em;"
+        style="padding-right: 1em"
       ></v-switch>
     </v-row>
     <v-row>

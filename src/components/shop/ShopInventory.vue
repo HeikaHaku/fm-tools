@@ -1,5 +1,5 @@
 <template>
-  <div class="inventory" style="height: 100%; width: 100%;">
+  <div class="inventory" style="height: 100%; width: 100%">
     <v-navigation-drawer v-model="drawer" absolute clipped width="auto" ref="itemNav">
       <perfect-scrollbar>
         <v-list dense>
@@ -38,11 +38,11 @@
                   label="Description"
                   class="centered-input"
                 ></v-textarea-->
-                <div class="description-wrapper" style="position: relative;" v-if="item.description">
+                <div class="description-wrapper" style="position: relative" v-if="item.description">
                   <label
                     for="description"
                     class="v-label v-label--active theme--dark mb-4"
-                    style="left: 0px; right: auto; position: absolute; transform: translate(-10px, -18px) scale(0.75);"
+                    style="left: 0px; right: auto; position: absolute; transform: translate(-10px, -18px) scale(0.75)"
                   >
                     Description
                   </label>
@@ -54,7 +54,7 @@
                     disabled
                     :options="editorOptions"
                   ></quill-editor>
-                  <v-divider style="border-color: rgba(255, 255, 255, 0.7);" class="mb-4"></v-divider>
+                  <v-divider style="border-color: rgba(255, 255, 255, 0.7)" class="mb-4"></v-divider>
                 </div>
                 <v-text-field
                   readonly
@@ -72,7 +72,7 @@
                   max="999"
                   v-model="num"
                   dense
-                  style="margin-top: 0.6em;"
+                  style="margin-top: 0.6em"
                   @change="check"
                 >
                   <template slot="prepend">
@@ -80,7 +80,7 @@
                       :disabled="!$store.getters.isAuthenticated"
                       color="secondary"
                       small
-                      style="margin-bottom: 0.1em; margin-top: -0.2em;"
+                      style="margin-bottom: 0.1em; margin-top: -0.2em"
                       @click="addToCart(item, num)"
                     >
                       Add To Cart

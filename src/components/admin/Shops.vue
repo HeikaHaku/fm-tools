@@ -1,8 +1,8 @@
 <template>
-  <div class="shop" style="width: 100%; height: 100%;">
+  <div class="shop" style="width: 100%; height: 100%">
     <v-navigation-drawer v-model="drawer" clipped absolute>
-      <v-tabs v-model="tab" class="elevation-2 edit-shop" dark grow style="height: 100%;">
-        <v-tab-item value="tab-Shops" style="height: 100%;">
+      <v-tabs v-model="tab" class="elevation-2 edit-shop" dark grow style="height: 100%">
+        <v-tab-item value="tab-Shops" style="height: 100%">
           <perfect-scrollbar>
             <v-list dense>
               <v-list-item
@@ -60,7 +60,7 @@
             </v-list>
           </perfect-scrollbar>
         </v-tab-item>
-        <v-tab-item value="tab-Items" style="height: 100%;">
+        <v-tab-item value="tab-Items" style="height: 100%">
           <perfect-scrollbar>
             <v-list dense>
               <v-list-item
@@ -144,13 +144,13 @@
       </v-tabs>
     </v-navigation-drawer>
 
-    <v-main style="padding: 0px 0px 0px 256px; height: 100%; background: #2d2d2d;">
+    <v-main style="padding: 0px 0px 0px 256px; height: 100%; background: #2d2d2d">
       <transition name="slide" mode="out-in">
-        <v-container style="background: #2d2d2d;" fluid fill-height v-if="show_form">
-          <v-row justify="center" align="center" style="height: 100%; position: relative;">
+        <v-container style="background: #2d2d2d" fluid fill-height v-if="show_form">
+          <v-row justify="center" align="center" style="height: 100%; position: relative">
             <v-progress-circular indeterminate v-if="$store.getters.getShopStatus === 'loading'"></v-progress-circular>
-            <v-card v-else class="pa-10" style="width: 70%; position: relative;">
-              <v-form class="pa-4" v-if="form === 'Shop'" style="width: 100%;">
+            <v-card v-else class="pa-10" style="width: 70%; position: relative">
+              <v-form class="pa-4" v-if="form === 'Shop'" style="width: 100%">
                 <v-text-field v-model="shop.name" label="Name" placeholder="Name" hint="Name" class="mb-6"></v-text-field>
                 <v-text-field v-model="shop.visibility" label="Visibility" placeholder="Visibility" hint="Visibility" class="mb-6"></v-text-field>
                 <v-select v-model="shop.currency" :items="currencies" label="Currency" hint="Currency" placeholder="Currency" class="mb-6"></v-select>
@@ -170,17 +170,17 @@
                   <v-btn block color="red" @click="dialog = { show: true, type: 'Shop' }" v-if="!newForm">Delete Shop</v-btn>
                 </center>
               </v-form>
-              <v-form class="px-4 py-2" v-else style="width: 100%;">
+              <v-form class="px-4 py-2" v-else style="width: 100%">
                 <v-row justify="center" no-gutters>
                   <v-switch dense v-model="item.veteran" label="Veteran Discount"></v-switch>
                 </v-row>
                 <v-text-field dense v-model="item.name" label="Name" placeholder="Name" class="mb-4"></v-text-field>
                 <!--v-textarea dense rows="1" auto-grow v-model="item.description" label="Description" placeholder="Describe This Item"></v-textarea-->
-                <div class="description-wrapper mb-6" style="position: relative;">
+                <div class="description-wrapper mb-6" style="position: relative">
                   <label
                     for="description"
                     class="v-label v-label--active theme--dark mb-4"
-                    style="left: 0px; right: auto; position: absolute; transform: translate(-10px, -18px) scale(0.75);"
+                    style="left: 0px; right: auto; position: absolute; transform: translate(-10px, -18px) scale(0.75)"
                   >
                     Description
                   </label>
@@ -211,9 +211,7 @@
         <v-divider></v-divider>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="red" text @click="dialog.type === 'Shop' ? deleteShop() : deleteItem()">
-            Delete
-          </v-btn>
+          <v-btn color="red" text @click="dialog.type === 'Shop' ? deleteShop() : deleteItem()"> Delete </v-btn>
           <v-btn
             text
             @click="
