@@ -121,8 +121,4 @@ export default class ResetPassword extends Vue {
 }
 </script>
 
-<style lang="scss" scoped>
-Login {
-  height: 100%;
-}
-</style>
+<style lang="scss" scoped></style>

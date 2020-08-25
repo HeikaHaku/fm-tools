@@ -44,6 +44,12 @@ const routes: Array<RouteConfig> = [
     meta: { transitionName: 'slide', noAuth: true },
   },
   {
+    path: '/change/email',
+    name: 'Change Email',
+    component: () => import('@/components/auth/ChangeEmail.vue'),
+    meta: { transitionName: 'slide', auth: true },
+  },
+  {
     path: '/shop',
     name: 'Shop',
     component: () => import('@/components/shop/Shop.vue'),
