@@ -52,9 +52,9 @@
       </v-list>
     </v-navigation-drawer>
 
-    <v-main style="padding: 0px 0px 0px 256px; height: 100%;">
-      <v-container style="background: #2d2d2d;" fluid fill-height v-if="show_form">
-        <v-row justify="center" align="center" style="height: 100%; position: relative;">
+    <v-main style="padding: 0px 0px 0px 256px; height: 100%">
+      <v-container style="background: #2d2d2d" fluid fill-height v-if="show_form">
+        <v-row justify="center" align="center" style="height: 100%; position: relative">
           <v-progress-circular indeterminate v-if="$store.getters.authStatus === 'loading'"></v-progress-circular>
           <v-card v-else class="pa-10">
             <v-form class="pa-10">
@@ -70,18 +70,12 @@
 
     <v-dialog v-model="dialog.show" width="400">
       <v-card>
-        <v-card-title class="headline lighten-2" primary-title>
-          Delete Power Level
-        </v-card-title>
-        <v-card-text>
-          Are you sure you want to delete this Power Level? This cannot be undone.
-        </v-card-text>
+        <v-card-title class="headline lighten-2" primary-title> Delete Power Level </v-card-title>
+        <v-card-text> Are you sure you want to delete this Power Level? This cannot be undone. </v-card-text>
         <v-divider></v-divider>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="red" text @click="deletePL()">
-            Delete
-          </v-btn>
+          <v-btn color="red" text @click="deletePL()"> Delete </v-btn>
           <v-btn
             text
             @click="

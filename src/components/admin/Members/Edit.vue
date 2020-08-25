@@ -1,11 +1,11 @@
 <template>
   <v-container fluid fill-height>
     <v-row align="center" justify="center">
-      <v-tabs v-model="tab" class="elevation-2 admin-member-nav" dark grow style="height: 100%;">
+      <v-tabs v-model="tab" class="elevation-2 admin-member-nav" dark grow style="height: 100%">
         <v-tab href="#tab-Edit User">Edit User</v-tab>
         <v-tab href="#tab-Edit Characters">Edit Characters</v-tab>
         <!--v-tab href="#tab-Edit Inventory">Edit Inventory</v-tab-->
-        <v-tab-item value="tab-Edit User" style="height: 100%;">
+        <v-tab-item value="tab-Edit User" style="height: 100%">
           <v-progress-circular indeterminate v-if="$store.getters.authStatus === 'loading'"></v-progress-circular>
           <v-card v-else class="pa-16">
             <v-form v-if="user">
@@ -34,24 +34,20 @@
                   </v-edit-dialog>
                 </template>
               </v-data-table>
-              <v-btn block color="primary" class="w-74 my-4" @click="updateUser">
-                Update Member
-              </v-btn>
+              <v-btn block color="primary" class="w-74 my-4" @click="updateUser"> Update Member </v-btn>
             </v-form>
-            <v-btn block color="red" class="w-74 my-4" @click="reset">
-              Go Back
-            </v-btn>
+            <v-btn block color="red" class="w-74 my-4" @click="reset"> Go Back </v-btn>
           </v-card>
         </v-tab-item>
-        <v-tab-item value="tab-Edit Characters" style="height: 100%; background-color: #1e1e1e;">
-          <v-row align="start" justify="center" style="height: 100%;" no-gutters v-if="user && user.characters">
-            <v-col style="height: 100%;" cols="3">
-              <v-list dense style="height: 100%;">
+        <v-tab-item value="tab-Edit Characters" style="height: 100%; background-color: #1e1e1e">
+          <v-row align="start" justify="center" style="height: 100%" no-gutters v-if="user && user.characters">
+            <v-col style="height: 100%" cols="3">
+              <v-list dense style="height: 100%">
                 <v-list-group
                   link
                   v-for="(character, index) of user.characters"
                   :key="index"
-                  style="height: 100%;"
+                  style="height: 100%"
                   @click="setupCharacter(character, 'Character')"
                 >
                   <template v-slot:activator>
@@ -59,7 +55,7 @@
                       <v-list-item-title v-text="character.original.first + (character.original.last ? ' ' + character.original.last : '')"></v-list-item-title>
                     </v-list-item-content>
                   </template>
-                  <v-list dense v-if="character.partners" style="height: 100%;">
+                  <v-list dense v-if="character.partners" style="height: 100%">
                     <v-list-item link v-for="(partner, index) of character.partners" :key="index" @click="setupCharacter(partner, 'Partner', character)">
                       <v-list-item-action class="pl-2">
                         <v-icon small left>mdi-subdirectory-arrow-right</v-icon>
@@ -104,7 +100,7 @@
             </v-col>
             <v-col cols="9" class="pa-4">
               <!--v-card class="pa-4"-->
-              <v-tabs v-model="characterTab" class="elevation-2" dark grow style="height: 100%;" v-if="!new_form">
+              <v-tabs v-model="characterTab" class="elevation-2" dark grow style="height: 100%" v-if="!new_form">
                 <v-tab href="#tab-Info" v-if="character.name.first">Info</v-tab>
                 <v-tab href="#tab-Inventory" v-if="character.name.first">Inventory</v-tab>
                 <v-tab-item value="tab-Info" class="pa-2">
@@ -120,12 +116,12 @@
                     @setup="setupCharacter"
                     @edit="edit"
                     @reset="reset"
-                    style="background-color: #2d2d2d;"
+                    style="background-color: #2d2d2d"
                   ></EditCharacter>
                 </v-tab-item>
                 <v-tab-item value="tab-Inventory" v-if="character.name.first">
                   <v-data-table
-                    style="border-radius: 0px;"
+                    style="border-radius: 0px"
                     :headers="characterHeaders"
                     :items.sync="inventory"
                     single-expand
@@ -162,7 +158,7 @@
                 @setup="setupCharacter"
                 @edit="edit"
                 @reset="reset"
-                style="background-color: #2d2d2d;"
+                style="background-color: #2d2d2d"
               ></EditCharacter>
               <!--/v-card-->
             </v-col>
@@ -173,9 +169,7 @@
 
     <v-dialog v-model="item_dialog.show" v-if="item_dialog.show" width="500">
       <v-card>
-        <v-card-title class="headline lighten-2" primary-title>
-          Add Item
-        </v-card-title>
+        <v-card-title class="headline lighten-2" primary-title> Add Item </v-card-title>
         <v-card-text>
           <v-form>
             <v-select v-model="item_dialog.shop" label="Shop" return-object :items="$store.getters.getShops" item-text="name"></v-select>
@@ -214,9 +208,7 @@
         <v-divider></v-divider>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="green" text @click="add_item">
-            Submit
-          </v-btn>
+          <v-btn color="green" text @click="add_item"> Submit </v-btn>
           <v-btn text @click="item_dialog = { show: false, shop: Object, item: Object, num: 0, price: 0 }">Cancel</v-btn>
         </v-card-actions>
       </v-card>

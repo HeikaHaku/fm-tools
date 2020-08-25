@@ -18,6 +18,8 @@ Vue.use(Vuex);
 
 const debug = process.env.NODE_ENV !== 'production';
 
+export const RESET_STATE = 'RESET_STATE';
+
 export default new Vuex.Store({
   plugins: [
     createPersistedState({
@@ -28,8 +30,12 @@ export default new Vuex.Store({
       },
     }),
   ],
-  state: {},
-  mutations: {},
+  state: { status: '' },
+  mutations: {
+    [RESET_STATE]: (state: { status: string }): void => {
+      state.status = '';
+    },
+  },
   actions: {},
   getters: {},
   modules: {

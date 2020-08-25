@@ -1,6 +1,6 @@
 <template>
   <v-row align="center" justify="center" no-gutters>
-    <v-tabs v-model="tab" class="pa-8 elevation-2" dark grow style="height: 100%;">
+    <v-tabs v-model="tab" class="pa-8 elevation-2" dark grow style="height: 100%">
       <v-tab href="#tab-Info">Info</v-tab>
       <v-tab href="#tab-Inventory">Inventory</v-tab>
       <v-tab-item value="tab-Info">
@@ -10,7 +10,7 @@
               <v-switch v-if="editCharacter" v-model="edit" label="Edit" @change="!edit ? setupCharacter() : false"></v-switch>
             </center>
           </v-row>
-          <v-form v-model="form" style="min-width: 800px;">
+          <v-form v-model="form" style="min-width: 800px">
             <v-text-field
               :disabled="!edit"
               :readonly="!edit"
@@ -116,9 +116,7 @@
 
     <v-dialog v-model="dialog.show" width="500">
       <v-card>
-        <v-card-title class="headline lighten-2" primary-title>
-          Delete Character
-        </v-card-title>
+        <v-card-title class="headline lighten-2" primary-title> Delete Character </v-card-title>
         <v-card-text>
           Are you sure you want to delete this character?
           <br />
@@ -129,9 +127,7 @@
         <v-divider></v-divider>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="red" text @click="deleteCharacter()">
-            Delete
-          </v-btn>
+          <v-btn color="red" text @click="deleteCharacter()"> Delete </v-btn>
           <v-btn text @click="dialog.show = false">Cancel</v-btn>
         </v-card-actions>
       </v-card>

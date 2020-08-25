@@ -1,4 +1,4 @@
-import { AUTH_REQUEST, AUTH_ERROR, AUTH_SUCCESS, AUTH_LOGOUT } from '../actions/auth';
+import { AUTH_REQUEST, AUTH_ERROR, AUTH_SUCCESS, AUTH_LOGOUT, RESET_PASSWORD, VERIFY_RESET_PASSWORD } from '../actions/auth';
 import { USER_REQUEST } from '../actions/user';
 import { default as Axios } from 'axios';
 import SecureLS from 'secure-ls';
@@ -47,15 +47,44 @@ const actions = {
       commit(EMPTY_CART);
       resolve();
     }),
+  [RESET_PASSWORD]: ({ commit }: { commit: CallableFunction; dispatch: CallableFunction }, username: string): Promise<unknown> =>
+    new Promise((resolve, reject) => {
+      commit(AUTH_REQUEST);
+      Axios.post('reset/password', { username: username })
+        .then((resp) => {
+          commit(AUTH_SUCCESS);
+          resolve(resp);
+        })
+        .catch((err) => {
+          commit(AUTH_ERROR, err);
+          reject(err);
+        });
+    }),
+  [VERIFY_RESET_PASSWORD]: (
+    { commit }: { commit: CallableFunction; dispatch: CallableFunction },
+    { username, token, password }: { username: string; token: string; password: string }
+  ): Promise<unknown> =>
+    new Promise((resolve, reject) => {
+      commit(AUTH_REQUEST);
+      Axios.post('reset/verify/password', { username: username, token: token, password: password })
+        .then((resp) => {
+          commit(AUTH_SUCCESS);
+          resolve(resp);
+        })
+        .catch((err) => {
+          commit(AUTH_ERROR, err);
+          reject(err);
+        });
+    }),
 };
 
 const mutations = {
   [AUTH_REQUEST]: (state: { status: string }): void => {
     state.status = 'loading';
   },
-  [AUTH_SUCCESS]: (state: { status: string; token: unknown }, token: unknown): void => {
+  [AUTH_SUCCESS]: (state: { status: string; token: unknown }, token?: unknown): void => {
     state.status = 'success';
-    Vue.set(state, 'token', token);
+    if (token) Vue.set(state, 'token', token);
   },
   [AUTH_ERROR]: (state: { status: string }): void => {
     state.status = 'error';

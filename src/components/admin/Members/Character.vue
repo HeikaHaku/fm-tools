@@ -56,9 +56,7 @@
         <v-btn :disabled="invalid()" block @click="submit()" color="primary">Submit</v-btn>
       </v-col>
     </v-row>
-    <v-btn block color="red" class="w-74 my-4" @click="$emit('reset')">
-      Go Back
-    </v-btn>
+    <v-btn block color="red" class="w-74 my-4" @click="$emit('reset')"> Go Back </v-btn>
     <!--v-btn v-if="editCharacter && edit" block @click="dialog.show = true" color="red" class="mt-4">Delete</v-btn-->
   </v-form>
 </template>

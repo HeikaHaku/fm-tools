@@ -76,7 +76,7 @@
               form = 'Class';
             "
             class="pl-8"
-            style="margin-top: -8px;"
+            style="margin-top: -8px"
           >
             <v-list-item-content>
               <v-list-item-title>Add New Class</v-list-item-title>
@@ -86,12 +86,12 @@
       </v-list>
     </v-navigation-drawer>
 
-    <v-main style="padding: 0px 0px 0px 256px; height: 100%;">
-      <v-container style="background: #2d2d2d;" fluid fill-height v-if="show_form">
-        <v-row justify="center" align="center" style="height: 100%; position: relative;">
+    <v-main style="padding: 0px 0px 0px 256px; height: 100%">
+      <v-container style="background: #2d2d2d" fluid fill-height v-if="show_form">
+        <v-row justify="center" align="center" style="height: 100%; position: relative">
           <v-progress-circular indeterminate v-if="$store.getters.getClassStatus === 'loading'"></v-progress-circular>
-          <v-card v-else class="pa-10" style="width: 70%; position: relative;">
-            <v-form class="pa-10" v-if="form === 'Class'" style="width: 100%;">
+          <v-card v-else class="pa-10" style="width: 70%; position: relative">
+            <v-form class="pa-10" v-if="form === 'Class'" style="width: 100%">
               <v-row justify="center"><v-switch v-model="cls.hidden" label="Hidden Class"></v-switch></v-row>
               <v-text-field v-model="cls.name" label="Class Name" hint="Class Name" placeholder="Class Name" class="mb-4"></v-text-field>
               <v-text-field
@@ -109,7 +109,7 @@
                 <v-btn block color="red" @click="dialog = { show: true, type: 'Class' }" v-if="!newForm">Delete Class</v-btn>
               </center>
             </v-form>
-            <v-form class="pa-10" v-else style="width: 100%;">
+            <v-form class="pa-10" v-else style="width: 100%">
               <v-row justify="center"><v-switch v-model="subclass.hidden" label="Hidden Subclass"></v-switch></v-row>
               <v-text-field v-model="subclass.name" label="Subclass Name" hint="Subclass Name" placeholder="Subclass Name" class="mb-4"></v-text-field>
               <v-text-field
@@ -139,9 +139,7 @@
         <v-divider></v-divider>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="red" text @click="dialog.type === 'Class' ? deleteClass() : deleteSubclass()">
-            Delete
-          </v-btn>
+          <v-btn color="red" text @click="dialog.type === 'Class' ? deleteClass() : deleteSubclass()"> Delete </v-btn>
           <v-btn
             text
             @click="

@@ -3,7 +3,7 @@
     <v-row justify="center" align="center">
       <v-col cols="6">
         <v-card class="px-2 py-2">
-          <v-form v-model="valid" style="margin-top: 70px; height: auto;" @submit.prevent="loginUser">
+          <v-form v-model="valid" style="margin-top: 70px; height: auto" @submit.prevent="loginUser">
             <v-text-field v-model="login.name" id="username" class="mb-5" placeholder="Username" hint="Username"> </v-text-field>
             <v-text-field
               v-model="login.password"
@@ -18,13 +18,14 @@
             <center>
               <p>
                 Don't have an account?
-                <router-link class="pl-2" to="/register">
-                  Sign Up
-                </router-link>
+                <router-link class="pl-2" to="/register"> Sign Up </router-link>
               </p>
-              <v-btn block color="primary" class="w-74 my-4" width="74px" type="submit">
-                Sign in
-              </v-btn>
+              <v-btn block color="primary" class="w-74 my-4" width="74px" type="submit"> Sign in </v-btn>
+              <p>
+                <small>
+                  <router-link to="reset/password">Forgot your password?</router-link>
+                </small>
+              </p>
             </center>
           </v-form>
         </v-card>

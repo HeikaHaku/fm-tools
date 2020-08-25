@@ -30,7 +30,7 @@
               <td>Total</td>
               <td>{{ currency.num }}</td>
               <td>{{ currency.sum }} {{ currency.name }}</td>
-              <td style="font-size: small;" :class="invalid ? 'red--text' : 'green--text'">
+              <td style="font-size: small" :class="invalid ? 'red--text' : 'green--text'">
                 {{ me.currencies[currency.name.toLowerCase()] - currency.sum }} {{ currency.name }} Left
               </td>
             </tr>
@@ -40,9 +40,7 @@
       <v-divider></v-divider>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="primary" text :disabled="invalid" @click="submit">
-          Purchase
-        </v-btn>
+        <v-btn color="primary" text :disabled="invalid" @click="submit"> Purchase </v-btn>
         <v-btn text @click="closed">Continue Shopping</v-btn>
       </v-card-actions>
     </v-card>

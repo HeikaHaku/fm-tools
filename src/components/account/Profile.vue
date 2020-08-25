@@ -1,8 +1,8 @@
 <template>
-  <div class="profile" style="width: 100%; height: 100%;">
+  <div class="profile" style="width: 100%; height: 100%">
     <v-navigation-drawer v-model="drawer" absolute clipped>
-      <v-tabs v-model="tab" class="elevation-2 profile-nav" dark grow style="height: 100%;">
-        <v-tab-item value="tab-Main" style="height: 100%;">
+      <v-tabs v-model="tab" class="elevation-2 profile-nav" dark grow style="height: 100%">
+        <v-tab-item value="tab-Main" style="height: 100%">
           <perfect-scrollbar>
             <v-list dense>
               <v-list-item
@@ -27,7 +27,7 @@
             </v-list>
           </perfect-scrollbar>
         </v-tab-item>
-        <v-tab-item value="tab-Characters" style="height: 100%;">
+        <v-tab-item value="tab-Characters" style="height: 100%">
           <v-list dense>
             <v-list-item
               link
@@ -73,7 +73,7 @@
             </v-list-item>
           </v-list>
         </v-tab-item>
-        <v-tab-item value="tab-Partners" style="height: 100%;" v-if="editCharacter">
+        <v-tab-item value="tab-Partners" style="height: 100%" v-if="editCharacter">
           <v-list dense>
             <v-list-item
               link
@@ -129,8 +129,8 @@
       </v-tabs>
     </v-navigation-drawer>
 
-    <v-main style="padding: 0px 0px 0px 256px; height: 100%; background: #2d2d2d;">
-      <router-view style="height: 100%;" @deleted="reset" @created="tab = 'tab-Partners'"></router-view>
+    <v-main style="padding: 0px 0px 0px 256px; height: 100%; background: #2d2d2d">
+      <router-view style="height: 100%" @deleted="reset" @created="tab = 'tab-Partners'"></router-view>
     </v-main>
   </div>
 </template>

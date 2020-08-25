@@ -1,13 +1,16 @@
 <template>
-  <div class="inventory" style="height: 100%; width: 100%;">
-    <v-navigation-drawer v-model="drawer" absolute clipped width="auto">
+  <div class="inventory" style="height: 100%; width: 100%">
+    <v-navigation-drawer v-model="drawer" absolute clipped width="auto" ref="itemNav">
       <perfect-scrollbar>
         <v-list dense>
           <v-list-item
             link
             v-for="(i, index) in inventory"
             :key="index"
-            @click="item === i ? ((item = { name: '', description: '', price: 0, limit: 0, restriction: '' }), (num = 1)) : ((item = i), (num = 1))"
+            @click="
+              item.name === i.name ? (item = { name: '', description: '', price: 0, limit: 0, restriction: '' }) : (item = { ...i });
+              num = 1;
+            "
             :class="item === i ? 'v-list-item--active primary--text' : ''"
           >
             <v-list-item-content>
@@ -18,7 +21,7 @@
       </perfect-scrollbar>
     </v-navigation-drawer>
 
-    <v-main class="pt-0" style="height: 100%;">
+    <v-main class="pt-0 shop-inventory" :style="'height: 100%; --padding-left: ' + width + 'px;'">
       <transition :name="transitionName" :mode="transitionMode" :enter-active-class="transitionEnterActiveClass">
         <v-container fluid fill-height>
           <v-row justify="center" align="center" v-if="item.name">
@@ -35,11 +38,11 @@
                   label="Description"
                   class="centered-input"
                 ></v-textarea-->
-                <div class="description-wrapper" style="position: relative;" v-if="item.description">
+                <div class="description-wrapper" style="position: relative" v-if="item.description">
                   <label
                     for="description"
                     class="v-label v-label--active theme--dark mb-4"
-                    style="left: 0px; right: auto; position: absolute; transform: translate(-10px, -18px) scale(0.75);"
+                    style="left: 0px; right: auto; position: absolute; transform: translate(-10px, -18px) scale(0.75)"
                   >
                     Description
                   </label>
@@ -51,7 +54,7 @@
                     disabled
                     :options="editorOptions"
                   ></quill-editor>
-                  <v-divider style="border-color: rgba(255, 255, 255, 0.7);" class="mb-4"></v-divider>
+                  <v-divider style="border-color: rgba(255, 255, 255, 0.7)" class="mb-4"></v-divider>
                 </div>
                 <v-text-field
                   readonly
@@ -69,7 +72,7 @@
                   max="999"
                   v-model="num"
                   dense
-                  style="margin-top: 0.6em;"
+                  style="margin-top: 0.6em"
                   @change="check"
                 >
                   <template slot="prepend">
@@ -77,7 +80,7 @@
                       :disabled="!$store.getters.isAuthenticated"
                       color="secondary"
                       small
-                      style="margin-bottom: 0.1em; margin-top: -0.2em;"
+                      style="margin-bottom: 0.1em; margin-top: -0.2em"
                       @click="addToCart(item, num)"
                     >
                       Add To Cart
@@ -108,6 +111,8 @@ export default class ShopInventory extends Vue {
   transitionName: string | null = DEFAULT_TRANSITION;
   transitionMode: string | null = DEFAULT_TRANSITION_MODE;
   transitionEnterActiveClass: string | null = '';
+
+  width = 0;
 
   editorOptions = {
     readOnly: true,
@@ -201,6 +206,7 @@ export default class ShopInventory extends Vue {
   }
 
   @Watch('inventory')
+  @Watch('drawer')
   onInventoryChange(): void {
     this.item = { name: '', description: '', price: 0, limit: 0, restriction: '' };
   }
@@ -236,6 +242,11 @@ export default class ShopInventory extends Vue {
   get me(): { veteran: boolean } {
     return this.$store.getters.getCharacter;
   }
+
+  @Watch('item')
+  setWidth(): void {
+    this.width = (this.$refs.itemNav as Vue)?.$el.clientWidth || 0;
+  }
 }
 </script>
 
@@ -253,5 +264,13 @@ export default class ShopInventory extends Vue {
 
 #description .ql-editor {
   padding: 1px;
+}
+
+.v-main.shop-inventory {
+  padding-left: 0px !important;
+
+  .v-main__wrap {
+    padding-left: var(--padding-left) !important;
+  }
 }
 </style>

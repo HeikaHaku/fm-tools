@@ -3,14 +3,12 @@
     <v-row justify="center">
       <v-switch v-model="local" label="Use Localized Names?"></v-switch>
     </v-row>
-    <v-row justify="center" style="padding-left: 2em; padding-right: 2em;">
+    <v-row justify="center" style="padding-left: 2em; padding-right: 2em">
       <v-col v-for="(i, index) in $store.getters.getSortedPLs" :key="index">
         <Form :pl="i" :local="local" @added="added"> </Form>
       </v-col>
     </v-row>
-    <v-row justify="center" v-if="selected.length > 0">
-      (Click to Remove Entries)
-    </v-row>
+    <v-row justify="center" v-if="selected.length > 0"> (Click to Remove Entries) </v-row>
     <v-row align="center" justify="center">
       <v-col v-for="(i, index) in selected" :key="index" cols="5">
         <v-btn block @click="remove(index)" title="Click to Remove">
@@ -19,12 +17,12 @@
       </v-col>
     </v-row>
     <v-row align="end" justify="center" v-if="selected.length > 1">
-      <v-col cols="5" style="text-align: right;">
+      <v-col cols="5" style="text-align: right">
         <v-progress-circular indeterminate v-if="$store.getters.getFormulaStatus === 'loading'"></v-progress-circular>
         <span v-else>Total: {{ cp }} CP</span>
       </v-col>
       <v-col cols="2" align="center">|</v-col>
-      <v-col cols="5" style="text-align: left;">
+      <v-col cols="5" style="text-align: left">
         <v-progress-circular indeterminate v-if="$store.getters.getFormulaStatus === 'loading'"></v-progress-circular>
         <span v-else>EP Cost: {{ ep }}</span>
       </v-col>
