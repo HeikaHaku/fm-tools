@@ -16,6 +16,9 @@
             <v-list-item-content>
               <v-list-item-title>{{ i.name }}</v-list-item-title>
             </v-list-item-content>
+            <v-list-item-action>
+              <v-icon dense right>{{ item.name === i.name ? 'mdi-chevron-left' : 'mdi-chevron-right' }}</v-icon>
+            </v-list-item-action>
           </v-list-item>
         </v-list>
       </perfect-scrollbar>
@@ -41,8 +44,8 @@
                 <div class="description-wrapper" style="position: relative" v-if="item.description">
                   <label
                     for="description"
-                    class="v-label v-label--active theme--dark mb-4"
-                    style="left: 0px; right: auto; position: absolute; transform: translate(-10px, -18px) scale(0.75)"
+                    class="v-label v-label--active theme--dark mb-4 no-select"
+                    style="left: 0px; right: auto; position: absolute; transform: translate(-10px, -18px) scale(0.75); pointer-events: none"
                   >
                     Description
                   </label>
@@ -272,5 +275,19 @@ export default class ShopInventory extends Vue {
   .v-main__wrap {
     padding-left: var(--padding-left) !important;
   }
+}
+
+.no-select {
+  /* Keyword values */
+  user-select: none;
+
+  /* Mozilla-specific values */
+  -moz-user-select: none;
+
+  /* WebKit-specific values */
+  -webkit-user-select: none;
+
+  /* Microsoft-specific values */
+  -ms-user-select: none;
 }
 </style>
