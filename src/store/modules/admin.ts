@@ -8,6 +8,7 @@ import {
   ADMIN_UPDATE_PARTNER,
   ADMIN_NEW_CHARACTER,
   ADMIN_NEW_PARTNER,
+  FETCH_AUDITS,
 } from '../actions/admin';
 
 const state = {
@@ -101,6 +102,19 @@ const actions = {
     new Promise((resolve, reject) => {
       commit(ADMIN_USER_REQUEST);
       Axios.post(`/characters/create/new/partner/${user.name}/${character._id}`, partner)
+        .then((resp) => {
+          commit(ADMIN_USER_SUCCESS);
+          resolve(resp.data);
+        })
+        .catch((err) => {
+          commit(ADMIN_USER_ERROR, err);
+          reject(err);
+        });
+    }),
+  [FETCH_AUDITS]: ({ commit }: { commit: CallableFunction; dispatch: CallableFunction }): Promise<unknown> =>
+    new Promise((resolve, reject) => {
+      commit(ADMIN_USER_REQUEST);
+      Axios.get('admin/all/audits')
         .then((resp) => {
           commit(ADMIN_USER_SUCCESS);
           resolve(resp.data);
