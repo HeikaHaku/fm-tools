@@ -104,11 +104,23 @@
           show-expand
           :hide-default-footer="inventory.length < 10"
         >
-          <template v-slot:[`item.sell`]="{ item }">
-            <v-btn icon color="green" @click="edit(item)"><v-icon>mdi-cash</v-icon></v-btn>
-          </template>
           <template v-slot:expanded-item="{ headers, item }">
-            <td :colspan="headers.length">{{ item.description }}</td>
+            <td :colspan="headers.length" class="pb-4">
+              <v-data-table :headers="priceHeaders" :items="prices(item.item)" item-key="paid" :hide-default-footer="prices.length < 10">
+                <template v-slot:[`item.sell`]="{ item }">
+                  <v-btn icon color="green" @click="sell_dialog = { show: true, item: item, num: 1 }"><v-icon>mdi-cash</v-icon></v-btn>
+                </template>
+              </v-data-table>
+              <v-divider class="mb-4"></v-divider>
+              <quill-editor
+                id="description"
+                class="pa-0 my-2"
+                v-model="item.description"
+                ref="descriptionQuill"
+                disabled
+                :options="editorOptions"
+              ></quill-editor>
+            </td>
           </template>
         </v-data-table>
       </v-tab-item>
@@ -132,12 +144,35 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+
+    <v-dialog v-model="sell_dialog.show" v-if="sell_dialog.show" width="500">
+      <v-card>
+        <v-card-title class="headline lighten-2" primary-title> Sell {{ sell_dialog.item.name }} </v-card-title>
+        <v-card-text>
+          <v-text-field
+            v-model="sell_dialog.num"
+            min="1"
+            :max="sell_dialog.item.num"
+            label="Number to Sell"
+            type="number"
+            class="no-counter mb-4"
+          ></v-text-field>
+          You will receive {{ `${sell_dialog.num * sell_dialog.item.paid} ${sell_dialog.item.currency} for this transaction.` }}
+        </v-card-text>
+        <v-divider></v-divider>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="green" text @click="sell"> Sell </v-btn>
+          <v-btn text @click="sell_dialog.show = false">Cancel</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </v-row>
 </template>
 
 <script lang="ts">
 import { Vue, Component, Watch } from 'vue-property-decorator';
-import { UPDATE_CHARACTER, SET_EDIT_CHARACTER, NEW_CHARACTER, DELETE_CHARACTER } from '@/store/actions/characters';
+import { UPDATE_CHARACTER, SET_EDIT_CHARACTER, NEW_CHARACTER, DELETE_CHARACTER, SELL_ITEM, SET_ACTIVE_CHARACTER } from '@/store/actions/characters';
 import { CLASS_REQUEST } from '@/store/actions/classes';
 import { ROLE } from '@/models/nav';
 
@@ -159,6 +194,7 @@ export default class Character extends Vue {
   subclass2 = '';
   hybrid = true;
   dialog = { show: false };
+  sell_dialog = { show: false, item: null, num: 0 };
   tab = 'tab-Info';
   expanded = [];
 
@@ -181,14 +217,43 @@ export default class Character extends Vue {
       text: 'Value',
       value: 'price',
     },
+    { text: '', value: 'data-table-expand' },
+  ];
+
+  priceHeaders = [
+    {
+      text: 'Amount Paid',
+      align: 'start',
+      value: 'paid',
+    },
+    {
+      text: 'Quantity',
+      value: 'num',
+    },
+    /*{
+      text: 'Description',
+      sortable: false,
+      value: 'description',
+    },*/
+    {
+      text: 'Value',
+      value: 'total',
+    },
     {
       text: 'Sell',
       value: 'sell',
       align: 'center',
       sortable: false,
     },
-    { text: '', value: 'data-table-expand' },
   ];
+
+  editorOptions = {
+    readOnly: true,
+    modules: {
+      toolbar: false,
+    },
+    theme: 'bubble',
+  };
 
   get inventory(): unknown {
     let inv = [];
@@ -197,7 +262,7 @@ export default class Character extends Vue {
       description: string;
       price: { adjusted: { quantity: number; paid: number }[] };
     }[]) {
-      console.log(i);
+      //console.log(i);
       let sum = 0;
       let qty = 0;
       for (const item of i.price.adjusted) {
@@ -210,9 +275,21 @@ export default class Character extends Vue {
         name: i.name,
         description: i.description,
         price: sum,
+        item: i,
       });
     }
     return inv;
+  }
+
+  prices(item: { name: string; price: { base: number; adjusted: { paid: number; quantity: number }[]; currency: string } }): unknown[] {
+    //console.log(item);
+    let prices: unknown[] = [];
+    if (!item) return prices;
+    for (const i of item.price.adjusted) {
+      prices.push({ paid: i.paid, num: i.quantity, total: i.paid * i.quantity, currency: item.price.currency, name: item.name });
+    }
+    //console.log(prices);
+    return prices;
   }
 
   @Watch('character.type')
@@ -312,11 +389,49 @@ export default class Character extends Vue {
   deleteCharacter(): void {
     this.$store.dispatch(DELETE_CHARACTER, this.character).then(() => {
       this.dialog.show = false;
+      if (this.$store.getters.getCharacter._id === (this.character as { _id: string })._id) this.$store.dispatch(SET_ACTIVE_CHARACTER, null);
       this.$store.commit(SET_EDIT_CHARACTER, null);
+      //if (this.$store.getters.getCharacter._id === data.character._id) this.$store.dispatch(SET_ACTIVE_CHARACTER, data.character);
       this.$emit('deleted');
     });
+  }
+
+  sell(): void {
+    const item = (this.sell_dialog.item as unknown) as { name: unknown; paid: number };
+    console.log(item);
+    this.$store
+      .dispatch(SELL_ITEM, {
+        character: (this.character as { _id: string })._id,
+        item: item.name,
+        quantity: this.sell_dialog.num,
+        price: item.paid,
+      })
+      .then((data) => {
+        this.$store.dispatch(SET_EDIT_CHARACTER, data.character);
+        if (this.$store.getters.getCharacter._id === data.character._id) this.$store.dispatch(SET_ACTIVE_CHARACTER, data.character);
+        this.sell_dialog = { show: false, item: null, num: 0 };
+      });
   }
 }
 </script>
 
-<style scoped lang="scss"></style>
+<style lang="scss">
+#description .ql-editor {
+  padding: 1px;
+  font-size: 14px;
+}
+
+.v-main.shop-inventory {
+  padding-left: 0px !important;
+
+  .v-main__wrap {
+    padding-left: var(--padding-left) !important;
+  }
+}
+
+.no-counter input::-webkit-outer-spin-button,
+.no-counter input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+</style>

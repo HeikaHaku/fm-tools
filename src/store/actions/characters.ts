@@ -10,3 +10,4 @@ export const SET_EDIT_CHARACTER = 'SET_EDIT_CHARACTER';
 export const SET_EDIT_PARTNER = 'SET_EDIT_PARTNER';
 
 export const BUY_ITEMS = 'BUY_ITEMS';
+export const SELL_ITEM = 'SELL_ITEM';

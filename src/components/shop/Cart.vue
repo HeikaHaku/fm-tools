@@ -238,7 +238,7 @@ export default class Cart extends Vue {
   }
 
   submit(): void {
-    this.$store.dispatch(BUY_ITEMS, { character: this.active._id, cart: this.formattedCart, total: this.total }).then((data) => {
+    this.$store.dispatch(BUY_ITEMS, { character: this.active._id, cart: this.cart, total: this.total }).then((data) => {
       this.$swal('Success', 'You have successfully purchased these items!', 'success').then(() => {
         console.log(data);
         this.$store.commit(EMPTY_CART);
