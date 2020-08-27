@@ -10,6 +10,7 @@ import {
   DELETE_CHARACTER,
   DELETE_PARTNER,
   BUY_ITEMS,
+  SELL_ITEM,
 } from '../actions/characters';
 import Vue from 'vue';
 import { USER_REQUEST, USER_SUCCESS, USER_ERROR } from '../actions/user';
@@ -126,7 +127,23 @@ const actions = {
           dispatch(USER_REQUEST).then(() => resolve(resp.data));
         })
         .catch((err) => {
-          commit(err);
+          commit(USER_ERROR, err);
+          reject(err);
+        });
+    }),
+  [SELL_ITEM]: (
+    { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
+    { character, item, quantity, price }: { character: string; item: unknown; quantity: number; price: number }
+  ): Promise<unknown> =>
+    new Promise((resolve, reject) => {
+      commit(USER_REQUEST);
+      Axios.post(`characters/sell/item/${character}`, { item: item, quantity: quantity, price: price })
+        .then((resp) => {
+          commit(USER_SUCCESS);
+          dispatch(USER_REQUEST).then(() => resolve(resp.data));
+        })
+        .catch((err) => {
+          commit(USER_ERROR, err);
           reject(err);
         });
     }),
