@@ -258,7 +258,7 @@ export default class ShopInventory extends Vue {
         for (const p of i.price.adjusted) {
           total += p.quantity;
         }
-        return total >= item.limit * num;
+        return total + num >= (item.limit || (item.name === 'Energy Point' ? 9999999999 : 999));
       }
     }
     return false;
