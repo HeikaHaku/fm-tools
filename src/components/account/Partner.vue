@@ -101,7 +101,7 @@
 
 <script lang="ts">
 import { Vue, Component, Watch } from 'vue-property-decorator';
-import { UPDATE_PARTNER, SET_EDIT_PARTNER, NEW_PARTNER, DELETE_PARTNER } from '@/store/actions/characters';
+import { UPDATE_PARTNER, SET_EDIT_PARTNER, NEW_PARTNER, DELETE_PARTNER, SET_ACTIVE_CHARACTER, SET_EDIT_CHARACTER } from '@/store/actions/characters';
 import { CLASS_REQUEST } from '@/store/actions/classes';
 import { ROLE } from '@/models/nav';
 
@@ -155,6 +155,10 @@ export default class partner extends Vue {
     return this.$store.getters.getEditPartner;
   }
 
+  get editCharacter(): { _id: string } {
+    return this.$store.getters.getEditCharacter;
+  }
+
   get all_classes(): unknown[] {
     return this.$store.getters.getClasses;
   }
@@ -181,6 +185,7 @@ export default class partner extends Vue {
         this.edit = false;
       });
     //this.$store.commit(SET_ACTIVE_partner, null);
+    this.$store.commit(SET_ACTIVE_CHARACTER, this.editCharacter);
   }
 
   invalid(): boolean {
@@ -223,13 +228,15 @@ export default class partner extends Vue {
   }
 
   deletePartner(): void {
-    this.$store
-      .dispatch(DELETE_PARTNER, { character: this.$store.getters.getEditCharacter._id, partner: (this.editPartner as { _id: unknown })._id })
-      .then(() => {
-        this.dialog.show = false;
-        this.$store.commit(SET_EDIT_PARTNER, null);
-        this.$emit('deleted');
-      });
+    this.$store.dispatch(DELETE_PARTNER, { character: this.editCharacter._id, partner: (this.editPartner as { _id: unknown })._id }).then(() => {
+      this.dialog.show = false;
+      const character = JSON.parse(JSON.stringify(this.editCharacter));
+      character.partners = character.partners.filter((partner: { _id: string }) => partner._id !== (this.editPartner as { _id: unknown })._id);
+      this.$store.commit(SET_EDIT_CHARACTER, character);
+      this.$store.commit(SET_ACTIVE_CHARACTER, character);
+      this.$store.commit(SET_EDIT_PARTNER, null);
+      this.$emit('deleted');
+    });
   }
 }
 </script>
