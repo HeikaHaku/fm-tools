@@ -389,15 +389,15 @@ export default class Character extends Vue {
   deleteCharacter(): void {
     this.$store.dispatch(DELETE_CHARACTER, this.character).then(() => {
       this.dialog.show = false;
-      if (this.$store.getters.getCharacter._id === (this.character as { _id: string })._id) this.$store.dispatch(SET_ACTIVE_CHARACTER, null);
+      if (this.$store.getters.getCharacter._id === (this.character as { _id: string })._id) this.$store.commit(SET_ACTIVE_CHARACTER, null);
       this.$store.commit(SET_EDIT_CHARACTER, null);
-      //if (this.$store.getters.getCharacter._id === data.character._id) this.$store.dispatch(SET_ACTIVE_CHARACTER, data.character);
+      //if (this.$store.getters.getCharacter._id === data.character._id) this.$store.commit(SET_ACTIVE_CHARACTER, data.character);
       this.$emit('deleted');
     });
   }
 
   sell(): void {
-    const item = (this.sell_dialog.item as unknown) as { name: unknown; paid: number };
+    const item = (this.sell_dialog.item as unknown) as { name: unknown; num: number; paid: number };
     console.log(item);
     this.$store
       .dispatch(SELL_ITEM, {
@@ -407,8 +407,10 @@ export default class Character extends Vue {
         price: item.paid,
       })
       .then((data) => {
-        this.$store.dispatch(SET_EDIT_CHARACTER, data.character);
-        if (this.$store.getters.getCharacter._id === data.character._id) this.$store.dispatch(SET_ACTIVE_CHARACTER, data.character);
+        //item.num -= this.sell_dialog.num;
+        this.character = data.character;
+        this.$store.commit(SET_EDIT_CHARACTER, data.character);
+        if (this.$store.getters.getCharacter._id === data.character._id) this.$store.commit(SET_ACTIVE_CHARACTER, data.character);
         this.sell_dialog = { show: false, item: null, num: 0 };
       });
   }
