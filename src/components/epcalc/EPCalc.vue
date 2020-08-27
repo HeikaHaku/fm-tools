@@ -45,8 +45,8 @@ export default class EPCalc extends Vue {
     this.calc();
   }
 
-  remove(index: number): void {
-    if (!index) this.selected = [];
+  remove(index?: number): void {
+    if (!(typeof index === 'number')) this.selected = [];
     else this.selected.splice(index, 1);
     this.calc();
   }
