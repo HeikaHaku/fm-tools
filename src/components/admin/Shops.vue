@@ -151,6 +151,9 @@
             <v-progress-circular indeterminate v-if="$store.getters.getShopStatus === 'loading'"></v-progress-circular>
             <v-card v-else class="pa-10" style="width: 70%; position: relative">
               <v-form class="pa-4" v-if="form === 'Shop'" style="width: 100%">
+                <v-row justify="center" no-gutters>
+                  <v-switch dense v-model="shop.hidden" label="Hide This Shop"></v-switch>
+                </v-row>
                 <v-text-field v-model="shop.name" label="Name" placeholder="Name" hint="Name" class="mb-6"></v-text-field>
                 <v-text-field v-model="shop.visibility" label="Visibility" placeholder="Visibility" hint="Visibility" class="mb-6"></v-text-field>
                 <v-select v-model="shop.currency" :items="currencies" label="Currency" hint="Currency" placeholder="Currency" class="mb-6"></v-select>
@@ -173,6 +176,7 @@
               <v-form class="px-4 py-2" v-else style="width: 100%">
                 <v-row justify="center" no-gutters>
                   <v-switch dense v-model="item.veteran" label="Veteran Discount"></v-switch>
+                  <!--v-switch dense v-model="item.hidden" label="Hide this Item"></v-switch-->
                 </v-row>
                 <v-text-field dense v-model="item.name" label="Name" placeholder="Name" class="mb-4"></v-text-field>
                 <!--v-textarea dense rows="1" auto-grow v-model="item.description" label="Description" placeholder="Describe This Item"></v-textarea-->
