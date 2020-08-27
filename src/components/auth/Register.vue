@@ -51,7 +51,7 @@
             </v-row>
             <p>
               Already have an account?
-              <router-link class="pl-2" to="/register"> Sign In </router-link>
+              <router-link class="pl-2" to="/login"> Sign In </router-link>
               <!-- Sign in button -->
               <center>
                 <v-btn block color="primary" class="w-74 my-4" width="74px" type="submit"> Sign up </v-btn>
