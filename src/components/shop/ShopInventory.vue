@@ -80,7 +80,7 @@
                 >
                   <template slot="prepend">
                     <v-btn
-                      :disabled="!$store.getters.isAuthenticated"
+                      :disabled="!$store.getters.isAuthenticated || limit(item, num)"
                       color="secondary"
                       small
                       style="margin-bottom: 0.1em; margin-top: -0.2em"
@@ -242,13 +242,26 @@ export default class ShopInventory extends Vue {
     this.$store.commit(ADD_TO_CART, cItem);
   }
 
-  get me(): { veteran: boolean } {
+  get me(): { veteran: boolean; inventory: { name: string; price: { adjusted: { quantity: number }[] } }[] } {
     return this.$store.getters.getCharacter;
   }
 
   @Watch('item')
   setWidth(): void {
     this.width = (this.$refs.itemNav as Vue)?.$el.clientWidth || 0;
+  }
+
+  limit(item: { name: string; limit: number }, num: number): boolean {
+    for (const i of this.me.inventory) {
+      let total = 0;
+      if (item.name === i.name) {
+        for (const p of i.price.adjusted) {
+          total += p.quantity;
+        }
+        return total >= item.limit * num;
+      }
+    }
+    return false;
   }
 }
 </script>
