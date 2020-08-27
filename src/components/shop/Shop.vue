@@ -6,7 +6,7 @@
           <v-list-item
             link
             :disabled="i.inventory.length < 1"
-            v-for="(i, index) in shops"
+            v-for="(i, index) in shops.filter((shop) => !shop.hidden)"
             :key="index"
             @click="inventory === i.inventory ? (inventory = []) : ((inventory = i.inventory), (currency = i.currency))"
             :class="inventory === i.inventory ? 'v-list-item--active primary--text' : ''"
