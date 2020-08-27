@@ -1,3 +1,26 @@
+#### 1.0.7 (2020-08-27)
+
+##### New Features
+
+*  Selling Items. (8a3f3dc4)
+*  Hide Hidden Shops. (c0d5ac56)
+*  Sell Item Action in Store Module. (a654afd5)
+
+##### Bug Fixes
+
+*  Redirect to Login on Sign In button, not Register. (54970788)
+*  Send Unformatted Cart to Back-end. (a1d14cf6)
+*  Make Cart Respect Item Limits. (60277d63)
+*  Fixed Character Select Icon Bug. closes #143 (a8c46835)
+
+##### Other Changes
+
+*  Added Testing Libraries. (d48c60c1)
+
+##### Code Style Changes
+
+*  Added Chevron back to Shop Items. (a18aaf3d)
+
 #### 1.0.6 (2020-08-25)
 
 ##### New Features
