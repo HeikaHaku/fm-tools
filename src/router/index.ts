@@ -72,6 +72,12 @@ const routes: Array<RouteConfig> = [
         meta: { transitionName: 'slide' },
       },
       {
+        path: 'audits',
+        name: 'Audit Log',
+        component: () => import('@/components/admin/Audit.vue'),
+        meta: { transitionName: 'slide' },
+      },
+      {
         path: 'formulas',
         name: 'Edit Formulas',
         component: () => import('@/components/admin/Formulas.vue'),

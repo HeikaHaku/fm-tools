@@ -66,6 +66,12 @@ export const ADMIN_NAV: { icon: string; text: string; link?: string; auth?: ROLE
     auth: ROLE.Staff,
   },
   {
+    icon: 'mdi-pencil',
+    text: 'Audit Logs',
+    link: '/audits',
+    auth: ROLE.Staff,
+  },
+  {
     icon: 'mdi-account-multiple',
     text: 'Edit Classes',
     link: '/classes',
