@@ -120,6 +120,7 @@ const routes: Array<RouteConfig> = [
         name: 'My Characters',
         component: () => import('@/components/account/Character.vue'),
         meta: { transitionName: 'slide' },
+        props: true,
       },
       {
         path: 'partner',

@@ -34,6 +34,7 @@
               @click="
                 tab = 'tab-Main';
                 if ($route.path !== '/profile') $router.push('/profile');
+                $store.commit('TO_INVENTORY', '');
               "
             >
               <v-list-item-action>
@@ -49,6 +50,7 @@
               @click="
                 setEditCharacter(character);
                 tab = 'tab-Partners';
+                $store.commit('TO_INVENTORY', '');
               "
               :class="character._id === editCharacter._id ? 'v-list-item--active primary--text' : ''"
             >
@@ -80,6 +82,7 @@
               @click="
                 tab = 'tab-Characters';
                 if ($route.path !== '/profile/character') $router.push('/profile/character');
+                $store.commit('TO_INVENTORY', '');
               "
             >
               <v-list-item-action>
@@ -92,7 +95,10 @@
             <v-list-item
               link
               :class="$route.path === '/profile/character' ? 'v-list-item--active primary--text' : ''"
-              @click="$route.path !== '/profile/character' ? $router.push('/profile/character') : ''"
+              @click="
+                $route.path !== '/profile/character' ? $router.push('/profile/character') : '';
+                $store.commit('TO_INVENTORY', '');
+              "
             >
               <v-list-item-action>
                 <v-icon left small></v-icon>

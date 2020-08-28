@@ -51,6 +51,12 @@ export const ACCOUNT: { icon: string; text: string; link?: string; auth?: boolea
     auth: true,
   },
   {
+    icon: 'mdi-bag-personal',
+    text: 'Inventory',
+    link: '',
+    auth: true,
+  },
+  {
     icon: 'mdi-account-off',
     text: 'Sign Out',
     link: '#',

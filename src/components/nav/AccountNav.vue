@@ -7,7 +7,12 @@
       </v-btn>
     </template>
     <v-list>
-      <v-list-item v-for="(item, index) in account" :key="index" :to="item.link" @click="item.text === 'Sign Out' ? logout() : ''">
+      <v-list-item
+        v-for="(item, index) in account"
+        :key="index"
+        :to="item.link"
+        @click="item.text === 'Sign Out' ? logout() : item.text === 'Inventory' ? jumpToInventory() : ''"
+      >
         <v-list-item-title>
           <v-icon left>{{ item.icon }}</v-icon>
           {{ item.text }}
@@ -21,6 +26,9 @@
 import { Component, Vue } from 'vue-property-decorator';
 import { ACCOUNT, ROLE } from '@/models/nav';
 import { AUTH_LOGOUT } from '@/store/actions/auth';
+import { SET_EDIT_CHARACTER, SET_ACTIVE_CHARACTER } from '@/store/actions/characters';
+import { TO_INVENTORY } from '@/store/actions/nav';
+import { USER_REQUEST } from '@/store/actions/user';
 
 @Component
 export default class AccountNav extends Vue {
@@ -50,6 +58,18 @@ export default class AccountNav extends Vue {
     if (!role) return false;
     role = ROLE[role];
     return role >= link.auth;
+  }
+
+  jumpToInventory(): void {
+    this.$store.dispatch(USER_REQUEST).then(() => {
+      this.$store.commit(
+        SET_ACTIVE_CHARACTER,
+        this.$store.getters.getProfile.characters.find((character: { _id: string }) => character._id === this.$store.getters.getCharacter._id)
+      );
+      this.$store.commit(SET_EDIT_CHARACTER, this.$store.getters.getCharacter);
+      if (this.$route.name !== 'My Characters') this.$router.push({ name: 'My Characters', params: { _tab: 'tab-Inventory' } });
+      else this.$store.commit(TO_INVENTORY, 'tab-Inventory');
+    });
   }
 
   print(...item: unknown[]): void {

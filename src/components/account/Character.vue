@@ -1,8 +1,8 @@
 <template>
   <v-row align="center" justify="center" no-gutters>
     <v-tabs v-model="tab" class="pa-8 elevation-2" dark grow style="height: 100%">
-      <v-tab href="#tab-Info">Info</v-tab>
-      <v-tab href="#tab-Inventory">Inventory</v-tab>
+      <v-tab href="#tab-Info" @click="$store.commit('TO_INVENTORY', '')">Info</v-tab>
+      <v-tab href="#tab-Inventory" @click="$store.commit('TO_INVENTORY', '')">Inventory</v-tab>
       <v-tab-item value="tab-Info">
         <v-card class="pa-4 elevation-2">
           <v-row align="center" justify="center">
@@ -175,6 +175,7 @@ import { Vue, Component, Watch } from 'vue-property-decorator';
 import { UPDATE_CHARACTER, SET_EDIT_CHARACTER, NEW_CHARACTER, DELETE_CHARACTER, SELL_ITEM, SET_ACTIVE_CHARACTER } from '@/store/actions/characters';
 import { CLASS_REQUEST } from '@/store/actions/classes';
 import { ROLE } from '@/models/nav';
+import { TO_INVENTORY } from '@/store/actions/nav';
 
 @Component
 export default class Character extends Vue {
@@ -354,7 +355,16 @@ export default class Character extends Vue {
     this.$store.dispatch(CLASS_REQUEST).then(() => {
       this.setupClasses();
       this.setupCharacter();
+      //console.log('Mounted', this._tab, this.$route.params);
+      let _tab = this.$route.params['_tab'];
+      if (_tab) this.tab = _tab;
+      this.$store.commit(TO_INVENTORY, '');
     });
+  }
+
+  @Watch('$store.getters.getProfileTab')
+  changeTab(): void {
+    if (this.$store.getters.getProfileTab) this.tab = this.$store.getters.getProfileTab;
   }
 
   @Watch('editCharacter')
@@ -374,6 +384,8 @@ export default class Character extends Vue {
     this.class2 = '';
     this.subclass1 = '';
     this.subclass2 = '';
+    //this.tab = 'tab-Info';
+    if (!this.$store.getters.getProfileTab) this.$store.commit(TO_INVENTORY, 'tab-Info');
     if (this.editCharacter) {
       this.edit = false;
       this.character = JSON.parse(JSON.stringify(this.editCharacter));
@@ -398,7 +410,7 @@ export default class Character extends Vue {
 
   sell(): void {
     const item = (this.sell_dialog.item as unknown) as { name: unknown; num: number; paid: number };
-    console.log(item);
+    //console.log(item);
     this.$store
       .dispatch(SELL_ITEM, {
         character: (this.character as { _id: string })._id,
