@@ -155,7 +155,6 @@ export default class Account extends Vue {
   }
 
   changeEmail(): void {
-    console.log('Test');
     this.$store
       .dispatch(CHANGE_EMAIL, { password: this.password, new_email: this.email })
       .then(() => {

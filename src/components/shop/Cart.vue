@@ -195,7 +195,7 @@ export default class Cart extends Vue {
     if (this.numQty <= 0 || (item.limit > 0 && this.numQty > item.limit)) return;
     else {
       const price = item.veteran && this.active.veteran ? Math.round(item.base * 0.8) : item.base;
-      console.log(price, item, item.veteran);
+      //console.log(price, item, item.veteran);
       let ret = {
         name: item.name,
         price: {
@@ -240,7 +240,7 @@ export default class Cart extends Vue {
   submit(): void {
     this.$store.dispatch(BUY_ITEMS, { character: this.active._id, cart: this.cart, total: this.total }).then((data) => {
       this.$swal('Success', 'You have successfully purchased these items!', 'success').then(() => {
-        console.log(data);
+        //console.log(data);
         this.$store.commit(EMPTY_CART);
         this.show = false;
       });
