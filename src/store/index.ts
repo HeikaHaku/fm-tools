@@ -13,6 +13,7 @@ import powerLevels from './modules/power-levels';
 import shops from './modules/shops';
 import cart from './modules/cart';
 import characters from './modules/characters';
+import nav from './modules/nav';
 
 Vue.use(Vuex);
 
@@ -49,6 +50,7 @@ export default new Vuex.Store({
     shops,
     cart,
     characters,
+    nav,
   },
   strict: debug,
 });
