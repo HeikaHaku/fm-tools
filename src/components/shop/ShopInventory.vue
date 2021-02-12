@@ -2,8 +2,32 @@
   <div class="inventory" style="height: 100%; width: 100%">
     <v-navigation-drawer v-model="drawer" absolute clipped width="auto" ref="itemNav">
       <perfect-scrollbar>
-        <v-list dense>
+        <v-list dense v-for="(category, index) in inventory" :key="index">
+          <v-list-item v-if="category.category !== 'Uncategorized'">
+            <v-list-item-content>
+              <v-list-item-title>
+                {{ category.name }}
+              </v-list-item-title>
+            </v-list-item-content>
+          </v-list-item>
           <v-list-item
+            link
+            v-for="(i, index) in category.items"
+            :key="index"
+            @click="
+              item.name === i.name ? (item = { name: '', description: '', price: 0, limit: 0, restriction: '' }) : (item = { ...i });
+              num = 1;
+            "
+            :class="(category.name === 'Uncategorized' ? '' : 'pl-4 ') + (item === i ? 'v-list-item--active primary--text' : '')"
+          >
+            <v-list-item-content>
+              <v-list-item-title>{{ i.name }}</v-list-item-title>
+            </v-list-item-content>
+            <v-list-item-action>
+              <v-icon dense right>{{ item.name === i.name ? 'mdi-chevron-left' : 'mdi-chevron-right' }}</v-icon>
+            </v-list-item-action>
+          </v-list-item>
+          <!--v-list-item
             link
             v-for="(i, index) in inventory"
             :key="index"
@@ -19,7 +43,7 @@
             <v-list-item-action>
               <v-icon dense right>{{ item.name === i.name ? 'mdi-chevron-left' : 'mdi-chevron-right' }}</v-icon>
             </v-list-item-action>
-          </v-list-item>
+          </v-list-item-->
         </v-list>
       </perfect-scrollbar>
     </v-navigation-drawer>
@@ -127,11 +151,14 @@ export default class ShopInventory extends Vue {
 
   @Prop() currency!: string;
   @Prop() inventory!: {
-    name: string;
-    description: string;
-    price: number;
-    limit: number;
-    restriction: string;
+    category: string;
+    items: {
+      name: string;
+      description: string;
+      price: number;
+      limit: number;
+      restriction: string;
+    }[];
   }[];
   item: {
     name: string;
