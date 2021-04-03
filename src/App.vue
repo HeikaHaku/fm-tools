@@ -56,187 +56,121 @@
 </template>
 
 <script lang="ts">
-import { Component, Vue, Watch } from 'vue-property-decorator';
-import { NAV, ACCOUNT, ROLE } from '@/models/nav';
+import { defineComponent, ref, computed, watch, onMounted } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { useStore } from 'vuex';
+import { getUtils } from '@/composables/utils';
+import { getTransitions } from '@/composables/transitions';
+import axios from 'axios';
+import { AUTH_LOGOUT } from './store/actions/auth';
+import { CHANGE_STATE } from './store';
+import { USER_REQUEST } from './store/actions/user';
+import { CHECK_VERSION } from './store/actions/version';
 import Cart from '@/components/shop/Cart.vue';
 import NewCharacter from '@/components/account/NewCharacter.vue';
 import CharacterSelect from '@/components/nav/CharacterSelect.vue';
 import AccountNav from '@/components/nav/AccountNav.vue';
-import axios from 'axios';
-import { AUTH_LOGOUT } from './store/actions/auth';
-import { USER_REQUEST } from './store/actions/user';
-import { CHECK_VERSION } from './store/actions/version';
-import { SET_ACTIVE_CHARACTER } from './store/actions/characters';
-import { RESET_STATE } from './store';
-const DEFAULT_TRANSITION = 'fade';
-const DEFAULT_TRANSITION_MODE = 'out-in';
 
-@Component({ components: { Cart, NewCharacter, CharacterSelect, AccountNav } })
-export default class App extends Vue {
-  name = 'App';
+export default defineComponent({
+  components: {
+    Cart,
+    NewCharacter,
+    CharacterSelect,
+    AccountNav,
+  },
+  setup() {
+    const route = useRoute();
+    const router = useRouter();
+    const store = useStore();
 
-  drawer = null;
-  show_cart = false;
-  show_new_character = false;
+    const { nav, auth, account, loading, characters, activeCharacter, logout, cart, cartSize, print, setCharacter, isActive, isAuthenticated } = getUtils();
 
-  transitionName: string | null = DEFAULT_TRANSITION;
-  transitionMode: string | null = DEFAULT_TRANSITION_MODE;
-  transitionEnterActiveClass: string | null = '';
-  currentTitle = this.nav.find((u) => u.link === this.$route.path)?.title || this.nav.find((u) => u.link === this.$route.path)?.text || '';
+    const currentTitle = ref(nav.value.find((u) => u.link === route.path)?.title || nav.value.find((u) => u.link === route.path)?.text || '');
 
-  get nav(): { icon: string; text: string; link?: string; title?: string; auth?: number | undefined }[] {
-    return NAV.filter((a) => {
-      return a.auth ? this.auth(a) : true;
-    });
-  }
-
-  get account(): {
-    icon: string;
-    text: string;
-    link?: string;
-    auth?: boolean;
-  }[] {
-    return ACCOUNT.filter((a) => {
-      return a.auth ? this.$store.getters.isAuthenticated : !this.$store.getters.isAuthenticated;
-    });
-  }
-
-  get loading(): boolean {
-    return (
-      (this.$store.getters.authStatus === 'loading' && !this.$store.getters.isAuthenticated) ||
-      this.$store.getters.getShopStatus === 'loading' ||
-      this.$store.getters.getAdminStatus === 'loading' ||
-      this.$store.getters.getClassStatus === 'loading' ||
-      this.$store.getters.getFormulaStatus === 'loading' ||
-      this.$store.getters.getPLStatus === 'loading'
+    watch(
+      () => route.path,
+      (value) => {
+        let el = nav.value.find((u) => u.link === value) || { text: '', title: '' };
+        currentTitle.value = el.title || el.text || route.name?.toString() || route.path;
+      }
     );
-  }
 
-  get characters(): unknown[] {
-    return this.$store.getters.getCharacters;
-  }
+    const { transitionName, transitionMode, transitionEnterActiveClass } = getTransitions();
 
-  get activeCharacter(): unknown {
-    return this.$store.getters.getCharacter;
-  }
+    router.beforeEach((to, from, next) => {
+      let name: string | null = (to.meta.transitionName as string) || (from.meta.transitionName as string) || transitionName.value;
 
-  @Watch('$route.path')
-  onPathChange(value: string): void {
-    let el = this.nav.find((u) => u.link === value) || {
-      text: '',
-      title: '',
-    };
-    this.currentTitle = el.title || el.text || this.$route.name || this.$route.path;
-  }
-
-  created(): void {
-    this.$vuetify.theme.dark = true;
-    this.$router.beforeEach((to, from, next) => {
-      let transitionName = to.meta.transitionName || from.meta.transitionName || DEFAULT_TRANSITION_MODE;
-
-      if (transitionName === 'slide') {
+      if (name === 'slide') {
         const toDepth = to.path.split('/').length;
         const fromDepth = from.path.split('/').length;
-        transitionName = toDepth < fromDepth ? 'slide-right' : 'slide-left';
+        name = toDepth < fromDepth ? 'slide-right' : 'slide-left';
       }
 
-      this.transitionMode = DEFAULT_TRANSITION_MODE;
-
-      this.transitionMode = DEFAULT_TRANSITION_MODE;
-      this.transitionEnterActiveClass = `${transitionName}-enter-active`;
+      transitionEnterActiveClass.value = `${name}-enter-active`;
 
       if (to.meta.transitionName === 'zoom') {
-        this.transitionMode = 'in-out';
-        this.transitionEnterActiveClass = 'zoom-enter-active';
+        transitionMode.value = 'in-out';
+        transitionEnterActiveClass.value = 'zoom-enter-active';
         // Disable scrolling in the background.
         document.body.style.overflow = 'hidden';
       }
 
       if (from.meta.transitionName === 'zoom') {
-        this.transitionMode = null;
-        this.transitionEnterActiveClass = null;
+        transitionMode.value = null;
+        transitionEnterActiveClass.value = null;
         // Enable scrolling again.
         document.body.style.overflow = '';
       }
 
-      this.transitionName = transitionName;
-
+      transitionName.value = name;
       next();
     });
 
     axios.interceptors.response.use(undefined, (err) => {
       return new Promise(() => {
         if (err.status === 401 && err.config && !err.config.__isRetryRequest) {
-          this.$store.dispatch(AUTH_LOGOUT);
-          this.$router.push('/login');
+          store.dispatch(AUTH_LOGOUT);
+          router.push('/login');
         }
         throw err;
       });
     });
-  }
 
-  logout(): void {
-    this.$store.dispatch(AUTH_LOGOUT).then(() => {
-      this.$swal('Success', 'You have been logged out successfully.', 'success').then(() => {
-        this.$router.push('/login');
-      });
+    onMounted(() => {
+      store.commit(CHANGE_STATE);
+      if (store.getters.isAuthenticated) store.dispatch(USER_REQUEST);
+      store.dispatch(CHECK_VERSION);
     });
-  }
 
-  auth(link: { icon: string; text: string; link?: string; title?: string; auth?: number | undefined }): boolean {
-    if (!link.auth) return true;
-    if (!this.$store.getters.isAuthenticated) return false;
-    let role = this.$store.getters.getProfile.role;
-    if (!role) return false;
-    role = ROLE[role];
-    return role >= link.auth;
-  }
+    return {
+      name: 'App',
+      drawer: ref(null),
+      show_cart: ref(false),
+      show_new_character: ref(false),
 
-  mounted(): void {
-    this.$store.commit(RESET_STATE);
-    if (this.$store.getters.isAuthenticated) this.$store.dispatch(USER_REQUEST);
-    this.$store.dispatch(CHECK_VERSION);
-  }
+      transitionName,
+      transitionMode,
+      transitionEnterActiveClass,
 
-  get cart(): {
-    name: string;
-    description: string;
-    price: {
-      base: number;
-      adjusted: {
-        price: number;
-        quantity: number;
-      }[];
-      currency: string;
+      nav,
+      currentTitle,
+      account,
+      auth,
+      logout,
+      characters,
+      activeCharacter,
+      loading,
+
+      cart,
+      cartSize,
+
+      print,
+      setCharacter,
+      isActive,
+      isAuthenticated,
     };
-    image?: string;
-    type: string;
-    restriction?: string;
-  }[] {
-    return this.$store.getters.getCart;
-  }
-
-  get cartSize(): number {
-    return this.cart.length;
-  }
-
-  print(...item: unknown[]): void {
-    console.log(...item);
-  }
-
-  setCharacter(character: unknown): void {
-    this.$store.commit(SET_ACTIVE_CHARACTER, character);
-  }
-
-  isActive(character: { _id: unknown }): boolean {
-    if (this.activeCharacter) return (this.activeCharacter as { _id: unknown })._id === character._id;
-    return false;
-  }
-
-  get isAuthenticated(): boolean {
-    return this.$store.getters.isAuthenticated;
-  }
-}
+  },
+});
 </script>
 
 <style lang="scss">

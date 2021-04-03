@@ -1,6 +1,12 @@
-import Vue from 'vue';
-import Vuetify from 'vuetify/lib';
+import { App } from 'vue';
+import { createVuetify } from 'vuetify';
 
-Vue.use(Vuetify);
-
-export default new Vuetify({});
+export default function useVuetify(app: App<Element>) {
+  return app.use(
+    createVuetify({
+      theme: {
+        defaultTheme: 'dark',
+      },
+    })
+  );
+}
