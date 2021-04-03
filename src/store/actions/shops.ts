@@ -1,6 +1,5 @@
 export const SHOP_REQUEST = 'SHOP_REQUEST';
 export const SHOP_SUCCESS = 'SHOP_SUCCESS';
-export const SHOP_ERROR = 'SHOP_ERROR';
 export const CREATE_SHOP = 'CREATE_SHOP';
 export const CREATE_SHOP_ITEM = 'CREATE_SHOP_ITEM';
 export const UPDATE_SHOP = 'UPDATE_SHOP';
