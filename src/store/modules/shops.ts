@@ -1,7 +1,6 @@
 import {
   SHOP_REQUEST,
   SHOP_SUCCESS,
-  SHOP_ERROR,
   CREATE_SHOP,
   UPDATE_SHOP,
   DELETE_SHOP,
@@ -11,7 +10,6 @@ import {
   UPLOAD_SHOP_JSON,
 } from '../actions/shops';
 import Axios from 'axios';
-import Vue from 'vue';
 import { CHANGE_STATE, ERROR, LOADING, SUCCESS } from '..';
 
 export default {
@@ -160,8 +158,7 @@ export default {
   },
 
   mutations: {
-    [SHOP_SUCCESS]: (state: { status: string; shops: any[]; shop: unknown }, resp?: unknown): void => {
-      state.status = 'success';
+    [SHOP_SUCCESS]: (state: { shops: any[]; shop: unknown }, resp?: unknown): void => {
       if (!resp) return;
       if (Array.isArray(resp)) {
         state.shops = resp;
