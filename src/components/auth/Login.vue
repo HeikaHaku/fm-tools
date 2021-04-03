@@ -35,35 +35,46 @@
 </template>
 
 <script lang="ts">
-import { Vue, Component } from 'vue-property-decorator';
+import { defineComponent, ref } from 'vue';
+import { useStore } from 'vuex';
+import { useRoute, useRouter } from 'vue-router';
+import Swal from 'sweetalert2';
 import { AUTH_REQUEST } from '@/store/actions/auth';
-//import Swal from 'sweetalert2';
 
-@Component
-export default class Login extends Vue {
-  login: { name: string; password: string } = {
-    name: '',
-    password: '',
-  };
+export default defineComponent({
+  setup() {
+    const login = ref({ name: '', password: '' });
 
-  valid = false;
-  show_password = false;
+    const valid = ref(false);
+    const show_password = ref(false);
 
-  loginUser(): void {
-    this.$store
-      .dispatch(AUTH_REQUEST, this.login)
-      .then(() => {
-        this.$swal('Success', 'Login Successful.', 'success').then(() => {
-          const redirect = this.$route.query.redirect || '/';
-          this.$router.push(redirect.toString());
-        });
-      })
-      .catch((err) => {
-        this.$swal('Error', 'Something Went Wrong.', 'error');
-        console.error(err);
+    const store = useStore();
+
+    const route = useRoute();
+    const router = useRouter();
+
+    const loginUser = (): void => {
+      store.dispatch(AUTH_REQUEST, login.value).then(() => {
+        Swal.fire('Success', 'Login Successful.', 'success')
+          .then(() => {
+            const redirect = route.query.redirect || '/';
+            router.push(redirect.toString());
+          })
+          .catch((err) => {
+            Swal.fire('Error', 'Something Went Wrong.', 'error');
+            console.error(err);
+          });
       });
-  }
-}
+    };
+
+    return {
+      login,
+      valid,
+      show_password,
+      loginUser,
+    };
+  },
+});
 </script>
 
 <style lang="scss" scoped>
