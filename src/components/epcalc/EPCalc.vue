@@ -29,44 +29,49 @@
 </template>
 
 <script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
+import { defineComponent, ref, onMounted } from 'vue';
+import { useStore } from 'vuex';
 import Form from './Form.vue';
 import { POWER_LEVEL_REQUEST } from '@/store/actions/power-levels';
 import { EVALUATE_FORMULA } from '@/store/actions/formulas';
 
-@Component({ components: { Form } })
-export default class EPCalc extends Vue {
-  local = true;
-  selected: { name: string; value: number; localized: string }[] = [];
-  ep = 0;
+export default defineComponent({
+  components: {
+    Form,
+  },
+  setup() {
+    const local = ref(true);
+    const selected = ref([] as { name: string; value: number; localized: string }[]);
+    const ep = ref(0);
 
-  added(pl: { name: string; value: number; localized: string }): void {
-    this.selected.push(pl);
-    this.calc();
-  }
+    const store = useStore();
 
-  remove(index: number): void {
-    if (!index) this.selected = [];
-    else this.selected.splice(index, 1);
-    this.calc();
-  }
+    onMounted(() => store.dispatch(POWER_LEVEL_REQUEST));
 
-  mounted(): void {
-    this.$store.dispatch(POWER_LEVEL_REQUEST);
-  }
+    const added = (pl: { name: string; value: number; localized: string }) => {
+      selected.value.push(pl);
+      calc();
+    };
 
-  calc(): void {
-    if (this.selected.length > 1)
-      this.$store
-        .dispatch(EVALUATE_FORMULA, {
-          formula: 'EPCost',
-          params: this.selected.map((pl) => pl.value),
-        })
-        .then((res) => {
-          this.ep = res;
-        });
-  }
-}
+    const remove = (index: number) => {
+      /*if (!!index)
+      if (!index) selected.value = [];*/
+      if (selected.value.length <= 1) selected.value = [];
+      else selected.value.splice(index, 1);
+      calc();
+    };
+
+    const calc = () => {
+      if (selected.value.length > 1)
+        store
+          .dispatch(EVALUATE_FORMULA, {
+            formula: 'EPCost',
+            params: selected.value.map((pl) => pl.value),
+          })
+          .then((res) => (ep.value = res));
+    };
+  },
+});
 </script>
 
 <style scoped lang="scss"></style>

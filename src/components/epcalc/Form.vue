@@ -5,26 +5,27 @@
 </template>
 
 <script lang="ts">
-import { Component, Vue, Prop } from 'vue-property-decorator';
-//import { Names } from '@/models/names';
-//import { PowerLevels } from '@/models/powerlevels';
+import { PropType, defineComponent } from 'vue';
 
-@Component({ components: {} })
-export default class Form extends Vue {
-  @Prop() pl!: { name: string; value: number; localized: string };
-  @Prop() local?: boolean;
-  //names = Names;
-  //powers = PowerLevels;
-  //levels = Object.keys(this.powers)
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  // .map((key: any) => this.powers[key])
-  //.filter((value) => typeof value === 'string') as string[];
-  //size = this.levels.length;
+type PL = { name: string; value: number; localized: string };
 
-  add(): void {
-    this.$emit('added', this.pl);
-  }
-}
+export default defineComponent({
+  props: {
+    pl: {
+      type: Object as PropType<PL>,
+      required: true,
+    },
+    local: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  setup(props, { emit }) {
+    return {
+      add: () => emit('added', props.pl),
+    };
+  },
+});
 </script>
 
 <style scoped lang="scss">
