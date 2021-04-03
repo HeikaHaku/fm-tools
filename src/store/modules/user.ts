@@ -1,106 +1,95 @@
-import { USER_REQUEST, USER_ERROR, USER_SUCCESS, USER_CREATE, USER_REQUEST_ALL } from '../actions/user';
+import { USER_REQUEST, USER_SUCCESS, USER_CREATE, USER_REQUEST_ALL } from '../actions/user';
 //import apiCall
 import axios from 'axios';
-import Vue from 'vue';
 import { AUTH_LOGOUT, AUTH_REQUEST } from '../actions/auth';
 import SecureLS from 'secure-ls';
 import { setToken } from '@/plugins/axios';
+import { LOADING, ERROR, SUCCESS, CHANGE_STATE } from '..';
 const ls = new SecureLS({ isCompression: false });
 
-const state = {
-  status: '',
-  profile: {},
-};
+export default {
+  state: () => ({
+    profile: {},
+    token: {},
+  }),
 
-const getters = {
-  getProfile: (state: { profile: unknown }): unknown => state.profile,
-  isProfileLoaded: (state: { profile: { name: unknown } }): boolean => !!state.profile.name,
-  getCharacters: (state: { profile: unknown }): unknown => (state.profile as { characters: unknown[] }).characters,
-};
-
-const actions = {
-  [USER_REQUEST]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }): void => {
-    commit(USER_REQUEST);
-    axios
-      .get('user/me')
-      .then((resp) => {
-        const token = resp.data.token;
-        if (token) {
-          setToken(token);
-          ls.set('user-token', token);
-        }
-        commit(USER_SUCCESS, resp.data);
-      })
-      .catch(() => {
-        commit(USER_ERROR);
-        dispatch(AUTH_LOGOUT);
-      });
+  getters: {
+    getProfile: (state: { profile: unknown }) => state.profile,
+    isProfileLoaded: (state: { profile: { name: unknown } }) => !!state.profile.name,
+    getCharacters: (state: { profile: unknown }) => (state.profile as { characters: unknown[] }).characters,
   },
+
+  actions: {
+    [USER_REQUEST]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }): void => {
+      commit(CHANGE_STATE, LOADING, { root: true });
+      axios
+        .get('user/me')
+        .then((resp) => {
+          const token = resp.data.token;
+          if (token) {
+            setToken(token);
+            ls.set('user-token', token);
+          }
+          commit(USER_SUCCESS, resp.data);
+          commit(CHANGE_STATE, SUCCESS, { root: true });
+        })
+        .catch(() => {
+          commit(CHANGE_STATE, ERROR, { root: true });
+          dispatch(AUTH_LOGOUT);
+        });
+    },
+  },
+
   [USER_CREATE]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }, user: unknown): Promise<unknown> =>
     new Promise((resolve, reject) => {
-      commit(USER_CREATE);
+      commit(CHANGE_STATE, LOADING, { root: true });
       axios
         .post('user/register', user)
         .then((resp) => {
           const token = resp.data.token;
           setToken(token);
           ls.set('user-token', token);
-          commit(USER_SUCCESS);
+          commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(AUTH_REQUEST, user);
           resolve(resp);
         })
         .catch((err) => {
-          commit(USER_ERROR, err);
+          commit(CHANGE_STATE, ERROR, { root: true });
+          //commit(USER_ERROR, err);
           ls.remove('user-token');
           ls.remove('jwt');
           reject(err);
         });
     }),
+
   [USER_REQUEST_ALL]: ({ commit }: { commit: CallableFunction; dispatch: CallableFunction }): Promise<unknown> =>
     new Promise((resolve, reject) => {
-      commit(USER_REQUEST);
+      commit(CHANGE_STATE, LOADING, { root: true });
       axios
         .get('user/all/users')
         .then((resp) => {
-          commit(USER_SUCCESS);
+          commit(CHANGE_STATE, SUCCESS, { root: true });
           resolve(resp.data.users);
         })
         .catch((err) => {
-          commit(USER_ERROR, err);
+          commit(CHANGE_STATE, ERROR, { root: true });
+          //commit(USER_ERROR, err);
           reject(err);
         });
     }),
-};
 
-const mutations = {
-  [USER_REQUEST]: (state: { status: string }): void => {
-    state.status = 'loading';
-  },
-  [USER_SUCCESS]: (state: { status: string; profile: { characters: { _id: string }[] }; character: { _id: string } }, resp?: { token?: unknown }): void => {
-    state.status = 'success';
-    if (resp) {
-      Vue.set(state, 'profile', resp);
+  mutations: {
+    [USER_SUCCESS]: (state: { profile: { characters: any[] }; character: { _id: any }; token: any }, resp?: any): void => {
+      state.profile = resp;
       if (state.character) {
         const character = state.profile.characters.find((character) => character._id === state.character._id);
         if (character) state.character = character;
       }
-    }
-    if (resp && resp.token) Vue.set(state, 'token', resp.token);
-  },
-  [USER_ERROR]: (state: { status: string }): void => {
-    state.status = 'error';
-  },
-  [USER_CREATE]: (state: { status: string }): void => {
-    state.status = 'loading';
-  },
-  [AUTH_LOGOUT]: (state: { profile: unknown }): void => {
-    state.profile = {};
-  },
-};
+      if (resp?.token) state.token = resp.token;
+    },
 
-export default {
-  state,
-  getters,
-  actions,
-  mutations,
+    [AUTH_LOGOUT]: (state: { profile: unknown }): void => {
+      state.profile = {};
+    },
+  },
 };
