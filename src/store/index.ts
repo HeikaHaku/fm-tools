@@ -1,5 +1,4 @@
-import Vue from 'vue';
-import Vuex from 'vuex';
+import { createStore } from 'vuex';
 import createPersistedState from 'vuex-persistedstate';
 import SecureLS from 'secure-ls';
 const ls = new SecureLS({ isCompression: false });
@@ -15,13 +14,14 @@ import cart from './modules/cart';
 import characters from './modules/characters';
 import nav from './modules/nav';
 
-Vue.use(Vuex);
-
 const debug = process.env.NODE_ENV !== 'production';
 
-export const RESET_STATE = 'RESET_STATE';
+export const CHANGE_STATE = 'CHANGE_STATE';
+export const LOADING = 'loading';
+export const SUCCESS = 'success';
+export const ERROR = 'error';
 
-export default new Vuex.Store({
+export default createStore({
   plugins: [
     createPersistedState({
       storage: {
@@ -31,14 +31,24 @@ export default new Vuex.Store({
       },
     }),
   ],
-  state: { status: '' },
+  state() {
+    return { status: '' };
+  },
   mutations: {
-    [RESET_STATE]: (state: { status: string }): void => {
-      state.status = '';
+    [CHANGE_STATE]: (state: { status: string }, status: string = ''): void => {
+      state.status = status;
     },
   },
-  actions: {},
-  getters: {},
+  actions: {
+    [CHANGE_STATE]: ({ state, commit }, value) => {
+      commit(CHANGE_STATE, value);
+    },
+  },
+  getters: {
+    status(state): string {
+      return state.status;
+    },
+  },
   modules: {
     version,
     user,
