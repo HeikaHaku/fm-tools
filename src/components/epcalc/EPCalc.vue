@@ -70,6 +70,15 @@ export default defineComponent({
           })
           .then((res) => (ep.value = res));
     };
+
+    return {
+      local,
+      selected,
+      ep,
+      added,
+      remove,
+      calc,
+    };
   },
 });
 </script>
