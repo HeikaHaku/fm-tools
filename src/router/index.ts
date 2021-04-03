@@ -1,12 +1,9 @@
-import Vue from 'vue';
-import VueRouter, { RouteConfig, Route } from 'vue-router';
+import { createRouter, createWebHistory, RouteLocationNormalized, RouteRecordRaw } from 'vue-router';
 import store from '../store';
 import { ROLE } from '@/models/nav';
 import { SET_EDIT_CHARACTER, SET_EDIT_PARTNER } from '@/store/actions/characters';
 
-Vue.use(VueRouter);
-
-const routes: Array<RouteConfig> = [
+const routes: Array<RouteRecordRaw> = [
   {
     path: '/',
     name: 'Home',
@@ -141,13 +138,12 @@ const routes: Array<RouteConfig> = [
   //},
 ];
 
-const router = new VueRouter({
-  mode: 'history',
-  base: process.env.BASE_URL,
+const router = createRouter({
+  history: createWebHistory(process.env.BASE_URL),
   routes,
 });
 
-router.beforeEach((to: Route, from: Route, next: CallableFunction) => {
+router.beforeEach((to: RouteLocationNormalized, from: RouteLocationNormalized, next: CallableFunction) => {
   if ((from.name === 'My Characters' && to.name !== 'My Partners') || (from.name === 'My Partners' && to.name !== 'My Characters'))
     store.commit(SET_EDIT_CHARACTER, null);
   if (from.name === 'My Partners') store.commit(SET_EDIT_PARTNER, null);
@@ -171,7 +167,7 @@ router.beforeEach((to: Route, from: Route, next: CallableFunction) => {
     }
   }
   if (to.matched.some((record) => record.meta.requiresRole)) {
-    if (!store.getters.isAuthenticated || !store.getters.getProfile.role || ROLE[store.getters.getProfile.role] < ROLE[to.meta.requiresRole]) {
+    if (!store.getters.isAuthenticated || !store.getters.getProfile.role || ROLE[store.getters.getProfile.role] < ROLE[to.meta.requiresRole as any]) {
       next({
         path: '/login',
         query: { redirect: to.fullPath },
