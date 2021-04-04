@@ -42,32 +42,16 @@
 </template>
 
 <script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import { SET_ACTIVE_CHARACTER } from '@/store/actions/characters';
+import { defineComponent } from 'vue';
+import { getUtils } from '@/composables/utils';
 
-@Component
-export default class CharacterSelect extends Vue {
-  get characters(): unknown[] {
-    return this.$store.getters.getCharacters;
-  }
+export default defineComponent({
+  setup() {
+    const { characters, activeCharacter, print, setCharacter, isActive } = getUtils();
 
-  get activeCharacter(): unknown {
-    return this.$store.getters.getCharacter;
-  }
-
-  print(...item: unknown[]): void {
-    console.log(...item);
-  }
-
-  setCharacter(character: unknown): void {
-    this.$store.commit(SET_ACTIVE_CHARACTER, character);
-  }
-
-  isActive(character: { _id: unknown }): boolean {
-    if (this.activeCharacter) return (this.activeCharacter as { _id: unknown })._id === character._id;
-    return false;
-  }
-}
+    return { characters, activeCharacter, print, setCharacter, isActive };
+  },
+});
 </script>
 
 <style lang="scss"></style>

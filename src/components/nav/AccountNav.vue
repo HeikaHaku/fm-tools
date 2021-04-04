@@ -23,59 +23,33 @@
 </template>
 
 <script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
-import { ACCOUNT, ROLE } from '@/models/nav';
-import { AUTH_LOGOUT } from '@/store/actions/auth';
-import { SET_EDIT_CHARACTER, SET_ACTIVE_CHARACTER } from '@/store/actions/characters';
 import { TO_INVENTORY } from '@/store/actions/nav';
 import { USER_REQUEST } from '@/store/actions/user';
+import { defineComponent } from 'vue';
+import { getUtils } from '@/composables/utils';
+import { useStore } from 'vuex';
+import { useRoute, useRouter } from 'vue-router';
 
-@Component
-export default class AccountNav extends Vue {
-  get account(): {
-    icon: string;
-    text: string;
-    link?: string;
-    auth?: boolean;
-  }[] {
-    return ACCOUNT.filter((a) => {
-      return a.auth ? this.$store.getters.isAuthenticated : !this.$store.getters.isAuthenticated;
-    });
-  }
+export default defineComponent({
+  setup() {
+    const { account, logout, auth, print, setCharacter, setEditCharacter, activeCharacter, characters } = getUtils();
+    const store = useStore();
+    const route = useRoute();
+    const router = useRouter();
 
-  logout(): void {
-    this.$store.dispatch(AUTH_LOGOUT).then(() => {
-      this.$swal('Success', 'You have been logged out successfully.', 'success').then(() => {
-        this.$router.push('/login');
+    const jumpToInventory = () => {
+      store.dispatch(USER_REQUEST).then(() => {
+        const char = characters.value.find((character: { _id: string }) => character._id === activeCharacter.value._id);
+        setCharacter(char);
+        setEditCharacter();
+        if ((route.name || '').toString() !== 'My Characters') router.push({ name: 'My Characters', params: { _tab: 'tab-Inventory' } });
+        else store.commit(TO_INVENTORY, 'tab-Inventory');
       });
-    });
-  }
+    };
 
-  auth(link: { icon: string; text: string; link?: string; title?: string; auth?: number | undefined }): boolean {
-    if (!link.auth) return true;
-    if (!this.$store.getters.isAuthenticated) return false;
-    let role = this.$store.getters.getProfile.role;
-    if (!role) return false;
-    role = ROLE[role];
-    return role >= link.auth;
-  }
-
-  jumpToInventory(): void {
-    this.$store.dispatch(USER_REQUEST).then(() => {
-      this.$store.commit(
-        SET_ACTIVE_CHARACTER,
-        this.$store.getters.getProfile.characters.find((character: { _id: string }) => character._id === this.$store.getters.getCharacter._id)
-      );
-      this.$store.commit(SET_EDIT_CHARACTER, this.$store.getters.getCharacter);
-      if (this.$route.name !== 'My Characters') this.$router.push({ name: 'My Characters', params: { _tab: 'tab-Inventory' } });
-      else this.$store.commit(TO_INVENTORY, 'tab-Inventory');
-    });
-  }
-
-  print(...item: unknown[]): void {
-    console.log(...item);
-  }
-}
+    return { account, logout, auth, print, jumpToInventory };
+  },
+});
 </script>
 
 <style lang="scss"></style>

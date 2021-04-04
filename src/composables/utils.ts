@@ -4,7 +4,7 @@ import { useStore } from 'vuex';
 import { NAV, ACCOUNT, ROLE } from '@/models/nav';
 import { AUTH_LOGOUT } from '@/store/actions/auth';
 import Swal from 'sweetalert2';
-import { SET_ACTIVE_CHARACTER } from '@/store/actions/characters';
+import { SET_ACTIVE_CHARACTER, SET_EDIT_CHARACTER } from '@/store/actions/characters';
 
 export function getUtils() {
   const store = useStore();
@@ -50,6 +50,8 @@ export function getUtils() {
 
   const setCharacter = (character: any): void => store.commit(SET_ACTIVE_CHARACTER, character);
 
+  const setEditCharacter = () => store.commit(SET_EDIT_CHARACTER, activeCharacter.value);
+
   const isActive = (character: { _id: any }): boolean => {
     if (activeCharacter.value) return activeCharacter.value?._id === character._id;
     return false;
@@ -57,7 +59,7 @@ export function getUtils() {
 
   const isAuthenticated = computed(() => store.getters.isAuthenticated);
 
-  return { nav, auth, account, loading, characters, activeCharacter, logout, cart, cartSize, setCharacter, isActive, isAuthenticated, print };
+  return { nav, auth, account, loading, characters, activeCharacter, logout, cart, cartSize, setCharacter, setEditCharacter, isActive, isAuthenticated, print };
 }
 
 export type Cart = {
