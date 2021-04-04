@@ -4,7 +4,6 @@ import { useStore } from 'vuex';
 import { NAV, ACCOUNT, ROLE } from '@/models/nav';
 import { AUTH_LOGOUT } from '@/store/actions/auth';
 import Swal from 'sweetalert2';
-import { SET_ACTIVE_CHARACTER, SET_EDIT_CHARACTER } from '@/store/actions/characters';
 
 export function getUtils() {
   const store = useStore();
@@ -36,47 +35,10 @@ export function getUtils() {
 
   const account = computed((): AccountNav => ACCOUNT.filter((a) => (a.auth ? store.getters.isAuthenticated : !store.getters.isAuthenticated)));
 
-  const loading = computed(() => store.getters.status === 'loading');
+  const print = (...items: any[]) => console.log(...items);
 
-  const characters = computed(() => store.getters.getCharacters);
-
-  const activeCharacter = computed(() => store.getters.getCharacter);
-
-  const cart = computed((): Cart => store.getters.getCart);
-
-  const cartSize = computed(() => cart.value.length);
-
-  const print = (...items: any[]): void => console.log(...items);
-
-  const setCharacter = (character: any): void => store.commit(SET_ACTIVE_CHARACTER, character);
-
-  const setEditCharacter = () => store.commit(SET_EDIT_CHARACTER, activeCharacter.value);
-
-  const isActive = (character: { _id: any }): boolean => {
-    if (activeCharacter.value) return activeCharacter.value?._id === character._id;
-    return false;
-  };
-
-  const isAuthenticated = computed(() => store.getters.isAuthenticated);
-
-  return { nav, auth, account, loading, characters, activeCharacter, logout, cart, cartSize, setCharacter, setEditCharacter, isActive, isAuthenticated, print };
+  return { nav, auth, account, logout, print };
 }
-
-export type Cart = {
-  name: string;
-  description: string;
-  price: {
-    base: number;
-    adjusted: {
-      price: number;
-      quantity: number;
-    }[];
-    currency: string;
-  };
-  image?: string;
-  type: string;
-  restriction?: string;
-}[];
 
 export type Link = {
   icon: string;

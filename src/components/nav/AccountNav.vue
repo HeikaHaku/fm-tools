@@ -27,12 +27,14 @@ import { TO_INVENTORY } from '@/store/actions/nav';
 import { USER_REQUEST } from '@/store/actions/user';
 import { defineComponent } from 'vue';
 import { getUtils } from '@/composables/utils';
+import { getStoreUtils } from '@/composables/store';
 import { useStore } from 'vuex';
 import { useRoute, useRouter } from 'vue-router';
 
 export default defineComponent({
   setup() {
-    const { account, logout, auth, print, setCharacter, setEditCharacter, activeCharacter, characters } = getUtils();
+    const { account, logout, auth, print } = getUtils();
+    const { setCharacter, setEditCharacter, activeCharacter, characters } = getStoreUtils();
     const store = useStore();
     const route = useRoute();
     const router = useRouter();

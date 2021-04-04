@@ -44,10 +44,12 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { getUtils } from '@/composables/utils';
+import { getStoreUtils } from '@/composables/store';
 
 export default defineComponent({
   setup() {
-    const { characters, activeCharacter, print, setCharacter, isActive } = getUtils();
+    const { print } = getUtils();
+    const { characters, activeCharacter, setCharacter, isActive } = getStoreUtils();
 
     return { characters, activeCharacter, print, setCharacter, isActive };
   },

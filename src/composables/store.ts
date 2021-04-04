@@ -1,0 +1,46 @@
+import { useStore } from 'vuex';
+import { ref, computed } from 'vue';
+import { SET_ACTIVE_CHARACTER, SET_EDIT_CHARACTER } from '@/store/actions/characters';
+
+export function getStoreUtils() {
+  const store = useStore();
+
+  const loading = computed(() => store.getters.status === 'loading');
+
+  const characters = computed(() => store.getters.getCharacters);
+
+  const activeCharacter = computed(() => store.getters.getCharacter);
+
+  const cart = computed((): Cart => store.getters.getCart);
+
+  const cartSize = computed(() => cart.value.length);
+
+  const setCharacter = (character: any): void => store.commit(SET_ACTIVE_CHARACTER, character);
+
+  const setEditCharacter = () => store.commit(SET_EDIT_CHARACTER, activeCharacter.value);
+
+  const isActive = (character: { _id: any }): boolean => {
+    if (activeCharacter.value) return activeCharacter.value?._id === character._id;
+    return false;
+  };
+
+  const isAuthenticated = computed(() => store.getters.isAuthenticated);
+
+  return { loading, characters, activeCharacter, cart, cartSize, setCharacter, setEditCharacter, isActive, isAuthenticated };
+}
+
+export type Cart = {
+  name: string;
+  description: string;
+  price: {
+    base: number;
+    adjusted: {
+      price: number;
+      quantity: number;
+    }[];
+    currency: string;
+  };
+  image?: string;
+  type: string;
+  restriction?: string;
+}[];

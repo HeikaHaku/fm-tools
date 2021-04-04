@@ -60,6 +60,7 @@ import { defineComponent, ref, computed, watch, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useStore } from 'vuex';
 import { getUtils } from '@/composables/utils';
+import { getStoreUtils } from '@/composables/store';
 import { getTransitions } from '@/composables/transitions';
 import axios from 'axios';
 import { AUTH_LOGOUT } from './store/actions/auth';
@@ -83,7 +84,8 @@ export default defineComponent({
     const router = useRouter();
     const store = useStore();
 
-    const { nav, auth, account, loading, characters, activeCharacter, logout, cart, cartSize, print, setCharacter, isActive, isAuthenticated } = getUtils();
+    const { nav, auth, account, logout, print } = getUtils();
+    const { loading, characters, activeCharacter, cart, cartSize, setCharacter, isActive, isAuthenticated } = getStoreUtils();
 
     const currentTitle = ref(nav.value.find((u) => u.link === route.path)?.title || nav.value.find((u) => u.link === route.path)?.text || '');
 
