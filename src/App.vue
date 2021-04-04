@@ -97,9 +97,11 @@ export default defineComponent({
       }
     );
 
-    const { transitionName, transitionMode, transitionEnterActiveClass } = getTransitions();
+    const { transitionName, transitionMode, transitionEnterActiveClass, beforeEach } = getTransitions();
 
-    router.beforeEach((to, from, next) => {
+    router.beforeEach(beforeEach);
+
+    /*router.beforeEach((to, from, next) => {
       let name: string | null = (to.meta.transitionName as string) || (from.meta.transitionName as string) || transitionName.value;
 
       if (name === 'slide') {
@@ -126,7 +128,7 @@ export default defineComponent({
 
       transitionName.value = name;
       next();
-    });
+    });*/
 
     axios.interceptors.response.use(undefined, (err) => {
       return new Promise(() => {

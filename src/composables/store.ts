@@ -44,3 +44,21 @@ export type Cart = {
   type: string;
   restriction?: string;
 }[];
+
+export type Shop = {
+  name: string;
+  inventory: {
+    category?: string;
+    items: {
+      name: string;
+      description: string;
+      price: number;
+      limit: number;
+      image: string;
+      restriction: string;
+    }[];
+  }[];
+  visibility: string;
+  currency: string;
+  image: string;
+};

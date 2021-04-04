@@ -1,7 +1,6 @@
 import { default as Axios } from 'axios';
-import Vue from 'vue';
 import { CHANGE_STATE, LOADING, SUCCESS, ERROR } from '..';
-import { FORMULA_REQUEST, FORMULA_SUCCESS, FORMULA_ERROR, CREATE_FORMULA, DELETE_FORMULA, UPDATE_FORMULA, EVALUATE_FORMULA } from '../actions/formulas';
+import { FORMULA_REQUEST, FORMULA_SUCCESS, CREATE_FORMULA, DELETE_FORMULA, UPDATE_FORMULA, EVALUATE_FORMULA } from '../actions/formulas';
 
 export default {
   state: () => ({
