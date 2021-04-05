@@ -51,74 +51,81 @@
 </template>
 
 <script lang="ts">
-import { Vue, Component } from 'vue-property-decorator';
+import { defineComponent, computed, ref, onMounted } from 'vue';
 import { RESET_PASSWORD, VERIFY_RESET_PASSWORD } from '@/store/actions/auth';
-//import Swal from 'sweetalert2';
+import Swal from 'sweetalert2';
+import { useRoute, useRouter } from 'vue-router';
+import { useStore } from 'vuex';
 
-@Component
-export default class ResetPassword extends Vue {
-  username = '';
-  token = '';
-  valid = null;
+export default defineComponent({
+  setup() {
+    const route = useRoute();
+    const router = useRouter();
+    const store = useStore();
 
-  password = '';
-  confirmPassword = '';
-  show_password = false;
-  show_c_password = false;
+    const username = ref('');
+    const token = ref('');
+    const valid = ref(null);
 
-  get confirmPasswordRule() {
-    return (v: string): boolean | string => v === this.password || 'Password does not match.';
-  }
+    const password = ref('');
+    const confirmPassword = ref('');
+    const show_password = ref(false);
+    const show_c_password = ref(false);
 
-  passwordRules: CallableFunction[] = [
-    (v: string): boolean | string => !!v || 'Password is required.',
-    (v: string): boolean | string => (v && v.length >= 6) || 'Password must be at least 6 characters.',
-  ];
+    const confirmPasswordRule = computed(() => (v: string): boolean | string => v === password.value || 'Password does not match.');
 
-  mounted(): void {
-    this.username = this.$route.query?.username?.toString() || '';
-    this.token = this.$route.query?.token?.toString() || '';
-  }
+    const passwordRules = [
+      (v: string): boolean | string => !!v || 'Password is required.',
+      (v: string): boolean | string => (v && v.length >= 6) || 'Password must be at least 6 characters.',
+    ];
 
-  requestPasswordReset(): void {
-    this.$store
-      .dispatch(RESET_PASSWORD, this.username)
-      .then(() => {
-        this.$swal('Success', 'Your request for a Password Reset has completed successfully. Please check your email and follow all instructions.', 'success');
-      })
-      .catch(() => {
-        this.$swal('Error', 'Something has gone wrong.', 'error');
-      });
-  }
-
-  resetPassword(): void {
-    this.$store
-      .dispatch(VERIFY_RESET_PASSWORD, { username: this.username, token: this.token, password: this.password })
-      .then(() => {
-        this.$swal('Success', 'Your password has been successfully reset. Please login with your new password.', 'success').then(() => {
-          this.$router.push('/login');
+    const requestPasswordReset = () => {
+      store
+        .dispatch(RESET_PASSWORD, username.value)
+        .then(() => {
+          Swal.fire('Success', 'Your request for a Password Reset has completed successfully. Please check your email and follow all instructions.', 'success');
+        })
+        .catch(() => {
+          Swal.fire('Error', 'Something has gone wrong.', 'error');
         });
-      })
-      .catch(() => {
-        this.$swal('Error', 'Something has gone wrong.', 'error');
-      });
-  }
+    };
 
-  /*loginUser(): void {
-    this.$store
-      .dispatch(AUTH_REQUEST, this.login)
-      .then(() => {
-        this.$swal('Success', 'Login Successful.', 'success').then(() => {
-          const redirect = this.$route.query.redirect || '/';
-          this.$router.push(redirect.toString());
+    const resetPassword = () => {
+      store
+        .dispatch(VERIFY_RESET_PASSWORD, { username: username.value, token: token.value, password: password.value })
+        .then(() => {
+          Swal.fire('Success', 'Your password has been successfully reset. Please login with your new password.', 'success').then(() => {
+            router.push('/login');
+          });
+        })
+        .catch(() => {
+          Swal.fire('Error', 'Something has gone wrong.', 'error');
         });
-      })
-      .catch((err) => {
-        this.$swal('Error', 'Something Went Wrong.', 'error');
-        console.error(err);
-      });
-  }*/
-}
+    };
+
+    onMounted(() => {
+      username.value = route.query?.username?.toString() || '';
+      token.value = route.query?.token?.toString() || '';
+    });
+
+    return {
+      username,
+      token,
+      valid,
+
+      password,
+      confirmPassword,
+      show_password,
+      show_c_password,
+
+      confirmPasswordRule,
+      passwordRules,
+
+      requestPasswordReset,
+      resetPassword,
+    };
+  },
+});
 </script>
 
 <style lang="scss" scoped></style>
