@@ -65,52 +65,61 @@
 </template>
 
 <script lang="ts">
-import { Vue, Component } from 'vue-property-decorator';
+import { defineComponent, ref, computed } from 'vue';
 import { USER_CREATE } from '@/store/actions/user';
-//import Swal from 'sweetalert2';
+import Swal from 'sweetalert2';
+import { useRouter } from 'vue-router';
+import { useStore } from 'vuex';
 
-@Component
-export default class Register extends Vue {
-  register: { name: string; email: string; password: string } = {
-    name: '',
-    email: '',
-    password: '',
-  };
-  confirmEmail = '';
-  confirmPassword = '';
-  show_password = false;
-  show_c_password = false;
+export default defineComponent({
+  setup() {
+    const store = useStore();
+    const router = useRouter();
 
-  get confirmPasswordRule() {
-    return (v: string): boolean | string => v === this.register.password || 'Password does not match.';
-  }
+    const register = ref({ name: '', email: '', password: '' });
+    const [confirmEmail, confirmPassword, show_password, show_c_password] = [ref(''), ref(''), ref(false), ref(false)];
 
-  get confirmEmailRule() {
-    return (v: string): boolean | string => v === this.register.email || 'Email does not match.';
-  }
+    const confirmPasswordRule = computed(() => (v: string): boolean | string => v === register.value.password || 'Password does not match.');
+    const confirmEmailRule = computed(() => (v: string): boolean | string => v === register.value.email || 'Email does not match.');
 
-  nameRules: CallableFunction[] = [(v: string): boolean | string => !!v || 'Username is required.'];
-  emailRules: CallableFunction[] = [
-    (v: string): boolean | string => !!v || 'E-mail is required.',
-    (v: string): boolean | string => /.+@.+\..+/.test(v) || 'E-mail must be valid.',
-  ];
-  passwordRules: CallableFunction[] = [
-    (v: string): boolean | string => !!v || 'Password is required.',
-    (v: string): boolean | string => (v && v.length >= 6) || 'Password must be at least 6 characters.',
-  ];
+    const nameRules = [(v: string): boolean | string => !!v || 'Username is required.'];
+    const emailRules = [
+      (v: string): boolean | string => !!v || 'E-mail is required.',
+      (v: string): boolean | string => /.+@.+\..+/.test(v) || 'E-mail must be valid.',
+    ];
+    const passwordRules = [
+      (v: string): boolean | string => !!v || 'Password is required.',
+      (v: string): boolean | string => (v && v.length >= 6) || 'Password must be at least 6 characters.',
+    ];
 
-  registerUser(): void {
-    this.$store
-      .dispatch(USER_CREATE, this.register)
-      .then(() => {
-        this.$swal('Success', 'Registration Was Successful', 'success').then(() => {
-          this.$router.push('/');
+    const registerUser = () => {
+      store
+        .dispatch(USER_CREATE, register.value)
+        .then(() => {
+          Swal.fire('Success', 'Registration Was Successful', 'success').then(() => router.push('/'));
+        })
+        .catch((err) => {
+          Swal.fire('Error', 'Something Went Wrong.', 'error');
+          console.error(err);
         });
-      })
-      .catch((err) => {
-        this.$swal('Error', 'Something Went Wrong.', 'error');
-        console.error(err);
-      });
-  }
-}
+    };
+
+    return {
+      register,
+      confirmEmail,
+      confirmPassword,
+      show_password,
+      show_c_password,
+
+      confirmPasswordRule,
+      confirmEmailRule,
+
+      nameRules,
+      emailRules,
+      passwordRules,
+
+      registerUser,
+    };
+  },
+});
 </script>
