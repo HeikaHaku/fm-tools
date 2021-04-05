@@ -42,28 +42,22 @@
 </template>
 
 <script lang="ts">
-import { Component, Prop, Vue } from 'vue-property-decorator';
+import { defineComponent, PropType, ref } from 'vue';
 import { CustomDigiModel } from '@/models/models';
 
-@Component
-export default class CustomDigi extends Vue {
-  /*@Prop() public custom: CustomDigiModel = {
-    name: null,
-    level: null,
-    gender: null,
-    to: null,
-    from: null,
-    appearance: null,
-    attacks: null,
-    abilities: null,
-    other: null
-  };*/
-  @Prop() custom!: CustomDigiModel;
-
-  sendAppearance(): void {
-    this.$emit('image-link');
-  }
-}
+export default defineComponent({
+  props: {
+    custom: {
+      type: Object as PropType<CustomDigiModel>,
+      required: true,
+    },
+  },
+  setup(props, { emit }) {
+    return {
+      sendAppearance: () => emit('image-link'),
+    };
+  },
+});
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
