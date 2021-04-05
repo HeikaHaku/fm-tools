@@ -105,10 +105,10 @@
             text
             @click="
               dialog.model === 'humans'
-                ? (humans = deleteForm(humans, 'Human', dialog.index))
+                ? deleteForm('Human', dialog.index)
                 : dialog.model == 'digimon'
-                ? (digimon = deleteForm(digimon, 'Digimon', dialog.index))
-                : (customDigi = deleteForm(customDigi, 'Custom Digimon', dialog.index))
+                ? deleteForm('Digimon', dialog.index)
+                : deleteForm('Custom Digimon', dialog.index)
             "
           >
             Delete
@@ -132,7 +132,7 @@
 </template>
 
 <script lang="ts">
-import { Component, Vue } from 'vue-property-decorator';
+import { defineComponent, ref, Ref, computed, onMounted } from 'vue';
 import Human from './Human.vue';
 import Digimon from './Digimon.vue';
 import CustomDigi from './CustomDigi.vue';
@@ -141,270 +141,301 @@ import { HumanModel } from '@/models/models';
 import { DigimonModel } from '@/models/models';
 import { CustomDigiModel } from '@/models/models';
 import { CLASS_REQUEST } from '@/store/actions/classes';
+import { getUtils } from '@/composables/utils';
+import { useStore } from 'vuex';
 
-@Component({
+type DataModel = {
+  [key: string]: {
+    obj: Model[];
+    name: string;
+    add: VoidFunction;
+    window: number;
+  };
+};
+
+type DataModelRef = {
+  [key: string]: {
+    obj: Ref<Model[]>;
+    name: string;
+    add: VoidFunction;
+    window: Ref<number>;
+  };
+};
+
+export default defineComponent({
   components: {
     Human,
     Digimon,
     CustomDigi,
   },
-})
-export default class CharApp extends Vue {
-  valid = false;
-  lazy = true;
-  window1 = 0;
-  window2 = 0;
-  window3 = 0;
-  types = ['Human', 'Digimon', 'Custom Digimon'];
-  tabs = ['Human', 'Digimon', 'Custom Digimon', 'Output'];
-  //TODO: #1 Get rid of these entirely.
-  humans: HumanModel[] = [];
-  digimon: DigimonModel[] = [];
-  customDigi: CustomDigiModel[] = [];
-  data: {
-    [key: string]: {
-      obj: Model[];
-      name: string;
-      add: VoidFunction;
-      window: number;
+  setup() {
+    const store = useStore();
+
+    const valid = ref(false);
+    const lazy = ref(true);
+    const [window1, window2, window3] = [ref(0), ref(0), ref(0)];
+    const types = ref(['Human', 'Digimon', 'Custom Digimon']);
+    const tabs = ref(types.value.concat(['Output']));
+
+    const addHuman = () => {
+      data.value.Human.obj.push({
+        name: null,
+        age: null,
+        gender: null,
+        tamerClass: null,
+        subclass: null,
+        secondClass: null,
+        secondSubclass: null,
+        veteran: null,
+        appearance: null,
+        line: null,
+        personality: null,
+        history: null,
+        id: 'human-' + humans.value.length,
+        imageLink: '',
+      });
     };
-  } = {
-    Human: {
-      obj: this.humans,
-      name: 'humans',
-      add: this.addHuman,
-      window: this.window1,
-    },
-    Digimon: {
-      obj: this.digimon,
-      name: 'digimon',
-      add: this.addDigimon,
-      window: this.window2,
-    },
-    'Custom Digimon': {
-      obj: this.customDigi,
-      name: 'customDigi',
-      add: this.addCustomDigi,
-      window: this.window3,
-    },
-  };
-  tab = null;
-  snackbar = false;
-  snackbarText = '';
-  dialog = {
-    show: false,
-    model: null,
-    index: -1,
-  };
-  authKey = '';
 
-  addHuman(): void {
-    this.humans.push({
-      name: null,
-      age: null,
-      gender: null,
-      tamerClass: null,
-      subclass: null,
-      secondClass: null,
-      secondSubclass: null,
-      veteran: null,
-      appearance: null,
-      line: null,
-      personality: null,
-      history: null,
-      id: 'human-' + this.humans.length,
-      imageLink: '',
+    const addDigimon = () => {
+      data.value.Digimon.obj.push({
+        nickname: null,
+        gender: null,
+        subclass: null,
+        veteran: null,
+        mainForm: null,
+        starting: null,
+        line: null,
+        appearance: null,
+        defining: null,
+        personality: null,
+        history: null,
+        id: 'digimon-' + digimon.value.length,
+        imageLink: '',
+        image: false,
+      });
+    };
+
+    const addCustomDigi = () => {
+      data.value['Custom Digimon'].obj.push({
+        name: null,
+        level: null,
+        gender: null,
+        to: null,
+        from: null,
+        appearance: null,
+        attacks: null,
+        abilities: null,
+        other: null,
+        id: 'custom-' + customDigi.value.length,
+        imageLink: '',
+      });
+    };
+
+    const data = ref({
+      Human: {
+        obj: [] as HumanModel[],
+        name: 'humans',
+        add: addHuman,
+        window: window1,
+      },
+      Digimon: {
+        obj: [] as DigimonModel[],
+        name: 'digimon',
+        add: addDigimon,
+        window: window2,
+      },
+      'Custom Digimon': {
+        obj: [] as CustomDigiModel[],
+        name: 'customDigi',
+        add: addCustomDigi,
+        window: window3,
+      },
     });
-    this.data['Human'].obj = this.humans;
-  }
 
-  addDigimon(): void {
-    this.digimon.push({
-      nickname: null,
-      gender: null,
-      subclass: null,
-      veteran: null,
-      mainForm: null,
-      starting: null,
-      line: null,
-      appearance: null,
-      defining: null,
-      personality: null,
-      history: null,
-      id: 'digimon-' + this.digimon.length,
-      imageLink: '',
-      image: false,
-    });
-    this.data['Digimon'].obj = this.digimon;
-  }
+    const [humans, digimon, customDigi] = [
+      computed(() => data.value.Human.obj),
+      computed(() => data.value.Digimon.obj),
+      computed(() => data.value['Custom Digimon'].obj),
+    ];
 
-  addCustomDigi(): void {
-    this.customDigi.push({
-      name: null,
-      level: null,
-      gender: null,
-      to: null,
-      from: null,
-      appearance: null,
-      attacks: null,
-      abilities: null,
-      other: null,
-      id: 'custom-' + this.customDigi.length,
-      imageLink: '',
-    });
-    this.data['Custom Digimon'].obj = this.customDigi;
-  }
-
-  deleteForm(model: Model[], name: string, index: number): Model[] {
-    model = model.filter((obj) => model.indexOf(obj) != index);
-    for (let i = 0; i < model.length; i++) {
-      const tmp = model[i];
-      tmp.id = tmp.id.substring(0, tmp.id.indexOf('-')) + '-' + i;
-      model[i] = tmp;
-    }
-    this.dialog = {
+    const tab = ref(null);
+    const snackbar = ref(false);
+    const snackbarText = ref('');
+    const dialog = ref({
       show: false,
       model: null,
       index: -1,
+    });
+    const authKey = ref('');
+
+    const deleteForm = (name: string, index: number) => {
+      (data.value[name as never] as any).obj.splice(index, 1);
+      for (let i = 0; i < (data.value[name as never] as any).length; i++) {
+        const tmp = data.value[name as never][i] as any;
+        tmp.id = `${tmp.id.substring(0, tmp.id.indexOf('-'))}-${i}`;
+        data.value[name as never][i] = tmp as never;
+      }
+      dialog.value = { show: false, model: null, index: -1 };
     };
-    this.data[name].obj = model;
-    return model;
-  }
 
-  copyToClipboard(form: string): void {
-    const copy = document.querySelector(form) as HTMLInputElement;
-    if (copy == null) {
-      return;
-    }
-    copy.select();
-    try {
-      const successful = document.execCommand('copy');
-      const msg = successful ? 'success' : 'failed';
-      console.log(msg);
-    } catch (err) {
-      console.error('Oops');
-    }
-    const selection = window.getSelection();
-    if (selection == null) {
-      return;
-    }
-    selection.removeAllRanges();
-  }
-
-  getOutput(): string {
-    let ret = '';
-    for (const i of this.humans) {
-      ret += '[SIZE=14]Tamer Profile:[/SIZE]\n';
-      ret += '\n[SIZE=7][b]General:[/b][/SIZE]\n';
-      ret += '\n[b]Name:[/b] ' + i.name;
-      ret += '\n[b]Age:[/b] ' + i.age;
-      ret += '\n[b]Gender:[/b] ' + i.gender;
-      ret += '\n[b]Class:[/b] ' + i.tamerClass;
-      ret += '\n[b]Subclass:[/b] ' + i.subclass;
-      ret += i.secondClass ? '\n[b]Second Class:[/b] ' + i.secondClass : '';
-      ret += i.secondClass && i.secondSubclass ? '\n[b]Second Subclass[/b]: ' + i.secondSubclass : '';
-      ret += i.veteran ? '\n[b]Veteran:[/b] ' + i.veteran : '';
-      ret += '\n\n[SIZE=7][b]About your Tamer:[/b][/SIZE]\n';
-      let appearance = '';
-      if (i.imageLink) {
-        const tmp = '[img]' + i.imageLink + '[/img]';
-        appearance = (i.appearance as string).includes(tmp)
-          ? (i.appearance as string)
-          : (i.appearance as string).replace(i.imageLink, '[img]' + i.imageLink + '[/img]');
+    const copyToClipboard = (form: string) => {
+      const copy = document.querySelector(form) as HTMLInputElement;
+      if (copy == null) return;
+      copy.select();
+      try {
+        const successful = document.execCommand('copy');
+        const msg = successful ? 'success' : 'failed';
+        console.log(msg);
+      } catch (err) {
+        console.error('Oops');
       }
-      ret += '\n[b]Appearance:[/b] ' + (appearance ? appearance : i.appearance);
-      ret += i.line ? '\n[b]Digivolution Line:[/b] ' + i.line : '';
-      ret += '\n[b]Personality:[/b] ' + i.personality;
-      ret += '\n[b]History:[/b] ' + i.history;
-      ret += '\n\n[hr]\n\n';
-    }
-
-    for (const i of this.digimon) {
-      ret += '[SIZE=14]Digimon Profile:[/SIZE]\n';
-      ret += '\n[SIZE=7][b]General:[/b][/SIZE]\n';
-      ret += '\n[b]Nickname:[/b] ' + i.nickname;
-      ret += '\n[b]Gender:[/b] ' + i.gender;
-      ret += '\n[b]Subclass[/b] ' + i.subclass;
-      ret += i.veteran ? '\n[b]Veteran:[/b] ' + i.veteran : '';
-      ret += '\n[b]Main Form:[/b] ' + i.mainForm;
-      ret += '\n[b]Starting Form:[/b] ' + i.starting;
-      ret += '\n[b]Digivolution Line:[/b] ' + i.line;
-      ret += '\n\n[SIZE=7][b]About your Digimon:[/b][/SIZE]\n';
-      let appearance = '';
-      if (i.imageLink) {
-        const tmp = '[img]' + i.imageLink + '[/img]';
-        appearance = (i.appearance as string).includes(tmp)
-          ? (i.appearance as string)
-          : (i.appearance as string).replace(i.imageLink, '[img]' + i.imageLink + '[/img]');
+      const selection = window.getSelection();
+      if (selection == null) {
+        return;
       }
-      ret += i.image ? '\n[b]Appearance:[/b] ' + (appearance ? appearance : i.appearance) : '';
-      ret += !i.image ? (i.defining ? '\n[b]Defining Marks:[/b] ' + i.defining : '') : '';
-      ret += '\n[b]Personality:[/b] ' + i.personality;
-      ret += '\n[b]History:[/b] ' + i.history;
-      ret += '\n\n[hr]\n\n';
-    }
-    return ret
-      .trim()
-      .replace(/\[hr\](?:\\n\\n)*$/g, '')
-      .trim();
-  }
+      selection.removeAllRanges();
+    };
 
-  getCustomDigiOutput(): string {
-    let ret = '';
-    for (const i of this.customDigi) {
-      ret += '[b]Name:[/b] ' + i.name;
-      ret += '\n[b]Level:[/b] ' + i.level;
-      ret += '\n[b]Gender:[/b] ' + i.gender;
-      ret += '\n[b]Digivolves to:[/b] ' + i.to;
-      ret += '\n[b]Digivolves from:[/b] ' + i.from;
-      let appearance = '';
-      if (i.imageLink) {
-        const tmp = '[img]' + i.imageLink + '[/img]';
-        appearance = (i.appearance as string).includes(tmp)
-          ? (i.appearance as string)
-          : (i.appearance as string).replace(i.imageLink, '[img]' + i.imageLink + '[/img]');
+    const getOutput = () => {
+      let ret = '';
+      for (const i of humans.value) {
+        ret += '[SIZE=14]Tamer Profile:[/SIZE]\n';
+        ret += '\n[SIZE=7][b]General:[/b][/SIZE]\n';
+        ret += '\n[b]Name:[/b] ' + i.name;
+        ret += '\n[b]Age:[/b] ' + i.age;
+        ret += '\n[b]Gender:[/b] ' + i.gender;
+        ret += '\n[b]Class:[/b] ' + i.tamerClass;
+        ret += '\n[b]Subclass:[/b] ' + i.subclass;
+        ret += i.secondClass ? '\n[b]Second Class:[/b] ' + i.secondClass : '';
+        ret += i.secondClass && i.secondSubclass ? '\n[b]Second Subclass[/b]: ' + i.secondSubclass : '';
+        ret += i.veteran ? '\n[b]Veteran:[/b] ' + i.veteran : '';
+        ret += '\n\n[SIZE=7][b]About your Tamer:[/b][/SIZE]\n';
+        let appearance = '';
+        if (i.imageLink) {
+          const tmp = '[img]' + i.imageLink + '[/img]';
+          appearance = (i.appearance as string).includes(tmp)
+            ? (i.appearance as string)
+            : (i.appearance as string).replace(i.imageLink, '[img]' + i.imageLink + '[/img]');
+        }
+        ret += '\n[b]Appearance:[/b] ' + (appearance ? appearance : i.appearance);
+        ret += i.line ? '\n[b]Digivolution Line:[/b] ' + i.line : '';
+        ret += '\n[b]Personality:[/b] ' + i.personality;
+        ret += '\n[b]History:[/b] ' + i.history;
+        ret += '\n\n[hr]\n\n';
       }
-      ret += '\n[b]Appearance:[/b] ' + (appearance ? appearance : i.appearance);
-      ret += '\n[b]Attacks:[/b] ' + i.attacks;
-      ret += '\n[b]Abilities:[/b] ' + i.abilities;
-      ret += '\n[b]Other:[/b] ' + i.other;
-      ret += '\n\n[hr]\n\n';
-    }
-    return ret
-      .trim()
-      .replace(/\[hr\](?:\\n\\n)*$/g, '')
-      .trim();
-  }
 
-  isLink(model: Model): string {
-    const regex = /https?:\/\/(?:[a-zA-Z\d\-_]+\.)+[a-zA-Z\d]+(?:(?:\/[a-zA-Z\d%_\-/.]+)+\.+)+(?:jpg|jpeg|png|gif)/g;
-    if (model == null || model.appearance == null || model.appearance == undefined) return '';
-    const ret = regex.test(model.appearance);
-    if (ret) {
-      return this.getLink(model.appearance);
-    } else {
-      return '';
-    }
-  }
+      for (const i of digimon.value) {
+        ret += '[SIZE=14]Digimon Profile:[/SIZE]\n';
+        ret += '\n[SIZE=7][b]General:[/b][/SIZE]\n';
+        ret += '\n[b]Nickname:[/b] ' + i.nickname;
+        ret += '\n[b]Gender:[/b] ' + i.gender;
+        ret += '\n[b]Subclass[/b] ' + i.subclass;
+        ret += i.veteran ? '\n[b]Veteran:[/b] ' + i.veteran : '';
+        ret += '\n[b]Main Form:[/b] ' + i.mainForm;
+        ret += '\n[b]Starting Form:[/b] ' + i.starting;
+        ret += '\n[b]Digivolution Line:[/b] ' + i.line;
+        ret += '\n\n[SIZE=7][b]About your Digimon:[/b][/SIZE]\n';
+        let appearance = '';
+        if (i.imageLink) {
+          const tmp = '[img]' + i.imageLink + '[/img]';
+          appearance = (i.appearance as string).includes(tmp)
+            ? (i.appearance as string)
+            : (i.appearance as string).replace(i.imageLink, '[img]' + i.imageLink + '[/img]');
+        }
+        ret += i.image ? '\n[b]Appearance:[/b] ' + (appearance ? appearance : i.appearance) : '';
+        ret += !i.image ? (i.defining ? '\n[b]Defining Marks:[/b] ' + i.defining : '') : '';
+        ret += '\n[b]Personality:[/b] ' + i.personality;
+        ret += '\n[b]History:[/b] ' + i.history;
+        ret += '\n\n[hr]\n\n';
+      }
+      return ret
+        .trim()
+        .replace(/\[hr\](?:\\n\\n)*$/g, '')
+        .trim();
+    };
 
-  getLink(link: string): string {
-    const regex = /https?:\/\/(?:[a-zA-Z\d\-_]+\.)+[a-zA-Z\d]+(?:(?:\/[a-zA-Z\d%_\-/.]+)+\.+)+(?:jpg|jpeg|png|gif)/g;
-    const ret = regex.exec(link);
-    if (ret) {
-      return ret[0];
-    } else {
-      return '';
-    }
-  }
+    const getCustomDigiOutput = () => {
+      let ret = '';
+      for (const i of customDigi.value) {
+        ret += '[b]Name:[/b] ' + i.name;
+        ret += '\n[b]Level:[/b] ' + i.level;
+        ret += '\n[b]Gender:[/b] ' + i.gender;
+        ret += '\n[b]Digivolves to:[/b] ' + i.to;
+        ret += '\n[b]Digivolves from:[/b] ' + i.from;
+        let appearance = '';
+        if (i.imageLink) {
+          const tmp = '[img]' + i.imageLink + '[/img]';
+          appearance = (i.appearance as string).includes(tmp)
+            ? (i.appearance as string)
+            : (i.appearance as string).replace(i.imageLink, '[img]' + i.imageLink + '[/img]');
+        }
+        ret += '\n[b]Appearance:[/b] ' + (appearance ? appearance : i.appearance);
+        ret += '\n[b]Attacks:[/b] ' + i.attacks;
+        ret += '\n[b]Abilities:[/b] ' + i.abilities;
+        ret += '\n[b]Other:[/b] ' + i.other;
+        ret += '\n\n[hr]\n\n';
+      }
+      return ret
+        .trim()
+        .replace(/\[hr\](?:\\n\\n)*$/g, '')
+        .trim();
+    };
 
-  print(text: string): void {
-    console.log(text);
-  }
+    const isLink = (model: Model) => {
+      const regex = /https?:\/\/(?:[a-zA-Z\d\-_]+\.)+[a-zA-Z\d]+(?:(?:\/[a-zA-Z\d%_\-/.]+)+\.+)+(?:jpg|jpeg|png|gif)/g;
+      if (model == null || model.appearance == null || model.appearance == undefined) return '';
+      const ret = regex.test(model.appearance);
+      if (ret) {
+        return getLink(model.appearance);
+      } else {
+        return '';
+      }
+    };
 
-  mounted(): void {
-    this.$store.dispatch(CLASS_REQUEST);
-  }
-}
+    const getLink = (link: string) => {
+      const regex = /https?:\/\/(?:[a-zA-Z\d\-_]+\.)+[a-zA-Z\d]+(?:(?:\/[a-zA-Z\d%_\-/.]+)+\.+)+(?:jpg|jpeg|png|gif)/g;
+      const ret = regex.exec(link);
+      if (ret) {
+        return ret[0];
+      } else {
+        return '';
+      }
+    };
+
+    const { print } = getUtils();
+
+    onMounted(() => store.dispatch(CLASS_REQUEST));
+
+    return {
+      valid,
+      lazy,
+      window1,
+      window2,
+      window3,
+      types,
+      tabs,
+      addHuman,
+      addDigimon,
+      addCustomDigi,
+      data,
+      humans,
+      digimon,
+      customDigi,
+      tab,
+      snackbar,
+      snackbarText,
+      dialog,
+      authKey,
+      deleteForm,
+      copyToClipboard,
+      getOutput,
+      getCustomDigiOutput,
+      isLink,
+      getLink,
+      print,
+    };
+  },
+});
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
