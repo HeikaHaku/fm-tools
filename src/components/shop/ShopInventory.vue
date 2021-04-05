@@ -102,7 +102,7 @@
                   style="margin-top: 0.6em"
                   @change="check"
                 >
-                  <template slot="prepend">
+                  <template v-slot:prepend>
                     <v-btn
                       :disabled="!$store.getters.isAuthenticated || limit(item, num)"
                       color="secondary"
@@ -124,173 +124,155 @@
 </template>
 
 <script lang="ts">
-import { Vue, Component, Prop, Watch } from 'vue-property-decorator';
+import { defineComponent, PropType, ref, watch } from 'vue';
 
 import axios from 'axios';
 import { AUTH_LOGOUT } from '@/store/actions/auth';
 import { ADD_TO_CART } from '@/store/actions/cart';
+import { getStoreUtils, Inventory, Item } from '@/composables/store';
+import { getTransitions } from '@/composables/transitions';
+import { useRouter, useRoute } from 'vue-router';
+import { useStore } from 'vuex';
 const DEFAULT_TRANSITION = 'fade';
 const DEFAULT_TRANSITION_MODE = 'out-in';
 
-@Component
-export default class ShopInventory extends Vue {
-  drawer = null;
-  transitionName: string | null = DEFAULT_TRANSITION;
-  transitionMode: string | null = DEFAULT_TRANSITION_MODE;
-  transitionEnterActiveClass: string | null = '';
-
-  width = 0;
-
-  editorOptions = {
-    readOnly: true,
-    modules: {
-      toolbar: false,
+export default defineComponent({
+  props: {
+    currency: {
+      type: String,
+      required: true,
     },
-    theme: 'bubble',
-  };
+    inventory: {
+      type: Array as PropType<Inventory>,
+      required: true,
+    },
+  },
 
-  @Prop() currency!: string;
-  @Prop() inventory!: {
-    category: string;
-    items: {
-      name: string;
-      description: string;
-      price: number;
-      limit: number;
-      restriction: string;
-    }[];
-  }[];
-  item: {
-    name: string;
-    description: string;
-    price: number;
-    limit: number;
-    restriction: string;
-  } = { name: '', description: '', price: 0, limit: 0, restriction: '' };
-  num = 1;
+  setup(props) {
+    const router = useRouter();
+    const route = useRoute();
+    const store = useStore();
+    const { transitionName, transitionMode, transitionEnterActiveClass, beforeEach } = getTransitions();
 
-  get loading(): boolean {
-    return this.$store.getters.authStatus === 'loading' && !this.$store.getters.isAuthenticated;
-  }
+    const drawer = ref(null);
+    const itemNav = ref(null);
+    const width = ref(0);
 
-  check(): void {
-    this.num =
-      this.num < 1
-        ? 1
-        : this.num > this.item.limit
-        ? this.item.limit == 0
-          ? this.num > 999
-            ? 999
-            : this.num
-          : this.item.limit
-        : this.num > 999
-        ? 999
-        : this.num;
-    if (typeof this.num === 'string') this.num = parseInt(this.num);
-  }
-
-  created(): void {
-    this.$vuetify.theme.dark = true;
-    this.$router.beforeEach((to, from, next) => {
-      let transitionName = to.meta.transitionName || from.meta.transitionName || DEFAULT_TRANSITION_MODE;
-
-      if (transitionName === 'slide') {
-        const toDepth = to.path.split('/').length;
-        const fromDepth = from.path.split('/').length;
-        transitionName = toDepth < fromDepth ? 'slide-right' : 'slide-left';
-      }
-
-      this.transitionMode = DEFAULT_TRANSITION_MODE;
-
-      this.transitionMode = DEFAULT_TRANSITION_MODE;
-      this.transitionEnterActiveClass = `${transitionName}-enter-active`;
-
-      if (to.meta.transitionName === 'zoom') {
-        this.transitionMode = 'in-out';
-        this.transitionEnterActiveClass = 'zoom-enter-active';
-        // Disable scrolling in the background.
-        document.body.style.overflow = 'hidden';
-      }
-
-      if (from.meta.transitionName === 'zoom') {
-        this.transitionMode = null;
-        this.transitionEnterActiveClass = null;
-        // Enable scrolling again.
-        document.body.style.overflow = '';
-      }
-
-      this.transitionName = transitionName;
-
-      next();
+    const editorOptions = ref({
+      readOnly: true,
+      modules: {
+        toolbar: false,
+      },
+      theme: 'bubble',
     });
+
+    const item = ref({ name: '', description: '', price: 0, limit: 0, restriction: '', image: '' } as Item);
+    const num = ref(1);
+
+    const { loading, activeCharacter: me } = getStoreUtils();
+
+    const check = () => {
+      num.value =
+        num.value < 1
+          ? 1
+          : num.value > item.value.limit
+          ? item.value.limit == 0
+            ? num.value > 999
+              ? 999
+              : num.value
+            : item.value.limit
+          : num.value > 999
+          ? 999
+          : num.value;
+
+      if (typeof num.value === 'string') num.value = parseInt(num.value);
+    };
+
+    const getPrice = (num: number, price: number, currency: string, veteran: boolean): string => {
+      return veteran && me.value.veteran
+        ? num > 1
+          ? `${Math.round(price * num * 0.8)} ${currency} ( ${Math.round(price * 0.8)} each )`
+          : `${Math.round(price * 0.8)} ${currency}`
+        : num > 1
+        ? `${price * num} ${currency} ( ${price} each )`
+        : `${price} ${currency}`;
+    };
+
+    const addToCart = (item: Item, num: number) => {
+      const price = item.veteran && me.value.veteran ? Math.round(item.price * 0.8) : item.price;
+      let cItem = {
+        name: item.name,
+        description: item.description,
+        price: {
+          base: item.price,
+          adjusted: { quantity: num, paid: price },
+          currency: props.currency,
+        },
+        type: 'Misc',
+        limit: item.limit,
+        restriction: item.restriction,
+        veteran: item.veteran,
+      };
+
+      store.commit(ADD_TO_CART, cItem);
+    };
+
+    const limit = (item: { name: string; limit: number }, num: number): boolean => {
+      for (const i of me.value.inventory) {
+        let total = 0;
+        if (item.name === i.name) {
+          for (const p of i.price.adjusted) total += p.quantity;
+          return total + num >= (item.limit || (item.name === 'Energy Point' ? 9999999999 : 999));
+        }
+      }
+      return false;
+    };
+
+    router.beforeEach(beforeEach);
 
     axios.interceptors.response.use(undefined, (err) => {
       return new Promise(() => {
         if (err.status === 401 && err.config && !err.config.__isRetryRequest) {
-          this.$store.dispatch(AUTH_LOGOUT);
-          this.$router.push('/login');
+          store.dispatch(AUTH_LOGOUT);
+          router.push('/login');
         }
         throw err;
       });
     });
-  }
 
-  @Watch('inventory')
-  @Watch('drawer')
-  onInventoryChange(): void {
-    this.item = { name: '', description: '', price: 0, limit: 0, restriction: '' };
-  }
-
-  getPrice(num: number, price: number, currency: string, veteran: boolean): string {
-    return veteran && this.me.veteran
-      ? num > 1
-        ? `${Math.round(price * num * 0.8)} ${currency} ( ${Math.round(price * 0.8)} each )`
-        : `${Math.round(price * 0.8)} ${currency}`
-      : num > 1
-      ? `${price * num} ${currency} ( ${price} each )`
-      : `${price} ${currency}`;
-  }
-
-  addToCart(item: { name: string; description: string; price: number; limit: number; restriction: string; veteran: boolean }, num: number): void {
-    const price = item.veteran && this.me.veteran ? Math.round(item.price * 0.8) : item.price;
-    let cItem = {
-      name: item.name,
-      description: item.description,
-      price: {
-        base: item.price,
-        adjusted: { quantity: num, paid: price },
-        currency: this.currency,
-      },
-      type: 'Misc',
-      limit: item.limit,
-      restriction: item.restriction,
-      veteran: item.veteran,
-    };
-    this.$store.commit(ADD_TO_CART, cItem);
-  }
-
-  get me(): { veteran: boolean; inventory: { name: string; price: { adjusted: { quantity: number }[] } }[] } {
-    return this.$store.getters.getCharacter;
-  }
-
-  @Watch('item')
-  setWidth(): void {
-    this.width = (this.$refs.itemNav as Vue)?.$el.clientWidth || 0;
-  }
-
-  limit(item: { name: string; limit: number }, num: number): boolean {
-    for (const i of this.me.inventory) {
-      let total = 0;
-      if (item.name === i.name) {
-        for (const p of i.price.adjusted) {
-          total += p.quantity;
-        }
-        return total + num >= (item.limit || (item.name === 'Energy Point' ? 9999999999 : 999));
+    watch(
+      () => [props.inventory, drawer],
+      () => {
+        item.value = { name: '', description: '', price: 0, limit: 0, restriction: '', image: '' };
       }
-    }
-    return false;
-  }
-}
+    );
+
+    watch(item, () => {
+      width.value = (itemNav?.value as any)?.clientWidth || 0;
+    });
+
+    return {
+      drawer,
+      itemNav,
+      transitionName,
+      transitionMode,
+      transitionEnterActiveClass,
+
+      width,
+      editorOptions,
+
+      item,
+      num,
+
+      loading,
+      check,
+
+      getPrice,
+      addToCart,
+      limit,
+    };
+  },
+});
 </script>
 
 <style lang="scss">

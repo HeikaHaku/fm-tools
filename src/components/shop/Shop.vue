@@ -94,7 +94,7 @@ export default defineComponent({
     const router = useRouter();
 
     const { transitionName, transitionMode, transitionEnterActiveClass, beforeEach } = getTransitions();
-    const { activeCharacter, characters, setCharacter } = getStoreUtils();
+    const { activeCharacter: character, characters, setCharacter } = getStoreUtils();
 
     const dialog = ref({ show: false });
     const selectedCharacter = ref({ name: { first: '', last: '' } });
@@ -103,7 +103,7 @@ export default defineComponent({
     const currency = ref('');
 
     onMounted(() => {
-      if (!activeCharacter.value) dialog.value.show = true;
+      if (!character.value) dialog.value.show = true;
       else store.dispatch(SHOP_REQUEST);
     });
 
@@ -163,7 +163,7 @@ export default defineComponent({
 
       shops,
 
-      character: activeCharacter,
+      character,
       characters,
       setCharacter: () => {
         store.dispatch(SHOP_REQUEST);

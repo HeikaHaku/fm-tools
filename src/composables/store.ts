@@ -29,7 +29,9 @@ export function getStoreUtils() {
   return { loading, characters, activeCharacter, cart, cartSize, setCharacter, setEditCharacter, isActive, isAuthenticated };
 }
 
-export type Cart = {
+export type Cart = CartItem[];
+
+export type CartItem = {
   name: string;
   description: string;
   price: {
@@ -44,22 +46,27 @@ export type Cart = {
   type: string;
   restriction?: string;
   limit?: number;
-}[];
+};
 
 export type Shop = {
   name: string;
-  inventory: {
-    category?: string;
-    items: {
-      name: string;
-      description: string;
-      price: number;
-      limit: number;
-      image: string;
-      restriction: string;
-    }[];
-  }[];
+  inventory: Inventory;
   visibility: string;
   currency: string;
   image: string;
+};
+
+export type Inventory = {
+  category?: string;
+  items: Item[];
+}[];
+
+export type Item = {
+  name: string;
+  description: string;
+  price: number;
+  limit: number;
+  image: string;
+  restriction: string;
+  veteran?: boolean;
 };
