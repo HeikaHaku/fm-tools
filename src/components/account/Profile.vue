@@ -142,83 +142,78 @@
 </template>
 
 <script lang="ts">
-import { Vue, Component } from 'vue-property-decorator';
+import { defineComponent, computed, ref, onMounted } from 'vue';
 import { PROFILE_NAV } from '@/models/nav';
-import { SET_EDIT_CHARACTER, SET_EDIT_PARTNER } from '@/store/actions/characters';
+import { getStoreUtils } from '@/composables/store';
+import { useRoute, useRouter } from 'vue-router';
+import { getUtils } from '@/composables/utils';
 
-@Component
-export default class Home extends Vue {
-  drawer = true;
-  tab = 'tab-Main';
+export default defineComponent({
+  setup() {
+    const route = useRoute();
+    const router = useRouter();
 
-  get profile(): unknown {
-    return this.$store.getters.getProfile;
-  }
+    const drawer = ref(true);
+    const tab = ref('tab-Main');
+    const nav = ref(PROFILE_NAV);
 
-  get characters(): unknown[] {
-    return this.$store.getters.getCharacters;
-  }
+    const { profile, characters, editCharacter, editPartner, setEditCharacter: setEC, setEditPartner: setEP } = getStoreUtils();
+    const { print } = getUtils();
 
-  get partners(): unknown[] {
-    if (!this.editCharacter) return [];
-    let character = (this.characters as { _id: string; partners: unknown[] }[]).find(
-      (character) => character._id === (this.editCharacter as { _id: string })._id
-    );
-    if (character) return character.partners;
-    return [];
-  }
+    const partners = computed(() => {
+      if (!editCharacter.value) return [];
+      let character = characters.value.find((c: { _id: any }) => c._id === editCharacter.value._id);
+      if (character) return character.partners;
+      return [];
+    });
 
-  get selected(): string | null | undefined {
-    return this.$route.name;
-  }
+    const selected = computed(() => route.name);
 
-  get editCharacter(): unknown {
-    return this.$store.getters.getEditCharacter || { _id: null };
-  }
+    const setEditCharacter = (character: any) => {
+      setEC(character);
+      if (route.path !== '/profile/character') router.push('/profile/character');
+    };
 
-  setEditCharacter(character: unknown): void {
-    this.$store.commit(SET_EDIT_CHARACTER, character);
-    if (this.$route.path !== '/profile/character') this.$router.push('/profile/character');
-  }
+    const setEditPartner = (partner: any) => {
+      setEP(partner);
+      if (route.path !== '/profile/partner') router.push('/profile/partner');
+    };
 
-  get editPartner(): unknown {
-    return this.$store.getters.getEditPartner || { _id: null };
-  }
+    const formatName = (character: { name: { first: any; last: any } }) => {
+      if (!character || !character.name) return '';
+      return `${character.name.first}${character.name.last ? ` ${character.name.last}` : ''}`;
+    };
 
-  setEditPartner(partner: unknown): void {
-    this.$store.commit(SET_EDIT_PARTNER, partner);
-    if (this.$route.path !== '/profile/partner') this.$router.push('/profile/partner');
-  }
+    const reset = () => {
+      if (route.path === '/profile/character') {
+        router.push('/profile');
+        tab.value = 'tab-Characters';
+      } else if (route.path === '/profile/partner') router.push('/profile/character');
+    };
 
-  nav = PROFILE_NAV;
+    onMounted(() => {
+      tab.value =
+        route.name === 'Profile' ? 'tab-Main' : route.name === 'My Characters' ? 'tab-Characters' : route.name === 'My Partners' ? 'tab-Partners' : '';
+    });
 
-  print(...items: unknown[]): void {
-    console.log(...items);
-  }
-
-  formatName(character: { name: { first: string; last?: string } }): string {
-    if (!character || !character.name) return '';
-    return character.name.first + (character.name.last ? ' ' + character.name.last : '');
-  }
-
-  mounted(): void {
-    this.tab =
-      this.$route.name === 'Profile'
-        ? 'tab-Main'
-        : this.$route.name === 'My Characters'
-        ? 'tab-Characters'
-        : this.$route.name === 'My Partners'
-        ? 'tab-Partners'
-        : '';
-  }
-
-  reset(): void {
-    if (this.$route.path === '/profile/character') {
-      this.$router.push('/profile');
-      this.tab = 'tab-Characters';
-    } else if (this.$route.path === '/profile/partner') this.$router.push('/profile/character');
-  }
-}
+    return {
+      drawer,
+      tab,
+      nav,
+      profile,
+      characters,
+      editCharacter,
+      editPartner,
+      print,
+      partners,
+      selected,
+      setEditCharacter,
+      setEditPartner,
+      formatName,
+      reset,
+    };
+  },
+});
 </script>
 
 <style lang="scss">
