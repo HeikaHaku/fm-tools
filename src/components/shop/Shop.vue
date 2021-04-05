@@ -65,132 +65,114 @@
 </template>
 
 <script lang="ts">
-import { Vue, Component } from 'vue-property-decorator';
+import { defineComponent, ref, onMounted, computed } from 'vue';
+import { useStore } from 'vuex';
+import { useRouter } from 'vue-router';
+import { getTransitions } from '@/composables/transitions';
 
 import axios from 'axios';
 import { AUTH_LOGOUT } from '@/store/actions/auth';
-//import { ShopModel } from '@/models/shop';
-const DEFAULT_TRANSITION = 'fade';
-const DEFAULT_TRANSITION_MODE = 'out-in';
 import ShopInventory from './ShopInventory.vue';
 import { SHOP_REQUEST } from '@/store/actions/shops';
-import { SET_ACTIVE_CHARACTER } from '@/store/actions/characters';
+import { getStoreUtils, Shop } from '@/composables/store';
 
-@Component({ components: { ShopInventory } })
-export default class Shop extends Vue {
-  drawer = null;
-  transitionName: string | null = DEFAULT_TRANSITION;
-  transitionMode: string | null = DEFAULT_TRANSITION_MODE;
-  transitionEnterActiveClass: string | null = '';
+type Inventory = {
+  name: string;
+  description: string;
+  price: number;
+  limit: number;
+  image: string;
+  restriction: string;
+};
 
-  dialog = { show: false };
-  selectedCharacter = { name: { first: '', last: '' } };
+export default defineComponent({
+  components: {
+    ShopInventory,
+  },
+  setup() {
+    const store = useStore();
+    const router = useRouter();
 
-  /*shops: {
-    [key: string]: ShopModel[];
-  } = require('@/models/shops.json');*/
-  inventory: {
-    name: string;
-    description: string;
-    price: number;
-    limit: number;
-    image: string;
-    restriction: string;
-  }[] = [];
-  currency = '';
+    const { transitionName, transitionMode, transitionEnterActiveClass, beforeEach } = getTransitions();
+    const { activeCharacter, characters, setCharacter } = getStoreUtils();
 
-  /*item = {
-    name: '',
-    description: '',
-    price: 0,
-    limit: 0,
-    image: '',
-    shop: '',
-    restriction: '',
-  };*/
+    const dialog = ref({ show: false });
+    const selectedCharacter = ref({ name: { first: '', last: '' } });
 
-  mounted(): void {
-    if (!this.character) this.dialog.show = true;
-    else this.$store.dispatch(SHOP_REQUEST);
-  }
+    const inventory = ref([] as Inventory[]);
+    const currency = ref('');
 
-  created(): void {
-    this.$vuetify.theme.dark = true;
-    this.$router.beforeEach((to, from, next) => {
-      let transitionName = to.meta.transitionName || from.meta.transitionName || DEFAULT_TRANSITION_MODE;
+    onMounted(() => {
+      if (!activeCharacter.value) dialog.value.show = true;
+      else store.dispatch(SHOP_REQUEST);
+    });
 
-      if (transitionName === 'slide') {
+    router.beforeEach(beforeEach);
+
+    /*router.beforeEach((to, from, next) => {
+      let name: string | null = (to.meta.transitionName as string) || (from.meta.transitionName as string) || transitionName.value;
+
+      if (name === 'slide') {
         const toDepth = to.path.split('/').length;
         const fromDepth = from.path.split('/').length;
-        transitionName = toDepth < fromDepth ? 'slide-right' : 'slide-left';
+        name = toDepth < fromDepth ? 'slide-right' : 'slide-left';
       }
 
-      this.transitionMode = DEFAULT_TRANSITION_MODE;
-
-      this.transitionMode = DEFAULT_TRANSITION_MODE;
-      this.transitionEnterActiveClass = `${transitionName}-enter-active`;
+      transitionEnterActiveClass.value = `${name}-enter-active`;
 
       if (to.meta.transitionName === 'zoom') {
-        this.transitionMode = 'in-out';
-        this.transitionEnterActiveClass = 'zoom-enter-active';
+        transitionMode.value = 'in-out';
+        transitionEnterActiveClass.value = 'zoom-enter-active';
         // Disable scrolling in the background.
         document.body.style.overflow = 'hidden';
       }
 
       if (from.meta.transitionName === 'zoom') {
-        this.transitionMode = null;
-        this.transitionEnterActiveClass = null;
+        transitionMode.value = null;
+        transitionEnterActiveClass.value = null;
         // Enable scrolling again.
         document.body.style.overflow = '';
       }
 
-      this.transitionName = transitionName;
-
+      transitionName.value = name;
       next();
-    });
+    });*/
 
     axios.interceptors.response.use(undefined, (err) => {
       return new Promise(() => {
         if (err.status === 401 && err.config && !err.config.__isRetryRequest) {
-          this.$store.dispatch(AUTH_LOGOUT);
-          this.$router.push('/login');
+          store.dispatch(AUTH_LOGOUT);
+          router.push('/login');
         }
         throw err;
       });
     });
-  }
 
-  get shops(): {
-    name: string;
-    inventory: {
-      name: string;
-      description: string;
-      price: number;
-      limit: number;
-      image: string;
-      restriction: string;
-    }[];
-    visibility: string;
-    currency: string;
-    image: string;
-  }[] {
-    return this.$store.getters.getSortedShops;
-  }
+    const shops = computed(() => store.getters.sortedShops as Shop[]);
 
-  get character(): unknown {
-    return this.$store.getters.getCharacter;
-  }
+    return {
+      drawer: ref(null),
+      transitionName,
+      transitionMode,
+      transitionEnterActiveClass,
 
-  get characters(): unknown[] {
-    return this.$store.getters.getCharacters;
-  }
+      dialog,
+      selectedCharacter,
+      inventory,
+      currency,
 
-  setCharacter(): void {
-    this.$store.dispatch(SHOP_REQUEST);
-    this.$store.commit(SET_ACTIVE_CHARACTER, this.selectedCharacter);
-    this.dialog.show = false;
-  }
-}
+      shops,
+
+      character: activeCharacter,
+      characters,
+      setCharacter: () => {
+        store.dispatch(SHOP_REQUEST);
+        setCharacter(selectedCharacter.value);
+        dialog.value.show = false;
+      },
+    };
+  },
+});
 </script>
 
 <style lang="scss" scoped></style>
