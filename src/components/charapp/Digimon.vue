@@ -101,81 +101,80 @@
 </template>
 
 <script lang="ts">
-import { Component, Prop, Vue } from 'vue-property-decorator';
+import { defineComponent, ref, PropType, onMounted } from 'vue';
 import { DigimonModel } from '@/models/models';
 import { ROLE } from '@/models/nav';
+import { Classes, getStoreUtils } from '@/composables/store';
 
-@Component
-export default class Digimon extends Vue {
-  valid = false;
-  image = false;
-  appearance = false;
-  boards = ['ANDC/Recoded/DCD', 'Digital Dreams'];
-  veteran = false;
+export default defineComponent({
+  props: {
+    digimon: {
+      type: Object as PropType<DigimonModel>,
+      required: true,
+    },
+  },
+  setup(props, { emit }) {
+    const valid = ref(false);
+    const image = ref(false);
+    const appearance = ref(false);
+    const boards = ref([['ANDC/Recoded/DCD', 'Digital Dreams']]);
+    const veteran = ref(false);
 
-  levels = ['Egg', 'Fresh/Baby I', 'In-Training/Baby II', 'Rookie/Child', 'Champion/Adult', 'Ultimate/Perfect', 'Mega/Ultimate', 'Ultra/Super Ultimate'];
+    const levels = ref([
+      'Egg',
+      'Fresh/Baby I',
+      'In-Training/Baby II',
+      'Rookie/Child',
+      'Champion/Adult',
+      'Ultimate/Perfect',
+      'Mega/Ultimate',
+      'Ultra/Super Ultimate',
+    ]);
 
-  /*@Prop() digimon: DigimonModel = {
-    nickname: null,
-    gender: null,
-    mainForm: null,
-    line: null,
-    defining: null,
-    personality: null,
-    history: null
-  };*/
-  @Prop() digimon!: DigimonModel;
-  /*subclasses: {
-    name: string;
-    description: string;
-  }[] = cls['Digimon'];*/
-  classes: {
-    [name: string]: {
-      description: string;
-      subclasses: { name: string; description: string }[];
-    };
-  } = {};
-  classNames: string[] = [];
+    const classes = ref({} as Classes);
+    const classNames = ref([] as string[]);
 
-  sendAppearance(): void {
-    this.$emit('image-link');
-  }
+    const { classes: classList, activeCharacter: me } = getStoreUtils();
 
-  toggle(): void {
-    if (this.digimon.appearance && !this.image) {
-      const tmp = this.digimon.appearance;
-      this.digimon.appearance = null;
-      this.sendAppearance();
-      this.digimon.appearance = tmp;
-    }
-    if (this.image && this.digimon.appearance) this.sendAppearance();
-    this.digimon.image = this.image;
-  }
+    const sendAppearance = () => emit('image-link');
 
-  mounted(): void {
-    for (const c of [
-      ...(this.$store.getters.getClasses as {
-        name: string;
-        type: string;
-        description: string;
-        hidden: boolean;
-        subclasses: { name: string; description: string; hidden: boolean }[];
-      }[]),
-    ]) {
-      if ((!c.hidden || ROLE[(this.me as { role: string }).role as never] >= ROLE['Staff' as never]) && c.type === 'Digimon') {
-        this.classes[c.name] = {
-          description: c.description,
-          subclasses: c.subclasses.filter((subclass) => !subclass.hidden || ROLE[(this.me as { role: string }).role as never] >= ROLE['Staff' as never]),
-        };
-        this.classNames.push(c.name);
+    const toggle = () => {
+      if (props.digimon.appearance && image.value) {
+        const tmp = props.digimon.appearance;
+        props.digimon.appearance = null;
+        sendAppearance();
+        props.digimon.appearance = tmp;
       }
-    }
-  }
+      if (image.value && props.digimon.appearance) sendAppearance();
+      props.digimon.image = image.value;
+    };
 
-  get me(): unknown {
-    return (this.$store.getters.isAuthenticated && this.$store.getters.getProfile) || { role: 'Member' };
-  }
-}
+    onMounted(() => {
+      for (const c of [...classList.value]) {
+        if ((!c.hidden || ROLE[me.value.role] >= ROLE['Staff' as never]) && c.type === 'Digimon') {
+          classes.value[c.name] = {
+            description: c.description,
+            subclasses: c.subclasses.filter((subclass: { hidden: any }) => !subclass.hidden || ROLE[me.value.role] >= ROLE['Staff' as never]),
+          };
+          classNames.value.push(c.name);
+        }
+      }
+    });
+
+    return {
+      valid,
+      image,
+      appearance,
+      boards,
+      veteran,
+      levels,
+      classes,
+      classNames,
+      me,
+      toggle,
+    };
+  },
+});
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->

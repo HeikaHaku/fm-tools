@@ -74,3 +74,10 @@ export type Item = {
   restriction: string;
   veteran?: boolean;
 };
+
+export type Classes = {
+  [name: string]: {
+    description: string;
+    subclasses: { name: string; description: string }[];
+  };
+};

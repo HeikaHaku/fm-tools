@@ -122,15 +122,7 @@
 import { defineComponent, ref, PropType, onMounted } from 'vue';
 import { HumanModel } from '@/models/models';
 import { ROLE } from '@/models/nav';
-import { useStore } from 'vuex';
-import { getStoreUtils } from '@/composables/store';
-
-type Classes = {
-  [name: string]: {
-    description: string;
-    subclasses: { name: string; description: string }[];
-  };
-};
+import { getStoreUtils, Classes } from '@/composables/store';
 
 export default defineComponent({
   props: {
