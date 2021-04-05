@@ -13,14 +13,15 @@
 </template>
 
 <script lang="ts">
-import { Vue, Component } from 'vue-property-decorator';
+import { defineComponent } from 'vue';
+import { getStoreUtils } from '@/composables/store';
 
-@Component
-export default class Member extends Vue {
-  get profile(): unknown {
-    return this.$store.getters.getProfile;
-  }
-}
+export default defineComponent({
+  setup() {
+    const { profile } = getStoreUtils();
+    return { profile };
+  },
+});
 </script>
 
 <style scoped lang="scss"></style>
