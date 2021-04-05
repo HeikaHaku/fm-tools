@@ -1,5 +1,5 @@
 import { computed } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { useRouter } from 'vue-router';
 import { useStore } from 'vuex';
 import { NAV, ACCOUNT, ROLE } from '@/models/nav';
 import { AUTH_LOGOUT } from '@/store/actions/auth';
@@ -7,7 +7,6 @@ import Swal from 'sweetalert2';
 
 export function getUtils() {
   const store = useStore();
-  const route = useRoute();
   const router = useRouter();
 
   const auth = (link: Link): boolean => {
