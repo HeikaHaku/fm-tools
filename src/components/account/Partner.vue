@@ -100,145 +100,106 @@
 </template>
 
 <script lang="ts">
-import { Vue, Component, Watch } from 'vue-property-decorator';
+import { defineComponent, ref, watch, onMounted } from 'vue';
 import { UPDATE_PARTNER, SET_EDIT_PARTNER, NEW_PARTNER, DELETE_PARTNER, SET_ACTIVE_CHARACTER, SET_EDIT_CHARACTER } from '@/store/actions/characters';
 import { CLASS_REQUEST } from '@/store/actions/classes';
 import { ROLE } from '@/models/nav';
+import { Classes, getStoreUtils } from '@/composables/store';
+import { useStore } from 'vuex';
 
-@Component
-export default class partner extends Vue {
-  form = null;
-  edit = false;
-  partner: unknown = { name: { first: '', last: '' }, type: '' };
-  classes: {
-    [name: string]: {
-      description: string;
-      subclasses: { name: string; description: string }[];
-    };
-  } = {};
-  classNames: string[] = [];
-  class1 = '';
-  class2 = '';
-  subclass1 = '';
-  subclass2 = '';
-  hybrid = true;
-  dialog = { show: false };
+export default defineComponent({
+  setup(_, { emit }) {
+    const store = useStore();
 
-  @Watch('partner.type')
-  setupClasses(): void {
-    this.classes = {};
-    this.classNames = [];
-    for (const c of [
-      ...(this.$store.getters.getClasses as {
-        name: string;
-        type: string;
-        description: string;
-        hidden: boolean;
-        subclasses: { name: string; description: string; hidden: boolean }[];
-      }[]),
-    ]) {
-      if ((!c.hidden || ROLE[(this.me as { role: string }).role as never] >= ROLE['Staff' as never]) && c.type === (this.partner as { type: string }).type) {
-        this.classes[c.name] = {
-          description: c.description,
-          subclasses: c.subclasses.filter((subclass) => !subclass.hidden || ROLE[(this.me as { role: string }).role as never] >= ROLE['Staff' as never]),
-        };
-        this.classNames.push(c.name);
-      } else continue;
-    }
-  }
+    const form = ref(null);
+    const edit = ref(false);
+    const partner = ref({ name: { first: '', last: '' }, type: '', classes: [] as any[] });
+    const classes = ref({} as Classes);
+    const classNames = ref([] as string[]);
+    const [class1, class2, subclass1, subclass2] = [ref(''), ref(''), ref(''), ref('')];
+    const hybrid = ref(true);
+    const dialog = ref({ show: false });
 
-  get me(): unknown {
-    return this.$store.getters.getProfile;
-  }
+    const { classes: all_classes, activeCharacter: me, editCharacter, editPartner, setCharacter, setEditCharacter, setEditPartner } = getStoreUtils();
 
-  get editPartner(): unknown {
-    return this.$store.getters.getEditPartner;
-  }
+    const setupClasses = () => {
+      classes.value = {};
+      classNames.value = [];
 
-  get editCharacter(): { _id: string } {
-    return this.$store.getters.getEditCharacter;
-  }
-
-  get all_classes(): unknown[] {
-    return this.$store.getters.getClasses;
-  }
-
-  submit(): void {
-    (this.partner as { classes: unknown[] }).classes = [];
-    const class1 = {
-      class: this.class1,
-      subclass: this.subclass1 || undefined,
-    };
-    (this.partner as { classes: unknown[] }).classes.push(class1);
-    if (this.class2) {
-      const class2 = {
-        class: this.class2,
-        subclass: this.subclass2 || undefined,
-      };
-      (this.partner as { classes: unknown[] }).classes.push(class2);
-    }
-    this.$store
-      .dispatch(this.editPartner ? UPDATE_PARTNER : NEW_PARTNER, { character: this.$store.getters.getEditCharacter._id, partner: this.partner })
-      .then((data) => {
-        this.$store.commit(SET_EDIT_PARTNER, data.partner);
-        this.setupPartner();
-        this.edit = false;
-      });
-    //this.$store.commit(SET_ACTIVE_partner, null);
-    this.$store.commit(SET_ACTIVE_CHARACTER, this.editCharacter);
-  }
-
-  invalid(): boolean {
-    const c = this.partner as { name: { first: string; last?: string }; type: string };
-    return !(c.name.first && c.type && c.type === 'Human' && this.class1 && this.subclass1) && !(c.name.first && c.type && c.type === 'Digimon');
-  }
-
-  mounted(): void {
-    this.$store.dispatch(CLASS_REQUEST).then(() => this.setupClasses());
-    this.setupPartner();
-  }
-
-  @Watch('editPartner')
-  setupNewPartner(): void {
-    if (!this.editPartner) {
-      this.edit = true;
-      this.partner = { name: { first: '', last: '' }, type: '' };
-      this.class1 = '';
-      this.class2 = '';
-      this.subclass1 = '';
-      this.subclass2 = '';
-    } else this.setupPartner();
-  }
-
-  setupPartner(): void {
-    this.class1 = '';
-    this.class2 = '';
-    this.subclass1 = '';
-    this.subclass2 = '';
-    this.edit = false;
-    if (this.editPartner) {
-      this.partner = JSON.parse(JSON.stringify(this.editPartner));
-      const c = this.partner as { classes: { class: string; subclass?: string }[] };
-      if (c.classes.length < 1) (this.class1 = ''), (this.class2 = ''), (this.subclass1 = ''), (this.subclass2 = '');
-      else {
-        (this.class1 = c.classes[0].class), (this.subclass1 = c.classes[0].subclass || '');
-        if (c.classes.length > 1) (this.class2 = c.classes[1].class), (this.subclass2 = c.classes[1].subclass || '');
+      for (const c of all_classes.value) {
+        if ((!c.hidden || ROLE[me.value.role] >= ROLE['Staff' as never]) && c.type === partner.value.type) {
+          classes.value[c.name] = {
+            description: c.description,
+            subclasses: c.subclasses.filter((subclass: { hidden: any }) => !subclass.hidden || ROLE[me.value.role] >= ROLE['STAFF' as never]),
+          };
+          classNames.value.push(c.name);
+        } else continue;
       }
-    } else this.setupNewPartner();
-  }
+    };
 
-  deletePartner(): void {
-    this.$store.dispatch(DELETE_PARTNER, { character: this.editCharacter._id, partner: (this.editPartner as { _id: unknown })._id }).then(() => {
-      this.dialog.show = false;
-      const character = JSON.parse(JSON.stringify(this.editCharacter));
-      character.partners = character.partners.filter((partner: { _id: string }) => partner._id !== (this.editPartner as { _id: unknown })._id);
-      this.$store.commit(SET_EDIT_CHARACTER, character);
-      this.$store.commit(SET_ACTIVE_CHARACTER, character);
-      this.$store.commit(SET_EDIT_PARTNER, null);
-      this.$emit('deleted');
+    const submit = () => {
+      partner.value.classes = [];
+      const cls1 = { class: class1.value, subclass: subclass1.value || undefined };
+      partner.value.classes.push(cls1);
+      if (class2.value) {
+        const cls2 = { class: class2.value, subclass: subclass2.value || undefined };
+        partner.value.classes.push(cls2);
+      }
+      store.dispatch(editPartner.value ? UPDATE_PARTNER : NEW_PARTNER, { character: editCharacter.value._id, partner: partner.value }).then((data) => {
+        setEditPartner(data.partner);
+        setupPartner();
+        edit.value = false;
+      });
+      setEditCharacter(editCharacter.value);
+    };
+
+    const invalid = () => {
+      const c = partner.value;
+      return !(c.name.first && c.type && c.type === 'Human' && class1.value && subclass1.value) && !(c.name.first && c.type && c.type === 'Digimon');
+    };
+
+    const setupNewPartner = () => {
+      if (!editPartner.value) {
+        edit.value = true;
+        partner.value = { name: { first: '', last: '' }, type: '', classes: [] as any[] };
+        [class1.value, class2.value, subclass1.value, subclass2.value] = ['', '', '', ''];
+      } else setupPartner();
+    };
+
+    const setupPartner = () => {
+      [class1.value, class2.value, subclass1.value, subclass2.value] = ['', '', '', ''];
+      edit.value = false;
+      if (editPartner.value) {
+        partner.value = JSON.parse(JSON.stringify(editPartner.value));
+        const c = partner.value;
+        if (c.classes.length < 1) [class1.value, class2.value, subclass1.value, subclass2.value] = ['', '', '', ''];
+        else {
+          [class1.value, subclass1.value] = [c.classes[0].class, c.classes[0].subclass || ''];
+          if (c.classes.length > 1) [class2.value, subclass2.value] = [c.classes[1].class, c.classes[1].subclass || ''];
+        }
+      } else setupNewPartner();
+    };
+
+    const deletePartner = () => {
+      store.dispatch(DELETE_PARTNER, { character: editCharacter.value._id, partner: editPartner.value._id }).then(() => {
+        dialog.value.show = false;
+        const character = JSON.parse(JSON.stringify(editCharacter.value));
+        character.partners = character.partners.filter((partner: { _id: any }) => partner._id !== editPartner.value._id);
+        setEditCharacter(character);
+        setCharacter(character);
+        setEditPartner(null);
+        emit('deleted');
+      });
+    };
+
+    onMounted(() => {
+      store.dispatch(CLASS_REQUEST).then(() => setupClasses());
     });
-  }
-}
+
+    watch(editPartner, setupNewPartner);
+    watch(() => partner.value.type, setupClasses);
+  },
+});
 </script>
 
 <style scoped lang="scss"></style>
