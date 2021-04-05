@@ -17,6 +17,8 @@ export function getStoreUtils() {
 
   const profile = computed(() => store.getters.profile);
 
+  const classes = computed(() => store.getters.classes);
+
   const setCharacter = (character: any): void => store.commit(SET_ACTIVE_CHARACTER, character);
 
   const setEditCharacter = () => store.commit(SET_EDIT_CHARACTER, activeCharacter.value);
@@ -28,7 +30,7 @@ export function getStoreUtils() {
 
   const isAuthenticated = computed(() => store.getters.isAuthenticated);
 
-  return { loading, characters, activeCharacter, cart, cartSize, profile, setCharacter, setEditCharacter, isActive, isAuthenticated };
+  return { loading, characters, activeCharacter, cart, cartSize, profile, classes, setCharacter, setEditCharacter, isActive, isAuthenticated };
 }
 
 export type Cart = CartItem[];

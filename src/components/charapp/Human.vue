@@ -119,66 +119,63 @@
 </template>
 
 <script lang="ts">
-import { Component, Prop, Vue } from 'vue-property-decorator';
+import { defineComponent, ref, PropType, onMounted } from 'vue';
 import { HumanModel } from '@/models/models';
 import { ROLE } from '@/models/nav';
+import { useStore } from 'vuex';
+import { getStoreUtils } from '@/composables/store';
 
-@Component
-export default class Human extends Vue {
-  valid = false;
-  veteran = false;
-  boards = ['ANDC/Recoded/DCD', 'Digital Dreams'];
-  line = false;
-  classes: {
-    [name: string]: {
-      description: string;
-      subclasses: { name: string; description: string }[];
-    };
-  } = {};
-  classNames: string[] = [];
-  hybrid = false;
+type Classes = {
+  [name: string]: {
+    description: string;
+    subclasses: { name: string; description: string }[];
+  };
+};
 
-  /*@Prop() human: HumanModel = {
-    name: null,
-    age: null,
-    gender: null,
-    tamerClass: null,
-    subclass: null,
-    line: null,
-    appearance: null,
-    personality: null,
-    history: null
-  };*/
-  @Prop() human!: HumanModel;
+export default defineComponent({
+  props: {
+    human: {
+      type: Object as PropType<HumanModel>,
+      required: true,
+    },
+  },
+  setup(props, { emit }) {
+    const valid = ref(false);
+    const veteran = ref(false);
+    const boards = ref(['ANDC/Recoded/DCD', 'Digital Dreams']);
+    const line = ref(false);
+    const classes = ref({} as Classes);
+    const classNames = ref([] as string[]);
+    const hybrid = ref(false);
 
-  sendAppearance(): void {
-    this.$emit('image-link');
-  }
+    const { classes: classList, activeCharacter: me } = getStoreUtils();
 
-  mounted(): void {
-    for (const c of [
-      ...(this.$store.getters.getClasses as {
-        name: string;
-        type: string;
-        description: string;
-        hidden: boolean;
-        subclasses: { name: string; description: string; hidden: boolean }[];
-      }[]),
-    ]) {
-      if ((!c.hidden || ROLE[(this.me as { role: string }).role as never] >= ROLE['Staff' as never]) && c.type === 'Human') {
-        this.classes[c.name] = {
-          description: c.description,
-          subclasses: c.subclasses.filter((subclass) => !subclass.hidden || ROLE[(this.me as { role: string }).role as never] >= ROLE['Staff' as never]),
-        };
-        this.classNames.push(c.name);
+    const sendAppearance = () => emit('image-link');
+    onMounted(() => {
+      for (const c of [...classList.value]) {
+        if ((!c.hidden || ROLE[me.value.role] >= ROLE['Staff' as never]) && c.type === 'Human') {
+          classes.value[c.name] = {
+            description: c.description,
+            subclasses: c.subclasses.filter((subclass: { hidden: any }) => !subclass.hidden || ROLE[me.value.role] >= ROLE['Staff' as never]),
+          };
+          classNames.value.push(c.name);
+        }
       }
-    }
-  }
+    });
 
-  get me(): unknown {
-    return (this.$store.getters.isAuthenticated && this.$store.getters.getProfile) || { role: 'Member' };
-  }
-}
+    return {
+      valid,
+      veteran,
+      boards,
+      line,
+      classes,
+      classNames,
+      hybrid,
+      me,
+      sendAppearance,
+    };
+  },
+});
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
