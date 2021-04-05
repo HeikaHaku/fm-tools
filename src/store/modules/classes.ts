@@ -20,7 +20,7 @@ export default {
   }),
 
   getters: {
-    getClasses: (state: { classes: any }) => state.classes,
+    classes: (state: { classes: any }) => state.classes,
   },
 
   actions: {

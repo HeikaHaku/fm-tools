@@ -167,7 +167,7 @@ router.beforeEach((to: RouteLocationNormalized, from: RouteLocationNormalized, n
     }
   }
   if (to.matched.some((record) => record.meta.requiresRole)) {
-    if (!store.getters.isAuthenticated || !store.getters.getProfile.role || ROLE[store.getters.getProfile.role] < ROLE[to.meta.requiresRole as any]) {
+    if (!store.getters.isAuthenticated || !store.getters.profile.role || ROLE[store.getters.profile.role] < ROLE[to.meta.requiresRole as any]) {
       next({
         path: '/login',
         query: { redirect: to.fullPath },
@@ -178,7 +178,7 @@ router.beforeEach((to: RouteLocationNormalized, from: RouteLocationNormalized, n
   }
 
   if (to.matched.some((record) => record.meta.requiresEditChar)) {
-    if (!store.getters.getEditCharacter)
+    if (!store.getters.editCharacter)
       next({
         path: '/profile',
       });

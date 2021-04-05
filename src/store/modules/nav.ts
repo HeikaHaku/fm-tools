@@ -6,7 +6,7 @@ export default {
   }),
 
   getters: {
-    getProfileTab: (state: { profileTab: string }): string => state.profileTab,
+    profileTab: (state: { profileTab: string }): string => state.profileTab,
   },
 
   actions: {},

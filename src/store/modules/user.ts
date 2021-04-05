@@ -14,9 +14,9 @@ export default {
   }),
 
   getters: {
-    getProfile: (state: { profile: unknown }) => state.profile,
+    profile: (state: { profile: unknown }) => state.profile,
     isProfileLoaded: (state: { profile: { name: unknown } }) => !!state.profile.name,
-    getCharacters: (state: { profile: unknown }) => (state.profile as { characters: unknown[] }).characters,
+    characters: (state: { profile: unknown }) => (state.profile as { characters: unknown[] }).characters,
   },
 
   actions: {

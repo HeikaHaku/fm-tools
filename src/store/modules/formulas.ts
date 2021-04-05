@@ -8,8 +8,8 @@ export default {
   }),
 
   getters: {
-    getFormulas: (state: { formulas: any }) => state.formulas,
-    getSortedFormulas: (state: { formulas: unknown[] }) =>
+    formulas: (state: { formulas: any }) => state.formulas,
+    sortedFormulas: (state: { formulas: unknown[] }) =>
       [...(state.formulas as Array<unknown>)].sort((a, b) =>
         (a as { name: string }).name < (b as { name: string }).name ? -1 : (a as { name: string }).name > (b as { name: string }).name ? 1 : 0
       ),

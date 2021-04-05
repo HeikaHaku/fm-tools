@@ -12,164 +12,156 @@ import {
   BUY_ITEMS,
   SELL_ITEM,
 } from '../actions/characters';
-import Vue from 'vue';
-import { USER_REQUEST, USER_SUCCESS, USER_ERROR } from '../actions/user';
-
-const state = {
-  status: '',
-  character: null,
-  editCharacter: null,
-  editPartner: null,
-};
-
-const getters = {
-  getCharacter: (state: { character: unknown }): unknown => state.character,
-  getEditCharacter: (state: { editCharacter: unknown }): unknown => state.editCharacter,
-  getEditPartner: (state: { editPartner: unknown }): unknown => state.editPartner,
-};
-
-const actions = {
-  [NEW_CHARACTER]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }, character: unknown): Promise<unknown> =>
-    new Promise((resolve, reject) => {
-      commit(USER_REQUEST);
-      Axios.post('characters/new/character', character)
-        .then((resp) => {
-          commit(USER_SUCCESS);
-          dispatch(USER_REQUEST).then(() => resolve(resp.data));
-        })
-        .catch((err) => {
-          commit(USER_ERROR, err);
-          reject(err);
-        });
-    }),
-  [UPDATE_CHARACTER]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }, character: unknown): Promise<unknown> =>
-    new Promise((resolve, reject) => {
-      commit(USER_REQUEST);
-      Axios.post(`characters/update/character/${(character as { _id: unknown })._id}`, character)
-        .then((resp) => {
-          commit(USER_SUCCESS);
-          dispatch(USER_REQUEST).then(() => resolve(resp.data));
-        })
-        .catch((err) => {
-          commit(USER_ERROR, err);
-          reject(err);
-        });
-    }),
-  [DELETE_CHARACTER]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }, character: unknown): void => {
-    commit(USER_REQUEST);
-    Axios.delete(`characters/delete/character/${(character as { _id: unknown })._id}`)
-      .then(() => {
-        commit(USER_SUCCESS);
-        if (((state.character as unknown) as { _id: string })?._id === (character as { _id: string })._id) commit(SET_ACTIVE_CHARACTER, null);
-        dispatch(USER_REQUEST);
-      })
-      .catch((err) => {
-        commit(USER_ERROR, err);
-      });
-  },
-  [NEW_PARTNER]: (
-    { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
-    { partner, character }: { partner: unknown; character: string }
-  ): Promise<unknown> =>
-    new Promise((resolve, reject) => {
-      commit(USER_REQUEST);
-      Axios.post(`characters/new/partner/${character}`, partner)
-        .then((resp) => {
-          commit(USER_SUCCESS);
-          commit(NEW_PARTNER, partner);
-          dispatch(USER_REQUEST).then(() => resolve(resp.data));
-        })
-        .catch((err) => {
-          commit(USER_ERROR, err);
-          reject(err);
-        });
-    }),
-  [UPDATE_PARTNER]: (
-    { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
-    { partner, character }: { partner: unknown; character: string }
-  ): Promise<unknown> =>
-    new Promise((resolve, reject) => {
-      commit(USER_REQUEST);
-      Axios.post(`characters/update/partner/${character}/${(partner as { _id: unknown })._id}`, partner)
-        .then((resp) => {
-          commit(USER_SUCCESS);
-          dispatch(USER_REQUEST).then(() => resolve(resp.data));
-        })
-        .catch((err) => {
-          commit(USER_ERROR, err);
-          reject(err);
-        });
-    }),
-  [DELETE_PARTNER]: (
-    { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
-    { character, partner }: { character: string; partner: string }
-  ): void => {
-    commit(USER_REQUEST);
-    Axios.delete(`characters/delete/partner/${character}/${partner}`)
-      .then(() => {
-        commit(USER_SUCCESS);
-        commit(DELETE_PARTNER, partner);
-        dispatch(USER_REQUEST);
-      })
-      .catch((err) => {
-        commit(USER_ERROR, err);
-      });
-  },
-  [BUY_ITEMS]: (
-    { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
-    { character, cart, total }: { character: string; cart: unknown; total: unknown }
-  ): Promise<unknown> =>
-    new Promise((resolve, reject) => {
-      commit(USER_REQUEST);
-      Axios.post(`characters/buy/items/${character}`, { cart: cart, total: total })
-        .then((resp) => {
-          commit(USER_SUCCESS);
-          dispatch(USER_REQUEST).then(() => resolve(resp.data));
-        })
-        .catch((err) => {
-          commit(USER_ERROR, err);
-          reject(err);
-        });
-    }),
-  [SELL_ITEM]: (
-    { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
-    { character, item, quantity, price }: { character: string; item: unknown; quantity: number; price: number }
-  ): Promise<unknown> =>
-    new Promise((resolve, reject) => {
-      commit(USER_REQUEST);
-      Axios.post(`characters/sell/item/${character}`, { item: item, quantity: quantity, price: price })
-        .then((resp) => {
-          commit(USER_SUCCESS);
-          dispatch(USER_REQUEST).then(() => resolve(resp.data));
-        })
-        .catch((err) => {
-          commit(USER_ERROR, err);
-          reject(err);
-        });
-    }),
-};
-
-const mutations = {
-  [SET_ACTIVE_CHARACTER]: (state: { character: unknown }, character: unknown): void => {
-    Vue.set(state, 'character', character);
-  },
-  [SET_EDIT_CHARACTER]: (state: { editCharacter: unknown }, character: unknown): void => {
-    Vue.set(state, 'editCharacter', character);
-  },
-  [SET_EDIT_PARTNER]: (state: { editPartner: unknown }, partner: unknown): void => {
-    Vue.set(state, 'editPartner', partner);
-  },
-  [NEW_PARTNER]: (state: { character: { _id: string; partners: unknown[] }; editCharacter: { _id: string; partners: unknown[] } }, partner: unknown): void => {
-    state.editCharacter?.partners?.push(partner);
-  },
-  [DELETE_PARTNER]: (state: { character: { partners: { _id: string }[] } }, partner: { _id: string }): void => {
-    state.character.partners = state.character.partners.filter((prtnr) => prtnr._id !== partner._id);
-  },
-};
+import { USER_REQUEST } from '../actions/user';
+import { CHANGE_STATE, LOADING, SUCCESS, ERROR } from '..';
 
 export default {
-  state,
-  getters,
-  actions,
-  mutations,
+  state: () => ({
+    character: {},
+    editCharacter: {},
+    editPartner: {},
+  }),
+
+  getters: {
+    character: (state: { character: any }) => state.character,
+    editCharacter: (state: { editCharacter: any }) => state.editCharacter,
+    editPartner: (state: { editPartner: any }) => state.editPartner,
+  },
+
+  actions: {
+    [NEW_CHARACTER]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }, character: unknown) =>
+      new Promise((resolve, reject) => {
+        commit(CHANGE_STATE, LOADING, { root: true });
+        Axios.post('characters/new/character', character)
+          .then((resp) => {
+            commit(CHANGE_STATE, SUCCESS, { root: true });
+            dispatch(USER_REQUEST).then(() => resolve(resp.data));
+          })
+          .catch((err) => {
+            commit(CHANGE_STATE, ERROR, { root: true });
+            reject(err);
+          });
+      }),
+
+    [UPDATE_CHARACTER]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }, character: unknown) =>
+      new Promise((resolve, reject) => {
+        commit(CHANGE_STATE, LOADING, { root: true });
+        Axios.post(`characters/update/character/${(character as { _id: unknown })._id}`, character)
+          .then((resp) => {
+            commit(CHANGE_STATE, SUCCESS, { root: true });
+            dispatch(USER_REQUEST).then(() => resolve(resp.data));
+          })
+          .catch((err) => {
+            commit(CHANGE_STATE, ERROR, { root: true });
+            reject(err);
+          });
+      }),
+
+    [DELETE_CHARACTER]: ({ state, commit, dispatch }: { state: any; commit: CallableFunction; dispatch: CallableFunction }, character: unknown) => {
+      commit(CHANGE_STATE, LOADING, { root: true });
+      Axios.delete(`characters/delete/character/${(character as { _id: unknown })._id}`)
+        .then(() => {
+          commit(CHANGE_STATE, SUCCESS, { root: true });
+          if (state.character?._id === (character as any)?._id) commit(SET_ACTIVE_CHARACTER, null);
+          dispatch(USER_REQUEST);
+        })
+        .catch((err) => {
+          commit(CHANGE_STATE, ERROR, { root: true });
+        });
+    },
+
+    [NEW_PARTNER]: (
+      { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
+      { partner, character }: { partner: unknown; character: string }
+    ) =>
+      new Promise((resolve, reject) => {
+        commit(CHANGE_STATE, LOADING, { root: true });
+        Axios.post(`characters/new/partner/${character}`, partner)
+          .then((resp) => {
+            commit(CHANGE_STATE, SUCCESS, { root: true });
+            commit(NEW_PARTNER, partner);
+            dispatch(USER_REQUEST).then(() => resolve(resp.data));
+          })
+          .catch((err) => {
+            commit(CHANGE_STATE, ERROR, { root: true });
+            reject(err);
+          });
+      }),
+
+    [UPDATE_PARTNER]: (
+      { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
+      { partner, character }: { partner: unknown; character: string }
+    ) =>
+      new Promise((resolve, reject) => {
+        commit(CHANGE_STATE, LOADING, { root: true });
+        Axios.post(`characters/update/partner/${character}/${(partner as { _id: unknown })._id}`, partner)
+          .then((resp) => {
+            commit(CHANGE_STATE, SUCCESS, { root: true });
+            dispatch(USER_REQUEST).then(() => resolve(resp.data));
+          })
+          .catch((err) => {
+            commit(CHANGE_STATE, ERROR, { root: true });
+            reject(err);
+          });
+      }),
+
+    [DELETE_PARTNER]: (
+      { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
+      { character, partner }: { character: string; partner: string }
+    ) => {
+      commit(CHANGE_STATE, LOADING, { root: true });
+      Axios.delete(`characters/delete/partner/${character}/${partner}`)
+        .then(() => {
+          commit(CHANGE_STATE, SUCCESS, { root: true });
+          commit(DELETE_PARTNER, partner);
+          dispatch(USER_REQUEST);
+        })
+        .catch((err) => {
+          commit(CHANGE_STATE, ERROR, { root: true });
+        });
+    },
+
+    [BUY_ITEMS]: (
+      { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
+      { character, cart, total }: { character: string; cart: unknown; total: unknown }
+    ) =>
+      new Promise((resolve, reject) => {
+        commit(CHANGE_STATE, LOADING, { root: true });
+        Axios.post(`characters/buy/items/${character}`, { cart: cart, total: total })
+          .then((resp) => {
+            commit(CHANGE_STATE, SUCCESS, { root: true });
+            dispatch(USER_REQUEST).then(() => resolve(resp.data));
+          })
+          .catch((err) => {
+            commit(CHANGE_STATE, ERROR, { root: true });
+            reject(err);
+          });
+      }),
+
+    [SELL_ITEM]: (
+      { commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction },
+      { character, item, quantity, price }: { character: string; item: unknown; quantity: number; price: number }
+    ) =>
+      new Promise((resolve, reject) => {
+        commit(CHANGE_STATE, LOADING, { root: true });
+        Axios.post(`characters/sell/item/${character}`, { item: item, quantity: quantity, price: price })
+          .then((resp) => {
+            commit(CHANGE_STATE, SUCCESS, { root: true });
+            dispatch(USER_REQUEST).then(() => resolve(resp.data));
+          })
+          .catch((err) => {
+            commit(CHANGE_STATE, ERROR, { root: true });
+            reject(err);
+          });
+      }),
+  },
+
+  mutations: {
+    [SET_ACTIVE_CHARACTER]: (state: { character: any }, character: any) => (state.character = character),
+    [SET_EDIT_CHARACTER]: (state: { editCharacter: any }, character: any) => (state.editCharacter = character),
+    [SET_EDIT_PARTNER]: (state: { editPartner: any }, partner: any) => (state.editPartner = partner),
+    [NEW_PARTNER]: (state: { editCharacter: { partners?: any[] } }, partner: any) => state.editCharacter?.partners?.push(partner),
+    [DELETE_PARTNER]: (state: { character: { partners: any[] } }, partner: { _id: any }) =>
+      (state.character.partners = state.character.partners.filter((p: { _id: any }) => p._id !== partner._id)),
+  },
 };

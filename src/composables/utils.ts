@@ -13,7 +13,7 @@ export function getUtils() {
   const auth = (link: Link): boolean => {
     if (!link.auth) return true;
     if (!store.getters.isAuthenticated) return false;
-    let role = store.getters.getProfile.role;
+    let role = store.getters.profile.role;
     if (!role) return false;
     role = ROLE[role];
     return role >= link.auth;

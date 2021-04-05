@@ -7,11 +7,11 @@ export function getStoreUtils() {
 
   const loading = computed(() => store.getters.status === 'loading');
 
-  const characters = computed(() => store.getters.getCharacters);
+  const characters = computed(() => store.getters.characters);
 
-  const activeCharacter = computed(() => store.getters.getCharacter);
+  const activeCharacter = computed(() => store.getters.character);
 
-  const cart = computed((): Cart => store.getters.getCart);
+  const cart = computed((): Cart => store.getters.cart);
 
   const cartSize = computed(() => cart.value.length);
 
@@ -43,6 +43,7 @@ export type Cart = {
   image?: string;
   type: string;
   restriction?: string;
+  limit?: number;
 }[];
 
 export type Shop = {

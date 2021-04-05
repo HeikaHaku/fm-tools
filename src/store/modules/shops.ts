@@ -19,13 +19,13 @@ export default {
   }),
 
   getters: {
-    getShop: (state: { shop: any }) => state.shop,
-    getShops: (state: { shops: any }) => state.shops,
-    getSortedShops: (state: { shops: any }) =>
+    shop: (state: { shop: any }) => state.shop,
+    shops: (state: { shops: any }) => state.shops,
+    sortedShops: (state: { shops: any }) =>
       [...state.shops].sort((a, b) => {
         return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
       }),
-    getSortedInventory: (state: { shop: { inventory: any } }) =>
+    sortedInventory: (state: { shop: { inventory: any } }) =>
       [...state.shop.inventory].sort((a, b) => {
         return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
       }),

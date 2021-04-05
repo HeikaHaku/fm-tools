@@ -16,8 +16,8 @@ export default {
   }),
 
   getters: {
-    getPowerLevels: (state: { powerLevels: unknown[] }) => state.powerLevels,
-    getSortedPLs: (state: { powerLevels: [{ name: string }] }) => {
+    powerLevels: (state: { powerLevels: unknown[] }) => state.powerLevels,
+    sortedPLs: (state: { powerLevels: [{ name: string }] }) => {
       return [...(state.powerLevels as Array<unknown>)].sort((a, b) => {
         return (a as { value: number }).value < (b as { value: number }).value ? -1 : (a as { value: number }).value > (b as { value: number }).value ? 1 : 0;
       });
