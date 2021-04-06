@@ -70,112 +70,93 @@
 </template>
 
 <script lang="ts">
-import { Vue, Component, Watch } from 'vue-property-decorator';
+import { defineComponent, watch, ref, onMounted } from 'vue';
 import { NEW_CHARACTER, SET_ACTIVE_CHARACTER } from '@/store/actions/characters';
 import { CLASS_REQUEST } from '@/store/actions/classes';
 import { ROLE } from '@/models/nav';
+import { Classes, getStoreUtils } from '@/composables/store';
+import { useStore } from 'vuex';
 
-@Component
-export default class NewCharacter extends Vue {
-  form = null;
-  show = true;
-  character: {
-    name: {
-      first: string;
-      last?: string;
-    };
-    type: string;
-    classes: {
-      class: string;
-      subclass?: string;
-    }[];
-  } = {
-    name: {
-      first: '',
-      last: '',
-    },
-    type: '',
-    classes: [],
+type Character = {
+  name: {
+    first: string;
+    last?: string;
   };
+  type: string;
   classes: {
-    [name: string]: {
-      description: string;
-      subclasses: { name: string; description: string }[];
+    class: string;
+    subclass?: string;
+  }[];
+};
+
+export default defineComponent({
+  setup(_, { emit }) {
+    const store = useStore();
+
+    const form = ref(null);
+    const show = ref(true);
+    const character = ref({
+      name: {
+        first: '',
+        last: '',
+      },
+      type: '',
+      classes: [],
+    } as Character);
+    const classes = ref({} as Classes);
+    const classNames = ref([] as string[]);
+    const [class1, class2, subclass1, subclass2] = [ref(''), ref(''), ref(''), ref('')];
+    const hybrid = ref(true);
+
+    const { classes: classList, activeCharacter: me } = getStoreUtils();
+
+    const setupClasses = () => {
+      classes.value = {};
+      classNames.value = [];
+
+      for (const c of classList.value) {
+        if (!c.hidden || (ROLE[me.value.role] >= ROLE['Staff' as never] && c.type === character.value.type)) {
+          classes.value[c.name] = {
+            description: c.description,
+            subclasses: c.subclasses.filter((subclass: { hidden: any }) => !subclass.hidden || ROLE[me.value.role] >= ROLE['Staff' as never]),
+          };
+          classNames.value.push(c.name);
+        } else continue;
+      }
     };
-  } = {};
-  classNames: string[] = [];
-  class1 = '';
-  class2 = '';
-  subclass1 = '';
-  subclass2 = '';
-  hybrid = true;
 
-  @Watch('character.type')
-  setupClasses(): void {
-    this.classes = {};
-    this.classNames = [];
-    for (const c of [
-      ...(this.$store.getters.getClasses as {
-        name: string;
-        type: string;
-        description: string;
-        hidden: boolean;
-        subclasses: { name: string; description: string; hidden: boolean }[];
-      }[]),
-    ]) {
-      if ((!c.hidden || ROLE[(this.me as { role: string }).role as never] >= ROLE['Staff' as never]) && c.type === (this.character as { type: string }).type) {
-        this.classes[c.name] = {
-          description: c.description,
-          subclasses: c.subclasses.filter((subclass) => !subclass.hidden || ROLE[(this.me as { role: string }).role as never] >= ROLE['Staff' as never]),
-        };
-        this.classNames.push(c.name);
-      } else continue;
-    }
-  }
-
-  get me(): unknown {
-    return this.$store.getters.getProfile;
-  }
-
-  submit(): void {
-    this.character.classes = [];
-    const class1 = {
-      class: this.class1,
-      subclass: this.subclass1 || undefined,
-    };
-    this.character.classes.push(class1);
-    if (this.class2) {
-      const class2 = {
-        class: this.class2,
-        subclass: this.subclass2 || undefined,
+    const submit = () => {
+      character.value.classes = [];
+      const cls1 = {
+        class: class1.value,
+        subclass: subclass1.value || undefined,
       };
-      this.character.classes.push(class2);
-    }
-    this.$store.dispatch(NEW_CHARACTER, this.character);
-    this.$store.commit(SET_ACTIVE_CHARACTER, null);
-    this.show = false;
-  }
+      character.value.classes.push(cls1);
+      if (class2.value) {
+        const cls2 = {
+          class: class2.value,
+          subclass: subclass2.value || undefined,
+        };
+        character.value.classes.push(cls2);
+      }
 
-  invalid(): boolean {
-    return (
-      !(this.character.name.first && this.character.type && this.character.type === 'Human' && this.class1 && this.subclass1) &&
-      !(this.character.name.first && this.character.type && this.character.type === 'Digimon')
-    );
-  }
+      store.dispatch(NEW_CHARACTER, character.value);
+      store.commit(SET_ACTIVE_CHARACTER, null);
+      show.value = false;
+    };
 
-  @Watch('show')
-  closed(): void {
-    this.$emit('closed');
-  }
+    const invalid = () =>
+      !(character.value.name.first && character.value.type && character.value.type === 'Human' && class1.value && subclass1.value) &&
+      !(character.value.name.first && character.value.type && character.value.type === 'Digimon');
 
-  mounted(): void {
-    this.$store.dispatch(CLASS_REQUEST);
-  }
+    const closed = () => emit('closed');
 
-  /*mounted(): void {
-    this.$store.dispatch(CHARACTER_REQUEST);
-  }*/
-}
+    onMounted(() => store.dispatch(CLASS_REQUEST));
+
+    watch(() => character.value.type, setupClasses);
+    watch(show, closed);
+  },
+});
 </script>
 
 <style scoped lang="scss"></style>
