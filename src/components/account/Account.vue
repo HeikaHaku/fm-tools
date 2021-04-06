@@ -14,7 +14,7 @@
             <v-form @submit.prevent>
               <v-text-field dense readonly disabled v-model="profile.name" label="Username"></v-text-field>
               <v-text-field dense v-model="email" label="Email Address">
-                <template slot="append" v-if="email !== profile.email">
+                <template v-slot:append v-if="email !== profile.email">
                   <v-tooltip top>
                     <template v-slot:activator="{ on }">
                       <div v-on="on">
@@ -80,91 +80,122 @@
 </template>
 
 <script lang="ts">
-import { Vue, Component, Watch } from 'vue-property-decorator';
+import { defineComponent, ref, watch, onMounted, computed } from 'vue';
 import { CHANGE_PASSWORD, CHANGE_EMAIL } from '@/store/actions/auth';
+import { getStoreUtils } from '@/composables/store';
+import { useRoute } from 'vue-router';
+import { useStore } from 'vuex';
+import Swal from 'sweetalert2';
 
-@Component
-export default class Account extends Vue {
-  password = '';
-  new_password = '';
-  confirmPassword = '';
-  c_password = null;
-  show_password = false;
-  show_c_password = false;
-  show_n_password = false;
-  email = '';
-  tab = 'tab-Currency';
+export default defineComponent({
+  setup() {
+    const route = useRoute();
+    const store = useStore();
 
-  get confirmPasswordRule() {
-    return (v: string): boolean | string => v === this.new_password || 'Password does not match.';
-  }
+    const [password, new_password, confirmPassword, c_password, show_password, show_c_password, show_n_password, email, tab] = [
+      ref(''),
+      ref(''),
+      ref(''),
+      ref(null),
+      ref(false),
+      ref(false),
+      ref(false),
+      ref(''),
+      ref('tab-Currency'),
+    ];
 
-  passwordRules: CallableFunction[] = [
-    (v: string): boolean | string => !!v || 'Password is required.',
-    (v: string): boolean | string => (v && v.length >= 6) || 'Password must be at least 6 characters.',
-    (v: string): boolean | string => (v && v !== this.password) || 'New Password cannot be the same as your current password.',
-  ];
+    const changePass = ref(null);
 
-  get profile(): unknown {
-    return this.$store.getters.getProfile;
-  }
+    const { profile } = getStoreUtils();
 
-  headers: unknown = [
-    {
-      text: 'Qty',
-      align: 'start',
-      value: 'currency',
-    },
-    {
-      text: 'Currency Name',
-      align: 'end',
-      value: 'name',
-    },
-  ];
-  currencies: { name: string; currency: number }[] = [];
+    const confirmPasswordRule = computed(() => (v: string): boolean | string => v === new_password.value || 'Password does not match.');
 
-  mounted(): void {
-    this.email = (this.profile as { email: string }).email;
-    for (const c of Object.entries((this.profile as { currencies: unknown[] }).currencies)) {
-      this.currencies.push({
-        name: (c[0] as string).charAt(0).toUpperCase() + (c[0] as string).slice(1),
-        currency: c[1] as number,
-      });
-    }
-  }
+    const passwordRules = [
+      (v: string): boolean | string => !!v || 'Password is required.',
+      (v: string): boolean | string => (v && v.length >= 6) || 'Password must be at least 6 characters.',
+      (v: string): boolean | string => (v && v !== password.value) || 'New Password cannot be the same as your current password.',
+    ];
 
-  @Watch('$route.path')
-  reset(): void {
-    this.email = (this.profile as { email: string }).email;
-    (this.$refs.changePass as HTMLFormElement).reset();
-  }
+    const headers = ref([
+      {
+        text: 'Qty',
+        align: 'start',
+        value: 'currency',
+      },
+      {
+        text: 'Currency Name',
+        align: 'end',
+        value: 'name',
+      },
+    ]);
 
-  changePassword(): void {
-    if (this.c_password) {
-      this.$store
-        .dispatch(CHANGE_PASSWORD, { password: this.password, new_password: this.new_password })
-        .then(() => {
-          this.$swal('Success', 'Password Changed Successfully.', 'success').then(() => {
-            (this.$refs.changePass as HTMLFormElement).reset();
+    const currencies = ref([] as { name: string; currency: number }[]);
+
+    const reset = () => {
+      email.value = profile.value.email;
+      (changePass.value as any).reset();
+    };
+
+    const changePassword = () => {
+      if (c_password.value) {
+        store
+          .dispatch(CHANGE_PASSWORD, { password: password.value, new_pasword: new_password.value })
+          .then(() => {
+            Swal.fire('Success', 'Password Changed Successfully.', 'success').then(() => {
+              (changePass.value as any).reset();
+            });
+          })
+          .catch(() => {
+            Swal.fire('Error', 'Something has gone wrong.', 'error');
           });
+      }
+    };
+
+    const changeEmail = () => {
+      store
+        .dispatch(CHANGE_EMAIL, { password: password.value, new_email: email.value })
+        .then(() => {
+          Swal.fire('Success', 'Email Change has been requested. Please check your email.', 'success');
         })
         .catch(() => {
-          this.$swal('Error', 'Something has gone wrong.', 'error');
+          Swal.fire('Error', 'Something has gone wrong.', 'error');
         });
-    }
-  }
+    };
 
-  changeEmail(): void {
-    this.$store
-      .dispatch(CHANGE_EMAIL, { password: this.password, new_email: this.email })
-      .then(() => {
-        this.$swal('Success', 'Email Change has been requested. Please check your email.', 'success');
-      })
-      .catch(() => {
-        this.$swal('Error', 'Something has gone wrong.', 'error');
-      });
-  }
-}
+    onMounted(() => {
+      email.value = profile.value.email;
+      for (const c of Object.entries(profile.value.currencies)) {
+        currencies.value.push({
+          name: c[0].charAt(0).toUpperCase() + c[0].slice(1),
+          currency: c[1] as number,
+        });
+      }
+    });
+
+    watch(() => route.path, reset);
+
+    return {
+      password,
+      new_password,
+      confirmPassword,
+      c_password,
+      show_password,
+      show_c_password,
+      show_n_password,
+      email,
+      tab,
+      changePass,
+      profile,
+      confirmPasswordRule,
+      passwordRules,
+      headers,
+      currencies,
+      reset,
+      changePassword,
+      changeEmail,
+    };
+  },
+});
 </script>
 
 <style scoped lang="scss"></style>
