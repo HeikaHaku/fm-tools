@@ -62,72 +62,101 @@
 </template>
 
 <script lang="ts">
-import { Vue, Component, Prop, Watch } from 'vue-property-decorator';
+import { defineComponent, ref, PropType, watch } from 'vue';
 import { ADMIN_NEW_CHARACTER, ADMIN_UPDATE_CHARACTER, ADMIN_NEW_PARTNER, ADMIN_UPDATE_PARTNER } from '@/store/actions/admin';
+import { Character, Classes } from '@/composables/store';
+import { useStore } from 'vuex';
+import Swal from 'sweetalert2';
 
-@Component
-export default class EditCharacter extends Vue {
-  form = null;
-  class1 = '';
-  class2 = '';
-  subclass1 = '';
-  subclass2 = '';
-  hybrid = true;
-  @Prop() character!: unknown;
-  @Prop() user!: unknown;
-  @Prop() new_form!: boolean;
-  @Prop() classes!: unknown;
-  @Prop() classNames!: string[];
-  @Prop() cls!: string[];
+export default defineComponent({
+  props: {
+    character: {
+      type: {} as PropType<Character>,
+      required: true,
+    },
+    user: {
+      type: Object,
+      required: true,
+    },
+    new_form: {
+      type: Boolean,
+      required: true,
+    },
+    classes: {
+      type: {} as PropType<Classes>,
+      required: true,
+    },
+    classNames: {
+      type: [] as PropType<string[]>,
+      required: true,
+    },
+    cls: {
+      type: [] as PropType<string[]>,
+      required: true,
+    },
+  },
+  setup(props, { emit }) {
+    const store = useStore();
 
-  submit(): void {
-    (this.character as { classes: unknown[] }).classes = [];
-    const class1 = {
-      class: this.class1,
-      subclass: this.subclass1 || undefined,
-    };
-    (this.character as { classes: unknown[] }).classes.push(class1);
-    if (this.class2) {
-      const class2 = {
-        class: this.class2,
-        subclass: this.subclass2 || undefined,
+    const form = ref(null);
+    const [class1, class2, subclass1, subclass2] = [ref(''), ref(''), ref(''), ref('')];
+    const hybrid = ref(true);
+
+    const submit = () => {
+      props.character.classes = [];
+      const cls1 = {
+        class: class1.value,
+        subclass: subclass1.value || undefined,
       };
-      (this.character as { classes: unknown[] }).classes.push(class2);
-    }
-    if ((this.character as { form_type: string }).form_type === 'Character') {
-      this.$store.dispatch(this.new_form ? ADMIN_NEW_CHARACTER : ADMIN_UPDATE_CHARACTER, { user: this.user, character: this.character }).then((data) => {
-        this.$emit('edit', data.user);
-        let character = (this.user as { characters: { _id: string }[] }).characters.find((character) => character._id === data.character._id);
-        if (character) this.$emit('setup', character, 'Character');
-        this.$swal('Success', `You have successfully ${this.new_form ? 'created a' : 'updated this'} Character`, 'success');
-      });
-    } else if ((this.character as { form_type: string }).form_type === 'Partner') {
-      let character = (this.user as { characters: { _id: string }[] }).characters.find(
-        (character) => character._id === (this.character as { character_id: string }).character_id
-      );
-      this.$store
-        .dispatch(this.new_form ? ADMIN_NEW_PARTNER : ADMIN_UPDATE_PARTNER, { user: this.user, character: character, partner: this.character })
-        .then((data) => {
-          this.$emit('edit', data.user);
-          let character = (this.user as { characters: { _id: string; partners: { _id: string }[] }[] }).characters.find(
-            (character) => character._id === data.character._id
-          );
-          let partner;
-          if (character) partner = character.partners.find((partner) => partner._id === data.partner._id);
-          if (partner) this.$emit('setup', partner, 'Partner', character);
-          this.$swal('Success', `You have successfully ${this.new_form ? 'created a' : 'updated this'} Partner`, 'success');
+      props.character.classes.push(cls1);
+      if (class2.value) {
+        const cls2 = {
+          class: class2.value,
+          subclass: subclass2.value || undefined,
+        };
+        props.character.classes.push(cls2);
+      }
+      if (props.character.form_type === 'Character') {
+        store.dispatch(props.new_form ? ADMIN_NEW_CHARACTER : ADMIN_UPDATE_CHARACTER, { user: props.user, character: props.character }).then((data) => {
+          emit('edit', data.user);
+          let character = props.user.characters.find((character: { _id: any }) => character._id === data.character._id);
+          if (character) emit('setup', character, 'Character');
+          Swal.fire('Success', `You have successfully ${props.new_form ? 'created a' : 'updated this'} Character`, 'success');
         });
-    }
-  }
+      } else if (props.character.form_type === 'Partner') {
+        let character = props.user.characters.find((character: { _id: string | undefined }) => character._id === props.character.character_id);
+        store.dispatch(props.new_form ? ADMIN_NEW_PARTNER : ADMIN_UPDATE_PARTNER, { user: props.user, character, partner: props.character }).then((data) => {
+          emit('edit', data.user);
+          let character = props.user.characters.find((character: { _id: any }) => character._id === data.character._id);
+          let partner;
+          if (character) partner = character.partners.find((partner: { _id: any }) => partner._id === data.partner._id);
+          if (partner) emit('setup', partner, 'Partner', character);
+          Swal.fire('Success', `You have successfully ${props.new_form ? 'created a' : 'updated this'} Partner`, 'success');
+        });
+      }
+    };
 
-  invalid(): boolean {
-    const c = this.character as { name: { first: string; last?: string }; type: string };
-    return !(c.name.first && c.type && c.type === 'Human' && this.class1 && this.subclass1) && !(c.name.first && c.type && c.type === 'Digimon');
-  }
+    const invalid = () =>
+      !(props.character.name.first && props.character.type && props.character.type === 'Human' && class1.value && subclass1.value) &&
+      !(props.character.name.first && props.character.type && props.character.type === 'Digimon');
 
-  @Watch('cls')
-  setClasses(): void {
-    if (this.cls) [this.class1, this.class2, this.subclass1, this.subclass2] = this.cls;
-  }
-}
+    const setClasses = () => {
+      if (props.cls) [class1.value, class2.value, subclass1.value, subclass2.value] = props.cls;
+    };
+
+    watch(() => props.cls, setClasses);
+
+    return {
+      form,
+      class1,
+      class2,
+      subclass1,
+      subclass2,
+      hybrid,
+      submit,
+      invalid,
+      setClasses,
+    };
+  },
+});
 </script>

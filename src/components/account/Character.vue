@@ -175,8 +175,7 @@ import { defineComponent, ref, watch, onMounted, computed } from 'vue';
 import { UPDATE_CHARACTER, NEW_CHARACTER, DELETE_CHARACTER, SELL_ITEM } from '@/store/actions/characters';
 import { CLASS_REQUEST } from '@/store/actions/classes';
 import { TO_INVENTORY } from '@/store/actions/nav';
-import { Classes, getStoreUtils } from '@/composables/store';
-import { Character } from './NewCharacter.vue';
+import { Character, Classes, getStoreUtils } from '@/composables/store';
 import { useStore } from 'vuex';
 import { useRoute } from 'vue-router';
 

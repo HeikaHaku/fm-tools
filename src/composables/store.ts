@@ -1,6 +1,7 @@
 import { useStore } from 'vuex';
 import { ref, computed } from 'vue';
 import { SET_ACTIVE_CHARACTER, SET_EDIT_CHARACTER, SET_EDIT_PARTNER } from '@/store/actions/characters';
+import { ROLE } from '@/models/nav';
 
 export function getStoreUtils() {
   const store = useStore();
@@ -16,6 +17,8 @@ export function getStoreUtils() {
   const cartSize = computed(() => cart.value.length);
 
   const profile = computed(() => store.getters.profile);
+
+  const profileTab = computed(() => store.getters.profileTab);
 
   const classes = computed(() => store.getters.classes);
 
@@ -36,6 +39,22 @@ export function getStoreUtils() {
 
   const isAuthenticated = computed(() => store.getters.isAuthenticated);
 
+  const setupClasses = (character: { value: { type: any } }) => {
+    const cls = ref({} as Classes);
+    const classNames = ref([] as string[]);
+
+    for (const c of classes.value) {
+      if (!c.hidden || (ROLE[activeCharacter.value.role] >= ROLE['Staff' as never] && c.type === character.value.type)) {
+        cls.value[c.name] = {
+          description: c.description,
+          subclasses: c.subclasses.filter((subclass: { hidden: any }) => !subclass.hidden || ROLE[activeCharacter.value.role] >= ROLE['Staff' as never]),
+        };
+        classNames.value.push(c.name);
+      } else continue;
+    }
+    return { classes: cls, classNames };
+  };
+
   return {
     loading,
     characters,
@@ -43,6 +62,7 @@ export function getStoreUtils() {
     cart,
     cartSize,
     profile,
+    profileTab,
     classes,
     editCharacter,
     editPartner,
@@ -51,6 +71,7 @@ export function getStoreUtils() {
     setEditPartner,
     isActive,
     isAuthenticated,
+    setupClasses,
   };
 }
 
@@ -101,4 +122,19 @@ export type Classes = {
     description: string;
     subclasses: { name: string; description: string }[];
   };
+};
+
+export type Character = {
+  name: {
+    first: string;
+    last?: string;
+  };
+  type: string;
+  classes: {
+    class: string;
+    subclass?: string;
+  }[];
+  _id?: string;
+  form_type?: string;
+  character_id?: string;
 };

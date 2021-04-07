@@ -74,21 +74,8 @@ import { defineComponent, watch, ref, onMounted } from 'vue';
 import { NEW_CHARACTER, SET_ACTIVE_CHARACTER } from '@/store/actions/characters';
 import { CLASS_REQUEST } from '@/store/actions/classes';
 import { ROLE } from '@/models/nav';
-import { Classes, getStoreUtils } from '@/composables/store';
+import { Character, Classes, getStoreUtils } from '@/composables/store';
 import { useStore } from 'vuex';
-
-export type Character = {
-  name: {
-    first: string;
-    last?: string;
-  };
-  type: string;
-  classes: {
-    class: string;
-    subclass?: string;
-  }[];
-  _id?: string;
-};
 
 export default defineComponent({
   setup(_, { emit }) {
