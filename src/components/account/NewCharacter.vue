@@ -77,7 +77,7 @@ import { ROLE } from '@/models/nav';
 import { Classes, getStoreUtils } from '@/composables/store';
 import { useStore } from 'vuex';
 
-type Character = {
+export type Character = {
   name: {
     first: string;
     last?: string;
@@ -87,6 +87,7 @@ type Character = {
     class: string;
     subclass?: string;
   }[];
+  _id?: string;
 };
 
 export default defineComponent({
@@ -155,6 +156,25 @@ export default defineComponent({
 
     watch(() => character.value.type, setupClasses);
     watch(show, closed);
+
+    return {
+      form,
+      show,
+      character,
+      classes,
+      classNames,
+      class1,
+      class2,
+      subclass1,
+      subclass2,
+      hybrid,
+      classList,
+      me,
+      setupClasses,
+      submit,
+      invalid,
+      closed,
+    };
   },
 });
 </script>

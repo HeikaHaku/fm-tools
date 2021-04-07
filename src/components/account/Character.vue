@@ -100,7 +100,7 @@
           :items="inventory"
           single-expand
           item-key="name"
-          :expanded.sync="expanded"
+          v-model:expanded="expanded"
           show-expand
           :hide-default-footer="inventory.length < 10"
         >
@@ -171,262 +171,252 @@
 </template>
 
 <script lang="ts">
-import { Vue, Component, Watch } from 'vue-property-decorator';
-import { UPDATE_CHARACTER, SET_EDIT_CHARACTER, NEW_CHARACTER, DELETE_CHARACTER, SELL_ITEM, SET_ACTIVE_CHARACTER } from '@/store/actions/characters';
+import { defineComponent, ref, watch, onMounted, computed } from 'vue';
+import { UPDATE_CHARACTER, NEW_CHARACTER, DELETE_CHARACTER, SELL_ITEM } from '@/store/actions/characters';
 import { CLASS_REQUEST } from '@/store/actions/classes';
-import { ROLE } from '@/models/nav';
 import { TO_INVENTORY } from '@/store/actions/nav';
+import { Classes, getStoreUtils } from '@/composables/store';
+import { Character } from './NewCharacter.vue';
+import { useStore } from 'vuex';
+import { useRoute } from 'vue-router';
 
-@Component
-export default class Character extends Vue {
-  form = null;
-  edit = false;
-  character: unknown = { name: { first: '', last: '' }, type: '' };
-  classes: {
-    [name: string]: {
-      description: string;
-      subclasses: { name: string; description: string }[];
-    };
-  } = {};
-  classNames: string[] = [];
-  class1 = '';
-  class2 = '';
-  subclass1 = '';
-  subclass2 = '';
-  hybrid = true;
-  dialog = { show: false };
-  sell_dialog = { show: false, item: null, num: 0 };
-  tab = 'tab-Info';
-  expanded = [];
+export default defineComponent({
+  setup(_, { emit }) {
+    const store = useStore();
+    const route = useRoute();
 
-  headers = [
-    {
-      text: 'Qty',
-      align: 'start',
-      value: 'num',
-    },
-    {
-      text: 'Name',
-      value: 'name',
-    },
-    /*{
+    const { editCharacter, setupClasses, activeCharacter: me, setEditCharacter, profileTab, setCharacter } = getStoreUtils();
+
+    const form = ref(null);
+    const edit = ref(false);
+    const character = ref({} as Character);
+    const classes = ref({} as Classes);
+    const classNames = ref([] as string[]);
+    const [class1, class2, subclass1, subclass2] = [ref(''), ref(''), ref(''), ref('')];
+    const hybrid = ref(true);
+    const dialog = ref({ show: false });
+    const sell_dialog = ref({ show: false, item: null, num: 0 });
+    const tab = ref('tab-Info');
+    const expanded = ref([]);
+    const headers = ref([
+      {
+        text: 'Qty',
+        align: 'start',
+        value: 'num',
+      },
+      {
+        text: 'Name',
+        value: 'name',
+      },
+      /*{
       text: 'Description',
       sortable: false,
       value: 'description',
     },*/
-    {
-      text: 'Value',
-      value: 'price',
-    },
-    { text: '', value: 'data-table-expand' },
-  ];
+      {
+        text: 'Value',
+        value: 'price',
+      },
+      { text: '', value: 'data-table-expand' },
+    ]);
 
-  priceHeaders = [
-    {
-      text: 'Amount Paid',
-      align: 'start',
-      value: 'paid',
-    },
-    {
-      text: 'Quantity',
-      value: 'num',
-    },
-    /*{
+    const priceHeaders = ref([
+      {
+        text: 'Amount Paid',
+        align: 'start',
+        value: 'paid',
+      },
+      {
+        text: 'Quantity',
+        value: 'num',
+      },
+      /*{
       text: 'Description',
       sortable: false,
       value: 'description',
     },*/
-    {
-      text: 'Value',
-      value: 'total',
-    },
-    {
-      text: 'Sell',
-      value: 'sell',
-      align: 'center',
-      sortable: false,
-    },
-  ];
+      {
+        text: 'Value',
+        value: 'total',
+      },
+      {
+        text: 'Sell',
+        value: 'sell',
+        align: 'center',
+        sortable: false,
+      },
+    ]);
 
-  editorOptions = {
-    readOnly: true,
-    modules: {
-      toolbar: false,
-    },
-    theme: 'bubble',
-  };
+    const editorOptions = ref({
+      readOnly: true,
+      modules: {
+        toolbar: false,
+      },
+      theme: 'bubble',
+    });
 
-  get inventory(): unknown {
-    let inv = [];
-    for (const i of (this.editCharacter as { inventory: unknown[] }).inventory as {
-      name: string;
-      description: string;
-      price: { adjusted: { quantity: number; paid: number }[] };
-    }[]) {
-      //console.log(i);
-      let sum = 0;
-      let qty = 0;
-      for (const item of i.price.adjusted) {
-        sum += item.quantity * item.paid;
-        qty += item.quantity;
+    const inventory = computed(() => {
+      let inv = [];
+      for (const i of editCharacter.value.inventory) {
+        let sum = 0;
+        let qty = 0;
+        for (const item of i.price.adjusted) {
+          sum += item.quantity * item.paid;
+          qty += item.quantity;
+        }
+
+        inv.push({
+          num: qty,
+          name: i.name,
+          description: i.description,
+          price: sum,
+          item: i,
+        });
+
+        return inv;
       }
+    });
 
-      inv.push({
-        num: qty,
-        name: i.name,
-        description: i.description,
-        price: sum,
-        item: i,
-      });
-    }
-    return inv;
-  }
-
-  prices(item: { name: string; price: { base: number; adjusted: { paid: number; quantity: number }[]; currency: string } }): unknown[] {
-    //console.log(item);
-    let prices: unknown[] = [];
-    if (!item) return prices;
-    for (const i of item.price.adjusted) {
-      prices.push({ paid: i.paid, num: i.quantity, total: i.paid * i.quantity, currency: item.price.currency, name: item.name });
-    }
-    //console.log(prices);
-    return prices;
-  }
-
-  @Watch('character.type')
-  setupClasses(): void {
-    this.classes = {};
-    this.classNames = [];
-    for (const c of [
-      ...(this.$store.getters.getClasses as {
-        name: string;
-        type: string;
-        description: string;
-        hidden: boolean;
-        subclasses: { name: string; description: string; hidden: boolean }[];
-      }[]),
-    ]) {
-      if ((!c.hidden || ROLE[(this.me as { role: string }).role as never] >= ROLE['Staff' as never]) && c.type === (this.character as { type: string }).type) {
-        this.classes[c.name] = {
-          description: c.description,
-          subclasses: c.subclasses.filter((subclass) => !subclass.hidden || ROLE[(this.me as { role: string }).role as never] >= ROLE['Staff' as never]),
-        };
-        this.classNames.push(c.name);
-      } else continue;
-    }
-  }
-
-  get me(): unknown {
-    return this.$store.getters.getProfile;
-  }
-
-  get editCharacter(): unknown {
-    return this.$store.getters.getEditCharacter;
-  }
-
-  submit(): void {
-    (this.character as { classes: unknown[] }).classes = [];
-    const class1 = {
-      class: this.class1,
-      subclass: this.subclass1 || undefined,
+    const prices = (item: { price: { adjusted: any; currency: any }; name: any }, currency: any) => {
+      let prices: { paid: any; num: any; total: number; currency: any; name: any }[] = [];
+      if (!item) return prices;
+      for (const i of item.price.adjusted)
+        prices.push({ paid: i.paid, num: i.quantity, total: i.paid * i.quantity, currency: item.price.currency, name: item.name });
+      return prices;
     };
-    (this.character as { classes: unknown[] }).classes.push(class1);
-    if (this.class2) {
-      const class2 = {
-        class: this.class2,
-        subclass: this.subclass2 || undefined,
+
+    const submit = () => {
+      character.value.classes = [];
+      const cls1 = {
+        class: class1.value,
+        subclass: subclass1.value || undefined,
       };
-      (this.character as { classes: unknown[] }).classes.push(class2);
-    }
-    this.$store.dispatch(this.editCharacter ? UPDATE_CHARACTER : NEW_CHARACTER, this.character).then((data) => {
-      this.$store.commit(SET_EDIT_CHARACTER, data.character);
-      this.setupCharacter();
-      this.$emit('created');
-    });
-    //this.$store.commit(SET_ACTIVE_CHARACTER, null);
-  }
-
-  invalid(): boolean {
-    const c = this.character as { name: { first: string; last?: string }; type: string };
-    return !(c.name.first && c.type && c.type === 'Human' && this.class1 && this.subclass1) && !(c.name.first && c.type && c.type === 'Digimon');
-  }
-
-  mounted(): void {
-    this.$store.dispatch(CLASS_REQUEST).then(() => {
-      this.setupClasses();
-      this.setupCharacter();
-      //console.log('Mounted', this._tab, this.$route.params);
-      let _tab = this.$route.params['_tab'];
-      if (_tab) this.tab = _tab;
-      this.$store.commit(TO_INVENTORY, '');
-    });
-  }
-
-  @Watch('$store.getters.getProfileTab')
-  changeTab(): void {
-    if (this.$store.getters.getProfileTab) this.tab = this.$store.getters.getProfileTab;
-  }
-
-  @Watch('editCharacter')
-  setupNewCharacter(): void {
-    if (!this.editCharacter) {
-      this.edit = true;
-      this.character = { name: { first: '', last: '' }, type: '' };
-      this.class1 = '';
-      this.class2 = '';
-      this.subclass1 = '';
-      this.subclass2 = '';
-    } else this.setupCharacter();
-  }
-
-  setupCharacter(): void {
-    this.class1 = '';
-    this.class2 = '';
-    this.subclass1 = '';
-    this.subclass2 = '';
-    //this.tab = 'tab-Info';
-    if (!this.$store.getters.getProfileTab) this.$store.commit(TO_INVENTORY, 'tab-Info');
-    if (this.editCharacter) {
-      this.edit = false;
-      this.character = JSON.parse(JSON.stringify(this.editCharacter));
-      const c = this.character as { classes: { class: string; subclass?: string }[] };
-      if (c.classes.length < 1) (this.class1 = ''), (this.class2 = ''), (this.subclass1 = ''), (this.subclass2 = '');
-      else {
-        (this.class1 = c.classes[0].class), (this.subclass1 = c.classes[0].subclass || '');
-        if (c.classes.length > 1) (this.class2 = c.classes[1].class), (this.subclass2 = c.classes[1].subclass || '');
+      character.value.classes.push(cls1);
+      if (class2.value) {
+        const cls2 = {
+          class: class2.value,
+          subclass: subclass2.value || undefined,
+        };
+        character.value.classes.push(cls2);
       }
-    } else this.setupNewCharacter();
-  }
-
-  deleteCharacter(): void {
-    this.$store.dispatch(DELETE_CHARACTER, this.character).then(() => {
-      this.dialog.show = false;
-      if (this.$store.getters.getCharacter._id === (this.character as { _id: string })._id) this.$store.commit(SET_ACTIVE_CHARACTER, null);
-      this.$store.commit(SET_EDIT_CHARACTER, null);
-      //if (this.$store.getters.getCharacter._id === data.character._id) this.$store.commit(SET_ACTIVE_CHARACTER, data.character);
-      this.$emit('deleted');
-    });
-  }
-
-  sell(): void {
-    const item = (this.sell_dialog.item as unknown) as { name: unknown; num: number; paid: number };
-    //console.log(item);
-    this.$store
-      .dispatch(SELL_ITEM, {
-        character: (this.character as { _id: string })._id,
-        item: item.name,
-        quantity: this.sell_dialog.num,
-        price: item.paid,
-      })
-      .then((data) => {
-        //item.num -= this.sell_dialog.num;
-        this.character = data.character;
-        this.$store.commit(SET_EDIT_CHARACTER, data.character);
-        if (this.$store.getters.getCharacter._id === data.character._id) this.$store.commit(SET_ACTIVE_CHARACTER, data.character);
-        this.sell_dialog = { show: false, item: null, num: 0 };
+      store.dispatch(editCharacter.value ? UPDATE_CHARACTER : NEW_CHARACTER, character.value).then((data) => {
+        setEditCharacter(data.character);
+        setupCharacter();
+        emit('created');
       });
-  }
-}
+    };
+
+    const invalid = () =>
+      !(character.value.name.first && character.value.type && character.value.type === 'Human' && class1.value && subclass1.value) &&
+      !(character.value.name.first && character.value.type && character.value.type === 'Digimon');
+
+    const changeTab = () => {
+      if (profileTab.value) tab.value = profileTab.value;
+    };
+
+    const setupNewCharacter = () => {
+      if (!editCharacter.value) {
+        edit.value = true;
+        character.value = { name: { first: '', last: '' }, type: '', classes: [] };
+        [class1.value, class2.value, subclass1.value, subclass2.value] = ['', '', '', ''];
+      } else setupCharacter();
+    };
+
+    const setupCharacter = () => {
+      [class1.value, class2.value, subclass1.value, subclass2.value] = ['', '', '', ''];
+      if (!profileTab.value) store.commit(TO_INVENTORY, 'tab-Info');
+      if (editCharacter.value) {
+        edit.value = false;
+        character.value = JSON.parse(JSON.stringify(editCharacter.value));
+        const c = character.value;
+        if (c.classes.length < 1) [class1.value, class2.value, subclass1.value, subclass2.value] = ['', '', '', ''];
+        else {
+          [class1.value, subclass1.value] = [c.classes[0].class, c.classes[0].subclass || ''];
+          if (c.classes.length > 1) [class2.value, subclass2.value] = [c.classes[1].class, c.classes[1].subclass || ''];
+        }
+      } else setupNewCharacter();
+    };
+
+    const deleteCharacter = () => {
+      store.dispatch(DELETE_CHARACTER, character.value).then(() => {
+        dialog.value.show = false;
+        if (me.value._id === character.value._id) setCharacter(null);
+        setEditCharacter(null);
+        emit('deleted');
+      });
+    };
+
+    const sell = () => {
+      const item = sell_dialog.value.item as any;
+      if (!item) return;
+      store
+        .dispatch(SELL_ITEM, {
+          character: character.value._id || '',
+          item: item?.name || '',
+          quantity: sell_dialog.value.num,
+          price: item?.paid || 0,
+        })
+        .then((data) => {
+          character.value = data.character;
+          setEditCharacter(data.character);
+          if (me.value._id === data.character._id) setCharacter(data.character);
+          sell_dialog.value = { show: false, item: null, num: 0 };
+        });
+    };
+
+    onMounted(() => {
+      store.dispatch(CLASS_REQUEST).then(() => {
+        const { classes: cls, classNames: clsN } = setupClasses(character);
+        classes.value = cls.value;
+        classNames.value = clsN.value;
+        let _tab = route.params['_tab'];
+        if (_tab) tab.value = _tab as string;
+        store.commit(TO_INVENTORY, '');
+      });
+    });
+
+    watch(
+      () => character.value.type,
+      () => {
+        const { classes: cls, classNames: clsN } = setupClasses(character);
+        classes.value = cls.value;
+        classNames.value = clsN.value;
+      }
+    );
+    watch(profileTab, changeTab);
+    watch(editCharacter, setupNewCharacter);
+
+    return {
+      me,
+      form,
+      edit,
+      character,
+      classes,
+      classNames,
+      class1,
+      class2,
+      subclass1,
+      subclass2,
+      hybrid,
+      dialog,
+      sell_dialog,
+      tab,
+      expanded,
+      headers,
+      priceHeaders,
+      editorOptions,
+      inventory,
+      prices,
+      submit,
+      invalid,
+      changeTab,
+      setupNewCharacter,
+      setupCharacter,
+      deleteCharacter,
+      sell,
+    };
+  },
+});
 </script>
 
 <style lang="scss">

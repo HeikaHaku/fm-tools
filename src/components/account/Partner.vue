@@ -198,6 +198,33 @@ export default defineComponent({
 
     watch(editPartner, setupNewPartner);
     watch(() => partner.value.type, setupClasses);
+
+    return {
+      form,
+      edit,
+      partner,
+      classes,
+      classNames,
+      class1,
+      class2,
+      subclass1,
+      subclass2,
+      hybrid,
+      dialog,
+      all_classes,
+      me,
+      editCharacter,
+      editPartner,
+      setCharacter,
+      setEditCharacter,
+      setEditPartner,
+      setupClasses,
+      submit,
+      invalid,
+      setupNewPartner,
+      setupPartner,
+      deletePartner,
+    };
   },
 });
 </script>
