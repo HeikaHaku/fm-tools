@@ -11,7 +11,7 @@
           :items="audits"
           single-expand
           item-key="_id"
-          :expanded.sync="expanded"
+          v-model:expanded="expanded"
           show-expand
           :hide-default-footer="audits.length < 10"
           :search="search"
@@ -36,42 +36,44 @@
 </template>
 
 <script lang="ts">
-import { Vue, Component } from 'vue-property-decorator';
+import { defineComponent, ref, onMounted } from 'vue';
 import { FETCH_AUDITS } from '@/store/actions/admin';
+import { useStore } from 'vuex';
 
-@Component
-export default class Admin extends Vue {
-  audits = [];
-  expanded = [];
+export default defineComponent({
+  setup() {
+    const store = useStore();
 
-  search = '';
+    const audits = ref([]);
+    const expanded = ref([]);
+    const search = ref('');
+    const headers = ref([
+      {
+        text: 'Member',
+        align: 'start',
+        value: 'member',
+      },
+      {
+        text: 'Action',
+        value: 'action',
+      },
+      /*{
+        text: 'Description',
+        sortable: false,
+        value: 'description',
+      },*/
+      {
+        text: 'Time',
+        value: 'created',
+      },
+      { text: '', value: 'data-table-expand' },
+    ]);
 
-  headers = [
-    {
-      text: 'Member',
-      align: 'start',
-      value: 'member',
-    },
-    {
-      text: 'Action',
-      value: 'action',
-    },
-    /*{
-      text: 'Description',
-      sortable: false,
-      value: 'description',
-    },*/
-    {
-      text: 'Time',
-      value: 'created',
-    },
-    { text: '', value: 'data-table-expand' },
-  ];
-
-  mounted(): void {
-    this.$store.dispatch(FETCH_AUDITS).then((data) => {
-      this.audits = data.audits;
+    onMounted(() => {
+      store.dispatch(FETCH_AUDITS).then((data) => {
+        audits.value = data.audits;
+      });
     });
-  }
-}
+  },
+});
 </script>
