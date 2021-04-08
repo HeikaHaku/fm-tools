@@ -233,169 +233,139 @@
 </template>
 
 <script lang="ts">
-import { Vue, Component } from 'vue-property-decorator';
-import {
-  SHOP_REQUEST,
-  UPDATE_SHOP,
-  CREATE_SHOP,
-  UPDATE_SHOP_ITEM,
-  CREATE_SHOP_ITEM,
-  DELETE_SHOP,
-  DELETE_SHOP_ITEM,
-  UPLOAD_SHOP_JSON,
-} from '@/store/actions/shops';
+import { defineComponent, ref, onMounted } from 'vue';
+import { SHOP_REQUEST, UPDATE_SHOP, CREATE_SHOP, UPDATE_SHOP_ITEM, CREATE_SHOP_ITEM, DELETE_SHOP, DELETE_SHOP_ITEM } from '@/store/actions/shops';
+import { getStoreUtils } from '@/composables/store';
+import { getUtils } from '@/composables/utils';
+import { useStore } from 'vuex';
+import Swal from 'sweetalert2';
 
-@Component
-export default class EditFormulas extends Vue {
-  drawer = true;
-  drawer2 = false;
-  shop = {
-    name: '',
-    inventory: [],
-    visibility: '',
-    currency: '',
-    image: '',
-  };
-  item = {
-    name: '',
-    description: '',
-    price: 0,
-    limit: 0,
-    image: '',
-    shop: '',
-    restriction: '',
-  };
-  currencies = ['Bits', 'Digitokens'];
-  show_form = false;
-  newForm = false;
-  dialog = {
-    show: false,
-    type: '',
-  };
-  form = '';
-  original = '';
-  show_items = false;
-  tab = 'tab-Shops';
-  selected = '';
-  quillOptions = {};
+export default defineComponent({
+  setup() {
+    const store = useStore();
 
-  mounted(): void {
-    //Implement
-    this.$store.dispatch(SHOP_REQUEST);
-  }
+    const { loading, sortedShops: list, upload_shops } = getStoreUtils();
+    const { print } = getUtils();
 
-  get loading(): boolean {
-    return this.$store.getters.getShopStatus === 'loading';
-  }
+    const drawer = ref(true);
+    const drawer2 = ref(false);
+    const shop = ref({
+      name: '',
+      inventory: [],
+      visibility: '',
+      currency: '',
+      image: '',
+    });
+    const item = ref({
+      name: '',
+      description: '',
+      price: 0,
+      limit: 0,
+      image: '',
+      shop: '',
+      restriction: '',
+    });
+    const currencies = ref(['Bits', 'Digitokens']);
+    const show_form = ref(false);
+    const newForm = ref(false);
+    const dialog = ref({ show: false, type: '' });
+    const form = ref('');
+    const original = ref('');
+    const show_items = ref(false);
+    const tab = ref('tab-Shops');
+    const selected = ref('');
+    const quillOptions = ref({});
 
-  submit(type: string): void {
-    const fn = (stat: string) => {
-      this.$swal('Success', `${type} ${stat} Successfully.`, 'success').then(() => {
-        this.selected = '';
-        if (this.newForm) {
-          if (type === 'Shop')
-            this.shop = {
+    const submit = (type: string) => {
+      const fn = (stat: string) => {
+        Swal.fire('Success', `${type} ${stat} Successfully.`, 'success').then(() => {
+          selected.value = '';
+          if (newForm.value) {
+            if (type === 'Shop') shop.value = { name: '', inventory: [], visibility: '', currency: '', image: '' };
+            else
+              shop.value = list.value.find((shp: { name: string }) => shp.name === shop.value.name) || {
+                name: '',
+                inventory: [],
+                visibility: '',
+                currency: '',
+                image: '',
+              };
+            newForm.value = false;
+            show_form.value = false;
+          } else {
+            shop.value = list.value.find((shp: { name: string }) => shp.name === shop.value.name) || {
               name: '',
               inventory: [],
               visibility: '',
               currency: '',
               image: '',
             };
-          else
-            this.shop = this.list.find((shop) => shop.name === this.shop.name) || {
-              name: '',
-              inventory: [],
-              visibility: '',
-              currency: '',
-              image: '',
-            };
-          this.newForm = false;
-          this.show_form = false;
-        } else {
-          this.shop = this.list.find((shop) => shop.name === this.shop.name) || {
-            name: '',
-            inventory: [],
-            visibility: '',
-            currency: '',
-            image: '',
-          };
-          if (type === 'Shop') this.original = this.shop.name;
-          else this.original = this.item.name;
-        }
-        this.item = {
-          name: '',
-          description: '',
-          price: 0,
-          limit: 0,
-          image: '',
-          shop: '',
-          restriction: '',
-        };
+            if (type === 'Shop') original.value = shop.value.name;
+            else original.value = item.value.name;
+            item.value = { name: '', description: '', price: 0, limit: 0, image: '', shop: '', restriction: '' };
+          }
+        });
+      };
+      const name = original.value;
+      if (type === 'Shop') {
+        if (newForm.value) store.dispatch(CREATE_SHOP, shop.value).then(() => fn('Created'));
+        else store.dispatch(UPDATE_SHOP, { shop: shop.value, name: name }).then(() => fn('Updated'));
+      } else if (type === 'Item') {
+        if (newForm.value) store.dispatch(CREATE_SHOP_ITEM, { shop: item.value.shop, item: item.value }).then(() => fn('Created'));
+        else store.dispatch(UPDATE_SHOP_ITEM, { shop: item.value.shop, item: item.value, name: name }).then(() => fn('Updated'));
+      }
+    };
+
+    const deleteShop = () => {
+      store.dispatch(DELETE_SHOP, original.value).then(() => {
+        dialog.value = { show: false, type: '' };
+        tab.value = 'tab-Shops';
+        shop.value = { name: '', inventory: [], visibility: '', currency: '', image: '' };
+        show_form.value = false;
       });
     };
-    const name = this.original;
-    if (type === 'Shop') {
-      if (this.newForm) {
-        this.$store.dispatch(CREATE_SHOP, this.shop).then(() => fn('Created'));
-      } else {
-        this.$store.dispatch(UPDATE_SHOP, { shop: this.shop, name: name }).then(() => fn('Updated'));
-      }
-    } else if (type === 'Item') {
-      if (this.newForm) {
-        this.$store.dispatch(CREATE_SHOP_ITEM, { shop: this.item.shop, item: this.item }).then(() => fn('Created'));
-      } else {
-        this.$store.dispatch(UPDATE_SHOP_ITEM, { shop: this.item.shop, item: this.item, name: name }).then(() => fn('Updated'));
-      }
-    }
-  }
 
-  deleteShop(): void {
-    this.$store.dispatch(DELETE_SHOP, this.original).then(() => {
-      this.dialog = {
-        show: false,
-        type: '',
-      };
-      this.tab = 'tab-Shops';
-      this.shop = {
-        name: '',
-        inventory: [],
-        visibility: '',
-        currency: '',
-        image: '',
-      };
-      this.show_form = false;
-    });
-  }
+    const deleteItem = () => {
+      store.dispatch(DELETE_SHOP_ITEM, { shop: item.value.shop, name: original.value }).then(() => {
+        dialog.value = { show: false, type: '' };
+        shop.value = list.value.find((shp: { name: string }) => shp.name === shop.value.name) || {
+          name: '',
+          inventory: [],
+          visibility: '',
+          currency: '',
+          image: '',
+        };
+        show_form.value = false;
+      });
+    };
 
-  deleteItem(): void {
-    this.$store.dispatch(DELETE_SHOP_ITEM, { shop: this.item.shop, name: this.original }).then(() => {
-      this.dialog = {
-        show: false,
-        type: '',
-      };
-      this.shop = this.list.find((shop) => shop.name === this.shop.name) || {
-        name: '',
-        inventory: [],
-        visibility: '',
-        currency: '',
-        image: '',
-      };
-      this.show_form = false;
-    });
-  }
+    onMounted(() => store.dispatch(SHOP_REQUEST));
 
-  get list(): { name: string; inventory: never[]; visibility: string; currency: string; image: string }[] {
-    return this.$store.getters.getSortedShops;
-  }
-
-  upload_shops(): void {
-    this.$store.dispatch(UPLOAD_SHOP_JSON);
-  }
-
-  print(...things: unknown[]): void {
-    console.log(...things);
-  }
-}
+    return {
+      loading,
+      list,
+      upload_shops,
+      print,
+      drawer,
+      drawer2,
+      shop,
+      item,
+      currencies,
+      show_form,
+      newForm,
+      dialog,
+      form,
+      original,
+      show_items,
+      tab,
+      selected,
+      quillOptions,
+      submit,
+      deleteShop,
+      deleteItem,
+    };
+  },
+});
 </script>
 
 <style lang="scss">

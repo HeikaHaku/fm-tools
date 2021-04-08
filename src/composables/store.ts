@@ -2,6 +2,7 @@ import { useStore } from 'vuex';
 import { ref, computed } from 'vue';
 import { SET_ACTIVE_CHARACTER, SET_EDIT_CHARACTER, SET_EDIT_PARTNER } from '@/store/actions/characters';
 import { ROLE } from '@/models/nav';
+import { UPLOAD_SHOP_JSON } from '@/store/actions/shops';
 
 export function getStoreUtils() {
   const store = useStore();
@@ -25,6 +26,8 @@ export function getStoreUtils() {
   const editCharacter = computed(() => store.getters.editCharacter);
 
   const editPartner = computed(() => store.getters.editPartner);
+
+  const sortedShops = computed(() => store.getters.sortedShops);
 
   const setCharacter = (character: any): void => store.commit(SET_ACTIVE_CHARACTER, character);
 
@@ -55,6 +58,8 @@ export function getStoreUtils() {
     return { classes: cls, classNames };
   };
 
+  const upload_shops = () => store.dispatch(UPLOAD_SHOP_JSON);
+
   return {
     loading,
     characters,
@@ -66,12 +71,14 @@ export function getStoreUtils() {
     classes,
     editCharacter,
     editPartner,
+    sortedShops,
     setCharacter,
     setEditCharacter,
     setEditPartner,
     isActive,
     isAuthenticated,
     setupClasses,
+    upload_shops,
   };
 }
 
