@@ -91,65 +91,42 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Vue, Component } from 'vue-property-decorator';
+<script lang="ts" setup>
+import { ref, onMounted } from 'vue';
+import { useStore } from 'vuex';
 import { POWER_LEVEL_REQUEST, CREATE_POWER_LEVEL, UPDATE_POWER_LEVEL, DELETE_POWER_LEVEL } from '@/store/actions/power-levels';
+import { getStoreUtils } from '@/composables/store';
+import Swal from 'sweetalert2';
 
-@Component
-export default class EditFormulas extends Vue {
-  drawer = null;
-  pl = {
-    name: '',
-    value: 0,
-    localized: '',
-  };
-  show_form = false;
-  newPL = false;
-  dialog = {
-    show: false,
-  };
-  localized = true;
+const store = useStore();
+const { loading, sortedPLs: sortedList } = getStoreUtils();
 
-  mounted(): void {
-    //Implement
-    this.$store.dispatch(POWER_LEVEL_REQUEST);
-  }
+const drawer = ref(false);
+const pl = ref({
+  name: '',
+  value: 0,
+  localized: '',
+});
+const show_form = ref(false);
+const newPL = ref(false);
+const dialog = ref({ show: false });
+const localized = ref(true);
 
-  get loading(): boolean {
-    return this.$store.getters.authStatus === 'loading' && !this.$store.getters.isAuthenticated;
-  }
-
-  submit(): void {
-    const fn = (stat: string) => {
-      this.$swal('Success', `Power Level ${stat} Successfully.`, 'success').then(() => {
-        this.pl = {
-          name: '',
-          value: 0,
-          localized: '',
-        };
-        this.show_form = false;
-        this.newPL = false;
-      });
-    };
-    if (this.newPL) {
-      this.$store.dispatch(CREATE_POWER_LEVEL, this.pl).then(() => fn('Created'));
-    } else {
-      this.$store.dispatch(UPDATE_POWER_LEVEL, this.pl).then(() => fn('Updated'));
-    }
-  }
-
-  deletePL(): void {
-    this.$store.dispatch(DELETE_POWER_LEVEL, this.pl.name).then(() => {
-      this.dialog = {
-        show: false,
-      };
+const submit = () => {
+  const fn = (stat: string) => {
+    Swal.fire('Success', `Power level ${stat} Successfully.`, 'success').then(() => {
+      pl.value = { name: '', value: 0, localized: '' };
+      show_form.value = false;
+      newPL.value = false;
     });
-  }
+  };
+  if (newPL.value) store.dispatch(CREATE_POWER_LEVEL, pl.value).then(() => fn('Created'));
+  else store.dispatch(UPDATE_POWER_LEVEL, pl.value).then(() => fn('Updated'));
+};
 
-  get sortedList(): unknown[] {
-    return this.$store.getters.getSortedPLs;
-  }
-}
+const deletePL = () => store.dispatch(DELETE_POWER_LEVEL, pl.value.name).then(() => (dialog.value = { show: false }));
+
+onMounted(() => store.dispatch(POWER_LEVEL_REQUEST));
 </script>
 
 <style lang="scss"></style>

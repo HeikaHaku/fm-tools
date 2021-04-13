@@ -29,6 +29,8 @@ export function getStoreUtils() {
 
   const sortedShops = computed(() => store.getters.sortedShops);
 
+  const sortedPLs = computed(() => store.getters.sortedPLs);
+
   const setCharacter = (character: any): void => store.commit(SET_ACTIVE_CHARACTER, character);
 
   const setEditCharacter = (character: any = activeCharacter.value) => store.commit(SET_EDIT_CHARACTER, character);
@@ -72,6 +74,7 @@ export function getStoreUtils() {
     editCharacter,
     editPartner,
     sortedShops,
+    sortedPLs,
     setCharacter,
     setEditCharacter,
     setEditPartner,
