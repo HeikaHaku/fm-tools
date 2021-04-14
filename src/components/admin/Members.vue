@@ -45,8 +45,9 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Vue, Component, Watch } from 'vue-property-decorator';
+<script setup lang="ts">
+import { ref, watch, onMounted } from 'vue';
+import { useStore } from 'vuex';
 import { ADMIN_MEMBER_NAV } from '@/models/nav';
 import { USER_REQUEST_ALL } from '@/store/actions/user';
 import { CLASS_REQUEST } from '@/store/actions/classes';
@@ -54,93 +55,85 @@ import { SHOP_REQUEST } from '@/store/actions/shops';
 import FindMember from './Members/Find.vue';
 import EditMember from './Members/Edit.vue';
 
-@Component({ components: { FindMember, EditMember } })
-export default class EditMembers extends Vue {
-  username = '';
-  user: unknown = { name: '', email: '', role: '' };
-  users: unknown[] = [];
-  selected = '';
-  nav = ADMIN_MEMBER_NAV;
-  drawer = true;
-  tab = '';
+const store = useStore();
 
-  item_dialog = { show: false, shop: Object, item: Object, num: 0, price: 0 };
+const username = ref('');
+const user = ref({ name: '', email: '', role: '' });
+const users = ref([]);
+const selected = ref('');
+const nav = ref(ADMIN_MEMBER_NAV);
+const drawer = ref(true);
+const tab = ref('');
 
-  headers: unknown = [
-    {
-      text: 'Name',
-      align: 'start',
-      value: 'name',
-    },
-    {
-      text: 'Email',
-      value: 'email',
-    },
-    {
-      text: 'Role',
-      value: 'role',
-    },
-    {
-      text: 'Edit',
-      value: 'edit',
-      sortable: false,
-    },
-  ];
+const item_dialog = ref({ show: false, shop: Object, item: Object, num: 0, price: 0 });
+const headers = ref([
+  {
+    text: 'Name',
+    align: 'start',
+    value: 'name',
+  },
+  {
+    text: 'Email',
+    value: 'email',
+  },
+  {
+    text: 'Role',
+    value: 'role',
+  },
+  {
+    text: 'Edit',
+    value: 'edit',
+    sortable: false,
+  },
+]);
 
-  currencies: { name: string; currency: number }[] = [];
-  originalCurrencies: { [name: string]: number } = {};
+const currencies = ref([] as { name: string; currency: number }[]);
+const originalCurrencies = ref({} as { [name: string]: number });
 
-  reset(): void {
-    this.tab = 'tab-Find Member';
-    this.username = '';
-    this.user = { name: '', email: '', role: '' };
-  }
+const reset = () => {
+  tab.value = 'tab-Find Member';
+  username.value = '';
+  user.value = { name: '', email: '', role: '' };
+};
 
-  @Watch('tab')
-  load_users(): void {
-    if (this.tab === 'tab-Member List')
-      this.$store.dispatch(USER_REQUEST_ALL).then((users) => {
-        this.users = users;
-      });
-    else this.users = [];
-  }
+const load_users = () => {
+  if (tab.value === 'tab-Member List') store.dispatch(USER_REQUEST_ALL).then((usrs) => (users.value = usrs));
+  else users.value = [];
+};
 
-  @Watch('user')
-  toggle(): void {
-    this.drawer = !(this.user && (this.user as { name: string }).name);
-  }
+const toggle = () => (drawer.value = !(user.value && user.value.name));
 
-  mounted(): void {
-    this.$store.dispatch(CLASS_REQUEST); //.then(() => {});
-    this.$store.dispatch(SHOP_REQUEST);
-  }
-
-  edit(member: Record<string, unknown>): void {
-    this.currencies = [];
-    this.originalCurrencies = {};
-    for (const c of member.characters as { name: unknown; partners: { name: unknown }[] }[]) {
-      (c as { original?: unknown }).original = JSON.parse(JSON.stringify(c.name));
-      for (const p of c.partners) {
-        (p as { original?: unknown }).original = JSON.parse(JSON.stringify(p.name));
-      }
+const edit = (member: {
+  name: string;
+  email: string;
+  role: string;
+  characters: { name: string; original: string; partners: { name: string; original: string }[] }[];
+  currencies: { [s: string]: number } | ArrayLike<number>;
+}) => {
+  currencies.value = [];
+  originalCurrencies.value = {};
+  for (const c of member.characters) {
+    c.original = JSON.parse(JSON.stringify(c.name));
+    for (const p of c.partners) {
+      p.original = JSON.parse(JSON.stringify(p.name));
     }
-    for (const c of Object.entries((member as { currencies: unknown[] }).currencies)) {
-      this.currencies.push({
-        name: (c[0] as string).charAt(0).toUpperCase() + (c[0] as string).slice(1),
-        currency: c[1] as number,
-      });
-      this.originalCurrencies[(c[0] as string).charAt(0).toUpperCase() + (c[0] as string).slice(1)] = c[1] as number;
-    }
-    this.user = member;
-    this.tab = 'tab-Edit Member';
   }
+  for (const c of Object.entries(member.currencies)) {
+    currencies.value.push({ name: c[0].charAt(0).toUpperCase() + c[0].slice(1), currency: c[1] });
+    originalCurrencies.value[c[0].charAt(0).toUpperCase() + c[0].slice(1)] = c[1];
+  }
+  user.value = member;
+  tab.value = 'tab-Edit Member';
+};
 
-  print(...items: unknown[]): void {
-    console.log(...items);
-  }
-}
+onMounted(() => {
+  store.dispatch(CLASS_REQUEST);
+  store.dispatch(SHOP_REQUEST);
+});
+
+watch(tab, load_users);
+watch(user, toggle);
 </script>
-
 <style lang="scss">
 .admin-nav > .v-tabs-bar {
   height: fit-content;
