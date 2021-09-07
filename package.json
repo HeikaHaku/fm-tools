@@ -20,7 +20,7 @@
     "release:patch": "changelog -p && git add CHANGELOG.md && git commit -S -m \"updated CHANGELOG.md\" && npm version patch -s && git push origin --tags"
   },
   "dependencies": {
-    "axios": "^0.20.0",
+    "axios": "^0.21.4",
     "core-js": "^3.6.5",
     "prismjs": "^1.21.0",
     "register-service-worker": "^1.7.1",
