@@ -1,5 +1,6 @@
-import { Cart } from '@/composables/store';
-import { ADD_TO_CART, REMOVE_FROM_CART, EDIT_IN_CART, EMPTY_CART } from '../actions/cart';
+import { Cart } from 'fm-tools';
+//import { Cart } from '@/types';
+import { ADD_TO_CART, REMOVE_FROM_CART, EDIT_IN_CART, EMPTY_CART } from '../actions';
 
 export default {
   state: () => ({

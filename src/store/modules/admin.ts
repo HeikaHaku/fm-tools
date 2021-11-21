@@ -1,16 +1,18 @@
 import { default as Axios } from 'axios';
-import { CHANGE_STATE, LOADING, ERROR, SUCCESS } from '..';
 import {
   ADMIN_USER_REQUEST,
   ADMIN_USER_SUCCESS,
-  ADMIN_USER_ERROR,
   ADMIN_UPDATE_USER,
   ADMIN_UPDATE_CHARACTER,
   ADMIN_UPDATE_PARTNER,
   ADMIN_NEW_CHARACTER,
   ADMIN_NEW_PARTNER,
   FETCH_AUDITS,
-} from '../actions/admin';
+  CHANGE_STATE,
+  LOADING,
+  ERROR,
+  SUCCESS,
+} from '../actions';
 
 export default {
   state: () => ({}),

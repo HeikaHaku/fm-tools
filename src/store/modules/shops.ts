@@ -8,9 +8,12 @@ import {
   UPDATE_SHOP_ITEM,
   DELETE_SHOP_ITEM,
   UPLOAD_SHOP_JSON,
-} from '../actions/shops';
+  CHANGE_STATE,
+  ERROR,
+  LOADING,
+  SUCCESS,
+} from '../actions';
 import Axios from 'axios';
-import { CHANGE_STATE, ERROR, LOADING, SUCCESS } from '..';
 
 export default {
   state: () => ({

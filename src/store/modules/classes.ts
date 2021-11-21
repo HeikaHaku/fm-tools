@@ -1,6 +1,4 @@
 import { default as Axios } from 'axios';
-import Vue from 'vue';
-import { CHANGE_STATE, LOADING, SUCCESS, ERROR } from '..';
 import {
   CLASS_REQUEST,
   CLASS_SUCCESS,
@@ -12,7 +10,11 @@ import {
   UPDATE_SUBCLASS,
   CREATE_SUBCLASS,
   MOVE_SUBCLASS,
-} from '../actions/classes';
+  CHANGE_STATE,
+  LOADING,
+  SUCCESS,
+  ERROR,
+} from '../actions';
 
 export default {
   state: () => ({

@@ -11,9 +11,12 @@ import {
   DELETE_PARTNER,
   BUY_ITEMS,
   SELL_ITEM,
-} from '../actions/characters';
-import { USER_REQUEST } from '../actions/user';
-import { CHANGE_STATE, LOADING, SUCCESS, ERROR } from '..';
+  USER_REQUEST,
+  CHANGE_STATE,
+  LOADING,
+  SUCCESS,
+  ERROR,
+} from '../actions';
 
 export default {
   state: () => ({

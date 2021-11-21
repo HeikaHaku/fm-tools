@@ -1,6 +1,4 @@
 import { default as Axios } from 'axios';
-import Vue from 'vue';
-import { CHANGE_STATE, LOADING, SUCCESS, ERROR } from '..';
 import {
   POWER_LEVEL_REQUEST,
   POWER_LEVEL_SUCCESS,
@@ -8,7 +6,11 @@ import {
   CREATE_POWER_LEVEL,
   DELETE_POWER_LEVEL,
   UPDATE_POWER_LEVEL,
-} from '../actions/power-levels';
+  CHANGE_STATE,
+  LOADING,
+  SUCCESS,
+  ERROR,
+} from '../actions';
 
 export default {
   state: () => ({

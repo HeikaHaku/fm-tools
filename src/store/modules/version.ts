@@ -1,8 +1,8 @@
-import { CHECK_VERSION } from '../actions/version';
+import { CHECK_VERSION } from '../actions';
 
 export default {
   state: () => ({
-    packageVersion: process.env.PACKAGE_VERSION || '0.0.0',
+    packageVersion: process.env.VUE_APP_PACKAGE_VERSION || process.env.VITE_PACKAGE_VERSION || '0.0.0',
   }),
 
   getters: {
@@ -14,6 +14,7 @@ export default {
   },
 
   mutations: {
-    [CHECK_VERSION]: (state: { packageVersion: string }): void => (state.packageVersion = process.env.PACKAGE_VERSION || '0.0.0'),
+    [CHECK_VERSION]: (state: { packageVersion: string }): void =>
+      (state.packageVersion = process.env.VUE_APP_PACKAGE_VERSION || process.env.VITE_PACKAGE_VERSION || '0.0.0'),
   },
 };

@@ -7,27 +7,30 @@ import {
   CHANGE_PASSWORD,
   CHANGE_EMAIL,
   VERIFY_CHANGE_EMAIL,
-} from '../actions/auth';
-import { USER_REQUEST } from '../actions/user';
+  USER_REQUEST,
+  CHANGE_STATE,
+  LOADING,
+  SUCCESS,
+  ERROR,
+} from '../actions';
 import { default as Axios } from 'axios';
 import SecureLS from 'secure-ls';
 import { setToken } from '@/plugins/axios';
 import { EMPTY_CART } from '../actions/cart';
 const ls = new SecureLS({ isCompression: false });
-import { CHANGE_STATE, LOADING, SUCCESS, ERROR } from '..';
 
 export default {
   state: () => ({
-    token: (ls.get('user-token') as String) || '',
-    hasLoadedOnce: false as Boolean,
+    token: (ls.get('user-token') as string) || '',
+    hasLoadedOnce: false as boolean,
   }),
 
   getters: {
-    isAuthenticated: (state: { token: any }) => !!state.token,
+    isAuthenticated: (state: { token: string }) => !!state.token,
   },
 
   actions: {
-    [AUTH_REQUEST]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }, user: any) =>
+    [AUTH_REQUEST]: ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }, user: unknown) =>
       new Promise((resolve, reject) => {
         commit(CHANGE_STATE, LOADING, { root: true });
         Axios.post('user/login', user)
@@ -139,7 +142,7 @@ export default {
   },
 
   mutations: {
-    [AUTH_SUCCESS]: (state: { token: String }, token?: String) => (state.token = token || ''),
-    [AUTH_LOGOUT]: (state: { token: String }) => (state.token = ''),
+    [AUTH_SUCCESS]: (state: { token: string }, token?: string) => (state.token = token || ''),
+    [AUTH_LOGOUT]: (state: { token: string }) => (state.token = ''),
   },
 };

@@ -1,4 +1,4 @@
-import { TO_INVENTORY } from '../actions/nav';
+import { TO_INVENTORY } from '../actions';
 
 export default {
   state: () => ({

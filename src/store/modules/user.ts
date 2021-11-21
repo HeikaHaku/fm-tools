@@ -1,10 +1,8 @@
-import { USER_REQUEST, USER_SUCCESS, USER_CREATE, USER_REQUEST_ALL } from '../actions/user';
+import { USER_REQUEST, USER_SUCCESS, USER_CREATE, USER_REQUEST_ALL, LOADING, ERROR, SUCCESS, CHANGE_STATE, AUTH_LOGOUT, AUTH_REQUEST } from '../actions';
 //import apiCall
 import axios from 'axios';
-import { AUTH_LOGOUT, AUTH_REQUEST } from '../actions/auth';
 import SecureLS from 'secure-ls';
 import { setToken } from '@/plugins/axios';
-import { LOADING, ERROR, SUCCESS, CHANGE_STATE } from '..';
 const ls = new SecureLS({ isCompression: false });
 
 export default {
