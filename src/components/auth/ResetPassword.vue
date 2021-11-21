@@ -1,48 +1,46 @@
 <template>
   <v-container fluid fill-height>
-    <v-row justify="center" align="center">
+    <v-row align="center" justify="center">
       <v-col cols="6">
-        <v-card class="px-2 py-2">
-          <v-form v-model="valid" style="margin-top: 70px; height: auto" v-if="!token">
-            <v-text-field v-model="username" id="username" class="mb-5" placeholder="Username" hint="Username"> </v-text-field>
-            <center>
-              <v-btn block color="primary" class="w-74 my-4" width="74px" @click="requestPasswordReset"> Reset Password </v-btn>
-            </center>
+        <v-card class="pa-2">
+          <v-form v-if="!token" class="fm-form" v-model="valid">
+            <v-text-field class="mb-5" placeholder="Username or Email" hint="Username or Email" :rules="rules.name" v-model="username" />
+            <v-btn block color="primary" class="w-74 my-4" width="74px" @click="requestPasswordReset">Request Password Reset</v-btn>
           </v-form>
-          <v-form style="margin-top: 70px; height: auto" v-else lazy-validation>
+          <v-form v-else class="fm-form" lazy-validation v-model="valid">
             <v-row>
               <v-col cols="6">
                 <v-text-field
                   id="password"
-                  v-model="password"
                   :append-icon="show_password ? 'mdi-eye' : 'mdi-eye-off'"
                   :type="show_password ? 'text' : 'password'"
                   placeholder="Password"
                   hint="Password"
-                  :rules="passwordRules"
+                  :rules="rules.password"
                   class="mb-6"
+                  v-model="password"
                   @click:append="show_password = !show_password"
-                ></v-text-field>
+                />
               </v-col>
               <v-col cols="6">
                 <v-text-field
-                  id="confirm-password"
-                  v-model="confirmPassword"
+                  id="password_confirm"
                   :append-icon="show_c_password ? 'mdi-eye' : 'mdi-eye-off'"
                   :type="show_c_password ? 'text' : 'password'"
                   placeholder="Confirm Password"
                   hint="Confirm Password"
-                  :rules="[...passwordRules, confirmPasswordRule]"
+                  :rules="rules.password.concat(rules.confirmPassword)"
                   class="mb-6"
+                  v-model="confirmPassword"
                   @click:append="show_c_password = !show_c_password"
-                ></v-text-field>
+                />
               </v-col>
             </v-row>
-            <p>
-              <center>
-                <v-btn block color="primary" class="w-74 my-4" width="74px" @click="resetPassword"> Reset Pass </v-btn>
-              </center>
-            </p>
+            <v-row>
+              <p>
+                <v-btn block color="primary" class="w-74 my-4" width="74px" @click="resetPassword">Reset Password</v-btn>
+              </p>
+            </v-row>
           </v-form>
         </v-card>
       </v-col>
@@ -50,82 +48,49 @@
   </v-container>
 </template>
 
-<script lang="ts">
-import { defineComponent, computed, ref, onMounted } from 'vue';
-import { RESET_PASSWORD, VERIFY_RESET_PASSWORD } from '@/store/actions/auth';
-import Swal from 'sweetalert2';
+<script lang="ts" setup>
+import { RESET_PASSWORD, VERIFY_RESET_PASSWORD } from '@/store/actions';
+import { Rules } from 'fm-tools';
+import { onMounted, ref, unref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useStore } from 'vuex';
+import Swal from 'sweetalert2';
 
-export default defineComponent({
-  setup() {
-    const route = useRoute();
-    const router = useRouter();
-    const store = useStore();
+const route = useRoute();
+const router = useRouter();
+const store = useStore();
 
-    const username = ref('');
-    const token = ref('');
-    const valid = ref(null);
+const username = ref('');
+const token = ref('');
+const valid = ref(false);
 
-    const password = ref('');
-    const confirmPassword = ref('');
-    const show_password = ref(false);
-    const show_c_password = ref(false);
+const password = ref('');
+const confirmPassword = ref('');
+const show_password = ref(false);
+const show_c_password = ref(false);
 
-    const confirmPasswordRule = computed(() => (v: string): boolean | string => v === password.value || 'Password does not match.');
+const rules: Rules = {
+  name: [(v) => !!v || 'Username or email are required', (v) => /^\w+([.-]?\w+)*(@\w+([.-]?\w+)*(\.\w{2,})+)?$/.test(v) || 'Email is invalid'],
+  password: [(v) => !!v || 'Password is required.', (v) => (v && v.length >= 6) || 'Password must be at least 6 characters.'],
+  confirmPassword: [(v) => v === unref(password) || 'Password must match.'],
+};
 
-    const passwordRules = [
-      (v: string): boolean | string => !!v || 'Password is required.',
-      (v: string): boolean | string => (v && v.length >= 6) || 'Password must be at least 6 characters.',
-    ];
+const requestPasswordReset = () => {
+  store
+    .dispatch(RESET_PASSWORD, { username: unref(username) })
+    .then(() => Swal.fire('Success', 'You have requested a password reset. Please check your email and follow the provided instructions.', 'success'))
+    .catch(() => Swal.fire('Error', 'Something went wrong.', 'error'));
+};
 
-    const requestPasswordReset = () => {
-      store
-        .dispatch(RESET_PASSWORD, username.value)
-        .then(() => {
-          Swal.fire('Success', 'Your request for a Password Reset has completed successfully. Please check your email and follow all instructions.', 'success');
-        })
-        .catch(() => {
-          Swal.fire('Error', 'Something has gone wrong.', 'error');
-        });
-    };
+const resetPassword = () => {
+  store
+    .dispatch(VERIFY_RESET_PASSWORD, { username: unref(username), token: unref(token), password: unref(password) })
+    .then(() => Swal.fire('Success', 'Your password has been reset. Please login with your new password.', 'success').then(() => router.push('/login')))
+    .catch(() => Swal.fire('Error', 'Something went wrong.', 'error'));
+};
 
-    const resetPassword = () => {
-      store
-        .dispatch(VERIFY_RESET_PASSWORD, { username: username.value, token: token.value, password: password.value })
-        .then(() => {
-          Swal.fire('Success', 'Your password has been successfully reset. Please login with your new password.', 'success').then(() => {
-            router.push('/login');
-          });
-        })
-        .catch(() => {
-          Swal.fire('Error', 'Something has gone wrong.', 'error');
-        });
-    };
-
-    onMounted(() => {
-      username.value = route.query?.username?.toString() || '';
-      token.value = route.query?.token?.toString() || '';
-    });
-
-    return {
-      username,
-      token,
-      valid,
-
-      password,
-      confirmPassword,
-      show_password,
-      show_c_password,
-
-      confirmPasswordRule,
-      passwordRules,
-
-      requestPasswordReset,
-      resetPassword,
-    };
-  },
+onMounted(() => {
+  username.value = route.query?.username?.toString() || '';
+  token.value = route.query?.token?.toString() || '';
 });
 </script>
-
-<style lang="scss" scoped></style>

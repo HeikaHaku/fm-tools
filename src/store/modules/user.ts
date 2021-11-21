@@ -3,18 +3,19 @@ import { USER_REQUEST, USER_SUCCESS, USER_CREATE, USER_REQUEST_ALL, LOADING, ERR
 import axios from 'axios';
 import SecureLS from 'secure-ls';
 import { setToken } from '@/plugins/axios';
+import { User } from 'fm-tools';
 const ls = new SecureLS({ isCompression: false });
 
 export default {
   state: () => ({
-    profile: {},
-    token: {},
+    profile: {} as User,
+    token: {} as string,
   }),
 
   getters: {
-    profile: (state: { profile: unknown }) => state.profile,
-    isProfileLoaded: (state: { profile: { name: unknown } }) => !!state.profile.name,
-    characters: (state: { profile: unknown }) => (state.profile as { characters: unknown[] }).characters,
+    profile: (state: { profile: User }) => state.profile,
+    isProfileLoaded: (state: { profile: User }) => !!state.profile.name,
+    characters: (state: { profile: User }) => state.profile.characters,
   },
 
   actions: {

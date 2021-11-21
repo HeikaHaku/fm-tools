@@ -1,5 +1,4 @@
-import { NavList } from 'fm-tools';
-import { Role } from '.';
+import { NavList, Role } from 'fm-tools';
 
 export const NAV: NavList = [
   { icon: 'mdi-home', name: '', label: 'Home', title: 'Home', link: '/' },

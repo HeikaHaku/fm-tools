@@ -14,24 +14,31 @@ import {
   SUCCESS,
 } from '../actions';
 import Axios from 'axios';
+import { Shop } from 'fm-tools';
 
 export default {
   state: () => ({
-    shops: [{}],
-    shop: {},
+    shops: [] as Shop[],
+    shop: {} as Shop,
   }),
 
   getters: {
-    shop: (state: { shop: any }) => state.shop,
-    shops: (state: { shops: any }) => state.shops,
-    sortedShops: (state: { shops: any }) =>
+    shop: (state: { shop: Shop }) => state.shop,
+    shops: (state: { shops: Shop[] }) => state.shops,
+    sortedShops: (state: { shops: Shop[] }) =>
       [...state.shops].sort((a, b) => {
         return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
       }),
-    sortedInventory: (state: { shop: { inventory: any } }) =>
-      [...state.shop.inventory].sort((a, b) => {
-        return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
-      }),
+    sortedInventory: (state: { shop: Shop }) =>
+      [...state.shop.inventory]
+        .sort((a, b) => {
+          return a.category.name < b.category.name ? -1 : a.category.name > b.category.name ? 1 : 0;
+        })
+        .forEach((inventory) => {
+          inventory.category.items = [...inventory.category.items].sort((a, b) => {
+            return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+          });
+        }),
   },
 
   actions: {

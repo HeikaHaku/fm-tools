@@ -2,58 +2,58 @@
   <v-menu offset-y left open-on-hover transition="slide-y-transition">
     <template v-slot:activator="{ on, attrs }">
       <v-btn
+        v-if="store.getters.isAuthenticated && characters && characters.length > 0"
         v-bind="attrs"
-        v-on="on"
         text
-        v-if="$store.getters.isAuthenticated && characters && characters.length > 0"
         :title="activeCharacter ? 'Select Character' : ''"
+        v-on="on"
       >
-        <v-icon left>{{
-          activeCharacter
-            ? activeCharacter.partners.length > 1
-              ? 'mdi-account-group'
-              : activeCharacter.partners.length > 0
-              ? 'mdi-account-multiple'
-              : 'mdi-account'
-            : characters.length > 2
-            ? 'mdi-account-group-outline'
-            : characters.length > 1
-            ? 'mdi-account-multiple-outline'
-            : 'mdi-account-outline'
-        }}</v-icon>
-        {{ activeCharacter ? activeCharacter.name.first + (activeCharacter.name.last ? ' ' + activeCharacter.name.last : '') : 'Select Character' }}
+        <v-icon left :icon="icon" />
+        {{ activeCharacter ? name(activeCharacter) : 'Select Character' }}
       </v-btn>
     </template>
-    <v-list v-if="$store.getters.isAuthenticated && characters && characters.length > 0">
+    <v-list v-if="store.getters.isAuthenticated && characters && characters.length > 0">
       <v-list-item
-        link
         v-for="(character, index) in characters"
         :key="index"
-        :title="isActive(character) ? 'Unselect This Character' : 'Select This Character'"
-        @click="isActive(character) ? setCharacter(null) : setCharacter(character)"
+        link
+        :title="isActive(character) ? 'Unselect this character' : 'Select this character'"
+        @click="setCharacter(isActive(character) ? null : character)"
       >
-        <v-list-item-title>{{ character.name.first + (character.name.last ? ' ' + character.name.last : '') }}</v-list-item-title>
+        <v-list-item-title>{{ name(character) }}</v-list-item-title>
         <v-list-item-action>
-          <v-icon>{{ character.partners.length > 1 ? 'mdi-account-group' : character.partners.length > 0 ? 'mdi-account-multiple' : 'mdi-account' }}</v-icon>
+          <v-icon :icon="getIcon(character)" />
         </v-list-item-action>
       </v-list-item>
     </v-list>
   </v-menu>
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue';
-import { getUtils } from '@/composables/utils';
-import { getStoreUtils } from '@/composables/store';
+<script lang="ts" setup>
+import { getUtils, getStoreUtils } from '@h/index';
+import { useStore } from 'vuex';
+import { computed } from 'vue';
+import { Character } from 'fm-tools';
 
-export default defineComponent({
-  setup() {
-    const { print } = getUtils();
-    const { characters, activeCharacter, setCharacter, isActive } = getStoreUtils();
+const { print } = getUtils();
+const { characters, activeCharacter, setCharacter, isActive } = getStoreUtils();
+const store = useStore();
 
-    return { characters, activeCharacter, print, setCharacter, isActive };
-  },
+const getIcon = (character: Character) => {
+  if (character.partners.length > 1) return 'mdi-account-group';
+  else if (character.partners.length > 0) return 'mdi-account-multiple';
+  else return 'mdi-account';
+};
+
+const icon = computed(() => {
+  if (activeCharacter.value) {
+    return getIcon(activeCharacter.value);
+  } else {
+    if (characters.value.length > 2) return 'mdi-account-group-outline';
+    else if (characters.value.length > 1) return 'mdi-account-multiple-outline';
+    else return 'mdi-account-outline';
+  }
 });
-</script>
 
-<style lang="scss"></style>
+const name = (character: Character) => computed(() => character?.name.first + (character?.name.last ? ' ' + character.name.last : ''));
+</script>

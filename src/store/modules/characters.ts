@@ -1,4 +1,5 @@
 import { default as Axios } from 'axios';
+import { Character, Partner } from 'fm-tools';
 import {
   NEW_CHARACTER,
   SET_ACTIVE_CHARACTER,
@@ -20,15 +21,15 @@ import {
 
 export default {
   state: () => ({
-    character: {},
-    editCharacter: {},
-    editPartner: {},
+    character: {} as Character,
+    editCharacter: {} as Character,
+    editPartner: {} as Partner,
   }),
 
   getters: {
-    character: (state: { character: any }) => state.character,
-    editCharacter: (state: { editCharacter: any }) => state.editCharacter,
-    editPartner: (state: { editPartner: any }) => state.editPartner,
+    character: (state: { character: Character }) => state.character,
+    editCharacter: (state: { editCharacter: Character }) => state.editCharacter,
+    editPartner: (state: { editPartner: Partner }) => state.editPartner,
   },
 
   actions: {

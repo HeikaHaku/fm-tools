@@ -1,11 +1,9 @@
 import { computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useStore } from 'vuex';
-import { NAV, ACCOUNT } from '@/models/nav';
 import { AUTH_LOGOUT } from '@/store/actions';
 import Swal from 'sweetalert2';
-import { Link, NavList } from 'fm-tools';
-import { Role } from '@/models';
+import { Link, NavList, Role, NAV, ACCOUNT } from 'fm-tools';
 
 export function getUtils() {
   const store = useStore();

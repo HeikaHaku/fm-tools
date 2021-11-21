@@ -1,58 +1,60 @@
 import { useStore } from 'vuex';
-import { ref, computed } from 'vue';
+import { ref, computed, Ref } from 'vue';
 import { SET_ACTIVE_CHARACTER, SET_EDIT_CHARACTER, SET_EDIT_PARTNER, UPLOAD_SHOP_JSON } from '@/store/actions';
-import { Cart, Classes } from 'fm-tools';
-import { Role } from '@/models';
+import { Cart, Character, Class, Classes, Partner, PL, Role, Shop, Subclass, User } from 'fm-tools';
 
 export function getStoreUtils() {
   const store = useStore();
 
-  const loading = computed(() => store.getters.status === 'loading');
+  const loading = computed((): boolean => store.getters.status === 'loading');
 
-  const characters = computed(() => store.getters.characters);
+  const characters = computed((): Character[] => store.getters.characters);
 
-  const activeCharacter = computed(() => store.getters.character);
+  const activeCharacter = computed((): Character => store.getters.character);
 
   const cart = computed((): Cart => store.getters.cart);
 
-  const cartSize = computed(() => cart.value.length);
+  const cartSize = computed((): number => cart.value.length);
 
-  const profile = computed(() => store.getters.profile);
+  const profile = computed((): User => store.getters.profile);
 
-  const profileTab = computed(() => store.getters.profileTab);
+  const profileTab = computed((): string => store.getters.profileTab);
 
-  const classes = computed(() => store.getters.classes);
+  const classes = computed((): Class[] => store.getters.classes);
 
-  const editCharacter = computed(() => store.getters.editCharacter);
+  const editCharacter = computed((): Character => store.getters.editCharacter);
 
-  const editPartner = computed(() => store.getters.editPartner);
+  const editPartner = computed((): Partner => store.getters.editPartner);
 
-  const sortedShops = computed(() => store.getters.sortedShops);
+  const sortedShops = computed((): Shop[] => store.getters.sortedShops);
 
-  const sortedPLs = computed(() => store.getters.sortedPLs);
+  const sortedPLs = computed((): PL[] => store.getters.sortedPLs);
 
-  const setCharacter = (character: any): void => store.commit(SET_ACTIVE_CHARACTER, character);
+  const setCharacter = (character: Character | null): void => store.commit(SET_ACTIVE_CHARACTER, character);
 
-  const setEditCharacter = (character: any = activeCharacter.value) => store.commit(SET_EDIT_CHARACTER, character);
+  const setEditCharacter = (character: Character = activeCharacter.value) => store.commit(SET_EDIT_CHARACTER, character);
 
-  const setEditPartner = (partner: any) => store.commit(SET_EDIT_PARTNER, partner);
+  const setEditPartner = (partner: Partner | null) => store.commit(SET_EDIT_PARTNER, partner);
 
-  const isActive = (character: { _id: any }): boolean => {
-    if (activeCharacter.value) return activeCharacter.value?._id === character._id;
+  const isActive = (character: Character | null): boolean => {
+    if (character && activeCharacter.value) return activeCharacter.value?._id === character._id;
     return false;
   };
 
-  const isAuthenticated = computed(() => store.getters.isAuthenticated);
+  const isAuthenticated = computed((): boolean => store.getters.isAuthenticated);
 
-  const setupClasses = (character: { value: { type: any } }) => {
+  const setupClasses = (character: Ref<Character>) => {
     const cls = ref({} as Classes);
     const classNames = ref([] as string[]);
 
     for (const c of classes.value) {
-      if (!c.hidden || (Role[activeCharacter.value.role] >= Role['Staff' as never] && c.type === character.value.type)) {
+      if (!c.hidden || (Role[profile.value.role] >= Role['Staff' as never] && c.type === character.value.type)) {
         cls.value[c.name] = {
+          name: c.name,
+          type: c.type,
           description: c.description,
-          subclasses: c.subclasses.filter((subclass: { hidden: any }) => !subclass.hidden || Role[activeCharacter.value.role] >= Role['Staff' as never]),
+          hidden: c.hidden,
+          subclasses: c.subclasses.filter((subclass: Subclass) => !subclass.hidden || Role[profile.value.role] >= Role['Staff' as never]),
         };
         classNames.value.push(c.name);
       } else continue;

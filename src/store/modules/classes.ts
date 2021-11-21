@@ -1,4 +1,5 @@
 import { default as Axios } from 'axios';
+import { Class, Classes } from 'fm-tools';
 import {
   CLASS_REQUEST,
   CLASS_SUCCESS,
@@ -18,11 +19,11 @@ import {
 
 export default {
   state: () => ({
-    classes: [{}],
+    classes: [] as Class[],
   }),
 
   getters: {
-    classes: (state: { classes: any }) => state.classes,
+    classes: (state: { classes: Class[] }) => state.classes,
   },
 
   actions: {

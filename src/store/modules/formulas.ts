@@ -1,4 +1,5 @@
 import { default as Axios } from 'axios';
+import { Formula } from 'fm-tools';
 import {
   FORMULA_REQUEST,
   FORMULA_SUCCESS,
@@ -14,15 +15,12 @@ import {
 
 export default {
   state: () => ({
-    formulas: [{}],
+    formulas: [] as Formula[],
   }),
 
   getters: {
-    formulas: (state: { formulas: any }) => state.formulas,
-    sortedFormulas: (state: { formulas: unknown[] }) =>
-      [...(state.formulas as Array<unknown>)].sort((a, b) =>
-        (a as { name: string }).name < (b as { name: string }).name ? -1 : (a as { name: string }).name > (b as { name: string }).name ? 1 : 0
-      ),
+    formulas: (state: { formulas: Formula[] }) => state.formulas,
+    sortedFormulas: (state: { formulas: Formula[] }) => [...state.formulas].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)),
   },
 
   actions: {

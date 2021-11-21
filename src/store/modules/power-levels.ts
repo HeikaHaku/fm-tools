@@ -1,4 +1,5 @@
 import { default as Axios } from 'axios';
+import { PL } from 'fm-tools';
 import {
   POWER_LEVEL_REQUEST,
   POWER_LEVEL_SUCCESS,
@@ -14,15 +15,13 @@ import {
 
 export default {
   state: () => ({
-    powerLevels: [{}],
+    powerLevels: [] as PL[],
   }),
 
   getters: {
-    powerLevels: (state: { powerLevels: unknown[] }) => state.powerLevels,
-    sortedPLs: (state: { powerLevels: [{ name: string }] }) => {
-      return [...(state.powerLevels as Array<unknown>)].sort((a, b) => {
-        return (a as { value: number }).value < (b as { value: number }).value ? -1 : (a as { value: number }).value > (b as { value: number }).value ? 1 : 0;
-      });
+    powerLevels: (state: { powerLevels: PL[] }) => state.powerLevels,
+    sortedPLs: (state: { powerLevels: PL[] }) => {
+      return [...state.powerLevels].sort((a, b) => (a.value < b.value ? -1 : a.value > b.value ? 1 : 0));
     },
   },
 
