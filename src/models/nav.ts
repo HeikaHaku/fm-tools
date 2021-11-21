@@ -1,134 +1,132 @@
-export enum ROLE {
-  Member,
-  Staff,
-  Admin,
-  Root,
-}
-export const NAV: { icon: string; text: string; link?: string; title?: string; auth?: ROLE }[] = [
-  { icon: 'mdi-home', text: 'Home', link: '/' },
+import { NavList } from 'fm-tools';
+import { Role } from '.';
+
+export const NAV: NavList = [
+  { icon: 'mdi-home', name: '', label: 'Home', title: 'Home', link: '/' },
+  //{ icon: 'fa:fas fa-home', name: '', link: '/' },
   {
     icon: 'mdi-text-box-multiple-outline',
-    text: 'Character App Maker',
+    name: 'Character App Maker',
     link: '/charapp',
   },
   {
     icon: 'mdi-calculator',
-    text: 'EP Calculator',
+    name: 'EP Calculator',
     link: '/epcalc',
     title: 'Jogress/Xros EP Cost Calculator',
   },
   {
     icon: 'mdi-store',
-    text: 'Shop',
+    name: 'Shop',
     link: '/shop',
     title: "Omni's Shop District",
-    auth: ROLE.Staff,
+    auth: Role.Staff,
   },
   {
     icon: 'mdi-chart-bar',
-    text: 'Stats',
+    name: 'Stats',
   },
   {
     icon: 'mdi-cog',
-    text: 'Admin CP',
+    name: 'Admin CP',
     link: '/admin',
     title: 'Admin CP',
-    auth: ROLE.Staff,
+    auth: Role.Staff,
   },
 ];
 
-export const ACCOUNT: { icon: string; text: string; link?: string; auth?: boolean }[] = [
-  { icon: 'mdi-account-key', text: 'Login', link: '/login' },
+export const ACCOUNT: NavList = [
+  { icon: 'mdi-account-key', name: 'Login', link: '/login' },
   {
     icon: 'mdi-account-plus',
-    text: 'Register',
+    name: 'Register',
     link: '/register',
   },
   {
     icon: 'mdi-account',
-    text: 'Profile',
+    name: 'Profile',
     link: '/profile',
     auth: true,
   },
   {
     icon: 'mdi-bag-personal',
-    text: 'Inventory',
+    name: 'Inventory',
     link: '',
     auth: true,
   },
   {
     icon: 'mdi-account-off',
-    text: 'Sign Out',
+    name: 'Sign Out',
     link: '#',
     auth: true,
   },
 ];
 
-export const ADMIN_NAV: { icon: string; text: string; link?: string; auth?: ROLE }[] = [
+export const ADMIN_NAV: NavList = [
   {
     icon: 'mdi-account-box',
-    text: 'Edit Member',
+    name: 'Edit Member',
     link: '/members',
-    auth: ROLE.Staff,
+    auth: Role.Staff,
   },
   {
     icon: 'mdi-pencil',
-    text: 'Audit Logs',
+    name: 'Audit Logs',
     link: '/audits',
-    auth: ROLE.Staff,
+    auth: Role.Staff,
   },
   {
     icon: 'mdi-account-multiple',
-    text: 'Edit Classes',
+    name: 'Edit Classes',
     link: '/classes',
-    auth: ROLE.Admin,
+    auth: Role.Admin,
   },
   {
     icon: 'mdi-function-variant',
-    text: 'Edit Formulas',
+    name: 'Edit Formulas',
     link: '/formulas',
-    auth: ROLE.Admin,
+    auth: Role.Admin,
   },
   {
     icon: 'mdi-lightning-bolt',
-    text: 'Edit Power Levels',
+    name: 'Edit Power Levels',
     link: '/power-levels',
-    auth: ROLE.Admin,
+    auth: Role.Admin,
   },
   {
     icon: 'mdi-cart',
-    text: 'Edit Shops',
+    name: 'Edit Shops',
     link: '/shops',
-    auth: ROLE.Admin,
+    auth: Role.Admin,
   },
   {
     icon: 'mdi-form-select',
-    text: 'Edit Forms',
-    auth: ROLE.Admin,
+    name: 'Edit Forms',
+    auth: Role.Admin,
   },
 ];
 
-export const ADMIN_MEMBER_NAV: { icon: string; text: string }[] = [
+export const ADMIN_MEMBER_NAV: { icon: string; name: string }[] = [
   {
     icon: '',
-    text: 'Find Member',
+    name: 'Find Member',
   },
   {
     icon: '',
-    text: 'Member List',
+    name: 'Member List',
   },
 ];
 
-export const PROFILE_NAV: { icon: string; text: string; link?: string; title?: string; tab?: string; auth?: ROLE }[] = [
+export const PROFILE_NAV: NavList = [
   {
     icon: '',
-    text: 'Profile',
+    name: 'Profile',
     title: 'My Profile',
     link: '/profile',
   },
   {
     icon: '',
-    text: 'My Characters',
+    name: 'My Characters',
     tab: 'tab-Characters',
   },
 ];

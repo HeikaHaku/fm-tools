@@ -1,8 +1,8 @@
 import { useStore } from 'vuex';
 import { ref, computed } from 'vue';
-import { SET_ACTIVE_CHARACTER, SET_EDIT_CHARACTER, SET_EDIT_PARTNER } from '@/store/actions/characters';
-import { ROLE } from '@/models/nav';
-import { UPLOAD_SHOP_JSON } from '@/store/actions/shops';
+import { SET_ACTIVE_CHARACTER, SET_EDIT_CHARACTER, SET_EDIT_PARTNER, UPLOAD_SHOP_JSON } from '@/store/actions';
+import { Cart, Classes } from 'fm-tools';
+import { Role } from '@/models';
 
 export function getStoreUtils() {
   const store = useStore();
@@ -49,10 +49,10 @@ export function getStoreUtils() {
     const classNames = ref([] as string[]);
 
     for (const c of classes.value) {
-      if (!c.hidden || (ROLE[activeCharacter.value.role] >= ROLE['Staff' as never] && c.type === character.value.type)) {
+      if (!c.hidden || (Role[activeCharacter.value.role] >= Role['Staff' as never] && c.type === character.value.type)) {
         cls.value[c.name] = {
           description: c.description,
-          subclasses: c.subclasses.filter((subclass: { hidden: any }) => !subclass.hidden || ROLE[activeCharacter.value.role] >= ROLE['Staff' as never]),
+          subclasses: c.subclasses.filter((subclass: { hidden: any }) => !subclass.hidden || Role[activeCharacter.value.role] >= Role['Staff' as never]),
         };
         classNames.value.push(c.name);
       } else continue;
@@ -84,67 +84,3 @@ export function getStoreUtils() {
     upload_shops,
   };
 }
-
-export type Cart = CartItem[];
-
-export type CartItem = {
-  name: string;
-  description: string;
-  price: {
-    base: number;
-    adjusted: {
-      price: number;
-      quantity: number;
-    }[];
-    currency: string;
-  };
-  image?: string;
-  type: string;
-  restriction?: string;
-  limit?: number;
-};
-
-export type Shop = {
-  name: string;
-  inventory: Inventory;
-  visibility: string;
-  currency: string;
-  image: string;
-};
-
-export type Inventory = {
-  category?: string;
-  items: Item[];
-}[];
-
-export type Item = {
-  name: string;
-  description: string;
-  price: number;
-  limit: number;
-  image: string;
-  restriction: string;
-  veteran?: boolean;
-};
-
-export type Classes = {
-  [name: string]: {
-    description: string;
-    subclasses: { name: string; description: string }[];
-  };
-};
-
-export type Character = {
-  name: {
-    first: string;
-    last?: string;
-  };
-  type: string;
-  classes: {
-    class: string;
-    subclass?: string;
-  }[];
-  _id?: string;
-  form_type?: string;
-  character_id?: string;
-};

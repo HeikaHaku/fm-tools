@@ -1,4 +1,4 @@
-import { ref } from 'vue';
+import { ref, Ref } from 'vue';
 import { NavigationGuardNext, RouteLocationNormalized } from 'vue-router';
 
 const DEFAULT_TRANSITION = 'fade';
@@ -6,16 +6,16 @@ const DEFAULT_TRANSITION_MODE = 'out-in';
 const DEFAULT_TRANSITION_ENTER_ACTIVE_CLASS = '';
 
 export function getTransitions(
-  transition: string | null | undefined = DEFAULT_TRANSITION,
-  mode: string | null | undefined = DEFAULT_TRANSITION_MODE,
-  active: string | null | undefined = DEFAULT_TRANSITION_ENTER_ACTIVE_CLASS
+  transition: string | undefined = DEFAULT_TRANSITION,
+  mode: 'default' | 'in-out' | 'out-in' | undefined = DEFAULT_TRANSITION_MODE,
+  active: string | undefined = DEFAULT_TRANSITION_ENTER_ACTIVE_CLASS
 ) {
-  const transitionName = ref(transition);
-  const transitionMode = ref(mode);
-  const transitionEnterActiveClass = ref(active);
+  const transitionName: Ref<string | undefined> = ref(transition);
+  const transitionMode: Ref<'default' | 'in-out' | 'out-in' | undefined> = ref(mode);
+  const transitionEnterActiveClass: Ref<string | undefined> = ref(active);
 
   const beforeEach = (to: RouteLocationNormalized, from: RouteLocationNormalized, next: NavigationGuardNext) => {
-    let name: string | null = (to.meta.transitionName as string) || (from.meta.transitionName as string) || transitionName.value;
+    let name: string | undefined = (to.meta.transitionName as string) || (from.meta.transitionName as string) || transitionName.value;
 
     if (name === 'slide') {
       const toDepth = to.path.split('/').length;
@@ -33,8 +33,8 @@ export function getTransitions(
     }
 
     if (from.meta.transitionName === 'zoom') {
-      transitionMode.value = null;
-      transitionEnterActiveClass.value = null;
+      transitionMode.value = undefined;
+      transitionEnterActiveClass.value = undefined;
       // Enable scrolling again.
       document.body.style.overflow = '';
     }

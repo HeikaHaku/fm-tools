@@ -1,9 +1,11 @@
 import { computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useStore } from 'vuex';
-import { NAV, ACCOUNT, ROLE } from '@/models/nav';
-import { AUTH_LOGOUT } from '@/store/actions/auth';
+import { NAV, ACCOUNT } from '@/models/nav';
+import { AUTH_LOGOUT } from '@/store/actions';
 import Swal from 'sweetalert2';
+import { Link, NavList } from 'fm-tools';
+import { Role } from '@/models';
 
 export function getUtils() {
   const store = useStore();
@@ -14,7 +16,7 @@ export function getUtils() {
     if (!store.getters.isAuthenticated) return false;
     let role = store.getters.profile.role;
     if (!role) return false;
-    role = ROLE[role];
+    role = Role[role];
     return role >= link.auth;
   };
 
@@ -27,29 +29,14 @@ export function getUtils() {
   };
 
   const nav = computed(() => {
-    return NAV.filter((a) => {
+    return NAV.filter((a: Link) => {
       return a.auth ? auth(a) : true;
     });
   });
 
-  const account = computed((): AccountNav => ACCOUNT.filter((a) => (a.auth ? store.getters.isAuthenticated : !store.getters.isAuthenticated)));
+  const account = computed((): NavList => ACCOUNT.filter((a) => (a.auth ? store.getters.isAuthenticated : !store.getters.isAuthenticated)));
 
   const print = (...items: any[]) => console.log(...items);
 
   return { nav, auth, account, logout, print };
 }
-
-export type Link = {
-  icon: string;
-  text: string;
-  link?: string;
-  title?: string;
-  auth?: number | undefined;
-};
-
-export type AccountNav = {
-  icon: string;
-  text: string;
-  link?: string;
-  auth?: boolean;
-}[];
