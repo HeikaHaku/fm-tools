@@ -18,6 +18,7 @@ module.exports = {
   rules: {
     'no-console': process.env.NODE_ENV === 'production' ? 'warn' : 'off',
     'no-debugger': process.env.NODE_ENV === 'production' ? 'warn' : 'off',
+    '@typescript-eslint/no-explicit-any': 'off',
     'prettier/prettier': [
       'error',
       {
@@ -32,6 +33,27 @@ module.exports = {
       },
     ],
     'eol-last': 0,
+    'vue/attributes-order': [
+      'warn',
+      {
+        order: [
+          'SLOT',
+          'GLOBAL',
+          'CONDITIONALS',
+          'LIST_RENDERING',
+          'UNIQUE',
+          'DEFINITION',
+
+          'RENDER_MODIFIERS',
+          'OTHER_DIRECTIVES',
+          'OTHER_ATTR',
+          'TWO_WAY_BINDING',
+          'EVENTS',
+          'CONTENT',
+        ],
+        alphabetical: false,
+      },
+    ],
   },
 
   overrides: [

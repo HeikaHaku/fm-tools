@@ -12,38 +12,15 @@
     "allowSyntheticDefaultImports": true,
     "sourceMap": true,
     "baseUrl": ".",
-    "typeRoots": [
-      "./node_modules/@types",
-      "./@node_modules/vuetify/types",
-      "src/types"
-    ],
-    "types": [
-      "webpack-env",
-      "vuetify",
-      "vue-sweetalert2",
-      "prismjs",
-      "jest"
-    ],
+    "types": ["webpack-env", "vue-sweetalert2", "prismjs", "jest"],
     "paths": {
-      "@/*": [
-        "src/*"
-      ]
+      "@/*": ["src/*"],
+      "@c/*": ["src/components/*"],
+      "@h/*": ["src/composables/*"],
+      "@m/*": ["src/models/*"]
     },
-    "lib": [
-      "esnext",
-      "dom",
-      "dom.iterable",
-      "scripthost"
-    ]
+    "lib": ["esnext", "dom", "dom.iterable", "scripthost"]
   },
-  "include": [
-    "src/**/*.ts",
-    "src/**/*.tsx",
-    "src/**/*.vue",
-    "tests/**/*.ts",
-    "tests/**/*.tsx"
-  ],
-  "exclude": [
-    "node_modules"
-  ]
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue", "tests/**/*.ts", "tests/**/*.tsx"],
+  "exclude": ["node_modules"]
 }
