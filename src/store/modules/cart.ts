@@ -1,5 +1,4 @@
-import { Cart } from 'fm-tools';
-//import { Cart } from '@/types';
+import { Cart, CartItem, InventoryItem } from 'fm-tools';
 import { ADD_TO_CART, REMOVE_FROM_CART, EDIT_IN_CART, EMPTY_CART } from '../actions';
 
 export default {
@@ -8,13 +7,27 @@ export default {
   }),
 
   getters: {
-    cart: (state: { cart: any }) => state.cart,
+    cart: (state: { cart: Cart }) => state.cart,
   },
 
   actions: {},
 
   mutations: {
-    [ADD_TO_CART]: (state: { cart: any[] }, item: { name: any; price: { adjusted: any }; limit: number }) => {
+    [ADD_TO_CART]: (state: { cart: Cart }, item: InventoryItem) => {
+      for (const i of state.cart) {
+        if (i.name === item.name) {
+          for (const a of [...i.price.adjusted]) {
+            const it = item.price.adjusted.find((b) => b.price === a.price);
+            if (!it) item.price.adjusted.push(a);
+            else {
+              it.quantity += a.quantity;
+              if (it.quantity > (i.limit || 999)) it.quantity = i.limit ? i.limit : 999;
+              else if (it.quantity < 0) it.quantity = 0;
+            }
+          }
+        }
+      }
+      /*
       for (const i of state.cart) {
         if (i.name === item.name) {
           for (const a of [...i.price.adjusted]) {
@@ -32,16 +45,25 @@ export default {
         }
       }
       item.price.adjusted = [item.price.adjusted];
-      state.cart.push(item);
+      state.cart.push(item);*/
     },
 
-    [REMOVE_FROM_CART]: (state: { cart: any[] }, item: { name: any }) => (state.cart = state.cart.filter((it: { name: any }) => it.name !== item.name)),
+    [REMOVE_FROM_CART]: (state: { cart: Cart }, item: CartItem) => (state.cart = state.cart.filter((it) => it.name !== item.name)),
 
-    [EDIT_IN_CART]: (state: { cart: any[] }, item: { name: any; price: { adjusted: { paid: any; quantity: any } }; limit: number }) => {
-      const cartItem = state.cart.find((it: { name: any }) => it.name === item.name);
+    [EDIT_IN_CART]: (state: { cart: Cart }, item: CartItem) => {
+      const cartItem = state.cart.find((it) => it.name === item.name);
       if (!cartItem) return;
       for (const a of [...cartItem.price.adjusted]) {
-        if (item.price.adjusted.paid == a.paid) {
+        const it = item.price.adjusted.find((b) => b.price === a.price);
+        if (!it) return;
+        else {
+          it.quantity += a.quantity;
+          if (it.quantity > (cartItem.limit || 999)) it.quantity = cartItem.limit ? cartItem.limit : 999;
+          else if (it.quantity < 0) it.quantity = 0;
+        }
+      }
+      /*
+        if (item.price.adjusted.price == a.price) {
           let num = item.price.adjusted.quantity;
           const limit = item.limit || 999;
           num = num < 0 ? 1 : num > limit ? limit : num > 999 ? 999 : num;
@@ -49,7 +71,7 @@ export default {
           return;
         }
       }
-      cartItem.price.adjusted.push(item.price.adjusted);
+      cartItem.price.adjusted.push(item.price.adjusted);*/
     },
 
     [EMPTY_CART]: (state: { cart: never[] }) => (state.cart = []),

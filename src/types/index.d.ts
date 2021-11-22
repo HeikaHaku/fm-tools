@@ -56,6 +56,24 @@ declare module 'fm-tools' {
     };
   }[];
 
+  export type ItemType = 'Cards' | 'Support' | 'Misc';
+
+  export type InventoryItem = {
+    name: string;
+    description?: string;
+    price: {
+      base: number;
+      adjusted: {
+        price: number;
+        quantity: number;
+      }[];
+      currency: Currency;
+    };
+    image?: string;
+    type: ItemType;
+    restriction?: string;
+  };
+
   export type Shop = {
     name: string;
     inventory: Inventory;
@@ -83,6 +101,18 @@ declare module 'fm-tools' {
     [name: string]: Class;
   };
 
+  export type Credit = {
+    name: string;
+    shop: string;
+    discount: number;
+  };
+
+  export type Coupon = {
+    name: string;
+    shop: string;
+    priceLimit: number;
+  };
+
   export type Partner = {
     name: {
       first: string;
@@ -106,9 +136,12 @@ declare module 'fm-tools' {
       subclass?: string;
     }[];
     partners: Partner[];
+    inventory: InventoryItem[];
+    ep: number;
+    veteran: boolean;
+    credits: Credit[];
+    coupons: Coupon[];
     _id: string;
-    form_type?: string;
-    character_id?: string;
   };
 
   export type User = {
