@@ -64,7 +64,7 @@ export default {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(SHOP_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },
@@ -76,7 +76,7 @@ export default {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(SHOP_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },
@@ -116,7 +116,7 @@ export default {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(SHOP_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },
@@ -131,7 +131,7 @@ export default {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(SHOP_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },
@@ -155,13 +155,13 @@ export default {
 
     [UPLOAD_SHOP_JSON]: async ({ commit, dispatch }: { commit: CallableFunction; dispatch: CallableFunction }) => {
       commit(CHANGE_STATE, LOADING, { root: true });
-      const json = await (await import('@/models/shops.json')).shopList;
+      const json = (await import('@/models')).ShopsJson;
       Axios.post('shop/upload', json)
         .then(() => {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(SHOP_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },

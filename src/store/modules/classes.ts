@@ -1,9 +1,7 @@
 import { default as Axios } from 'axios';
-import { Class, Classes } from 'fm-tools';
 import {
   CLASS_REQUEST,
   CLASS_SUCCESS,
-  CLASS_ERROR,
   CREATE_CLASS,
   UPDATE_CLASS,
   DELETE_CLASS,
@@ -16,6 +14,7 @@ import {
   SUCCESS,
   ERROR,
 } from '../actions';
+import { Class } from 'fm-tools';
 
 export default {
   state: () => ({
@@ -49,7 +48,7 @@ export default {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(CLASS_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },
@@ -61,7 +60,7 @@ export default {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(CLASS_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },
@@ -73,7 +72,7 @@ export default {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(CLASS_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },
@@ -88,7 +87,7 @@ export default {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(CLASS_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },
@@ -103,7 +102,7 @@ export default {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(CLASS_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },
@@ -118,7 +117,7 @@ export default {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(CLASS_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },
@@ -133,7 +132,7 @@ export default {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(CLASS_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },
@@ -148,7 +147,7 @@ export default {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(CLASS_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },

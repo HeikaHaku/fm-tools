@@ -1,29 +1,29 @@
 <template>
   <div class="epcalc">
     <v-row justify="center">
-      <v-switch v-model="local" label="Use Localized Names" />
+      <v-switch label="Use Localized Names" v-model="local" />
     </v-row>
     <v-row justify="center" class="px-8">
       <v-col v-for="(i, index) in store.getters.getSortedPLs" :key="index">
         <EPForm :pl="i" :local="local" @added="added" />
       </v-col>
     </v-row>
-    <v-row justify="center" v-if="selected.length > 0"> (Click to Remove Digimon) </v-row>
+    <v-row v-if="selected.length > 0" justify="center"> (Click to Remove Digimon) </v-row>
     <v-row align="center" justify="center">
       <v-col v-for="(i, index) in selected" :key="index" cols="5">
-        <v-btn block @click="remove(index)" title="Click to Remove">
+        <v-btn block title="Click to Remove" @click="remove(index)">
           {{ local ? i.localized : i.name }}
         </v-btn>
       </v-col>
     </v-row>
-    <v-row align="end" justify="center" v-if="selected.length > 1">
+    <v-row v-if="selected.length > 1" align="end" justify="center">
       <v-col class="mx-auto">
-        <v-progress-circular indeterminate v-if="store.getters.status === 'loading'" />
+        <v-progress-circular v-if="store.getters.status === 'loading'" indeterminate />
         <span v-else>EP Cost: {{ ep }}</span>
       </v-col>
     </v-row>
-    <v-row justify="center" v-if="selected.length > 1" class="px-10">
-      <v-btn @click="remove()" color="red">Remove All</v-btn>
+    <v-row v-if="selected.length > 1" justify="center" class="px-10">
+      <v-btn color="red" @click="remove()">Remove All</v-btn>
     </v-row>
   </div>
 </template>

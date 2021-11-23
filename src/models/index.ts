@@ -1,24 +1,5 @@
 export * from './nav';
-
-export enum Role {
-  Member,
-  Staff,
-  Admin,
-  Root,
-}
-
-export enum Names {
-  Rookie = 'Child',
-  Champion = 'Adult',
-  Ultimate = 'Perfect',
-  Mega = 'Ultimate',
-  Ultra = 'Super Ultimate',
-}
-
-export enum PowerLevels {
-  Rookie = 10,
-  Champion = 30,
-  Ultimate = 90,
-  Mega = 270,
-  Ultra = 810,
-}
+export * from './models';
+export * from './templates';
+export { default as ClassesJson } from './classes.json';
+export { default as ShopsJson } from './shops.json';

@@ -1,5 +1,4 @@
 import { default as Axios } from 'axios';
-import { Formula } from 'fm-tools';
 import {
   FORMULA_REQUEST,
   FORMULA_SUCCESS,
@@ -12,6 +11,7 @@ import {
   SUCCESS,
   ERROR,
 } from '../actions';
+import { Formula } from 'fm-tools';
 
 export default {
   state: () => ({
@@ -49,7 +49,7 @@ export default {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(FORMULA_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },
@@ -64,7 +64,7 @@ export default {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(FORMULA_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },
@@ -76,7 +76,7 @@ export default {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(FORMULA_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },

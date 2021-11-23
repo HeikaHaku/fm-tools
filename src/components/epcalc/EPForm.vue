@@ -5,8 +5,8 @@
 </template>
 
 <script lang="ts" setup>
+import { PropType } from 'vue';
 import type { PL } from 'fm-tools';
-import { defineProps, defineEmits, PropType } from 'vue';
 
 const props = defineProps({
   pl: {

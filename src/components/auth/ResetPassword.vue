@@ -50,11 +50,11 @@
 
 <script lang="ts" setup>
 import { RESET_PASSWORD, VERIFY_RESET_PASSWORD } from '@/store/actions';
-import { Rules } from 'fm-tools';
 import { onMounted, ref, unref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useStore } from 'vuex';
 import Swal from 'sweetalert2';
+import { Rules } from 'fm-tools';
 
 const route = useRoute();
 const router = useRouter();

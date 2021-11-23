@@ -1,6 +1,6 @@
 <template>
   <v-menu offset-y left open-on-hover transition="slide-y-transition">
-    <template v-slot:activator="{ on, attrs }">
+    <template #activator="{ on, attrs }">
       <v-btn
         v-if="store.getters.isAuthenticated && characters && characters.length > 0"
         v-bind="attrs"
@@ -30,12 +30,11 @@
 </template>
 
 <script lang="ts" setup>
-import { getUtils, getStoreUtils } from '@h/index';
+import { getStoreUtils } from '@h/index';
 import { useStore } from 'vuex';
 import { computed } from 'vue';
 import { Character } from 'fm-tools';
 
-const { print } = getUtils();
 const { characters, activeCharacter, setCharacter, isActive } = getStoreUtils();
 const store = useStore();
 

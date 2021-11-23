@@ -1,5 +1,5 @@
-import { Cart, CartItem, InventoryItem } from 'fm-tools';
 import { ADD_TO_CART, REMOVE_FROM_CART, EDIT_IN_CART, EMPTY_CART } from '../actions';
+import { Cart, CartItem } from 'fm-tools';
 
 export default {
   state: () => ({
@@ -13,7 +13,7 @@ export default {
   actions: {},
 
   mutations: {
-    [ADD_TO_CART]: (state: { cart: Cart }, item: InventoryItem) => {
+    [ADD_TO_CART]: (state: { cart: Cart }, item: CartItem) => {
       for (const i of state.cart) {
         if (i.name === item.name) {
           for (const a of [...i.price.adjusted]) {
@@ -25,7 +25,7 @@ export default {
               else if (it.quantity < 0) it.quantity = 0;
             }
           }
-        }
+        } else state.cart.push(item);
       }
       /*
       for (const i of state.cart) {

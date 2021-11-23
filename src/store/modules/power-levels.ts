@@ -1,9 +1,7 @@
 import { default as Axios } from 'axios';
-import { PL } from 'fm-tools';
 import {
   POWER_LEVEL_REQUEST,
   POWER_LEVEL_SUCCESS,
-  POWER_LEVEL_ERROR,
   CREATE_POWER_LEVEL,
   DELETE_POWER_LEVEL,
   UPDATE_POWER_LEVEL,
@@ -12,6 +10,7 @@ import {
   SUCCESS,
   ERROR,
 } from '../actions';
+import { PL } from 'fm-tools';
 
 export default {
   state: () => ({
@@ -48,7 +47,7 @@ export default {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(POWER_LEVEL_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },
@@ -60,7 +59,7 @@ export default {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(POWER_LEVEL_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },
@@ -72,7 +71,7 @@ export default {
           commit(CHANGE_STATE, SUCCESS, { root: true });
           dispatch(POWER_LEVEL_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },

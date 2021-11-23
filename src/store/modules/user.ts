@@ -54,7 +54,6 @@ export default {
         })
         .catch((err) => {
           commit(CHANGE_STATE, ERROR, { root: true });
-          //commit(USER_ERROR, err);
           ls.remove('user-token');
           ls.remove('jwt');
           reject(err);
@@ -72,7 +71,6 @@ export default {
         })
         .catch((err) => {
           commit(CHANGE_STATE, ERROR, { root: true });
-          //commit(USER_ERROR, err);
           reject(err);
         });
     }),

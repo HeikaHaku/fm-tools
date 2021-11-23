@@ -3,7 +3,8 @@ import { useRouter } from 'vue-router';
 import { useStore } from 'vuex';
 import { AUTH_LOGOUT } from '@/store/actions';
 import Swal from 'sweetalert2';
-import { Link, NavList, Role, NAV, ACCOUNT } from 'fm-tools';
+import { Role, NAV, ACCOUNT } from '@/models';
+import { Link, NavList } from 'fm-tools';
 
 export function getUtils() {
   const store = useStore();
@@ -36,5 +37,12 @@ export function getUtils() {
 
   const print = (...items: any[]) => console.log(...items);
 
-  return { nav, auth, account, logout, print };
+  const bounded = ({ min = 1, max = 999, value }: { min?: number; max?: number; value: number }): number => {
+    if (max === 0) max = 999;
+    if (value < min) return min;
+    if (value > max) return max;
+    return value;
+  };
+
+  return { nav, auth, account, logout, print, bounded };
 }

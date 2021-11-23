@@ -1,13 +1,16 @@
 declare module 'fm-tools' {
-  import { Role, PowerLevels } from '@/models';
-  export * from '@/models';
+  import { Role, PowerLevel } from '@/models';
+  import { Component } from 'vue';
 
   export type CharType = 'Human' | 'Digimon';
+  export type AppType = CharType | 'Custom Digimon';
   export type Currency = 'Bits' | 'Digitokens';
+  export type ItemType = 'Cards' | 'Support' | 'Misc';
+  export type Board = 'ANDC/Recoded/DCD' | 'Digital Dreams';
 
   export type PL = {
     name: string;
-    value: PowerLevels;
+    value: PowerLevel;
     localized: string;
   };
 
@@ -19,22 +22,7 @@ declare module 'fm-tools' {
   export type Link = { icon: string; name: string; label?: string; link?: string; title?: string; tab?: string; auth?: Role | boolean };
   export type NavList = Link[];
 
-  export type CartItem = {
-    name: string;
-    description: string;
-    price: {
-      base: number;
-      adjusted: {
-        price: number;
-        quantity: number;
-      }[];
-      currency: string;
-    };
-    image?: string;
-    type: string;
-    restriction?: string;
-    limit?: number;
-  };
+  export type CartItem = InventoryItem & { limit?: number };
 
   export type Cart = CartItem[];
 
@@ -55,8 +43,6 @@ declare module 'fm-tools' {
       items: Item[];
     };
   }[];
-
-  export type ItemType = 'Cards' | 'Support' | 'Misc';
 
   export type InventoryItem = {
     name: string;
@@ -161,10 +147,16 @@ declare module 'fm-tools' {
 
   export type Rules = { [name: string]: Rule[] };
 
+  export type ModelList<T extends Model> = {
+    list: T[];
+    component: Component;
+  };
+
   export interface Model {
     id: string;
     appearance?: string | null;
     imageLink?: string | null;
+    type: AppType;
   }
 
   export interface HumanModel extends Model {
@@ -179,6 +171,7 @@ declare module 'fm-tools' {
     line?: string | null;
     personality?: string | null;
     history?: string | null;
+    type: 'Human';
   }
 
   export interface DigimonModel extends Model {
@@ -193,6 +186,7 @@ declare module 'fm-tools' {
     personality?: string | null;
     history?: string | null;
     image?: boolean;
+    type: 'Digimon';
   }
 
   export interface CustomDigiModel extends Model {
@@ -204,6 +198,7 @@ declare module 'fm-tools' {
     attacks?: string | null;
     abilities?: string | null;
     other?: string | null;
+    type: 'Custom Digimon';
   }
 
   export interface ItemModel {

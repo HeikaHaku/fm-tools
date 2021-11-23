@@ -1,7 +1,8 @@
 import { useStore } from 'vuex';
-import { ref, computed, Ref } from 'vue';
+import { ref, computed } from 'vue';
 import { SET_ACTIVE_CHARACTER, SET_EDIT_CHARACTER, SET_EDIT_PARTNER, UPLOAD_SHOP_JSON } from '@/store/actions';
-import { Cart, Character, Class, Classes, Partner, PL, Role, Shop, Subclass, User } from 'fm-tools';
+import { Role } from '@/models';
+import { Cart, Character, CharType, Class, Classes, Partner, PL, Shop, Subclass, User } from 'fm-tools';
 
 export function getStoreUtils() {
   const store = useStore();
@@ -43,12 +44,12 @@ export function getStoreUtils() {
 
   const isAuthenticated = computed((): boolean => store.getters.isAuthenticated);
 
-  const setupClasses = (character: Ref<Character>) => {
+  const setupClasses = (type: CharType) => {
     const cls = ref({} as Classes);
     const classNames = ref([] as string[]);
 
     for (const c of classes.value) {
-      if (!c.hidden || (Role[profile.value.role] >= Role['Staff' as never] && c.type === character.value.type)) {
+      if (!c.hidden || (Role[profile.value.role] >= Role['Staff' as never] && c.type === type)) {
         cls.value[c.name] = {
           name: c.name,
           type: c.type,

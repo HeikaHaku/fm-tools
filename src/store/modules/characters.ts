@@ -1,5 +1,4 @@
 import { default as Axios } from 'axios';
-import { Character, Partner } from 'fm-tools';
 import {
   NEW_CHARACTER,
   SET_ACTIVE_CHARACTER,
@@ -18,6 +17,7 @@ import {
   SUCCESS,
   ERROR,
 } from '../actions';
+import { Character, Partner } from 'fm-tools';
 
 export default {
   state: () => ({
@@ -69,7 +69,7 @@ export default {
           if (state.character?._id === (character as any)?._id) commit(SET_ACTIVE_CHARACTER, null);
           dispatch(USER_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },
@@ -120,7 +120,7 @@ export default {
           commit(DELETE_PARTNER, partner);
           dispatch(USER_REQUEST);
         })
-        .catch((err) => {
+        .catch(() => {
           commit(CHANGE_STATE, ERROR, { root: true });
         });
     },

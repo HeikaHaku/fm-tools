@@ -1,9 +1,9 @@
 // Formula for calculating CP of DNA/DigiXros forms: CP of new form = (Digimon 1 CP + Digimon 2 CP +... Digimon N CP) * 1.5
 // Total EP cost of new form = 2 * CP of new form
 
-import { PowerLevels } from '.';
+import { PowerLevel } from '.';
 
-export function FormCP(...digimon: PowerLevels[]): number;
+export function FormCP(...digimon: PowerLevel[]): number;
 
 export function FormCP(...digimon: number[]): number;
 

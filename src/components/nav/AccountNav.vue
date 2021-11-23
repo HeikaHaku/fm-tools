@@ -1,7 +1,7 @@
 <template>
   <v-menu offset-y left open-on-hover transition="slide-y-transition">
-    <template v-slot:activator="{ on, attrs }">
-      <v-btn v-bind="attrs" v-on="on" text>
+    <template #activator="{ on, attrs }">
+      <v-btn v-bind="attrs" text v-on="on">
         <v-icon left icon="mdi-account-circle" />
         Account
       </v-btn>
@@ -30,7 +30,7 @@ import { useStore } from 'vuex';
 import { useRoute, useRouter } from 'vue-router';
 import { Character } from 'fm-tools';
 
-const { account, logout, auth, print } = getUtils();
+const { account, logout } = getUtils();
 const { setCharacter, setEditCharacter, activeCharacter, characters } = getStoreUtils();
 const store = useStore();
 const route = useRoute();
