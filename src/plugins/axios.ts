@@ -1,9 +1,12 @@
-import Vue from 'vue';
+import { App } from 'vue';
 import Axios from 'axios';
+import VueAxios from 'vue-axios';
 import SecureLS from 'secure-ls';
 const ls = new SecureLS({ isCompression: false });
 
-Vue.prototype.$http = Axios;
+export function useAxios(app: App<Element>) {
+  return app.use(VueAxios, Axios);
+}
 
 export function setToken(token?: unknown): void {
   token = token || ls.get('user-token');
