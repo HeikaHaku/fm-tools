@@ -2,7 +2,6 @@
   <div class="charapp">
     <!--<component :is="HumanForm" :model="{ name: 'Test' }" />-->
     <!--<component :is="model.component" :model="model.list[index]" />-->
-    {{ test }}
   </div>
 </template>
 
