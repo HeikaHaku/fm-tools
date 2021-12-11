@@ -1,3 +1,70 @@
+# Changelog
+
+All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+
+## [2.0.0-alpha.0](https://github.com/HeikaHaku/fm-tools/compare/v1.0.7...v2.0.0-alpha.0) (2021-12-11)
+
+
+### Features
+
+*  Human Component Vue 3 Compat. ([f5c8868](https://github.com/HeikaHaku/fm-tools/commit/f5c8868d490f4ecd444534fc3168ef0b3fee17c6))
+* Account Component Vue 3 Compat. ([1205830](https://github.com/HeikaHaku/fm-tools/commit/1205830e400ff12ce842ed731aa3d80a081c54e6))
+* Admin and Auth Modules Vue 3 Compat. ([edafd70](https://github.com/HeikaHaku/fm-tools/commit/edafd703ccff778be3a40dda259d32c7c2fc2ea4))
+* Admin Character Component Vue 3 Compat. ([9d5a014](https://github.com/HeikaHaku/fm-tools/commit/9d5a01422ec5b51138f473431fdc7eb525de871c))
+* Admin Home Component Vue 3 Compat. ([a3bcbc9](https://github.com/HeikaHaku/fm-tools/commit/a3bcbc928a9f088d3ed46ead721896bb1b0d5daf))
+* Admin Shops Component Vue 3 Compat. ([00fb362](https://github.com/HeikaHaku/fm-tools/commit/00fb362b572edbc14499fd4202a608084215950d))
+* Audit Component Vue 3 Compat. ([8f05283](https://github.com/HeikaHaku/fm-tools/commit/8f05283b219f7bb4a90f1acaf3e0b696aa489180))
+* Audit Logs Component. ([545c4b6](https://github.com/HeikaHaku/fm-tools/commit/545c4b60599d06ff254895b4e52255738ffea5cf))
+* Cart Component Vue 3 Compat. ([706826e](https://github.com/HeikaHaku/fm-tools/commit/706826eac55213fc0085d30b21a928ebe91bc37b))
+* ChangeEmail Component Vue 3 Compat. ([fd9cb19](https://github.com/HeikaHaku/fm-tools/commit/fd9cb19f199c93b39bc8d2fadfde197738b6faad))
+* Character Component Vue 3 Compat. ([460b146](https://github.com/HeikaHaku/fm-tools/commit/460b14621d70c4a75bcd96d2d8faf0920065938f))
+* CharApp Component Vue 3 Compat. ([79415a4](https://github.com/HeikaHaku/fm-tools/commit/79415a4fece7cec25155540d21c372cd623fc31f))
+* Classes Module Vue 3 Compat. ([a596d1a](https://github.com/HeikaHaku/fm-tools/commit/a596d1a58944d1df9421b415431d6dd0f052a9bb))
+* Cleaned up Composables and Models. ([1483a5a](https://github.com/HeikaHaku/fm-tools/commit/1483a5a219f031b76e3a196d130ed421eb411a9a))
+* Cleaner Vuex Store Modules. ([4b83963](https://github.com/HeikaHaku/fm-tools/commit/4b839634aa3d83ad54a90201c616104555cee8db))
+* Converted Login.vue to Vue 3. ([52a7bd9](https://github.com/HeikaHaku/fm-tools/commit/52a7bd9096ccd88c52dd6a77f5403120a43c1a55))
+* CustomDigi Component Vue 3 Compat. ([ca59477](https://github.com/HeikaHaku/fm-tools/commit/ca594779734e42eee0987e10e97caacab64a7a7e))
+* Digimon Component Vue 3 Compat. ([abc20df](https://github.com/HeikaHaku/fm-tools/commit/abc20df6016430add0fbabc0853f0c391ba5f5b5))
+* EP Calc Components Vue 3 Compatbility. ([48cbb88](https://github.com/HeikaHaku/fm-tools/commit/48cbb888917024328a84841356a6cafc2b366091))
+* Fetch Audit Logs Store Action. ([c14e3c3](https://github.com/HeikaHaku/fm-tools/commit/c14e3c31f36d8c0e833dea1a86bb53f01339cbbb))
+* First composable functions. TODO: Split Utils. ([2a26ff9](https://github.com/HeikaHaku/fm-tools/commit/2a26ff9ec8d78f8011323108d9fe5dbe470e5a47))
+* Fixed Cart Types. ([bcccef2](https://github.com/HeikaHaku/fm-tools/commit/bcccef24cc434763f74e4c69e534b433618f987e))
+* Formulas Module Vue 3 Compat. ([0a0a6d8](https://github.com/HeikaHaku/fm-tools/commit/0a0a6d80f0f9179c6ba9687721ee06d638581fdf))
+* Hide Shop/Item Toggles. ([4214e6a](https://github.com/HeikaHaku/fm-tools/commit/4214e6adc6a5d12fab6f7dc76c924876982deb01))
+* Main files converted to Vue 3. ([e97ff89](https://github.com/HeikaHaku/fm-tools/commit/e97ff891438b1da55c0b427f881be3cd78a3b0aa))
+* Member Component Vue 3 Compat. ([96e95cc](https://github.com/HeikaHaku/fm-tools/commit/96e95cc29ac53a635b0288dca9a7b29bd0b06f95))
+* Members Admin Component Vue 3 Compat. ([67f9e2d](https://github.com/HeikaHaku/fm-tools/commit/67f9e2d574fcb786c6a18923bbd58bf029bd5955))
+* More Components Overhauled. ([19257e6](https://github.com/HeikaHaku/fm-tools/commit/19257e6fb1fb08c4852183b3caa66e06eb858a40))
+* Nav Components Vue 3 Compat. ([d9956ad](https://github.com/HeikaHaku/fm-tools/commit/d9956ad9e4bf54edd301f2ff2b4fce6eb6a5a15b))
+* Nav Store Module for passing parameters to nav routes. ([5e995fe](https://github.com/HeikaHaku/fm-tools/commit/5e995fe362f9159c84e58d0faeec887de004e479))
+* NewCharacter Component Vue 3 Compat. ([67d069a](https://github.com/HeikaHaku/fm-tools/commit/67d069a518909579b0f3ada8e28c4d9779e1a6cb))
+* Package-based Routes. ([7eb9aa1](https://github.com/HeikaHaku/fm-tools/commit/7eb9aa18e552d2500113167cb3bf8ed44547ed25))
+* Partner Component Vue 3 Compat. ([24ccdb3](https://github.com/HeikaHaku/fm-tools/commit/24ccdb30e593222c1805121e3331a54346cd660c))
+* Power Levels Module Vue 3 Compatibility. ([4d37d6a](https://github.com/HeikaHaku/fm-tools/commit/4d37d6a0de5db1ea309c7ea6a7b2398c48fe538b))
+* PowerLevels Admin Component Vue 3 Compat. ([e5d77d5](https://github.com/HeikaHaku/fm-tools/commit/e5d77d59fb8443f47cdd33651800e5b89b55d142))
+* Profile Component Vue 3 Compat. ([212fff3](https://github.com/HeikaHaku/fm-tools/commit/212fff347cc407d4596c0a185aeb381c576e9d87))
+* Quick Jump to Active Inventory. closes [#158](https://github.com/HeikaHaku/fm-tools/issues/158) ([6edc57a](https://github.com/HeikaHaku/fm-tools/commit/6edc57a0dd6ba6fb02a2477fe47ef49d6c1c1d45))
+* Register Component Vue 3 Compat. ([89ac8a8](https://github.com/HeikaHaku/fm-tools/commit/89ac8a845633ef56be7c283a9dd417ab5115572c))
+* ResetPassword Component Vue 3 Compat. ([d4e712d](https://github.com/HeikaHaku/fm-tools/commit/d4e712dd1be2df1c26f8f7de7945299cf1526485))
+* Router Vue 3 Compat. ([2c9f97e](https://github.com/HeikaHaku/fm-tools/commit/2c9f97e863414f82c4a96da83dca61fc01caa3d3))
+* Shop Component Vue 3 Compat. ([0cd7cea](https://github.com/HeikaHaku/fm-tools/commit/0cd7ceae24faa3f6048420eaa97271e8ae8baeab))
+* Shop Store Module Vue 3 Compatibility. ([f9167aa](https://github.com/HeikaHaku/fm-tools/commit/f9167aa5aade91537a1a3d6f274fb1d7b8b20fb9))
+* ShopInventory Component Vue 3 Compat. ([7beede9](https://github.com/HeikaHaku/fm-tools/commit/7beede9264a925ac2b2cb177db660ef9b11477aa))
+* Shops Update. TODO: Finish Shop Update. ([011f10a](https://github.com/HeikaHaku/fm-tools/commit/011f10a8f63e84ad11dc53ae16245b90ef58db88))
+* Split Tools into separate packages with their own versioning. ([a573827](https://github.com/HeikaHaku/fm-tools/commit/a57382774a86c11cd45f64fdd264caf92f9aab28))
+* Started Components Overhaul and Type Cleanup ([77f2160](https://github.com/HeikaHaku/fm-tools/commit/77f216004cb28f796f605f822cbde73005806faa))
+* Type Definitions for FM-Tools. ([f1130d2](https://github.com/HeikaHaku/fm-tools/commit/f1130d2b1c9d53c06023937418ad258c5a1bc685))
+* Updated Plugins. ([a04636e](https://github.com/HeikaHaku/fm-tools/commit/a04636e34888d71f43a11f37fb7284aaa265ed45))
+* User, Nav, and Version Modules converted to Vue 3. ([bdfc018](https://github.com/HeikaHaku/fm-tools/commit/bdfc018fa216cbf681e3296b8cc0801c9f348564))
+* Vuex Store converted to Vue 3. ([f933d05](https://github.com/HeikaHaku/fm-tools/commit/f933d056f00ba85739867ad2a36dfdec597e8f3d))
+
+
+### Bug Fixes
+
+* Fixed Cart Limit. ([7410977](https://github.com/HeikaHaku/fm-tools/commit/741097790603b967b72dcf455a217f0ee4f405a2))
+* Fixed Sell Bugs and Quantity Updates. ([315185e](https://github.com/HeikaHaku/fm-tools/commit/315185eb17dbf3f92c6de62b93ac8b4b612157f8))
+* Hopefully make Router BeforeEach function composable. ([21f7d6e](https://github.com/HeikaHaku/fm-tools/commit/21f7d6e57810da6443e24961f4351141e02c8ea4))
+
 #### 1.0.7 (2020-08-27)
 
 ##### New Features
