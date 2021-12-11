@@ -2,14 +2,14 @@ name: Test
 
 on:
   push:
-    tags-ignore:
-      - 'staging'
-      - 'deploy'
     branches-ignore:
       - 'master'
 
 jobs:
   Build:
+    if: contains(github.ref, 'refs/tags/staging') == false
+    if: contains(github.ref, 'refs/tags/deploy') == false
+    
     runs-on: ubuntu-latest
 
     steps:
