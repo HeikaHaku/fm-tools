@@ -1,14 +1,12 @@
 name: CI
 
-on:
-  push:
-    branches: [master]
+on: push
 
 jobs:
   Build:
     if: contains(github.ref, 'refs/tags/staging') == false
     if: contains(github.ref, 'refs/tags/deploy') == false
-    
+
     runs-on: ubuntu-latest
 
     steps:
@@ -28,8 +26,3 @@ jobs:
     #   run: pnpm audit
       - name: Build
         run: pnpm run build
-      - name: Upload Build Artifact.
-        uses: actions/upload-artifact@v2
-        with:
-          name: fm-tools
-          path: dist
