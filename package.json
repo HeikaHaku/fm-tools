@@ -24,7 +24,8 @@
     "release:major": "changelog -M && git add CHANGELOG.md && git commit -S -m \"updated CHANGELOG.md\" && npm version major -s && git push origin --tags",
     "release:minor": "changelog -m && git add CHANGELOG.md && git commit -S -m \"updated CHANGELOG.md\" && npm version minor -s && git push origin --tags",
     "release:patch": "changelog -p && git add CHANGELOG.md && git commit -S -m \"updated CHANGELOG.md\" && npm version patch -s && git push origin --tags",
-    "preinstall": "npx only-allow pnpm"
+    "preinstall": "npx only-allow pnpm",
+    "staging": "git tag -d staging && git push --delete origin staging && git tag -s staging && git push origin --tags"
   },
   "types": "src/types/index.d.ts",
   "tsd": {
