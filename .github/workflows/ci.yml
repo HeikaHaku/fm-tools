@@ -16,6 +16,7 @@ jobs:
         run: git fetch --depth=1 origin +refs/tags/*:refs/tags/*
 
       - name: Set Outputs
+        id: check
         run: |
           tag=""
           if [[ "${{ github.ref }}" == refs/heads/* ]]; then
