@@ -24,7 +24,7 @@
     "old:release:major": "changelog -M && git add CHANGELOG.md && git commit -S -m \"updated CHANGELOG.md\" && npm version major -s && git push --follow-tags",
     "old:release:minor": "changelog -m && git add CHANGELOG.md && git commit -S -m \"updated CHANGELOG.md\" && npm version minor -s && git push --follow-tags",
     "old:release:patch": "changelog -p && git add CHANGELOG.md && git commit -S -m \"updated CHANGELOG.md\" && npm version patch -s && git push --follow-tags",
-    "release:major:pre": "standard-version --prerelease alpha --release-as major"
+    "release:major:pre": "standard-version --prerelease alpha --release-as major",
     "preinstall": "npx only-allow pnpm",
     "push:staging": "git tag -d staging ; git push --delete origin staging ; git tag -as -m staging staging && git push --follow-tags",
     "push:deploy": "git tag -d deploy ; git push --delete origin deploy ; git tag -s deploy && git push --follow-tags"
