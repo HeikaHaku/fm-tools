@@ -4,9 +4,8 @@ on: push
 
 jobs:
   Build:
-    if: !contains(github.ref, 'refs/tags/staging') && !contains(github.ref, 'refs/tags/deploy')
-
     runs-on: ubuntu-latest
+    if: !contains(github.ref, 'refs/tags/staging') && !contains(github.ref, 'refs/tags/deploy')
 
     steps:
       - name: Checkout
