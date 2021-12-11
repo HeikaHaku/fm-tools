@@ -59,12 +59,13 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useStore } from 'vuex';
 import { getTransitions, getUtils, getStoreUtils } from '@fm-tools/core/composables';
 import { CharacterSelect, AccountNav } from '@fm-tools/nav';
 import { Link } from '@fm-tools/core';
+import { CHECK_VERSION } from '@fm-tools/core/store/actions';
 
 const theme = ref('dark' || 'FMDarkTheme');
 const drawer = ref(false);
@@ -81,6 +82,8 @@ const currentTitle = computed(
 
 const { transitionName, transitionMode, transitionEnterActiveClass, beforeEach } = getTransitions();
 router.beforeEach(beforeEach);
+
+onMounted(() => store.dispatch(CHECK_VERSION));
 </script>
 
 <style lang="scss">

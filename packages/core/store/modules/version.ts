@@ -1,4 +1,5 @@
 import { CHECK_VERSION } from '../actions';
+import * as packageJson from '../../../../package.json';
 
 export default {
   state: () => ({
@@ -14,7 +15,7 @@ export default {
   },
 
   mutations: {
-    [CHECK_VERSION]: (state: { packageVersion: string }): void =>
-      (state.packageVersion = process.env.VUE_APP_PACKAGE_VERSION || process.env.VITE_PACKAGE_VERSION || '0.0.0'),
+    [CHECK_VERSION]: (state: { packageVersion: string }) =>
+      (state.packageVersion = packageJson.version || process.env.VUE_APP_PACKAGE_VERSION || process.env.VITE_PACKAGE_VERSION || '0.0.0'),
   },
 };
