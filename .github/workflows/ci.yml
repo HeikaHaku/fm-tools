@@ -2,11 +2,11 @@ name: Test
 
 on:
   push:
-    branches-ignore:
-      - 'master'
     tags-ignore:
       - 'staging'
       - 'deploy'
+    branches-ignore:
+      - 'master'
 
 jobs:
   Build:

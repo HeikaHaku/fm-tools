@@ -2,6 +2,9 @@ name: CI
 
 on:
   push:
+    tags-ignore:
+      - 'staging'
+      - 'deploy'
     branches: [master]
 
 jobs:

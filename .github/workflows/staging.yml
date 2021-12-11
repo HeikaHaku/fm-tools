@@ -1,4 +1,4 @@
-name: CI
+name: Staging
 
 on:
   push:
@@ -43,29 +43,6 @@ jobs:
         with:
           name: fm-tools
           path: dist
-        #uses: dawidd6/action-download-artifact@v2
-        #with:
-          # Optional, GitHub token
-          #github_token: ${{secrets.GITHUB_TOKEN}}
-          # Required, workflow file name or ID
-          #workflow: build.yml
-          # Optional, will get head commit SHA
-          #pr: ${{github.event.pull_request.number}}
-          # Optional, no need to specify if PR is
-          #commit: ${{github.event.pull_request.head.sha}}
-          # Optional, will use the branch
-          #branch: master
-          # Optional, uploaded artifact name,
-          # will download all artifacts if not specified
-          # and extract them in respective subdirectories
-          # https://github.com/actions/download-artifact#download-all-artifacts
-          #name: fm-tools
-          # Optional, directory where to extract artifact
-          #path: dist
-          
-      - name: Display structure of downloaded files
-        run: ls -R
-        working-directory: dist
 
       - name: Copy file via scp
         uses: appleboy/scp-action@master
