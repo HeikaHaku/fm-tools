@@ -21,9 +21,10 @@
     "major": "npm version major -s",
     "minor": "npm version minor -s",
     "patch": "npm version patch -s",
-    "release:major": "changelog -M && git add CHANGELOG.md && git commit -S -m \"updated CHANGELOG.md\" && npm version major -s && git push origin --tags",
-    "release:minor": "changelog -m && git add CHANGELOG.md && git commit -S -m \"updated CHANGELOG.md\" && npm version minor -s && git push origin --tags",
-    "release:patch": "changelog -p && git add CHANGELOG.md && git commit -S -m \"updated CHANGELOG.md\" && npm version patch -s && git push origin --tags",
+    "old:release:major": "changelog -M && git add CHANGELOG.md && git commit -S -m \"updated CHANGELOG.md\" && npm version major -s && git push --follow-tags",
+    "old:release:minor": "changelog -m && git add CHANGELOG.md && git commit -S -m \"updated CHANGELOG.md\" && npm version minor -s && git push --follow-tags",
+    "old:release:patch": "changelog -p && git add CHANGELOG.md && git commit -S -m \"updated CHANGELOG.md\" && npm version patch -s && git push --follow-tags",
+    "release:major:pre": "standard-version --prerelease alpha --release-as major"
     "preinstall": "npx only-allow pnpm",
     "push:staging": "git tag -d staging ; git push --delete origin staging ; git tag -as -m staging staging && git push --follow-tags",
     "push:deploy": "git tag -d deploy ; git push --delete origin deploy ; git tag -s deploy && git push --follow-tags"
@@ -49,6 +50,7 @@
     "register-service-worker": "^1.7.2",
     "roboto-fontface": "*",
     "secure-ls": "^1.2.6",
+    "standard-version": "^9.3.2",
     "vue": "^3.2.24",
     "vue-axios": "^3.4.0",
     "vue-jwt-decode": "^0.1.0",
