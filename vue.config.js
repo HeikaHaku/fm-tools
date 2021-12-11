@@ -25,17 +25,15 @@ module.exports = {
         '@': resolve(__dirname, './src'),
         '@c': resolve(__dirname, './src/components'),
         '@d': resolve(__dirname, './src/directives'),
-        '@f': resolve(__dirname, './src/components/features'),
-        '@h': resolve(__dirname, './src/composables'),
-        '@m': resolve(__dirname, './src/models'),
-        '@p': resolve(__dirname, './src/plugins'),
         '@s': resolve(__dirname, './src/services'),
         '@st': resolve(__dirname, './src/styles'),
-        '@t': resolve(__dirname, './src/types'),
       },
       extensions: ['.js', '.json', '.jsx', '.mjs', '.ts', '.tsx', '.vue'],
       //modules: [path.resolve('src'), 'node_modules'],
     },
+  },
+  pluginOptions: {
+    vuetify: {},
   },
   chainWebpack: (config) => {
     config.plugin('html').tap((args) => {

@@ -15,9 +15,7 @@
     "types": ["webpack-env", "vue-sweetalert2", "prismjs", "jest"],
     "paths": {
       "@/*": ["src/*"],
-      "@c/*": ["src/components/*"],
-      "@h/*": ["src/composables/*"],
-      "@m/*": ["src/models/*"]
+      "@c/*": ["src/components/*"]
     },
     "lib": ["esnext", "dom", "dom.iterable", "scripthost"]
   },

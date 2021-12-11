@@ -62,9 +62,9 @@
 import { ref, computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useStore } from 'vuex';
-import { getTransitions, getUtils, getStoreUtils } from '@h/index';
-import { CharacterSelect, AccountNav } from '@/components/nav';
-import { Link } from 'fm-tools';
+import { getTransitions, getUtils, getStoreUtils } from '@fm-tools/core/composables';
+import { CharacterSelect, AccountNav } from '@fm-tools/nav';
+import { Link } from '@fm-tools/core';
 
 const theme = ref('dark' || 'FMDarkTheme');
 const drawer = ref(false);
@@ -75,7 +75,9 @@ const store = useStore();
 const { nav } = getUtils();
 const { characters } = getStoreUtils();
 
-const currentTitle = computed(() => nav.value.find((u: Link) => u.link === route.path)?.title || nav.value.find((u) => u.link === route.path)?.name || '');
+const currentTitle = computed(
+  () => nav.value.find((u: Link) => u.link === route.path)?.title || nav.value.find((u: Link) => u.link === route.path)?.name || ''
+);
 
 const { transitionName, transitionMode, transitionEnterActiveClass, beforeEach } = getTransitions();
 router.beforeEach(beforeEach);

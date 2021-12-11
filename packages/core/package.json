@@ -1,0 +1,27 @@
+{
+  "name": "@fm-tools/core",
+  "version": "1.0.0",
+  "description": "Shared Utilities for FM-Toolkit",
+  "author": "HeikaHaku",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "main": "index.ts",
+  "dependencies": {
+    "@mdi/font": "5.9.55",
+    "roboto-fontface": "*",
+    "vue3-quill": "^0.2.6",
+    "vuetify": "^3.0.0-alpha.12",
+    "webfontloader": "^1.0.0"
+  },
+  "devDependencies": {
+    "@vue/cli-plugin-babel": "5.0.0-beta.7",
+    "@vue/cli-service": "5.0.0-beta.7",
+    "sass": "^1.38.0",
+    "sass-loader": "^10.0.0",
+    "vue-cli-plugin-vuetify": "^2.4.5",
+    "vuetify-loader": "^2.0.0-alpha.0"
+  },
+  "license": "ISC",
+  "typings": "./index.d.ts"
+}
