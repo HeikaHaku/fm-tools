@@ -108,19 +108,19 @@ const store = useStore();
 const Humans: ModelList<HumanModel> = {
   list: [] as HumanModel[],
   component: HumanForm,
-  add: () => Humans.list.push({ id: 'human-' + Humans.list.length } as HumanModel),
+  add: () => Humans.list.push(HumanFactory({ id: `human-${Humans.list.length}` })),
   window: 0,
 };
 const Digimon: ModelList<DigimonModel> = {
   list: [] as DigimonModel[],
   component: DigimonForm,
-  add: () => Digimon.list.push({ id: 'digimon-' + Digimon.list.length } as DigimonModel),
+  add: () => Digimon.list.push(DigimonFactory({ id: `digimon-${Digimon.list.length}` })),
   window: 0,
 };
 const Custom: ModelList<CustomDigiModel> = {
   list: [] as CustomDigiModel[],
   component: CustomDigiForm,
-  add: () => Custom.list.push({ id: 'custom-' + Custom.list.length } as CustomDigiModel),
+  add: () => Custom.list.push(CustomFactory({ id: `custom-${Custom.list.length}` })),
   window: 0,
 };
 const models: { [key: string]: ModelList<Model> } = { Humans, Digimon, Custom };
