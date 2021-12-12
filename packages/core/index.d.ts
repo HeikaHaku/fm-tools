@@ -179,6 +179,8 @@ export type Rules = { [name: string]: Rule[] };
 export type ModelList<T extends Model> = {
   list: T[];
   component: Component;
+  add: () => number;
+  window: number;
 };
 
 export interface Model {
