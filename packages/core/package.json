@@ -7,7 +7,28 @@
   "typings": "./index.d.ts",
   "main": "./index.ts",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "release:major:prea": "standard-version -s --prerelease alpha --release-as major",
+    "release:minor:prea": "standard-version -s --prerelease alpha --release-as minor",
+    "release:patch:prea": "standard-version -s --prerelease alpha --release-as patch",
+    "release:major:preb": "standard-version -s --prerelease beta --release-as major",
+    "release:minor:preb": "standard-version -s --prerelease beta --release-as minor",
+    "release:patch:preb": "standard-version -s --prerelease beta --release-as patch",
+    "release:major:prec": "standard-version -s --prerelease rc --release-as major",
+    "release:minor:prec": "standard-version -s --prerelease rc --release-as minor",
+    "release:patch:prec": "standard-version -s --prerelease rc --release-as patch",
+    "release:prea": "standard-version -s --prerelease alpha",
+    "release:preb": "standard-version -s --prerelease beta",
+    "release:prec": "standard-version -s --prerelease rc",
+    "release:major": "standard-version -s --release-as major",
+    "release:minor": "standard-version -s --release-as minor",
+    "release:patch": "standard-version -s --release-as patch"
+  },
+  "standard-version": {
+    "skip": {
+      "tag": true,
+      "changelog": true
+    }
   },
   "dependencies": {
     "@mdi/font": "5.9.55",
@@ -21,6 +42,7 @@
     "@vue/cli-service": "5.0.0-beta.7",
     "sass": "^1.45.0",
     "sass-loader": "^10.2.0",
+    "standard-version": "^9.3.2",
     "vue-cli-plugin-vuetify": "^2.4.5",
     "vuetify-loader": "^2.0.0-alpha.9"
   }
