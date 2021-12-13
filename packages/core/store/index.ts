@@ -3,7 +3,7 @@ import createPersistedState from 'vuex-persistedstate';
 import SecureLS from 'secure-ls';
 const ls = new SecureLS({ isCompression: false });
 import { admin, auth, cart, characters, classes, formulas, nav, powerLevels, shops, user, version } from './modules';
-import { CHANGE_STATE, LOADING, SUCCESS, ERROR } from './actions';
+import { CHANGE_STATE } from './actions';
 
 const debug = process.env.NODE_ENV !== 'production';
 
