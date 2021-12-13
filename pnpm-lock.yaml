@@ -82,7 +82,7 @@ importers:
       vue-sweetalert2: ^5.0.2
       vue-tsc: ^0.29.8
       vue3-perfect-scrollbar: ^1.5.5
-      vuedraggable: ^2.24.3
+      vuedraggable: ^4.1.0
       vuetify: ^3.0.0-alpha.12
       vuetify-loader: ^2.0.0-alpha.9
       vuex: ^4.0.2
@@ -114,7 +114,7 @@ importers:
       vue-router: 4.0.12_vue@3.2.26
       vue-sweetalert2: 5.0.2_vue@3.2.26
       vue3-perfect-scrollbar: 1.5.5
-      vuedraggable: 2.24.3
+      vuedraggable: 4.1.0_vue@3.2.26
       vuetify: 3.0.0-alpha.12_vue@3.2.26
       vuex: 4.0.2_vue@3.2.26
       vuex-persistedstate: 4.1.0_vuex@4.0.2
@@ -539,11 +539,13 @@ importers:
       standard-version: ^9.3.2
       typescript: ^4.5.3
       vue: ^3.2.24
+      vuedraggable: ^4.1.0
     dependencies:
       '@tiptap/starter-kit': 2.0.0-beta.157
       '@tiptap/vue-3': 2.0.0-beta.83_vue@3.2.24
       core-js: 3.19.3
       vue: 3.2.24
+      vuedraggable: 4.1.0_vue@3.2.24
     devDependencies:
       '@typescript-eslint/eslint-plugin': 5.6.0_0d0cecf582ba45923647a091322795b0
       '@typescript-eslint/parser': 5.6.0_eslint@8.4.1+typescript@4.5.3
@@ -11750,8 +11752,8 @@ packages:
       websocket-driver: 0.7.4
     dev: true
 
-  /sortablejs/1.10.2:
-    resolution: {integrity: sha512-YkPGufevysvfwn5rfdlGyrGjt7/CRHwvRPogD/lC+TnvcN29jDpCifKP+rBqf+LRldfXSTh+0CGLcSg0VIxq3A==}
+  /sortablejs/1.14.0:
+    resolution: {integrity: sha512-pBXvQCs5/33fdN1/39pPL0NZF20LeRbLQ5jtnheIPN9JQAaufGjKdWduZn4U7wCtVuzKhmRkI0DFYHYRbB2H1w==}
     dev: false
 
   /source-list-map/2.0.1:
@@ -13198,10 +13200,22 @@ packages:
       postcss-import: 12.0.1
     dev: false
 
-  /vuedraggable/2.24.3:
-    resolution: {integrity: sha512-6/HDXi92GzB+Hcs9fC6PAAozK1RLt1ewPTLjK0anTYguXLAeySDmcnqE8IC0xa7shvSzRjQXq3/+dsZ7ETGF3g==}
+  /vuedraggable/4.1.0_vue@3.2.24:
+    resolution: {integrity: sha512-FU5HCWBmsf20GpP3eudURW3WdWTKIbEIQxh9/8GE806hydR9qZqRRxRE3RjqX7PkuLuMQG/A7n3cfj9rCEchww==}
+    peerDependencies:
+      vue: ^3.0.1
     dependencies:
-      sortablejs: 1.10.2
+      sortablejs: 1.14.0
+      vue: 3.2.24
+    dev: false
+
+  /vuedraggable/4.1.0_vue@3.2.26:
+    resolution: {integrity: sha512-FU5HCWBmsf20GpP3eudURW3WdWTKIbEIQxh9/8GE806hydR9qZqRRxRE3RjqX7PkuLuMQG/A7n3cfj9rCEchww==}
+    peerDependencies:
+      vue: ^3.0.1
+    dependencies:
+      sortablejs: 1.14.0
+      vue: 3.2.26
     dev: false
 
   /vuetify-loader/2.0.0-alpha.9_4456993e58af35bfe2b80d15c28300f6:
