@@ -68,10 +68,8 @@ export type Item = {
 };
 
 export type Inventory = {
-  category: {
-    name: string;
-    items: Item[];
-  };
+  category?: string;
+  items: Item[];
 }[];
 
 export type InventoryItem = {
