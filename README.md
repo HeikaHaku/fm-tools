@@ -1,7 +1,5 @@
-###### Front End
-[![CI](https://github.com/HeikaHaku/fm-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/HeikaHaku/fm-tools/actions/workflows/ci.yml)
-###### Back End
-[![CI](https://github.com/HeikaHaku/fm-db/actions/workflows/ci.yml/badge.svg)](https://github.com/HeikaHaku/fm-db/actions/workflows/ci.yml)
+
+[![Frontend](https://github.com/HeikaHaku/fm-tools/actions/workflows/frontend.yml/badge.svg)](https://github.com/HeikaHaku/fm-tools/actions/workflows/frontend.yml) [![Backend](https://github.com/HeikaHaku/fm-tools/actions/workflows/backend.yml/badge.svg)](https://github.com/HeikaHaku/fm-tools/actions/workflows/backend.yml)
 
 # fm-tools
 
