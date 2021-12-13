@@ -13,7 +13,6 @@
     "sourceMap": true,
     "baseUrl": ".",
     "outDir": "dist",
-    "skipLibCheck": true,
     "paths": {
       "*": ["node_modules/*"]
     }

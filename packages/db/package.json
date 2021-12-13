@@ -10,7 +10,7 @@
     "major": "npm version major && git push origin --tags",
     "minor": "npm version minor && git push origin --tags",
     "patch": "npm version patch && git push origin --tags",
-    "compile": "tsc",
+    "compile": "tsc --skipLibCheck",
     "start": "pnpm compile && node .",
     "release:major:prea": "standard-version -s --prerelease alpha --release-as major ; git push --follow-tags",
     "release:minor:prea": "standard-version -s --prerelease alpha --release-as minor ; git push --follow-tags",
