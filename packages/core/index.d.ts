@@ -31,7 +31,7 @@ export type Formula = {
 export type Link = { icon: string; name: string; label?: string; link?: string; title?: string; tab?: string; auth?: Role | boolean };
 export type NavList = Link[];
 
-export type CartItem = InventoryItem & { limit?: number; veteran: boolean };
+export type CartItem = InventoryItem;
 
 export type Cart = CartItem[];
 
@@ -86,6 +86,8 @@ export type InventoryItem = {
   image?: string;
   type: ItemType;
   restriction?: string;
+  limit?: number;
+  veteran: boolean;
 };
 
 export type Shop = {
