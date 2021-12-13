@@ -48,7 +48,7 @@ jobs:
     # - name: Run PNPM Audit
     #   run: pnpm audit
       - name: Build
-        run: pnpm build --filter @fm-tools/db
+        run: pnpm compile --filter @fm-tools/db
       - name: Upload Build Artifact.
         if: github.ref == 'refs/tags/staging' || github.ref == 'refs/tags/deploy'
         uses: actions/upload-artifact@v2
