@@ -1,0 +1,99 @@
+name: Frontend
+
+on:
+  push:
+    paths-ignore:
+      - '/packages/db'
+
+jobs:
+  Prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      head_tag: ${{ steps.check.outputs.head_tag }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+
+      - name: Retrieve Tags
+        run: git fetch --depth=1 origin +refs/tags/*:refs/tags/*
+
+      - name: Set Outputs
+        id: check
+        run: |
+          tag=""
+          if [[ "${{ github.ref }}" == refs/heads/* ]]; then
+            tag="$(git tag --points-at HEAD)"
+          fi
+          echo "::set-output name=head_tag::${tag}"
+
+  Build:
+    runs-on: ubuntu-latest
+    needs: Prepare
+    if: github.event_name == 'push' && needs.Prepare.outputs.head_tag == ''
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v1
+
+      - name: Install PNPM
+        uses: pnpm/action-setup@v2.0.1
+        with:
+          version: ^6.23.1
+
+      - name: Install Dependencies
+        run: pnpm i -r
+      - name: Run Linter
+        run: pnpm lint -r
+    # - name: Run PNPM Audit
+    #   run: pnpm audit
+      - name: Build
+        run: pnpm build -r
+      - name: Upload Build Artifact.
+        if: github.ref == 'refs/tags/staging' || github.ref == 'refs/tags/deploy'
+        uses: actions/upload-artifact@v2
+        with:
+          name: fm-tools
+          path: dist
+
+  Deploy:
+    runs-on: ubuntu-latest
+    needs: Build
+    if: github.ref == 'refs/tags/staging' || github.ref == 'refs/tags/deploy'
+
+    steps:
+      - uses: actions/checkout@v1
+
+      - name: Download artifact
+        uses: actions/download-artifact@v2
+        with:
+          name: fm-tools
+          path: dist
+
+      - name: Deploy to Staging
+        if: github.ref == 'refs/tags/staging'
+        uses: appleboy/scp-action@master
+        env:
+          HOST: ${{ secrets.HOST }}
+          USERNAME: ${{ secrets.USERNAME }}
+          PORT: ${{ secrets.PORT }}
+          KEY: ${{ secrets.SSHKEY }}
+        with:
+          source: 'dist/*'
+          target: '~/staging/fm-tools'
+          strip_components: 1
+          rm: true
+
+      - name: Deploy to Production
+        if: github.ref == 'refs/tags/deploy'
+        uses: appleboy/scp-action@master
+        env:
+          HOST: ${{ secrets.HOST }}
+          USERNAME: ${{ secrets.USERNAME }}
+          PORT: ${{ secrets.PORT }}
+          KEY: ${{ secrets.SSHKEY }}
+        with:
+          source: 'dist/*'
+          target: '~/fm-tools'
+          strip_components: 1
+          rm: true

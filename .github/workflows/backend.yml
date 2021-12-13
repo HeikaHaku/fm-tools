@@ -1,6 +1,9 @@
-name: CI
+name: Backend
 
-on: push
+on:
+  push:
+    paths:
+      - '/packages/db'
 
 jobs:
   Prepare:
@@ -39,19 +42,19 @@ jobs:
           version: ^6.23.1
 
       - name: Install Dependencies
-        run: pnpm i -r
+        run: pnpm i --filter @fm-tools/db
       - name: Run Linter
-        run: pnpm lint -r
+        run: pnpm lint --filter @fm-tools/db
     # - name: Run PNPM Audit
     #   run: pnpm audit
       - name: Build
-        run: pnpm build -r
+        run: pnpm build --filter @fm-tools/db
       - name: Upload Build Artifact.
         if: github.ref == 'refs/tags/staging' || github.ref == 'refs/tags/deploy'
         uses: actions/upload-artifact@v2
         with:
-          name: fm-tools
-          path: dist
+          name: fm-db
+          path: packages/db/dist
 
   Deploy:
     runs-on: ubuntu-latest
@@ -64,22 +67,8 @@ jobs:
       - name: Download artifact
         uses: actions/download-artifact@v2
         with:
-          name: fm-tools
+          name: fm-db
           path: dist
-
-      - name: Deploy to Staging
-        if: github.ref == 'refs/tags/staging'
-        uses: appleboy/scp-action@master
-        env:
-          HOST: ${{ secrets.HOST }}
-          USERNAME: ${{ secrets.USERNAME }}
-          PORT: ${{ secrets.PORT }}
-          KEY: ${{ secrets.SSHKEY }}
-        with:
-          source: 'dist/*'
-          target: '~/staging/fm-tools'
-          strip_components: 1
-          rm: true
 
       - name: Deploy to Production
         if: github.ref == 'refs/tags/deploy'
@@ -91,6 +80,5 @@ jobs:
           KEY: ${{ secrets.SSHKEY }}
         with:
           source: 'dist/*'
-          target: '~/fm-tools'
+          target: '~/fm-db'
           strip_components: 1
-          rm: true
