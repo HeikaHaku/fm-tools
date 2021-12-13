@@ -6,6 +6,7 @@ export * from './classes';
 export * from './formulas';
 export * from './nav';
 export * from './power-levels';
+export * from './stats';
 export * from './shops';
 export * from './user';
 export * from './version';
