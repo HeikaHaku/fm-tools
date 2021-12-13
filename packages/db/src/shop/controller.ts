@@ -1,8 +1,7 @@
 import Shops from './model';
-import { Shop } from '.';
 import { Request, Response } from 'express';
 import Audits from '../admin/model';
-import { User } from '../user';
+import { Shop } from '@fm-tools/core';
 
 /* ---------------Shop--------------- */
 
@@ -298,22 +297,25 @@ export const deleteItem = (req: Request, res: Response) => {
         });
 
       item.remove();
-      shop.save(async (err) => {
-        if (err)
-          return res.status(500).json({
+      return shop
+        .save()
+        .then(async () => {
+          await new Audits({
+            member: JSON.parse(req.params['userData']).name,
+            action: 'Deleted Item',
+            other: `Item: ${req.params['name']} - Shop: ${req.params['shop']}`,
+          }).save();
+          return res.status(200).json({
+            message: `Successfully Deleted Item ${req.params['name']} from Shop ${req.params['shop']}.`,
+            shop: shop,
+          });
+        })
+        .catch(async (err) =>
+          res.status(500).json({
             title: 'Something went wrong.',
             err: err,
-          });
-        await new Audits({
-          member: JSON.parse(req.params['userData']).name,
-          action: 'Deleted Item',
-          other: `Item: ${req.params['name']} - Shop: ${req.params['shop']}`,
-        }).save();
-        return res.status(200).json({
-          message: `Successfully Deleted Item ${req.params['name']} from Shop ${req.params['shop']}.`,
-          shop: shop,
-        });
-      });
+          })
+        );
     }
   );
 };

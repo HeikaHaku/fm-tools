@@ -7,7 +7,7 @@ import credentials from '../../.credentials.json';
 // @ts-ignore
 import token from '../../token.json';
 import { Request, Response } from 'express';
-import { User } from '.';
+import { User, Role } from '@fm-tools/core';
 import { pick } from 'lodash-es';
 
 export const registerNewUser = async (req: Request, res: Response) => {
@@ -20,7 +20,7 @@ export const registerNewUser = async (req: Request, res: Response) => {
 
     if (req.body.role) delete req.body.role;
     let user = new Users(req.body);
-    if (!users.length) user.role = 'Root';
+    if (!users.length) user.role = Role.Root;
 
     Users.findOne(
       {

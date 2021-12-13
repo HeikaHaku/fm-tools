@@ -1,6 +1,6 @@
 import Users from '../user/model';
 import Audits from '../admin/model';
-import { CartTotals } from '.';
+import { CartTotals } from '@fm-tools/core';
 import { Request, Response } from 'express';
 import { union } from 'lodash-es';
 import { Currency } from '@fm-tools/core';

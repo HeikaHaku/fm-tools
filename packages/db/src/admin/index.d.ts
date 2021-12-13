@@ -1,10 +1,4 @@
 import { Document, Model } from 'mongoose';
-
-declare type Audit = {
-  created: Date;
-  member: string;
-  action: string;
-  other: string;
-} & Document;
+import { Audit } from '@fm-tools/core';
 
 declare type AuditModel = Model<Audit>;

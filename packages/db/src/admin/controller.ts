@@ -1,8 +1,7 @@
 import { pick } from 'lodash-es';
 import Audits from './model';
 import Users from '../user/model';
-import { Audit } from '.';
-import { User } from '../user';
+import { User, Role } from '@fm-tools/core';
 import { Request, Response } from 'express';
 
 export const fetchUser = async (req: Request, res: Response) => {
@@ -51,16 +50,10 @@ export const updateMember = (req: Request, res: Response) => {
             message: 'User Not Found.',
           },
         });
-      let access = {
-        Member: 0,
-        Staff: 1,
-        Admin: 2,
-        Root: 3,
-      };
-      if (userData.role !== user.role && (userData.role === 'Root' || access[JSON.parse(req.params['staffData']).role as never] < access[userData.role]))
+      if (userData.role !== user.role && (userData.role === Role.Root || Role[JSON.parse(req.params['staffData']).role as never] < Role[userData.role]))
         return res.status(400).json({
           title: 'Unauthorized',
-          message: `${userData.role === 'Root' ? 'Root User cannot be changed through the Admin CP.' : 'You cannot modify this user.'}`,
+          message: `${userData.role === Role.Root ? 'Root User cannot be changed through the Admin CP.' : 'You cannot modify this user.'}`,
         });
       userData.role = user.role;
       userData.currencies = user.currencies;

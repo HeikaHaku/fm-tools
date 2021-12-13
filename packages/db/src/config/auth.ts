@@ -2,8 +2,7 @@ import { JwtPayload, verify } from 'jsonwebtoken';
 const SECRET = process.env.SECRET || 'secret'; // Failsafe if secret is missing.
 import Users from '../user/model';
 import Mails from '../mailer/model';
-import { User } from '../user';
-import { Role } from '@fm-tools/core';
+import { Role, User } from '@fm-tools/core';
 import { NextFunction, Response, Request } from 'express';
 
 export const auth = async (req: Request, res: Response, next: NextFunction) => {

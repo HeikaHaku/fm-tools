@@ -1,5 +1,6 @@
 import { Schema, model } from 'mongoose';
-import { ShopModel, Inventory } from '.';
+import { ShopModel } from '.';
+import { Inventory } from '@fm-tools/core';
 
 const itemSchema = new Schema({
   name: {

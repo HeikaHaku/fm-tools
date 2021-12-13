@@ -1,5 +1,5 @@
 import Classes from './model';
-import { Class } from '.';
+import { Class } from '@fm-tools/core';
 import Audits from '../admin/model';
 import { Request, Response } from 'express';
 

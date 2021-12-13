@@ -7,7 +7,7 @@ import credentials from '../../.credentials.json';
 // @ts-ignore
 import token from '../../token.json';
 import { Request, Response } from 'express';
-import { User } from '../user';
+import { User } from '@fm-tools/core';
 
 export const resetPassword = async (req: Request, res: Response) => {
   const user = await Users.findOne({
