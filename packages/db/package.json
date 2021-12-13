@@ -5,7 +5,7 @@
   "main": "dist/server.js",
   "types": "src/index.d.ts",
   "scripts": {
-    "lint": "eslint ./**",
+    "lint": "eslint .",
     "test": "echo \"Error: no test specified\" && exit 1",
     "major": "npm version major && git push origin --tags",
     "minor": "npm version minor && git push origin --tags",
