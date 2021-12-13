@@ -19,7 +19,7 @@ export const registerNewUser = async (req: Request, res: Response) => {
       });
 
     if (req.body.role) delete req.body.role;
-    let user = new Users(req.body);
+    const user = new Users(req.body);
     if (!users.length) user.role = Role.Root;
 
     Users.findOne(
@@ -87,9 +87,9 @@ export const getUserDetails = async (req: Request, res: Response) => {
   await res.json(req.params['userData']);
 };
 
-export const findAll = async (req: Request, res: Response) => {
+export const findAll = async (_req: Request, res: Response) => {
   const all_users = await Users.find({});
-  let users = [];
+  const users = [];
   for (const user of all_users) {
     delete user.password;
     users.push(user);
@@ -100,7 +100,7 @@ export const findAll = async (req: Request, res: Response) => {
   });
 };
 
-export const findOne = (req: Request, res: Response) => {};
+export const findOne = (_req: Request, _res: Response) => ({});
 
 export const update = (req: Request, res: Response) => {
   let user = req.body;
@@ -143,7 +143,7 @@ export const update = (req: Request, res: Response) => {
   );
 };
 
-export const deleteUser = (req: Request, res: Response) => {};
+export const deleteUser = (_req: Request, _res: Response) => ({});
 
 export const changePassword = async (req: Request, res: Response) => {
   let user;
@@ -196,7 +196,7 @@ export const changeEmail = async (req: Request, res: Response) => {
       err: 'Mail could not be created.',
     });
   await mail.save();
-  let transporter = nodeMailer.createTransport({
+  const transporter = nodeMailer.createTransport({
     service: 'Gmail',
     auth: {
       type: 'OAuth2',
@@ -208,13 +208,13 @@ export const changeEmail = async (req: Request, res: Response) => {
       expires: token.expiry_date,
     },
   } as any);
-  let emailToken = await user.generateAccountToken(mail.created, {
+  const emailToken = await user.generateAccountToken(mail.created, {
     _id: user._id,
     name: user.name,
     email: user.email,
     new_email: req.body.new_email,
   });
-  let text = `Someone, hopefully you, has requested a change of Email to ${req.body.new_email}. 
+  const text = `Someone, hopefully you, has requested a change of Email to ${req.body.new_email}. 
 If this was not you, or if you do not recognize this email, please ignore this message or click the link at the bottom to change your password. 
   
 To confirm your change of email, click the following link: (Note: Link will expire after an hour.) 
@@ -223,7 +223,7 @@ https://fm.omnious.org/change/email?username=${user.name}&token=${emailToken}
 If you did not request this change, you may click here instead to change your password: (Note: this link will also expire in an hour.)
 https://fm.omnious.org/reset/password?username=${user.name}&token=${emailToken}
 `;
-  let mailOptions = {
+  const mailOptions = {
     to: user.email,
     subject: 'Email Change for fm.omnious.org',
     text: text,
@@ -259,4 +259,4 @@ export const verifyEmailChange = async (req: Request, res: Response) => {
   });
 };
 
-export const changeUsername = async (req: Request, res: Response) => {};
+export const changeUsername = async (_req: Request, _res: Response) => ({});

@@ -1,9 +1,9 @@
 import mongoose from 'mongoose';
-import path from 'path';
 import dotenv from 'dotenv';
+/* eslint-disable @typescript-eslint/no-unused-vars */
 const config = dotenv.config();
 
-var mongoDB = `mongodb://localhost/fm-shop`;
+const mongoDB = `mongodb://localhost/fm-shop`;
 mongoose.connect(
   mongoDB,
   {
@@ -16,7 +16,7 @@ mongoose.connect(
   }
 );
 
-var conn = mongoose.connection;
+const conn = mongoose.connection;
 
 conn.on('error', console.error.bind(console, 'MongoDB connection error:'));
 

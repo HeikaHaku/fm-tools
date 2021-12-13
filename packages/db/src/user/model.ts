@@ -45,24 +45,22 @@ export const userSchema = new Schema({
 });
 
 userSchema.pre('save', async function (next) {
-  const user = this;
-  if (user.isModified('password')) {
-    user.password = await hash(user.password, 10);
+  if (this.isModified('password')) {
+    this.password = await hash(this.password, 10);
   }
-  user.updated = new Date();
+  this.updated = new Date();
   next();
 });
 
 userSchema.methods.generateAuthToken = async function () {
-  const user = this;
   const secret = Buffer.from(SECRET, 'base64');
   const token = sign(
     {
-      _id: user._id,
-      name: user.name,
-      email: user.email,
-      role: user.role || '',
-      updated: user.updated,
+      _id: this._id,
+      name: this.name,
+      email: this.email,
+      role: this.role || '',
+      updated: this.updated,
     },
     secret,
     {
@@ -73,8 +71,7 @@ userSchema.methods.generateAuthToken = async function () {
 };
 
 userSchema.methods.generateAccountToken = async function (date: Date, data) {
-  const user = this;
-  const secret = Buffer.from(`${user._id.toString()}-${SECRET}-${user.password}-${date}`, 'base64');
+  const secret = Buffer.from(`${this._id.toString()}-${SECRET}-${this.password}-${date}`, 'base64');
   const token = sign(data, secret, { expiresIn: '1h' });
 
   return token;

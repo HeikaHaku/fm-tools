@@ -3,7 +3,9 @@ module.exports = {
   env: {
     node: true,
   },
-  plugins: ['eslint-plugin-prettier'],
+  parser: '@typescript-eslint/parser',
+  plugins: ['@typescript-eslint', 'eslint-plugin-prettier'],
+  extends: ['plugin:@typescript-eslint/recommended'],
   parserOptions: {
     ecmaVersion: 2020,
   },
@@ -24,5 +26,14 @@ module.exports = {
       },
     ],
     'eol-last': 0,
+    '@typescript-eslint/ban-ts-comment': 0,
+    '@typescript-eslint/no-explicit-any': 0,
+    '@typescript-eslint/no-unused-vars': [
+      1,
+      {
+        varsIgnorePattern: '^[iI]gnored?|^_',
+        argsIgnorePattern: '^[iI]gnored?|^_',
+      },
+    ],
   },
 };

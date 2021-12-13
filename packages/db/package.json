@@ -5,7 +5,7 @@
   "main": "dist/server.js",
   "types": "src/index.d.ts",
   "scripts": {
-    "lint": "eslint . --fix",
+    "lint": "eslint ./**",
     "test": "echo \"Error: no test specified\" && exit 1",
     "major": "npm version major && git push origin --tags",
     "minor": "npm version minor && git push origin --tags",
@@ -61,6 +61,7 @@
     "@types/lodash-es": "^4.17.5",
     "@types/morgan": "^1.9.3",
     "@types/nodemailer": "^6.4.4",
+    "@typescript-eslint/parser": "^5.6.0",
     "eslint": "^8.4.1",
     "eslint-plugin-prettier": "^4.0.0",
     "prettier": "^2.5.1",

@@ -37,7 +37,7 @@ export const resetPassword = async (req: Request, res: Response) => {
       err: 'Mail could not be created.',
     });
   await mail.save();
-  let transporter = nodemailer.createTransport({
+  const transporter = nodemailer.createTransport({
     service: 'Gmail',
     auth: {
       type: 'OAuth2',
@@ -49,17 +49,17 @@ export const resetPassword = async (req: Request, res: Response) => {
       expires: token.expiry_date,
     },
   } as any);
-  let resetToken = await user.generateAccountToken(mail.created, {
+  const resetToken = await user.generateAccountToken(mail.created, {
     _id: user._id,
     name: user.name,
     email: user.email,
   });
-  let text = `Someone, hopefully you, has requested a Password Reset. 
+  const text = `Someone, hopefully you, has requested a Password Reset. 
 If this was not you, please ignore this message. 
   
 To reset your password, click the following link (Note: Link will expire after an hour.): 
 https://fm.omnious.org/reset/password?username=${user.name}&token=${resetToken}`;
-  let mailOptions = {
+  const mailOptions = {
     to: user.email,
     subject: 'Password Reset for fm.omnious.org',
     text: text,

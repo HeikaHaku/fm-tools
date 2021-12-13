@@ -1,18 +1,18 @@
 #!/usr/bin/env node
 // Get dependencies
 import express, { NextFunction, Request, Response } from 'express';
-import path from 'path';
 import http from 'http';
 import bodyParser from 'body-parser';
 import morgan from 'morgan';
 import cors from 'cors';
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import db from './src/config/db';
 import dotenv from 'dotenv';
+/* eslint-disable @typescript-eslint/no-unused-vars */
 const env = dotenv.config();
-import { RequestHandler } from 'express';
 
 // Get our API routes
-const api = require('./src/config/api');
+import api from './src/config/api';
 
 const app = express();
 
@@ -33,7 +33,7 @@ app.use(morgan('dev'));
 app.use('/api', api);
 
 // Catch all other routes and return the index file
-app.get('*', (req, res) => {
+app.get('*', (_req, res) => {
   res.status(404).send('Page Not Found.');
   //res.sendFile(path.join(__dirname, 'dist/index.html'));
 });
@@ -45,7 +45,7 @@ const port = process.env.PORT || '3000';
 app.set('port', port);
 
 //Error Handling.
-app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
+app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
   console.error(err.stack);
   res.status(500).send('Something broke!');
   //res.status(404).sendFile(path.resolve('server/static/404.html'));

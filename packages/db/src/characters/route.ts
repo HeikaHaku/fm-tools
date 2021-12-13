@@ -1,7 +1,23 @@
 import { Router } from 'express';
 const router = Router();
 import { auth, staffAuth } from '../config/auth';
-import { fetchCharacter, newCharacter, updateCharacter, modifyCharacter, deleteCharacter, createCharacter, newPartner, updatePartner, modifyPartner, deletePartner, createPartner, buyItems, sellItem, updateInventory, modifyInventory} from './controller';
+import {
+  fetchCharacter,
+  newCharacter,
+  updateCharacter,
+  modifyCharacter,
+  deleteCharacter,
+  createCharacter,
+  newPartner,
+  updatePartner,
+  modifyPartner,
+  deletePartner,
+  createPartner,
+  buyItems,
+  sellItem,
+  updateInventory,
+  modifyInventory,
+} from './controller';
 
 router.get('/me/:id', auth, fetchCharacter);
 router.post('/new/character/', auth, newCharacter);

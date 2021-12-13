@@ -1,4 +1,4 @@
-import { Document, Model } from 'mongoose';
+import { Model } from 'mongoose';
 import { Coupon, Credit, InventoryItem as Item, Partner, Character } from '@fm-tools/core';
 
 declare type CouponModel = Model<Coupon>;

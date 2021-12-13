@@ -45,12 +45,12 @@ const classSchema = new Schema({
     next();
 })*/
 
-classSchema.pre('validate', function (next: Function) {
+classSchema.pre('validate', function (next) {
   if (!this.subclasses) next();
-  let unique = [];
+  const unique = [];
 
   for (let i = 0, l = this.subclasses.length; i < l; i++) {
-    let name = this.subclasses[i].name;
+    const name = this.subclasses[i].name;
 
     if (unique.indexOf(name) > -1) return next(new Error('Duplicated Subclass!'));
     unique.push(name);

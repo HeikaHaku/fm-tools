@@ -2,7 +2,6 @@ import { MailModel } from '.';
 import { Schema, model } from 'mongoose';
 import { config } from 'dotenv';
 config();
-const SECRET = process.env.SECRET || 'secret'; // Failsafe if secret is missing.
 
 const mailSchema = new Schema({
   name: {

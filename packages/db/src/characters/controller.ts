@@ -33,7 +33,7 @@ export const fetchCharacter = async (req: Request, res: Response) => {
 };
 
 export const newCharacter = async (req: Request, res: Response) => {
-  let user = await Users.findOne({
+  const user = await Users.findOne({
     name: JSON.parse(req.params['userData']).name,
   });
   if (!user)
@@ -57,7 +57,7 @@ export const newCharacter = async (req: Request, res: Response) => {
 };
 
 export const updateCharacter = async (req: Request, res: Response) => {
-  let user = await Users.findOne({
+  const user = await Users.findOne({
     name: JSON.parse(req.params['userData']).name,
   });
   if (!user)
@@ -68,7 +68,7 @@ export const updateCharacter = async (req: Request, res: Response) => {
       },
     });
   delete req.body._id;
-  let updated = req.body;
+  const updated = req.body;
   let character = await user.characters.find((character) => character._id.toString() === req.params['id']);
   if (!character)
     return res.status(404).json({
@@ -91,7 +91,7 @@ export const updateCharacter = async (req: Request, res: Response) => {
 };
 
 export const modifyCharacter = async (req: Request, res: Response) => {
-  let user = await Users.findOne({
+  const user = await Users.findOne({
     name: req.params['name'],
   });
   if (!user)
@@ -102,7 +102,7 @@ export const modifyCharacter = async (req: Request, res: Response) => {
       },
     });
   delete req.body._id;
-  let updated = req.body;
+  const updated = req.body;
   let character = await user.characters.find((character) => character._id.toString() === req.params['id']);
   if (!character)
     return res.status(404).json({
@@ -126,7 +126,7 @@ export const modifyCharacter = async (req: Request, res: Response) => {
 };
 
 export const deleteCharacter = async (req: Request, res: Response) => {
-  let user = await Users.findOne({
+  const user = await Users.findOne({
     name: JSON.parse(req.params['userData']).name,
   });
   if (!user)
@@ -136,7 +136,7 @@ export const deleteCharacter = async (req: Request, res: Response) => {
         message: 'User Not Found.',
       },
     });
-  let character = user.characters.find((character) => character._id.toString() === req.params['id']);
+  const character = user.characters.find((character) => character._id.toString() === req.params['id']);
   if (!character)
     return res.status(404).json({
       title: 'No Character Found',
@@ -158,7 +158,7 @@ export const deleteCharacter = async (req: Request, res: Response) => {
 };
 
 export const createCharacter = async (req: Request, res: Response) => {
-  let user = await Users.findOne({
+  const user = await Users.findOne({
     name: req.params['name'],
   });
   if (!user)
@@ -216,30 +216,32 @@ export const buyItems = async (req: Request, res: Response) => {
     });
   for (const i of req.body.cart) {
     let ctotal = 0; // Cart Total
-    let cprices: number[] = []; // Cart Prices
-    for (let adjusted of i.price.adjusted) {
+    const cprices: number[] = []; // Cart Prices
+    for (const adjusted of i.price.adjusted) {
       ctotal += adjusted.quantity;
       cprices.push(adjusted.price);
     }
-    for (const item of character.inventory) { // TODO: Find an alternative to looping over all items.
+    for (const item of character.inventory) {
+      // TODO: Find an alternative to looping over all items.
       if (item.name === i.name) {
         let total = 0;
-        let prices = [];
-        for (let adjusted of item.price.adjusted) {
+        const prices = [];
+        for (const adjusted of item.price.adjusted) {
           total += adjusted.quantity;
           prices.push(adjusted.price);
         }
 
         if (total > (item.limit || 999) && item.name !== 'Energy Point') continue;
 
-        for ( const price of union(cprices, prices)) {
+        for (const price of union(cprices, prices)) {
           if (prices.includes(price) && cprices.includes(price))
-            item.price.adjusted[prices.indexOf(price)].quantity += i.price.adjusted[cprices.indexOf(price)].quantity; // TODO: Clean this up/ Optimize this.
+            item.price.adjusted[prices.indexOf(price)].quantity += i.price.adjusted[cprices.indexOf(price)].quantity;
+          // TODO: Clean this up/ Optimize this.
           else if (cprices.includes(price)) item.price.adjusted.push(i.price.adjusted(cprices.indexOf(price)));
         }
       }
     }
-    
+
     if (!character.inventory.find((item) => item.name === i.name)) character.inventory.push(i);
     if (i.name === 'Energy Point') character.ep += ctotal;
   }
@@ -256,9 +258,9 @@ export const buyItems = async (req: Request, res: Response) => {
   });
 };
 
-export const updateInventory = (req: Request, res: Response) => {};
+export const updateInventory = (_req: Request, _res: Response) => ({});
 
-export const modifyInventory = (req: Request, res: Response) => {};
+export const modifyInventory = (_req: Request, _res: Response) => ({});
 
 // TODO: Rewrite sellItems to be more sane.
 export const sellItem = async (req: Request, res: Response) => {
@@ -274,12 +276,12 @@ export const sellItem = async (req: Request, res: Response) => {
     });
   const character = user.characters.find((character) => character._id.toString() === req.params['character']);
   if (!character)
-  return res.status(404).json({
-    title: 'Character Not Found',
-    err: {
-      message: 'Character Not Found.',
-    },
-  });
+    return res.status(404).json({
+      title: 'Character Not Found',
+      err: {
+        message: 'Character Not Found.',
+      },
+    });
   for (const item of character.inventory) {
     if (item.name === req.body.item) {
       const adjusted = item.price.adjusted.find((adjusted) => adjusted.price == req.body.price);
@@ -294,7 +296,7 @@ export const sellItem = async (req: Request, res: Response) => {
       break;
     }
   }
-  character!.inventory = character!.inventory.filter((item) => {
+  character.inventory = character.inventory.filter((item) => {
     let total = 0;
     for (const price of item.price.adjusted) {
       total += price.quantity;
@@ -318,7 +320,7 @@ export const sellItem = async (req: Request, res: Response) => {
 /* -------------Partner-------------- */
 
 export const newPartner = async (req: Request, res: Response) => {
-  let user = await Users.findOne({
+  const user = await Users.findOne({
     name: JSON.parse(req.params['userData']).name,
   });
   if (!user)
@@ -350,7 +352,7 @@ export const newPartner = async (req: Request, res: Response) => {
 };
 
 export const updatePartner = async (req: Request, res: Response) => {
-  let user = await Users.findOne({
+  const user = await Users.findOne({
     name: JSON.parse(req.params['userData']).name,
   });
   if (!user)
@@ -361,7 +363,7 @@ export const updatePartner = async (req: Request, res: Response) => {
       },
     });
   delete req.body._id;
-  let updated = req.body;
+  const updated = req.body;
   const character = await user.characters.find((character) => character._id.toString() === req.params['character']);
   if (!character)
     return res.status(404).json({
@@ -392,7 +394,7 @@ export const updatePartner = async (req: Request, res: Response) => {
 };
 
 export const modifyPartner = async (req: Request, res: Response) => {
-  let user = await Users.findOne({
+  const user = await Users.findOne({
     name: req.params['name'],
   });
   if (!user)
@@ -403,7 +405,7 @@ export const modifyPartner = async (req: Request, res: Response) => {
       },
     });
   delete req.body._id;
-  let updated = req.body;
+  const updated = req.body;
   const character = await user.characters.find((character) => character._id.toString() === req.params['character']);
   if (!character)
     return res.status(404).json({
@@ -436,7 +438,7 @@ export const modifyPartner = async (req: Request, res: Response) => {
 };
 
 export const deletePartner = async (req: Request, res: Response) => {
-  let user = await Users.findOne({
+  const user = await Users.findOne({
     name: JSON.parse(req.params['userData']).name,
   });
   if (!user)
@@ -454,7 +456,7 @@ export const deletePartner = async (req: Request, res: Response) => {
         message: 'Character Not Found.',
       },
     });
-  let partner = character.partners.find((partner) => partner._id.toString() === req.params['id']);
+  const partner = character.partners.find((partner) => partner._id.toString() === req.params['id']);
   if (!partner)
     return res.status(404).json({
       title: 'No Partner Found',
@@ -476,7 +478,7 @@ export const deletePartner = async (req: Request, res: Response) => {
 };
 
 export const createPartner = async (req: Request, res: Response) => {
-  let user = await Users.findOne({
+  const user = await Users.findOne({
     name: req.params['name'],
   });
   if (!user)
@@ -511,20 +513,20 @@ export const createPartner = async (req: Request, res: Response) => {
 
 /* --------------Coupon-------------- */
 
-export const fetchCoupon = (req: Request, res: Response) => {};
+export const fetchCoupon = (_req: Request, _res: Response) => ({});
 
-export const newCoupon = (req: Request, res: Response) => {};
+export const newCoupon = (_req: Request, _res: Response) => ({});
 
-export const updateCoupon = (req: Request, res: Response) => {};
+export const updateCoupon = (_req: Request, _res: Response) => ({});
 
-export const deleteCoupon = (req: Request, res: Response) => {};
+export const deleteCoupon = (_req: Request, _res: Response) => ({});
 
 /* --------------Credit-------------- */
 
-export const fetchCredit = (req: Request, res: Response) => {};
+export const fetchCredit = (_req: Request, _res: Response) => ({});
 
-export const newCredit = (req: Request, res: Response) => {};
+export const newCredit = (_req: Request, _res: Response) => ({});
 
-export const updateCredit = (req: Request, res: Response) => {};
+export const updateCredit = (_req: Request, _res: Response) => ({});
 
-export const deleteCredit = (req: Request, res: Response) => {};
+export const deleteCredit = (_req: Request, _res: Response) => ({});

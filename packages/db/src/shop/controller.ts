@@ -65,7 +65,7 @@ export const newShop = (req: Request, res: Response) => {
           },
         });
 
-      let newShop = new Shops(req.body);
+      const newShop = new Shops(req.body);
       newShop
         .save()
         .then(async (shp: Shop) => {
@@ -196,7 +196,7 @@ export const updateItem = (req: Request, res: Response) => {
         });
 
       try {
-        let old = shop.inventory
+        const old = shop.inventory
           .find((category) => category.category === req.params['category'])
           ?.items.find((item, index, items) => (item.name === req.params['name'] ? (items[index] = req.body) : false));
         if (!old)
@@ -287,7 +287,7 @@ export const deleteItem = (req: Request, res: Response) => {
           },
         });
 
-      let item = shop.inventory.find((category) => category.category === req.params['category'])?.items.find((item) => item.name === req.params['name']);
+      const item = shop.inventory.find((category) => category.category === req.params['category'])?.items.find((item) => item.name === req.params['name']);
       if (!item)
         return res.status(404).json({
           title: 'No Item Found',

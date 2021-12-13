@@ -74,13 +74,13 @@ const shopSchema = new Schema({
 
 shopSchema.pre('validate', function (next) {
   if (!this.inventory) next();
-  let unique: string[] = [];
+  const unique: string[] = [];
 
   for (let i = 0; i < this.inventory.length; i++) {
-    let category = (this.inventory as Inventory)[i];
+    const category = (this.inventory as Inventory)[i];
 
     for (let j = 0; j < category.items.length; j++) {
-      let item = category.items[j];
+      const item = category.items[j];
       if (unique.includes(item.name)) {
         return next(new Error('Item names must be unique.'));
       }

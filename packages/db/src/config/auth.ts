@@ -37,7 +37,7 @@ export const auth = async (req: Request, res: Response, next: NextFunction) => {
 };
 
 export const staffAuth = (req: Request, res: Response, next: NextFunction) => {
-  let staff: User = JSON.parse(req.params['userData']);
+  const staff: User = JSON.parse(req.params['userData']);
   Users.findOne(
     {
       name: staff.name,
@@ -54,7 +54,7 @@ export const staffAuth = (req: Request, res: Response, next: NextFunction) => {
         Admin: 2,
         Root: 3,
       };*/
-      if (staff.name !== staffData.name && (Role[staffData.role] as never < Role['Staff'] || Role[staff.role] as never < Role.Staff))
+      if (staff.name !== staffData.name && ((Role[staffData.role] as never) < Role['Staff'] || (Role[staff.role] as never) < Role.Staff))
         return res.status(401).json({
           title: 'Unauthorized Access.',
           message: 'Authorization failed.',
@@ -84,7 +84,7 @@ export const verifyToken = async (req: Request, res: Response, next: NextFunctio
     });
   const secret = Buffer.from(`${user._id.toString()}-${SECRET}-${user.password}-${mail.created}`, 'base64');
   try {
-    let decoded = verify(req.body.token, secret) as JwtPayload;
+    const decoded = verify(req.body.token, secret) as JwtPayload;
     req.params['decoded'] = JSON.stringify(decoded);
     req.params['user'] = JSON.stringify(user);
     next();

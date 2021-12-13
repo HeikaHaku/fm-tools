@@ -6,7 +6,7 @@ declare type Formula = Document & {
   formula: string;
   name: string;
 
-  getFormula: () => Function;
+  getFormula: () => CallableFunction;
 };
 
 declare type PowerLevel = PL;

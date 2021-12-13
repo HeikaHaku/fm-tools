@@ -1,6 +1,7 @@
 import { Router } from 'express';
 const router = Router();
 import { auth, verifyToken } from '../config/auth';
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { registerNewUser, loginUser, getUserDetails, findAll, changePassword, changeEmail, verifyEmailChange, update, deleteUser } from './controller';
 
 router.post('/register', registerNewUser);

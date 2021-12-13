@@ -1,5 +1,4 @@
-
-import { Schema, model } from 'mongoose';
+import { Schema } from 'mongoose';
 
 const couponSchema = new Schema({
   name: {
@@ -77,11 +76,11 @@ const itemSchema = new Schema({
   },
   limit: {
     type: Number,
-    default: 999
+    default: 999,
   },
   veteran: {
     type: Boolean,
-  }
+  },
 });
 
 const partnerSchema = new Schema({
@@ -156,11 +155,11 @@ const characterSchema = new Schema({
 
 characterSchema.pre('validate', function (next) {
   if (!this.partners) next();
-  let unique = [];
+  const unique = [];
 
   for (let i = 0, l = this.partners.length; i < l; i++) {
-    let name = this.partners[i].name.first;
-    let last = this.partners[i].name.last;
+    const name = this.partners[i].name.first;
+    const last = this.partners[i].name.last;
 
     if (unique.indexOf(name) > -1 && last && unique.indexOf(`${name} ${last}`) > 1) return next(new Error('Duplicated Partner'));
     unique.push(last ? `${name} ${last}` : name);

@@ -30,7 +30,7 @@ fs.readFile('.credentials.json', (err, content) => {
  * @param {Object} credentials The authorization client credentials.
  * @param {function} callback The callback to call with the authorized client.
  */
-function authorize(credentials: Credentials, callback: Function) {
+function authorize(credentials: Credentials, callback: CallableFunction) {
   const { client_secret, client_id, redirect_uris } = credentials.installed;
   const oAuth2Client: any = new google.auth.OAuth2(client_id, client_secret, redirect_uris[0]);
 
@@ -48,7 +48,7 @@ function authorize(credentials: Credentials, callback: Function) {
  * @param {google.auth.OAuth2} oAuth2Client The OAuth2 client to get token for.
  * @param {getEventsCallback} callback The callback for the authorized client.
  */
-function getNewToken(oAuth2Client: any, callback: Function) {
+function getNewToken(oAuth2Client: any, callback: CallableFunction) {
   const authUrl = oAuth2Client.generateAuthUrl({
     access_type: 'offline',
     scope: SCOPES,

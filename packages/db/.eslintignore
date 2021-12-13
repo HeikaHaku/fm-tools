@@ -1,0 +1,7 @@
+dist/**
+
+*.yaml
+
+*.md
+
+*.yml

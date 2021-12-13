@@ -96,7 +96,7 @@ export const newFormula = (req: Request, res: Response) => {
           },
         });
 
-      let newFormula = new Formulas(req.body);
+      const newFormula = new Formulas(req.body);
       newFormula
         .save()
         .then(async (fn: Formula) => {
@@ -256,7 +256,7 @@ export const newPL = (req: Request, res: Response) => {
           },
         });
 
-      let newPL = new PLs(req.body);
+      const newPL = new PLs(req.body);
       return newPL
         .save()
         .then(async (power: PowerLevel) => {
@@ -316,7 +316,7 @@ export const updatePL = (req: Request, res: Response) => {
             pl: pl,
           });
         })
-        .catch((err: Error) =>
+        .catch((_err: Error) =>
           res.status(200).json({
             message: `Successfully Updated Power Level ${pl.name}`,
             pl: pl,

@@ -23,8 +23,8 @@ export const fetchUser = async (req: Request, res: Response) => {
 };
 
 export const updateMember = (req: Request, res: Response) => {
-  let user = req.body;
-  let username = req.params['username'];
+  const user = req.body;
+  const username = req.params['username'];
   if (user.name != username)
     return res.status(400).json({
       title: 'Username does not match api call.',

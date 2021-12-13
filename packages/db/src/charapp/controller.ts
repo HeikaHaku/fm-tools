@@ -63,7 +63,7 @@ export const newClass = (req: Request, res: Response) => {
           },
         });
 
-      let newClass = new Classes(req.body);
+      const newClass = new Classes(req.body);
       return newClass
         .save()
         .then(async (cl: Class) => {
@@ -186,7 +186,7 @@ export const fetchSubclass = (req: Request, res: Response) => {
             message: `Class ${req.params['class']} not found.`,
           },
         });
-      let subcls = cls.subclasses.find((subclass) => subclass.name === req.params['name']);
+      const subcls = cls.subclasses.find((subclass) => subclass.name === req.params['name']);
       if (!subcls)
         return res.status(404).json({
           title: 'No Subclass Found',
@@ -266,7 +266,7 @@ export const updateSubclass = (req: Request, res: Response) => {
         });
 
       try {
-        let old = cls.subclasses.find((subclass, index, subclasses) => (subclass.name === req.params['name'] ? (subclasses[index] = req.body) : false));
+        const old = cls.subclasses.find((subclass, index, subclasses) => (subclass.name === req.params['name'] ? (subclasses[index] = req.body) : false));
         if (!old)
           return res.status(404).json({
             title: 'No Subclass Found',
@@ -324,7 +324,7 @@ export const deleteSubclass = (req: Request, res: Response) => {
           },
         });
 
-      let subclass = cls.subclasses.find((subclass) => subclass.name === req.params['name']);
+      const subclass = cls.subclasses.find((subclass) => subclass.name === req.params['name']);
       if (!subclass)
         return res.status(404).json({
           title: 'No Subclass Found',
@@ -395,7 +395,7 @@ export const moveSubclass = (req: Request, res: Response) => {
               },
             });
 
-          let subclass = cls.subclasses.find((subclass) => subclass.name === req.params['name']);
+          const subclass = cls.subclasses.find((subclass) => subclass.name === req.params['name']);
           if (!subclass)
             return res.status(404).json({
               title: 'No Subclass Found',

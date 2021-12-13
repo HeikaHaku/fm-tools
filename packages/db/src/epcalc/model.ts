@@ -31,9 +31,8 @@ const powerLevelSchema = new Schema({
 });
 
 formulaSchema.methods.getFormula = function () {
-  const formula = this;
-  if (!formula) throw new Error("Formula doesn't exist.");
-  return new Function('return ' + formula.formula)();
+  if (!this) throw new Error("Formula doesn't exist.");
+  return new Function('return ' + this.formula)();
 };
 
 export const Formulas: FormulaModel = model('Formula', formulaSchema);
