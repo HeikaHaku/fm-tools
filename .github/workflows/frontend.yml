@@ -3,7 +3,7 @@ name: Frontend
 on:
   push:
     paths-ignore:
-      - '/packages/db'
+      - 'packages/db'
 
 jobs:
   Prepare:
