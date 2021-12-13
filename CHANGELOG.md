@@ -2,6 +2,34 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.0.0-alpha.2](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-alpha.1...v2.0.0-alpha.2) (2021-12-13)
+
+
+### Features
+
+* Began standardizing types between front and back-ends. ([9169265](https://github.com/HeikaHaku/fm-tools/commit/9169265d56aad8d9def2a6d8a61c3f798a956cb3))
+* **db:** Add API Endpoints for Stats. ([d714df1](https://github.com/HeikaHaku/fm-tools/commit/d714df120a4def3bcb4eb2387088b752d1574e42))
+* **db:** Added files to prepare for Stats implementation. ([d26ad3b](https://github.com/HeikaHaku/fm-tools/commit/d26ad3b0b862f60bbc05965a7edf29238976dd7a))
+* Merged Back-end and Front-end Types. ([a610758](https://github.com/HeikaHaku/fm-tools/commit/a6107585faeb32d02bb6d57b9a8e51a29efc3b01))
+* Migrated fm-db to Monorepo. ([d7b7368](https://github.com/HeikaHaku/fm-tools/commit/d7b7368ec8b920374aaa64abd417401d8c6c94f9))
+* Reimplement CharApp Template. ([d377464](https://github.com/HeikaHaku/fm-tools/commit/d377464ca6fa754cd7333ff7006028150e670571))
+* Replace Quill with Tiptap. ([3a3c98b](https://github.com/HeikaHaku/fm-tools/commit/3a3c98b93b178e86f3c42feaecdd2f02c850c8a4))
+* **stats:** Added @fm-tools/stats package. ([4066510](https://github.com/HeikaHaku/fm-tools/commit/406651093e62553d9ef780028edb71bf0cad3ef6))
+* **stats:** Added Stats Store Module. ([c0a6113](https://github.com/HeikaHaku/fm-tools/commit/c0a61133c6af8ddbaccae51a4b70cf42d57bf44a))
+* Switched Back End to use types from @fm-tools/core ([9f897c1](https://github.com/HeikaHaku/fm-tools/commit/9f897c1ff39eec0a60a3fe9f668f98ac730897f6))
+* Switched to Vuedragglable@next ([c48d05b](https://github.com/HeikaHaku/fm-tools/commit/c48d05b38b895c48719d06de804c98f741a2c5cc))
+* Use Factories to create Models. ([4c39c32](https://github.com/HeikaHaku/fm-tools/commit/4c39c320660360b217d81d64c56348762c6b635a))
+
+
+### Bug Fixes
+
+* Changed Build script to Compile on the back-end to prevent the front-end workflow from running it. ([9d6c725](https://github.com/HeikaHaku/fm-tools/commit/9d6c725ed7e02e90d04e55032e1f1bd42b0d6e42))
+* **db:** Add Handlers to Stats API Routes. ([f7408a5](https://github.com/HeikaHaku/fm-tools/commit/f7408a563c510db4305df754955e009d630d3fa4))
+* **db:** Added better ESLint support. ([3b9701d](https://github.com/HeikaHaku/fm-tools/commit/3b9701dac6e13c64289070e2ba7d28952d9787b9))
+* **db:** Added optional route param for wealthiest stat. ([a1ddcbd](https://github.com/HeikaHaku/fm-tools/commit/a1ddcbd18d360bb4f8f9397518f7b265bc566284))
+* Minor fixes. ([0b37990](https://github.com/HeikaHaku/fm-tools/commit/0b37990fa59a8bea655e4e9e4322927af783f3a8))
+* Update Inventory type to match back-end changes. ([f1f9e0d](https://github.com/HeikaHaku/fm-tools/commit/f1f9e0d8b01baf7c4a68099493f0349d60dd3eee))
+
 ## [2.0.0-alpha.1](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-alpha.0...v2.0.0-alpha.1) (2021-12-11)
 
 
