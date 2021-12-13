@@ -27,25 +27,6 @@ export default {
           }
         } else state.cart.push(item);
       }
-      /*
-      for (const i of state.cart) {
-        if (i.name === item.name) {
-          for (const a of [...i.price.adjusted]) {
-            if (item.price.adjusted.paid == a.paid) {
-              const num = item.price.adjusted.quantity;
-              let qty = a.quantity;
-              const limit = item.limit || 999;
-              qty = num + qty > limit ? limit : num + qty > 999 ? 999 : num + qty;
-              a.quantity = qty;
-              return;
-            }
-          }
-          i.price.adjusted.push(item.price.adjusted);
-          return;
-        }
-      }
-      item.price.adjusted = [item.price.adjusted];
-      state.cart.push(item);*/
     },
 
     [REMOVE_FROM_CART]: (state: { cart: Cart }, item: CartItem) => (state.cart = state.cart.filter((it) => it.name !== item.name)),
@@ -62,16 +43,6 @@ export default {
           else if (it.quantity < 0) it.quantity = 0;
         }
       }
-      /*
-        if (item.price.adjusted.price == a.price) {
-          let num = item.price.adjusted.quantity;
-          const limit = item.limit || 999;
-          num = num < 0 ? 1 : num > limit ? limit : num > 999 ? 999 : num;
-          a.quantity = num;
-          return;
-        }
-      }
-      cartItem.price.adjusted.push(item.price.adjusted);*/
     },
 
     [EMPTY_CART]: (state: { cart: Cart[] }) => (state.cart = []),
