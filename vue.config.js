@@ -4,11 +4,6 @@ const path = require('path');
 const resolve = path.resolve;
 const circular = require('circular-dependency-plugin');
 
-const packageJson = fs.readFileSync('./package.json');
-const version = JSON.parse(packageJson).version || '0.0.0';
-
-process.env.VUE_APP_PACKAGE_VERSION = `${version}`;
-
 module.exports = {
   css: {
     loaderOptions: {
@@ -31,6 +26,11 @@ module.exports = {
       extensions: ['.js', '.json', '.jsx', '.mjs', '.ts', '.tsx', '.vue'],
       //modules: [path.resolve('src'), 'node_modules'],
     },
+    plugins: [
+      require('unplugin-vue-components/webpack')({
+        /* options */
+      }),
+    ],
   },
   pluginOptions: {
     vuetify: {},
