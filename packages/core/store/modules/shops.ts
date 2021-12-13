@@ -32,10 +32,10 @@ export default {
     sortedInventory: (state: { shop: Shop }) =>
       [...state.shop.inventory]
         .sort((a, b) => {
-          return a.category.name < b.category.name ? -1 : a.category.name > b.category.name ? 1 : 0;
+          return a.category < b.category ? -1 : a.category > b.category ? 1 : 0;
         })
-        .forEach((inventory) => {
-          inventory.category.items = [...inventory.category.items].sort((a, b) => {
+        .forEach((category) => {
+          category.items = [...category.items].sort((a, b) => {
             return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
           });
         }),

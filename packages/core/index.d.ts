@@ -69,7 +69,7 @@ export type Item = {
 } & Document;
 
 export type Inventory = {
-  category?: string;
+  category: string;
   items: Item[];
 }[];
 
