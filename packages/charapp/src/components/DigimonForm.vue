@@ -105,7 +105,7 @@
 import { getStoreUtils } from '@fm-tools/core/composables';
 import { Boards, Levels } from '@fm-tools/core/models';
 import { PropType, watch, ref, readonly, unref } from 'vue';
-import { DigimonModel, Level } from '@fm-tools/core';
+import { DigimonModel, type Level } from '@fm-tools/core';
 
 const props = defineProps({
   model: {

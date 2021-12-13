@@ -33,6 +33,8 @@
     }
   },
   "dependencies": {
+    "@tiptap/starter-kit": "^2.0.0-beta.157",
+    "@tiptap/vue-3": "^2.0.0-beta.83",
     "core-js": "^3.19.3",
     "vue": "^3.2.24"
   },

@@ -52,6 +52,8 @@
     "@fm-tools/nav": "workspace:^1.0.0",
     "@fm-tools/shop": "workspace:^1.0.0",
     "@mdi/font": "6.5.95",
+    "@tiptap/starter-kit": "^2.0.0-beta.157",
+    "@tiptap/vue-3": "^2.0.0-beta.83",
     "axios": "^0.24.0",
     "core-js": "^3.19.3",
     "only-allow": "^1.0.0",
@@ -63,11 +65,9 @@
     "vue-axios": "^3.4.0",
     "vue-jwt-decode": "^0.1.0",
     "vue-prism-editor": "^2.0.0-alpha.2",
-    "vue-quill-editor": "^3.0.6",
     "vue-router": "^4.0.12",
     "vue-sweetalert2": "^5.0.2",
     "vue3-perfect-scrollbar": "^1.5.5",
-    "vue3-quill": "^0.2.6",
     "vuedraggable": "^2.24.3",
     "vuetify": "^3.0.0-alpha.12",
     "vuex": "^4.0.2",
@@ -129,10 +129,5 @@
     "vue-jest": "^5.0.0-alpha.10",
     "vue-tsc": "^0.29.8",
     "vuetify-loader": "^2.0.0-alpha.9"
-  },
-  "pnpm": {
-    "overrides": {
-      "nth-check@<2.0.1": ">=2.0.1"
-    }
   }
 }
