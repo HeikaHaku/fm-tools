@@ -55,7 +55,7 @@ export const staffAuth = (req: Request, res: Response, next: NextFunction) => {
         Admin: 2,
         Root: 3,
       };*/
-      if (staff.name !== staffData.name && (Role[staffData.role] < Role['Staff'] || Role[staff.role] < Role.Staff))
+      if (staff.name !== staffData.name && (Role[staffData.role] as never < Role['Staff'] || Role[staff.role] as never < Role.Staff))
         return res.status(401).json({
           title: 'Unauthorized Access.',
           message: 'Authorization failed.',

@@ -1,17 +1,7 @@
 import { Model, Document } from 'mongoose';
-import { Character } from '../characters';
+import { User as FMUser } from '@fm-tools/core';
 
-declare type Currency = 'Bits' | 'Digitokens';
-
-declare type User = {
-  name: string;
-  email: string;
-  password?: string;
-  role: 'Root' | 'Admin' | 'Staff' | 'Member';
-  characters: Character[];
-  currencies: {
-    [key in Currency]: number;
-  };
+declare type User = FMUser & {
   updated: Date;
 
   generateAuthToken: () => Promise<string>;

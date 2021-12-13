@@ -1,9 +1,9 @@
 import Users from '../user/model';
-import { Currency, User } from '../user';
 import Audits from '../admin/model';
 import { CartTotals } from '.';
 import { Request, Response } from 'express';
 import { union } from 'lodash-es';
+import { Currency } from '@fm-tools/core';
 
 /* ------------Character------------- */
 

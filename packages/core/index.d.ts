@@ -139,6 +139,7 @@ export type Partner = {
     class: string;
     subclass: string;
   }[];
+  _id: string;
 };
 
 export type Character = {
@@ -163,7 +164,7 @@ export type Character = {
 export type User = {
   name: string;
   email: string;
-  password: string;
+  password?: string;
   role: Role;
   characters: Character[];
   currencies: {
