@@ -6,7 +6,7 @@
   "types": "src/index.d.ts",
   "scripts": {
     "lint": "eslint .",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "jest",
     "major": "npm version major && git push origin --tags",
     "minor": "npm version minor && git push origin --tags",
     "patch": "npm version patch && git push origin --tags",
@@ -52,20 +52,29 @@
     "standard-version": "^9.3.2"
   },
   "devDependencies": {
+    "@babel/preset-typescript": "^7.16.0",
     "@fm-tools/core": "workspace:^",
     "@types/bcryptjs": "^2.4.2",
     "@types/cors": "^2.8.12",
     "@types/express": "^4.17.13",
+    "@types/jest": "^27.0.3",
     "@types/jsonwebtoken": "^8.5.6",
     "@types/lodash": "^4.14.178",
     "@types/lodash-es": "^4.17.5",
     "@types/morgan": "^1.9.3",
     "@types/nodemailer": "^6.4.4",
+    "@types/supertest": "^2.0.11",
     "@typescript-eslint/parser": "^5.6.0",
+    "babel-cli": "^6.26.0",
+    "babel-preset-env": "^1.7.0",
     "eslint": "^8.4.1",
     "eslint-plugin-prettier": "^4.0.0",
+    "jest": "^27.4.5",
     "prettier": "^2.5.1",
     "prettier-eslint": "^13.0.0",
+    "superagent": "^6.1.0",
+    "supertest": "^6.1.6",
+    "ts-jest": "^27.1.1",
     "typescript": "^4.5.3"
   },
   "pnpm": {
