@@ -10,7 +10,7 @@ export class AppController {
     return 'Page Not Found.';
   }
 
-  @Get('api/v1')
+  @Get('/api/v1')
   @HttpCode(400)
   getApi(): string {
     return 'Page Not Found.';

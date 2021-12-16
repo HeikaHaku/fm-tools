@@ -12,7 +12,10 @@ declare module 'Express' {
   }
 }
 
-@Controller('admin')
+@Controller({
+  path: 'admin',
+  version: '1',
+})
 export class AdminController {
   constructor(private readonly auditService: AuditService, private readonly userService: UserService) {}
 
