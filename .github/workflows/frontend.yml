@@ -4,6 +4,7 @@ on:
   push:
     paths-ignore:
       - 'packages/db/**'
+      - 'packages/db-nest/**'
 
 jobs:
   Prepare:

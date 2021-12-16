@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'packages/db/**'
+      - 'packages/db-nest/**'
 
 jobs:
   Prepare:
