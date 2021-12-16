@@ -574,6 +574,7 @@ importers:
       eslint-config-prettier: ^8.3.0
       eslint-plugin-prettier: ^4.0.0
       googleapis: ^92.0.0
+      helmet: ^4.6.0
       jest: ^27.4.5
       jsonwebtoken: ^8.5.1
       lodash: ^4.17.21
@@ -609,6 +610,7 @@ importers:
       bcryptjs: 2.4.3
       dotenv: 10.0.0
       googleapis: 92.0.0
+      helmet: 4.6.0
       jsonwebtoken: 8.5.1
       lodash: 4.17.21
       lodash-es: 4.17.21
@@ -9942,6 +9944,11 @@ packages:
     resolution: {integrity: sha512-F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw==}
     hasBin: true
     dev: true
+
+  /helmet/4.6.0:
+    resolution: {integrity: sha512-HVqALKZlR95ROkrnesdhbbZJFi/rIVSoNq6f3jA/9u6MIbTsPh3xZwihjeI5+DO/2sOV6HMHooXcEOuwskHpTg==}
+    engines: {node: '>=10.0.0'}
+    dev: false
 
   /hex-color-regex/1.1.0:
     resolution: {integrity: sha512-l9sfDFsuqtOqKDsQdqrMRk0U85RZc0RtOR9yPI7mRVOa4FsR/BVnZ0shmQRM96Ji99kYZP/7hn1cedc1+ApsTQ==}
