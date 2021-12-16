@@ -6,7 +6,6 @@
   "types": "src/index.d.ts",
   "scripts": {
     "lint": "eslint .",
-    "test": "jest",
     "major": "npm version major && git push origin --tags",
     "minor": "npm version minor && git push origin --tags",
     "patch": "npm version patch && git push origin --tags",
