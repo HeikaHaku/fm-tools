@@ -1,10 +1,7 @@
 import { Prop, Schema, SchemaFactory, raw } from '@nestjs/mongoose';
 import mongoose, { Document } from 'mongoose';
-import { hash, compare } from 'bcryptjs';
-import { sign } from 'jsonwebtoken';
-import { Currency } from '@fm-tools/core';
+import { hash } from 'bcryptjs';
 import { Role } from '../app';
-import { ConfigService } from '@nestjs/config';
 
 export type User = user & Document;
 

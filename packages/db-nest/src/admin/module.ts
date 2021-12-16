@@ -4,7 +4,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { AdminController } from './controller';
 import { AuditService } from './service';
-import { audit, AuditSchema } from './schema';
+import { AuditSchema } from './schema';
 
 @Global()
 @Module({

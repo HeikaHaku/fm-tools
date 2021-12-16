@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AuditService } from './service';
 import { getModelToken } from '@nestjs/mongoose';
-import { Audit, audit } from './schema';
+import { Audit } from './schema';
 import { Model } from 'mongoose';
 
 const mockAudit = {

@@ -1,4 +1,5 @@
 export * from './module';
+import 'express';
 
 export enum Role {
   Member,
