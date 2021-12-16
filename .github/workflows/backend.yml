@@ -57,10 +57,14 @@ jobs:
         run: pnpm i --filter @fm-tools/db
       - name: Run Linter
         run: pnpm lint --filter @fm-tools/db
-    # - name: Run PNPM Audit
-    #   run: pnpm audit
+      # - name: Run PNPM Audit
+      #   run: pnpm audit
+      - name: Test
+        run: pnpm test --filter @fm-tools/db
+      - name: End To End Test
+        run: pnpm run test:e2e --filter @fm-tools/db
       - name: Build
-        run: pnpm compile --filter @fm-tools/db
+        run: pnpm build --filter @fm-tools/db
       - name: Upload Build Artifact.
         if: github.ref == 'refs/tags/staging' || github.ref == 'refs/tags/deploy'
         uses: actions/upload-artifact@v2

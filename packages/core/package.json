@@ -35,6 +35,7 @@
     "@tiptap/starter-kit": "^2.0.0-beta.157",
     "@tiptap/vue-3": "^2.0.0-beta.83",
     "roboto-fontface": "*",
+    "secure-ls": "^1.2.6",
     "vuetify": "^3.0.0-alpha.12",
     "webfontloader": "^1.6.28"
   },
