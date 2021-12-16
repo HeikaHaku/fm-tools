@@ -47,6 +47,7 @@
     "bcryptjs": "^2.4.3",
     "dotenv": "^10.0.0",
     "googleapis": "^92.0.0",
+    "helmet": "^4.6.0",
     "jsonwebtoken": "^8.5.1",
     "lodash": "^4.17.21",
     "lodash-es": "^4.17.21",
