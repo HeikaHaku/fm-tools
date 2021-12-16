@@ -6,7 +6,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
 @Controller({ path: 'user', version: '1' })
 export class UserController {
-  constructor(private userService: UserService, private auditService: AuditService) {}
+  constructor(private userService: UserService /* private auditService: AuditService */) {}
 
   @UseGuards(JwtAuthGuard)
   @Post('update/:id')
@@ -17,11 +17,11 @@ export class UserController {
       return res.status(400).json({ message: 'Id does not match.' });
     }
 
-    const existing = await this.userService.findById(user._id);
+    const existing = await this.userService.findOne(user._id);
     if (!existing) return res.status(404).json({ message: 'User not found.' });
 
-    const { name } = user;
-    const updated = await this.userService.update({ name });
+    const { username } = user;
+    const updated = await this.userService.update({ username });
     if (!updated) return res.status(400).json({ message: 'User not updated.' });
 
     const { password: _password, ...userData } = updated;

@@ -5,7 +5,7 @@ import { User, user } from './schema';
 
 @Injectable()
 export class UserService {
-  constructor(@InjectModel(user.name) private userModel: Model<User>) {}
+  constructor(@InjectModel('User') private userModel: Model<User>) {}
 
   async find(query: any) {
     return this.userModel.find(query).exec();
@@ -15,12 +15,12 @@ export class UserService {
     return this.userModel.find().exec();
   }
 
-  async findOne(query: any) {
-    return this.userModel.findOne(query).exec();
+  async findOne(id: string) {
+    return this.userModel.findById(id).exec();
   }
 
   async create(user: Partial<User>) {
-    return new this.userModel(user).save();
+    return this.userModel.create(user);
   }
 
   async createWithoutSave(user: Partial<User>) {

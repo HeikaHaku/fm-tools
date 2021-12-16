@@ -4,13 +4,7 @@ import { AuditService } from './service';
 import { UserService } from '../user/service';
 import { Role } from '../app';
 import { pick } from 'lodash-es';
-import { Roles } from 'src/auth/roles.decorator';
-
-declare module 'Express' {
-  export interface Request {
-    user: any;
-  }
-}
+import { Roles } from '../auth/roles.decorator';
 
 @Controller({
   path: 'admin',
@@ -19,7 +13,7 @@ declare module 'Express' {
 export class AdminController {
   constructor(private readonly auditService: AuditService, private readonly userService: UserService) {}
 
-  @Roles(Role.Staff)
+  @Roles('Staff')
   @Get('get/user/:id')
   async fetchUser(@Req() req: Request, @Res() res: Response) {
     const user = await this.userService.findOne(req.params.id);
@@ -37,7 +31,7 @@ export class AdminController {
     });
   }
 
-  @Roles(Role.Staff)
+  @Roles('Staff')
   @Post('update/user/:id')
   async updateMember(@Req() req: Request, @Res() res: Response) {
     const user = await this.userService.findOne(req.params.id);
@@ -63,18 +57,18 @@ export class AdminController {
     await user.save();
 
     await this.auditService.create({
-      member: staff.name,
+      member: staff.username,
       action: 'Edited Member',
-      other: user.name,
+      other: user.username,
     });
 
     return res.status(200).json({
       message: 'Updated successfully.',
-      obj: pick(user, ['name', 'email', 'role']),
+      obj: pick(user, ['username', 'email', 'role']),
     });
   }
 
-  @Roles(Role.Staff)
+  @Roles('Staff')
   @Get('fetch/audits')
   async fetchAudits(@Req() req: Request, @Res() res: Response) {
     const audits = await this.auditService.findAll();

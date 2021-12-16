@@ -5,7 +5,7 @@ import { Audit, audit } from './schema';
 
 @Injectable()
 export class AuditService {
-  constructor(@InjectModel(audit.name) private readonly auditModel: Model<Audit>) {}
+  constructor(@InjectModel('Audit') private readonly auditModel: Model<Audit>) {}
 
   async create(audit: Partial<Audit>) {
     return this.auditModel.create(audit);

@@ -8,7 +8,7 @@ import { audit, AuditSchema } from './schema';
 
 @Global()
 @Module({
-  imports: [MongooseModule.forFeature([{ name: audit.name, schema: AuditSchema }])],
+  imports: [MongooseModule.forFeature([{ name: 'Audit', schema: AuditSchema }])],
   controllers: [AdminController],
   providers: [
     AuditService,

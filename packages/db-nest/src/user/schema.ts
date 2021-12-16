@@ -11,7 +11,7 @@ export type User = user & Document;
 @Schema()
 export class user {
   @Prop({ required: [true, 'Please include your username.'], unique: true })
-  name!: string;
+  username!: string;
 
   @Prop({ required: [true, 'Please include your email.'] })
   email!: string;
@@ -49,7 +49,7 @@ export class user {
 
 export const UserSchema = SchemaFactory.createForClass(user);
 
-export const UserFactory = async (config: ConfigService) => {
+export const UserFactory = async () => {
   const schema = UserSchema;
 
   schema.pre<User>('save', async function (next) {
@@ -59,41 +59,6 @@ export const UserFactory = async (config: ConfigService) => {
     this.updated = new Date();
     next();
   });
-
-  /*schema.methods.generateAuthToken = async function () {
-    const secret = Buffer.from(config.get('secret') as string, 'base64');
-    const token = sign(
-      {
-        _id: this._id,
-        name: this.name,
-        email: this.email,
-        role: this.role || '',
-        updated: this.updated,
-      },
-      secret,
-      {
-        expiresIn: '7d',
-      },
-    );
-    return token;
-  };
-
-  schema.methods.generateAccountToken = async function (date: Date, data) {
-    const secret = Buffer.from(`${this._id.toString()}-${config.get('secret')}-${this.password}-${date}`, 'base64');
-    const token = sign(data, secret, { expiresIn: '1h' });
-
-    return token;
-  };
-
-  schema.statics.findByCredentials = async function (username, password) {
-    const user = await this.findOne({
-      name: username,
-    });
-    if (!user) throw new Error('Invalid login details.');
-    const isPasswordMatch = await compare(password, user.password || '');
-    if (!isPasswordMatch) throw new Error('Invalid login details.');
-    return user;
-  };*/
 
   return schema;
 };

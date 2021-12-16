@@ -22,7 +22,7 @@ export class AuthController {
       });
     const newUser = await this.userService.create(user);
     await this.auditService.create({
-      member: newUser.name,
+      member: newUser.username,
       action: 'Registered',
     });
     return res.status(200).json({

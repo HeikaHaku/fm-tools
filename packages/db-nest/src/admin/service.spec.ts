@@ -32,7 +32,7 @@ describe('AuditService', () => {
       providers: [
         AuditService,
         {
-          provide: getModelToken(audit.name),
+          provide: getModelToken('Audit'),
           useValue: {
             new: jest.fn().mockReturnValue(mockAudit),
             constructor: jest.fn().mockResolvedValue(mockAudit),
@@ -45,7 +45,7 @@ describe('AuditService', () => {
     }).compile();
 
     service = module.get<AuditService>(AuditService);
-    model = module.get<Model<Audit>>(getModelToken(audit.name));
+    model = module.get<Model<Audit>>(getModelToken('Audit'));
   });
 
   it('should be defined', () => {

@@ -1,8 +1,7 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { UserController } from './controller';
-import { user, UserFactory } from './schema';
+import { UserFactory } from './schema';
 
 @Module({
   controllers: [UserController],
@@ -10,10 +9,8 @@ import { user, UserFactory } from './schema';
   imports: [
     MongooseModule.forFeatureAsync([
       {
-        name: user.name,
-        imports: [ConfigModule],
+        name: 'User',
         useFactory: UserFactory,
-        inject: [ConfigService],
       },
     ]),
   ],

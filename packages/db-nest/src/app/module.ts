@@ -4,9 +4,10 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { AppController } from './controller';
 import Config from '../config/configuration';
-import Modules from '.';
 import { APP_GUARD } from '@nestjs/core';
 import { RolesGuard } from '../auth/roles.guard';
+
+const Modules: any[] = [import('../user'), import('../admin'), import('../auth')];
 
 @Module({
   imports: [
