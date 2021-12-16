@@ -15,7 +15,6 @@ const mockUser = {
     Bits: 0,
     Digitokens: 0,
   },
-  generateAccountToken: () => ({}),
 };
 
 const mockAudit = {
