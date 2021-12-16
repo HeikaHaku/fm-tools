@@ -1,11 +1,5 @@
 import { Controller, Get, HttpCode } from '@nestjs/common';
 
-declare module 'Express' {
-  export interface Request {
-    user: any;
-  }
-}
-
 @Controller({
   version: '1',
 })
