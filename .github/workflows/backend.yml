@@ -5,6 +5,7 @@ on:
     paths:
       - 'packages/db/**'
       - 'packages/db-nest/**'
+      - '!.github/**'
 
 jobs:
   Prepare:
@@ -67,8 +68,8 @@ jobs:
       #   run: pnpm audit
       - name: Test
         run: pnpm test --filter @fm-tools/db
-      - name: End To End Test
-        run: pnpm run test:e2e --filter @fm-tools/db
+      # - name: E2E Test
+      #   run: pnpm run test:e2e --filter @fm-tools/db
       - name: Build
         run: pnpm build --filter @fm-tools/db
       - name: Upload Build Artifact.
