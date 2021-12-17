@@ -1,15 +1,8 @@
 import { Controller, Get, Post, Req, Res, UseGuards } from '@nestjs/common';
 import { Request, Response } from 'express';
-import 'express';
 import { UserService } from './service';
 import { AuditService } from '../admin/service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-
-declare module 'Express' {
-  export interface Request {
-    user: any;
-  }
-}
 
 @Controller({ path: 'user', version: '1' })
 export class UserController {
@@ -42,7 +35,7 @@ export class UserController {
   @Get('me')
   async getUserDetails(@Req() req: Request, @Res() res: Response) {
     if (!req.user) return res.status(401).json({ message: 'Unauthorized.' });
-    const user = this.userService.findOne(req.user._id);
+    const user = this.userService.findOne((req.user as any)._id);
     if (!user) return res.status(404).json({ message: 'User not found.' });
     return res.status(200).json({ message: 'User Found', user });
   }
