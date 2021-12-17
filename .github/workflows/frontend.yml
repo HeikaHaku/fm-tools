@@ -5,7 +5,7 @@ on:
     paths-ignore:
       - 'packages/db/**'
       - 'packages/db-nest/**'
-      - '!.github/**'
+      - '.github/**'
 
 jobs:
   Prepare:
