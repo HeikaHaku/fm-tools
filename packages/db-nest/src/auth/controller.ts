@@ -74,7 +74,14 @@ export class AuthController {
   @UseGuards(VerifyTokenGuard)
   @Post('verify/password/:id')
   async verifyPassword(@Req() req: Request, @Res() res: Response) {
-    const user = await this.userService.findOne(req.user._id);
+    if (!req.user)
+      return res.status(401).json({
+        title: 'Unauthorized',
+        err: {
+          message: 'Unauthorized.',
+        },
+      });
+    const user = await this.userService.findOne((req.user as any)._id);
     if (!user)
       return res.status(404).json({
         title: 'No User Found',
@@ -98,7 +105,14 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   @Post('change/password')
   async changePassword(@Req() req: Request, @Res() res: Response) {
-    const user = await this.authService.validateUser(req.user.username, req.body.oldPassword);
+    if (!req.user)
+      return res.status(401).json({
+        title: 'Unauthorized',
+        err: {
+          message: 'Unauthorized.',
+        },
+      });
+    const user = await this.authService.validateUser((req.user as any).username, req.body.oldPassword);
     if (!user)
       return res.status(401).json({
         title: 'Password Incorrect',
@@ -129,7 +143,14 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   @Post('change/email')
   async changeEmail(@Req() req: Request, @Res() res: Response) {
-    const user = await this.authService.validateUser(req.user.username, req.body.oldPassword);
+    if (!req.user)
+      return res.status(401).json({
+        title: 'Unauthorized',
+        err: {
+          message: 'Unauthorized.',
+        },
+      });
+    const user = await this.authService.validateUser((req.user as any).username, req.body.oldPassword);
     if (!user)
       return res.status(401).json({
         title: 'Password Incorrect',
@@ -165,7 +186,14 @@ export class AuthController {
   @UseGuards(JwtAuthGuard, VerifyTokenGuard)
   @Post('verify/email')
   async verifyEmail(@Req() req: Request, @Res() res: Response) {
-    const user = await this.userService.findOne(req.user._id);
+    if (!req.user)
+      return res.status(401).json({
+        title: 'Unauthorized',
+        err: {
+          message: 'Unauthorized.',
+        },
+      });
+    const user = await this.userService.findOne((req.user as any)._id);
     if (!user)
       return res.status(404).json({
         title: 'No User Found',
