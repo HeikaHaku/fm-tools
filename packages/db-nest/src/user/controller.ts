@@ -34,7 +34,8 @@ export class UserController {
   @UseGuards(JwtAuthGuard)
   @Get('me')
   async getUserDetails(@Req() req: Request, @Res() res: Response) {
-    const user = this.userService.findOne(req.user._id);
+    if (!req.user) return res.status(401).json({ message: 'Unauthorized.' });
+    const user = this.userService.findByUsername(req.user.username);
     if (!user) return res.status(404).json({ message: 'User not found.' });
     return res.status(200).json({ message: 'User Found', user });
   }
