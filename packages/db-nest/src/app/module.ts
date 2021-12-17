@@ -6,6 +6,9 @@ import { AppController } from './controller';
 import Config from '../config/configuration';
 import { APP_GUARD } from '@nestjs/core';
 import { RolesGuard } from '../auth/roles.guard';
+import { MailerModule } from '@nestjs-modules/mailer';
+import nodemailer from 'nodemailer';
+import SMTPTransport from 'nodemailer/lib/smtp-transport';
 
 const Modules: any[] = [import('../user'), import('../admin'), import('../auth')];
 
@@ -19,6 +22,18 @@ const Modules: any[] = [import('../user'), import('../admin'), import('../auth')
         user: config.get('database.user'),
         pass: config.get('database.pass'),
         dbName: config.get('database.name'),
+      }),
+      inject: [ConfigService],
+    }),
+    MailerModule.forRootAsync({
+      imports: [ConfigModule],
+      useFactory: async (config: ConfigService) => ({
+        transport: nodemailer.createTransport({
+          host: 'smtp.gmail.com',
+          port: 465,
+          secure: true,
+          auth: config.get<SMTPTransport.AuthenticationTypeOAuth2>('nodemailer.auth'),
+        }),
       }),
       inject: [ConfigService],
     }),

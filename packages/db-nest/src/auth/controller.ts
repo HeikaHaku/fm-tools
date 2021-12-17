@@ -4,10 +4,13 @@ import { LocalAuthGuard } from './local-auth.guard';
 import { AuthService } from './service';
 import { UserService } from '../user/service';
 import { AuditService } from '../admin/service';
+import { MailerService } from '@nestjs-modules/mailer';
+import { VerifyTokenGuard } from './verify-token.guard';
+import { JwtAuthGuard } from './jwt-auth.guard';
 
 @Controller({ path: 'auth', version: '1' })
 export class AuthController {
-  constructor(private authService: AuthService, private userService: UserService, private auditService: AuditService) {}
+  constructor(private authService: AuthService, private userService: UserService, private auditService: AuditService, private readonly mailer: MailerService) {}
 
   @Post('register')
   async register(@Req() req: Request, @Res() res: Response) {
@@ -36,5 +39,151 @@ export class AuthController {
   @Post('login')
   async login(@Req() req: Request) {
     return this.authService.login(req.user);
+  }
+
+  @Post('reset/password')
+  async resetPassword(@Req() req: Request, @Res() res: Response) {
+    const user = await this.userService.findByUsername(req.body.username);
+    if (!user)
+      return res.status(404).json({
+        title: 'No User Found',
+        err: {
+          message: 'User Not Found.',
+        },
+      });
+    const mail = await this.authService.createMail(user.email);
+
+    const resetToken = await this.authService.createResetToken(user, mail);
+
+    const text = `Someone, hopefully you, has requested a Password Reset. 
+                  If this was not you, please ignore this message. 
+                    
+                  To reset your password, click the following link (Note: Link will expire after an hour.): 
+                  https://fm.omnious.org/reset/password?username=${user.username}&token=${resetToken}`.replace(/^\s*|\s*$/gm, '');
+
+    const mailOptions = {
+      to: user.email,
+      subject: 'Password Reset for fm.omnious.org',
+      text: text,
+    };
+
+    const info = await this.mailer.sendMail(mailOptions);
+    if (info) return res.status(201).json({ title: `Message ${info.messageId} Sent`, message: info.response });
+  }
+
+  @UseGuards(VerifyTokenGuard)
+  @Post('verify/password/:id')
+  async verifyPassword(@Req() req: Request, @Res() res: Response) {
+    const user = await this.userService.findOne(req.user._id);
+    if (!user)
+      return res.status(404).json({
+        title: 'No User Found',
+        err: {
+          message: 'User Not Found.',
+        },
+      });
+    user.password = req.body.password;
+    await user.save();
+    await this.authService.deleteMail(user.email);
+    await this.auditService.create({
+      member: user.username,
+      action: 'Reset Password',
+    });
+    return res.status(200).json({
+      title: 'Password Reset Successful.',
+      message: `Successfully reset password for ${user.username}, please log in.`,
+    });
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Post('change/password')
+  async changePassword(@Req() req: Request, @Res() res: Response) {
+    const user = await this.authService.validateUser(req.user.username, req.body.oldPassword);
+    if (!user)
+      return res.status(401).json({
+        title: 'Password Incorrect',
+        err: {
+          message: 'Incorrect Password.',
+        },
+      });
+    const newPassword = await this.userService.update({ _id: user._id, password: req.body.newPassword });
+    if (!newPassword)
+      return res.status(500).json({
+        title: 'Password Change Failed',
+        err: {
+          message: 'Password Change Failed.',
+        },
+      });
+    const { password: _password, ...userData } = newPassword;
+    await this.auditService.create({
+      member: user.username,
+      action: 'Changed Password',
+    });
+    return res.status(200).json({
+      title: 'Password Changed',
+      message: 'Password Changed Successfully.',
+      user: userData,
+    });
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Post('change/email')
+  async changeEmail(@Req() req: Request, @Res() res: Response) {
+    const user = await this.authService.validateUser(req.user.username, req.body.oldPassword);
+    if (!user)
+      return res.status(401).json({
+        title: 'Password Incorrect',
+        err: {
+          message: 'Incorrect Password.',
+        },
+      });
+
+    const mail = await this.authService.createMail(user.email);
+
+    const resetToken = await this.authService.createResetToken(user, mail, req.body.new_email);
+
+    const text = `Someone, hopefully you, has requested a change of Email to ${req.body.new_email}. 
+      If this was not you, or if you do not recognize this email, please ignore this message or click the link at the bottom to change your password. 
+        
+      To confirm your change of email, click the following link: (Note: Link will expire after an hour.) 
+      https://fm.omnious.org/change/email?username=${user.username}&token=${resetToken}
+      
+      If you did not request this change, you may click here instead to change your password: (Note: this link will also expire in an hour.)
+      https://fm.omnious.org/reset/password?username=${user.username}&token=${resetToken}
+      `.replace(/^\s*|\s*$/gm, '');
+
+    const mailOptions = {
+      to: user.email,
+      subject: 'Email Change for fm.omnious.org',
+      text: text,
+    };
+
+    const info = await this.mailer.sendMail(mailOptions);
+    if (info) return res.status(201).json({ title: `Message ${info.messageId} Sent`, message: info.response });
+  }
+
+  @UseGuards(JwtAuthGuard, VerifyTokenGuard)
+  @Post('verify/email')
+  async verifyEmail(@Req() req: Request, @Res() res: Response) {
+    const user = await this.userService.findOne(req.user._id);
+    if (!user)
+      return res.status(404).json({
+        title: 'No User Found',
+        err: {
+          message: 'User Not Found.',
+        },
+      });
+    const oldEmail = user.email;
+    user.email = req.body.decoded.new_email;
+    await user.save();
+    await this.authService.deleteMail(oldEmail);
+    await this.auditService.create({
+      member: user.username,
+      action: 'Changed Email',
+    });
+    return res.status(200).json({
+      title: 'Email Change Successful.',
+      message: `Successfully changed Email for ${user.username} to ${user.email}.`,
+    });
   }
 }

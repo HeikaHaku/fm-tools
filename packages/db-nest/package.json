@@ -37,6 +37,7 @@
   },
   "dependencies": {
     "@fm-tools/core": "workspace:^",
+    "@nestjs-modules/mailer": "^1.6.0",
     "@nestjs/common": "^8.2.3",
     "@nestjs/config": "^1.1.5",
     "@nestjs/core": "^8.2.3",

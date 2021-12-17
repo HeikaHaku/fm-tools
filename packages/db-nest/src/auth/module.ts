@@ -8,6 +8,8 @@ import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthController } from './controller';
 import { AdminModule } from '../admin/module';
+import { MongooseModule } from '@nestjs/mongoose';
+import { MailSchema } from './schema';
 
 @Module({
   imports: [
@@ -24,6 +26,7 @@ import { AdminModule } from '../admin/module';
       }),
       inject: [ConfigService],
     }),
+    MongooseModule.forFeature([{ name: 'Mail', schema: MailSchema }]),
   ],
   providers: [AuthService, LocalStrategy, JwtStrategy],
   controllers: [AuthController],

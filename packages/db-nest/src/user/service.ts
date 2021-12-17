@@ -47,7 +47,11 @@ export class UserService {
     return this.userModel.findOne({ username: username }).exec();
   }
 
-  async findByEmailOrUsername(email: string, username: string) {
-    return this.userModel.findOne({ $or: [{ email: email }, { username: username }] }).exec();
+  async findByUsernameOrId(query: string) {
+    return this.userModel.findOne({ $or: [{ username: query }, { _id: query }] }).exec();
+  }
+
+  async findByEmailOrUsername(query: string) {
+    return this.userModel.findOne({ $or: [{ email: query }, { username: query }] }).exec();
   }
 }
