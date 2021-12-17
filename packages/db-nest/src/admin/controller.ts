@@ -38,7 +38,7 @@ export class AdminController {
     const updated = req.body;
     const staff = req.user;
 
-    if (!user)
+    if (!user || !staff)
       return res.status(404).json({
         title: 'No User Found',
         err: {
