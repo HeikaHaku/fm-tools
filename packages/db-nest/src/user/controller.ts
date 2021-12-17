@@ -1,5 +1,6 @@
 import { Controller, Get, Post, Req, Res, UseGuards } from '@nestjs/common';
 import { Request, Response } from 'express';
+import 'express';
 import { UserService } from './service';
 import { AuditService } from '../admin/service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
