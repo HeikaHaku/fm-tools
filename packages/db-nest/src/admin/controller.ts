@@ -36,7 +36,7 @@ export class AdminController {
   async updateMember(@Req() req: Request, @Res() res: Response) {
     const user = await this.userService.findOne(req.params.id);
     const updated = req.body;
-    const staff = req.user;
+    const staff: any = req.user;
 
     if (!user || !staff)
       return res.status(404).json({
