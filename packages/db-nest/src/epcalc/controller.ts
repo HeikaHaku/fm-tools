@@ -1,6 +1,6 @@
 import { Controller, Delete, Get, Post, Req, Res, UseGuards } from '@nestjs/common';
 import { Request, Response } from 'express';
-import { Roles } from 'src/auth/roles.decorator';
+import { Roles } from '../auth/roles.decorator';
 import { AuditService } from '../admin/service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { PowerLevel } from './schema';

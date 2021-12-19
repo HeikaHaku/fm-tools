@@ -11,10 +11,6 @@ export class AuditService {
     return this.auditModel.create(audit);
   }
 
-  async createWithoutSave(audit: Partial<Audit>) {
-    return new this.auditModel(audit);
-  }
-
   async findAll() {
     return this.auditModel.find().exec();
   }

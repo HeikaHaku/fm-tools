@@ -4,7 +4,6 @@ import { UserService } from '../user/service';
 import { getModelToken } from '@nestjs/mongoose';
 import { User } from '../user/schema';
 import { Model } from 'mongoose';
-import { Role } from '../app';
 
 const ownerDocument = jest.fn().mockImplementation(() => mockUser);
 
