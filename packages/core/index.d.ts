@@ -5,6 +5,7 @@ import { Document } from 'mongoose';
 
 export type CharType = 'Human' | 'Digimon';
 export type AppType = CharType | 'Custom Digimon';
+export type RoleType = 'Member' | 'Staff' | 'Admin' | 'Root';
 export type Currency = 'Bits' | 'Digitokens';
 export type ItemType = 'Cards' | 'Support' | 'Misc';
 export type Board = 'ANDC/Recoded/DCD' | 'Digital Dreams';
@@ -170,9 +171,6 @@ export type User = {
     [key in Currency]: number;
   };
   updated: Date;
-
-  generateAuthToken: () => Promise<string>;
-  generateAccountToken: (date: Date, data: any) => Promise<string>;
 } & Document;
 
 export type Rule = (v: string) => boolean | string;

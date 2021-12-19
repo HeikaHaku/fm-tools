@@ -2,10 +2,11 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { UserController } from './controller';
 import { UserFactory } from './schema';
+import { UserService } from './service';
 
 @Module({
   controllers: [UserController],
-  providers: [],
+  providers: [UserService],
   imports: [
     MongooseModule.forFeatureAsync([
       {
@@ -14,5 +15,6 @@ import { UserFactory } from './schema';
       },
     ]),
   ],
+  exports: [MongooseModule],
 })
 export class UserModule {}

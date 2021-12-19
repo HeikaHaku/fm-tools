@@ -15,7 +15,7 @@ export class AuthController {
   @Post('register')
   async register(@Req() req: Request, @Res() res: Response) {
     const user = req.body;
-    const existing = await this.userService.findByUsername(user.username);
+    const existing = await this.userService.findByUsername(user.name);
     if (existing)
       return res.status(400).json({
         title: 'User Already Exists.',
@@ -25,7 +25,7 @@ export class AuthController {
       });
     const newUser = await this.userService.create(user);
     await this.auditService.create({
-      member: newUser.username,
+      member: newUser.name,
       action: 'Registered',
     });
     return res.status(200).json({
@@ -43,7 +43,7 @@ export class AuthController {
 
   @Post('reset/password')
   async resetPassword(@Req() req: Request, @Res() res: Response) {
-    const user = await this.userService.findByUsername(req.body.username);
+    const user = await this.userService.findByUsername(req.body.name);
     if (!user)
       return res.status(404).json({
         title: 'No User Found',
@@ -59,7 +59,7 @@ export class AuthController {
                   If this was not you, please ignore this message. 
                     
                   To reset your password, click the following link (Note: Link will expire after an hour.): 
-                  https://fm.omnious.org/reset/password?username=${user.username}&token=${resetToken}`.replace(/^\s*|\s*$/gm, '');
+                  https://fm.omnious.org/reset/password?username=${user.name}&token=${resetToken}`.replace(/^\s*|\s*$/gm, '');
 
     const mailOptions = {
       to: user.email,
@@ -93,12 +93,12 @@ export class AuthController {
     await user.save();
     await this.authService.deleteMail(user.email);
     await this.auditService.create({
-      member: user.username,
+      member: user.name,
       action: 'Reset Password',
     });
     return res.status(200).json({
       title: 'Password Reset Successful.',
-      message: `Successfully reset password for ${user.username}, please log in.`,
+      message: `Successfully reset password for ${user.name}, please log in.`,
     });
   }
 
@@ -112,7 +112,7 @@ export class AuthController {
           message: 'Unauthorized.',
         },
       });
-    const user = await this.authService.validateUser((req.user as any).username, req.body.oldPassword);
+    const user = await this.authService.validateUser((req.user as any).name, req.body.oldPassword);
     if (!user)
       return res.status(401).json({
         title: 'Password Incorrect',
@@ -130,7 +130,7 @@ export class AuthController {
       });
     const { password: _password, ...userData } = newPassword;
     await this.auditService.create({
-      member: user.username,
+      member: user.name,
       action: 'Changed Password',
     });
     return res.status(200).json({
@@ -150,7 +150,7 @@ export class AuthController {
           message: 'Unauthorized.',
         },
       });
-    const user = await this.authService.validateUser((req.user as any).username, req.body.oldPassword);
+    const user = await this.authService.validateUser((req.user as any).name, req.body.oldPassword);
     if (!user)
       return res.status(401).json({
         title: 'Password Incorrect',
@@ -167,10 +167,10 @@ export class AuthController {
       If this was not you, or if you do not recognize this email, please ignore this message or click the link at the bottom to change your password. 
         
       To confirm your change of email, click the following link: (Note: Link will expire after an hour.) 
-      https://fm.omnious.org/change/email?username=${user.username}&token=${resetToken}
+      https://fm.omnious.org/change/email?username=${user.name}&token=${resetToken}
       
       If you did not request this change, you may click here instead to change your password: (Note: this link will also expire in an hour.)
-      https://fm.omnious.org/reset/password?username=${user.username}&token=${resetToken}
+      https://fm.omnious.org/reset/password?username=${user.name}&token=${resetToken}
       `.replace(/^\s*|\s*$/gm, '');
 
     const mailOptions = {
@@ -206,12 +206,12 @@ export class AuthController {
     await user.save();
     await this.authService.deleteMail(oldEmail);
     await this.auditService.create({
-      member: user.username,
+      member: user.name,
       action: 'Changed Email',
     });
     return res.status(200).json({
       title: 'Email Change Successful.',
-      message: `Successfully changed Email for ${user.username} to ${user.email}.`,
+      message: `Successfully changed Email for ${user.name} to ${user.email}.`,
     });
   }
 }

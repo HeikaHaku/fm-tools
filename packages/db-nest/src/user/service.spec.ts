@@ -6,9 +6,9 @@ import { Model } from 'mongoose';
 import { Role } from '../app';
 
 const mockUser = {
-  username: 'test',
+  name: 'test',
   email: 'test@test.test',
-  role: Role.Member,
+  role: 'Member',
   characters: [],
   currencies: {
     Bits: 0,
@@ -22,9 +22,9 @@ describe('UserService', () => {
 
   const usersArray = [
     {
-      username: 'test',
+      name: 'test',
       email: 'test@test.test',
-      role: Role.Member,
+      role: 'Member',
       characters: [],
       currencies: {
         Bits: 0,
@@ -32,9 +32,9 @@ describe('UserService', () => {
       },
     },
     {
-      username: 'test2',
+      name: 'test2',
       email: 'test2@test.test',
-      role: Role.Member,
+      role: 'Member',
       characters: [],
       currencies: {
         Bits: 0,
@@ -73,16 +73,16 @@ describe('UserService', () => {
     jest.spyOn(model, 'find').mockReturnValue({
       exec: jest.fn().mockResolvedValueOnce(usersArray),
     } as any);
-    const audits = await service.findAll();
-    expect(audits).toEqual(usersArray);
+    const users = await service.findAll();
+    expect(users).toEqual(usersArray);
   });
 
   it('should create a user', async () => {
     jest.spyOn(model, 'create').mockImplementationOnce(() =>
       Promise.resolve({
-        username: 'test',
+        name: 'test',
         email: 'test@test.test',
-        role: Role.Member,
+        role: 'Member',
         characters: [],
         currencies: {
           Bits: 0,
@@ -90,17 +90,17 @@ describe('UserService', () => {
         },
       }),
     );
-    const newAudit = await service.create({
-      username: 'test',
+    const newUser = await service.create({
+      name: 'test',
       email: 'test@test.test',
-      role: Role.Member,
-      characters: [],
+      role: 'Member',
+      characters: [] as any,
       currencies: {
         Bits: 0,
         Digitokens: 0,
       },
     });
-    expect(newAudit).toEqual(mockUser);
+    expect(newUser).toEqual(mockUser);
   });
 
   /*it('should update a user', async () => {

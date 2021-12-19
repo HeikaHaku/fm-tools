@@ -20,8 +20,8 @@ export class UserController {
     const existing = await this.userService.findOne(user._id);
     if (!existing) return res.status(404).json({ message: 'User not found.' });
 
-    const { username } = user;
-    const updated = await this.userService.update({ username });
+    const { name } = user;
+    const updated = await this.userService.update({ name });
     if (!updated) return res.status(400).json({ message: 'User not updated.' });
 
     const { password: _password, ...userData } = updated;

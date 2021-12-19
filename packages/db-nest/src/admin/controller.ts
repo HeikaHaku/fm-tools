@@ -5,6 +5,8 @@ import { UserService } from '../user/service';
 import { Role } from '../app';
 import { pick } from 'lodash-es';
 import { Roles } from '../auth/roles.decorator';
+import { User } from '../user/schema';
+import { HydratedDocument } from 'mongoose';
 
 @Controller({
   path: 'admin',
@@ -36,7 +38,7 @@ export class AdminController {
   async updateMember(@Req() req: Request, @Res() res: Response) {
     const user = await this.userService.findOne(req.params.id);
     const updated = req.body;
-    const staff: any = req.user;
+    const staff: HydratedDocument<User> = req.user as any;
 
     if (!user || !staff)
       return res.status(404).json({
@@ -46,10 +48,10 @@ export class AdminController {
         },
       });
 
-    if (user.role === Role.Root || Role[staff.role as never] < Role[user.role])
+    if (user.role === 'Root' || Role[staff.role] < Role[user.role])
       return res.status(400).json({
         title: 'Unauthorized',
-        message: `${user.role === Role.Root ? 'Root User cannot be changed through the Admin CP.' : 'You cannot modify this user.'}`,
+        message: `${user.role === 'Root' ? 'Root User cannot be changed through the Admin CP.' : 'You cannot modify this user.'}`,
       });
 
     const { password: _password, updated: _updated, ...userData } = updated;
@@ -57,9 +59,9 @@ export class AdminController {
     await user.save();
 
     await this.auditService.create({
-      member: staff.username,
+      member: staff.name,
       action: 'Edited Member',
-      other: user.username,
+      other: user.name,
     });
 
     return res.status(200).json({

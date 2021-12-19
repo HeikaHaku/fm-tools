@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Model, HydratedDocument } from 'mongoose';
 import { User } from './schema';
 
 @Injectable()
@@ -23,11 +23,7 @@ export class UserService {
     return this.userModel.create(user);
   }
 
-  async createWithoutSave(user: Partial<User>) {
-    return new this.userModel(user);
-  }
-
-  async update(user: Partial<User>) {
+  async update(user: Partial<HydratedDocument<User>>) {
     return this.userModel.findByIdAndUpdate(user._id, user, { new: true }).exec();
   }
 
