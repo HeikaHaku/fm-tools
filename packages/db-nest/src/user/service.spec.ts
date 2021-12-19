@@ -55,6 +55,8 @@ describe('UserService', () => {
             find: jest.fn(),
             create: jest.fn(),
             exec: jest.fn(),
+            findByIdAndUpdate: jest.fn(),
+            findByIdAndDelete: jest.fn(),
           },
         },
       ],
@@ -103,19 +105,29 @@ describe('UserService', () => {
     expect(newUser).toEqual(mockUser);
   });
 
-  /*it('should update a user', async () => {
-    jest.spyOn(model, 'update').mockImplementationOnce(() =>
-      Promise.resolve({
-        username: 'test updated',
-        email: 'test@test.test',
-        role: Role.Member,
-        characters: [],
-        currencies: {
-          Bits: 0,
-          Digitokens: 0,
-        },
-      } as any),
-    );
+  it('should update a user', async () => {
+    const mockUpdated = {
+      name: 'test updated',
+      email: 'test@test.test',
+      role: 'Member',
+      characters: [],
+      currencies: {
+        Bits: 0,
+        Digitokens: 0,
+      },
+    };
+    jest.spyOn(model, 'findByIdAndUpdate').mockReturnValue({
+      exec: jest.fn().mockResolvedValueOnce(mockUpdated),
+    } as any);
     const updatedUser = await service.update(Object.assign({}, mockUser, { username: 'test updated' }) as any);
-  });*/
+    expect(updatedUser).toEqual(mockUpdated);
+  });
+
+  it('should delete a user', async () => {
+    jest.spyOn(model, 'findByIdAndDelete').mockReturnValue({
+      exec: jest.fn().mockResolvedValueOnce(mockUser),
+    } as any);
+    const deletedUser = await service.delete('test');
+    expect(deletedUser).toEqual(mockUser);
+  });
 });

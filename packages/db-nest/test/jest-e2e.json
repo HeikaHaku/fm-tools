@@ -4,6 +4,10 @@
     "json",
     "ts"
   ],
+  "moduleNameMapper": {
+    "^lodash-es$": "lodash",
+    "^(\\.{1,2}/.*)\\.js$": "$1"
+  },
   "rootDir": "../src",
   "testEnvironment": "node",
   "testRegex": ".e2e-spec.ts$",
