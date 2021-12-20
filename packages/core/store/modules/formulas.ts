@@ -87,6 +87,7 @@ export default {
         Axios.post(`ep/calc/${formula}`, params)
           .then((resp) => {
             commit(FORMULA_SUCCESS);
+            commit(CHANGE_STATE, SUCCESS, { root: true });
             resolve(resp.data.result);
           })
           .catch((err) => {
