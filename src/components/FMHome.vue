@@ -1,5 +1,5 @@
 <template>
-  <v-container fluid fill-height>
+  <v-container fluid fill-height class="container">
     <v-row align="center" justify="center" no-gutters>
       <v-card class="pa-16">
         <p>Welcome to Haku's Fragmented Memories RP Toolkit.</p>
@@ -22,6 +22,18 @@ a {
 
   &:visited {
     color: rgb(var(--v-theme-secondary-darken-1));
+  }
+}
+
+.container {
+  height: 100%;
+  position: relative;
+
+  .v-row {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
   }
 }
 </style>

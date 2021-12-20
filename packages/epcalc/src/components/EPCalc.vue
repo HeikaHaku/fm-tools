@@ -4,7 +4,7 @@
       <v-switch label="Use Localized Names" v-model="local" />
     </v-row>
     <v-row justify="center" class="px-8">
-      <v-col v-for="(i, index) in store.getters.getSortedPLs" :key="index">
+      <v-col v-for="(i, index) in store.getters.sortedPLs" :key="index">
         <EPForm :pl="i" :local="local" @added="added" />
       </v-col>
     </v-row>
@@ -16,11 +16,9 @@
         </v-btn>
       </v-col>
     </v-row>
-    <v-row v-if="selected.length > 1" align="end" justify="center">
-      <v-col class="mx-auto">
-        <v-progress-circular v-if="store.getters.status === 'loading'" indeterminate />
-        <span v-else>EP Cost: {{ ep }}</span>
-      </v-col>
+    <v-row v-if="selected.length > 1" align="end" justify="center" class="pb-5 pt-2">
+      <v-progress-circular v-if="store.getters.status === 'loading'" indeterminate />
+      <span v-else>EP Cost: {{ ep }}</span>
     </v-row>
     <v-row v-if="selected.length > 1" justify="center" class="px-10">
       <v-btn color="red" @click="remove()">Remove All</v-btn>
