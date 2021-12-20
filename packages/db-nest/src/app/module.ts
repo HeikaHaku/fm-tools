@@ -10,7 +10,15 @@ import { MailerModule } from '@nestjs-modules/mailer';
 import nodemailer from 'nodemailer';
 import SMTPTransport from 'nodemailer/lib/smtp-transport';
 
-const Modules: any[] = [import('../user'), import('../admin'), import('../auth'), import('../characters'), import('../epcalc'), import('../shop')];
+const Modules: any[] = [
+  import('../admin'),
+  import('../auth'),
+  import('../characters'),
+  import('../charapp'),
+  import('../epcalc'),
+  import('../shop'),
+  import('../user'),
+];
 
 @Module({
   imports: [
