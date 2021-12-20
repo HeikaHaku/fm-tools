@@ -16,6 +16,7 @@
     "sourceMap": true,
     "outDir": "./dist",
     "baseUrl": "./",
-    "incremental": true,
-  }
+    "incremental": true
+  },
+  "exclude": ["node_modules", "**/*.spec.ts", "**/*.e2e-spec.ts", "**/*.d.ts"]
 }
