@@ -106,12 +106,11 @@ jobs:
       - name: Deploy to Production
         if: github.ref == 'refs/tags/deploy'
         uses: appleboy/scp-action@master
-        env:
-          HOST: ${{ secrets.HOST }}
-          USERNAME: ${{ secrets.USERNAME }}
-          PORT: ${{ secrets.PORT }}
-          KEY: ${{ secrets.SSHKEY }}
         with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          port: ${{ secrets.PORT }}
+          key: ${{ secrets.SSHKEY }}
           source: 'dist/*'
           target: '~/fm-tools'
           strip_components: 1
