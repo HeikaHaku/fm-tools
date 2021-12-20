@@ -4,19 +4,18 @@
     "module": "esnext",
     "strict": true,
     "jsx": "preserve",
+    "declaration": true,
+    "removeComments": true,
     "importHelpers": true,
     "moduleResolution": "node",
     "resolveJsonModule": true,
+    "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "sourceMap": true,
-    "baseUrl": ".",
-    "outDir": "dist",
-    "paths": {
-      "*": ["node_modules/*"]
-    }
-  },
-  "include": ["src/**/*", "server.ts", "gmail-setup.ts"],
-  "exclude": ["node_modules", "dist"]
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "incremental": true,
+  }
 }

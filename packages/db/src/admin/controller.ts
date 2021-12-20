@@ -1,88 +1,82 @@
-import { pick } from 'lodash-es';
-import Audits from './model';
-import Users from '../user/model';
-import { User, Role } from '@fm-tools/core';
+import { Controller, Get, Post, Req, Res } from '@nestjs/common';
 import { Request, Response } from 'express';
+import { AuditService } from './service';
+import { UserService } from '../user/service';
+import { Role } from '../app';
+import { pick } from 'lodash-es';
+import { Roles } from '../auth/roles.decorator';
+import { User } from '../user/schema';
+import { HydratedDocument } from 'mongoose';
 
-export const fetchUser = async (req: Request, res: Response) => {
-  const user = await Users.findOne({
-    name: req.params['username'],
-  });
-  if (!user)
-    return res.status(404).json({
-      title: 'No User Found',
-      err: {
-        message: 'User Not Found.',
-      },
-    });
-  delete user.password;
-  return res.status(200).json({
-    message: 'User found.',
-    user: user,
-  });
-};
+@Controller({
+  path: 'admin',
+  version: '1',
+})
+export class AdminController {
+  constructor(private readonly auditService: AuditService, private readonly userService: UserService) {}
 
-export const updateMember = (req: Request, res: Response) => {
-  const user = req.body;
-  const username = req.params['username'];
-  if (user.name != username)
-    return res.status(400).json({
-      title: 'Username does not match api call.',
-      obj: {
-        user: pick(user, 'name'),
-        api: username,
-      },
-    });
-  Users.findOne(
-    {
-      name: username,
-    },
-    (err: Error, userData: User) => {
-      if (err)
-        return res.status(500).json({
-          title: 'Something went wrong.',
-          err: err,
-        });
-      if (!userData)
-        return res.status(404).json({
-          title: 'No User Found',
-          err: {
-            message: 'User Not Found.',
-          },
-        });
-      if (userData.role !== user.role && (userData.role === Role.Root || Role[JSON.parse(req.params['staffData']).role as never] < Role[userData.role]))
-        return res.status(400).json({
-          title: 'Unauthorized',
-          message: `${userData.role === Role.Root ? 'Root User cannot be changed through the Admin CP.' : 'You cannot modify this user.'}`,
-        });
-      userData.role = user.role;
-      userData.currencies = user.currencies;
-      userData.save(async (err) => {
-        if (err)
-          return res.status(500).json({
-            title: 'Something went wrong.',
-            err: err,
-          });
-        else {
-          await new Audits({
-            member: JSON.parse(req.params['userData']).name,
-            action: 'Edited Member',
-            other: user.name,
-          }).save();
-          return res.status(200).json({
-            message: 'Updated successfully.',
-            obj: pick(user, ['name', 'email', 'role']),
-          });
-        }
+  @Roles('Staff')
+  @Get('get/user/:id')
+  async fetchUser(@Req() req: Request, @Res() res: Response) {
+    const user = await this.userService.findOne(req.params.id);
+    if (!user)
+      return res.status(404).json({
+        title: 'No User Found',
+        err: {
+          message: 'User Not Found.',
+        },
       });
-    }
-  );
-};
+    const { password: _password, ...userData } = user;
+    return res.status(200).json({
+      message: 'User found.',
+      user: userData,
+    });
+  }
 
-export const fetchAudits = async (req: Request, res: Response) => {
-  const audits = await Audits.find({});
-  return res.status(200).json({
-    message: `Found ${audits.length} Members.`,
-    audits: audits,
-  });
-};
+  @Roles('Staff')
+  @Post('update/user/:id')
+  async updateMember(@Req() req: Request, @Res() res: Response) {
+    const user = await this.userService.findOne(req.params.id);
+    const updated = req.body;
+    const staff: HydratedDocument<User> = req.user as any;
+
+    if (!user || !staff)
+      return res.status(404).json({
+        title: 'No User Found',
+        err: {
+          message: 'User Not Found.',
+        },
+      });
+
+    if (user.role === 'Root' || Role[staff.role] < Role[user.role])
+      return res.status(400).json({
+        title: 'Unauthorized',
+        message: `${user.role === 'Root' ? 'Root User cannot be changed through the Admin CP.' : 'You cannot modify this user.'}`,
+      });
+
+    const { password: _password, updated: _updated, ...userData } = updated;
+    Object.assign(user, userData);
+    await user.save();
+
+    await this.auditService.create({
+      member: staff.name,
+      action: 'Edited Member',
+      other: user.name,
+    });
+
+    return res.status(200).json({
+      message: 'Updated successfully.',
+      obj: pick(user, ['username', 'email', 'role']),
+    });
+  }
+
+  @Roles('Staff')
+  @Get('fetch/audits')
+  async fetchAudits(@Req() req: Request, @Res() res: Response) {
+    const audits = await this.auditService.findAll();
+    return res.status(200).json({
+      message: 'Audits fetched.',
+      audits,
+    });
+  }
+}
