@@ -2,6 +2,37 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.0.0-alpha.3](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-alpha.2...v2.0.0-alpha.3) (2021-12-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* **db:** Moved Register to AuthController.
+
+### Features
+
+* **db:** Characters Nest Module, Tests, and various bugfixes. ([0ecda2b](https://github.com/HeikaHaku/fm-tools/commit/0ecda2bd1211356a2bc2854c00d7b266ead096e4))
+* **db:** Created files for Stats Nest Module. ([48ad18b](https://github.com/HeikaHaku/fm-tools/commit/48ad18bf7d833ab4f78b9ec0e2c0669230ada2ca))
+* **db:** EPCalc Nest Module implemented. ([e284235](https://github.com/HeikaHaku/fm-tools/commit/e28423554425ed1db75135dbf5d7ecca8916b50c))
+* **db:** Implemented CharApp Nest Module. ([2f06752](https://github.com/HeikaHaku/fm-tools/commit/2f0675248ae6bb243047ebdcd0fcdf57d4d9dfe2))
+* **db:** Implemented Shop Nest Module. ([c13e6f7](https://github.com/HeikaHaku/fm-tools/commit/c13e6f77ea289109e5e3526dab6c86be49b9f631))
+* **db:** More Authentication Routes. ([754b011](https://github.com/HeikaHaku/fm-tools/commit/754b011a0d877fbfff56313305c5127fc38c4e97))
+* **db:** Moved DB-Nest to DB. ([8c4866b](https://github.com/HeikaHaku/fm-tools/commit/8c4866ba18f70e991871977eb30da3c39171d9bf))
+* **db:** Moved Register to AuthController. ([6151a79](https://github.com/HeikaHaku/fm-tools/commit/6151a79498a332e779f2140dff985eab4e4aeb3f))
+* **db:** Nestjs UserModule ([3fe854f](https://github.com/HeikaHaku/fm-tools/commit/3fe854f3e4811e840e724963f8d0161bc6aad735))
+* **db:** Started converting backend to nestjs. ([d9a7407](https://github.com/HeikaHaku/fm-tools/commit/d9a7407ec6102160cb606b1902cf3020464f8260))
+* **db:** Stats Endpoints. ([e3812b2](https://github.com/HeikaHaku/fm-tools/commit/e3812b2296352ce758815e870d99940a3edafbcc))
+* **db:** Use Helmet. ([d53808c](https://github.com/HeikaHaku/fm-tools/commit/d53808cda84b5fef7a71232640723194cb397d76))
+
+
+### Bug Fixes
+
+* Change State to Success after Evaluate Formula. ([bc14568](https://github.com/HeikaHaku/fm-tools/commit/bc14568847fb68a9da9886f3713d71add5a1da55))
+* **db:** Numerous bugfixes. ([7702683](https://github.com/HeikaHaku/fm-tools/commit/770268338dc9cbea086cf43e0597d835be19dc25))
+* **db:** Route fixes. ([142589b](https://github.com/HeikaHaku/fm-tools/commit/142589b0590a9548ce2a1841f949b8c54fe9303b))
+* **db:** Various fixes. ([73889cb](https://github.com/HeikaHaku/fm-tools/commit/73889cb952addd0acc22d9730da7840e55f48b38))
+* Various fixes. ([81dc5bb](https://github.com/HeikaHaku/fm-tools/commit/81dc5bb12afe93bd9faff595100d3f2b0b4b4212))
+
 ## [2.0.0-alpha.2](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-alpha.1...v2.0.0-alpha.2) (2021-12-13)
 
 
