@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { Character, Partner, Item } from './schema';
+import type { Character, Partner, InventoryItem } from './schema';
 import { UserService } from '../user/service';
 
 /**
@@ -182,7 +182,7 @@ export class ItemService {
    * @param items
    * @returns
    */
-  async buy(query: string, character: string, ...items: Item[]) {
+  async buy(query: string, character: string, ...items: InventoryItem[]) {
     const user = await this.characterService.findOne(query, character);
     if (!user) return null;
     for (const item of items) {
@@ -210,7 +210,7 @@ export class ItemService {
    * @param items
    * @returns
    */
-  async sell(query: string, character: string, ...items: Item[]) {
+  async sell(query: string, character: string, ...items: InventoryItem[]) {
     const user = await this.characterService.findOne(query, character);
     if (!user) return null;
     for (const item of items) {
@@ -235,7 +235,7 @@ export class ItemService {
    * @param items
    * @returns
    */
-  async sellMany(query: string, character: string, items: Item[]) {
+  async sellMany(query: string, character: string, items: InventoryItem[]) {
     const user = await this.characterService.findOne(query, character);
     user?.inventory.pull(...items);
     return user?.ownerDocument().save();

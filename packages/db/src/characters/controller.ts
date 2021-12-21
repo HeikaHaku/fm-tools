@@ -5,7 +5,7 @@ import { AuditService } from '../admin/service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { User } from '../user/schema';
 import { HydratedDocument } from 'mongoose';
-import { Character, Item, Partner } from './schema';
+import { Character, InventoryItem, Partner } from './schema';
 
 /**
  * Character Controller
@@ -172,7 +172,7 @@ export class CharacterController {
     const cart = req.body.cart;
     const updated = await this.itemService.buy(user._id, id, ...cart);
     if (!updated) return res.status(404).json({ message: 'User not found.' });
-    await this.auditService.create({ member: user.name, action: 'Bought Items', other: cart.map((i: Item) => i.name).join(', ') });
+    await this.auditService.create({ member: user.name, action: 'Bought Items', other: cart.map((i: InventoryItem) => i.name).join(', ') });
     return res.status(200).json({ message: 'Items Bought', cart });
   }
 
@@ -190,7 +190,7 @@ export class CharacterController {
     const cart = req.body.cart;
     const updated = await this.itemService.sell(user._id, id, ...cart);
     if (!updated) return res.status(404).json({ message: 'User not found.' });
-    await this.auditService.create({ member: user.name, action: 'Sold Items', other: cart.map((i: Item) => i.name).join(', ') });
+    await this.auditService.create({ member: user.name, action: 'Sold Items', other: cart.map((i: InventoryItem) => i.name).join(', ') });
     return res.status(200).json({ message: 'Item Sold', cart });
   }
 

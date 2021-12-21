@@ -40,7 +40,7 @@ export interface Credit extends Types.Subdocument {
 /**
  * Inventory Item Type
  */
-export interface Item extends Types.Subdocument {
+export interface InventoryItem extends Types.Subdocument {
   /**
    * Item Name
    */
@@ -172,7 +172,7 @@ export interface Character extends Types.Subdocument {
   /**
    * List of items this character has.
    */
-  inventory: Types.DocumentArray<Item>;
+  inventory: Types.DocumentArray<InventoryItem>;
   /**
    * Amount of Energy Points this character has.
    */
@@ -232,7 +232,7 @@ const CreditSchema = new Schema<Credit>({
 /**
  * @ignore
  */
-const ItemSchema = new Schema<Item>({
+const InventoryItemSchema = new Schema<InventoryItem>({
   name: {
     type: String,
     required: true,
@@ -345,7 +345,7 @@ export const CharacterSchema = new Schema<Character>({
       },
     },
   ],
-  inventory: [ItemSchema],
+  inventory: [InventoryItemSchema],
   ep: {
     type: Number,
     required: true,
