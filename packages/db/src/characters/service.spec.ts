@@ -118,7 +118,7 @@ describe('CharacterService', () => {
             new: jest.fn().mockReturnValue(mockUser),
             constructor: jest.fn().mockResolvedValue(mockUser),
             find: jest.fn(),
-            findById: jest.fn(),
+            findOne: jest.fn(),
             create: jest.fn(),
             exec: jest.fn(),
           },
@@ -136,7 +136,7 @@ describe('CharacterService', () => {
   });
 
   it('should find a single character', async () => {
-    jest.spyOn(model, 'findById').mockReturnValue({
+    jest.spyOn(model, 'findOne').mockReturnValue({
       exec: jest.fn().mockResolvedValue(mockUser),
     } as any);
     const result = await service.findOne('test', 'test');
@@ -145,7 +145,7 @@ describe('CharacterService', () => {
   });
 
   it('should find all characters', async () => {
-    jest.spyOn(model, 'findById').mockReturnValue({
+    jest.spyOn(model, 'findOne').mockReturnValue({
       exec: jest.fn().mockResolvedValueOnce(mockUser),
     } as any);
     const result = await service.findAll('test');
@@ -153,7 +153,7 @@ describe('CharacterService', () => {
   });
 
   it('should create a character', async () => {
-    jest.spyOn(model, 'findById').mockReturnValue({
+    jest.spyOn(model, 'findOne').mockReturnValue({
       exec: jest.fn().mockResolvedValueOnce(mockUser),
     } as any);
     const result = await service.create('test', mockCharacter as any);
@@ -178,7 +178,7 @@ describe('PartnerService', () => {
             new: jest.fn().mockReturnValue(mockUser),
             constructor: jest.fn().mockResolvedValue(mockUser),
             find: jest.fn(),
-            findById: jest.fn(),
+            findOne: jest.fn(),
             create: jest.fn(),
             exec: jest.fn(),
           },
@@ -196,7 +196,7 @@ describe('PartnerService', () => {
   });
 
   it('should find a single character', async () => {
-    jest.spyOn(model, 'findById').mockReturnValue({
+    jest.spyOn(model, 'findOne').mockReturnValue({
       exec: jest.fn().mockResolvedValue(mockUser),
     } as any);
     const result = await service.findOne('test', 'test', 'test');
@@ -204,7 +204,7 @@ describe('PartnerService', () => {
   });
 
   it('should find all characters', async () => {
-    jest.spyOn(model, 'findById').mockReturnValue({
+    jest.spyOn(model, 'findOne').mockReturnValue({
       exec: jest.fn().mockResolvedValueOnce(mockUser),
     } as any);
     const result = await service.findAll('test', 'test');
@@ -212,7 +212,7 @@ describe('PartnerService', () => {
   });
 
   it('should create a partner', async () => {
-    jest.spyOn(model, 'findById').mockReturnValue({
+    jest.spyOn(model, 'findOne').mockReturnValue({
       exec: jest.fn().mockResolvedValueOnce(mockUser),
     } as any);
     const result = await service.create('test', 'test', mockPartner as any);
