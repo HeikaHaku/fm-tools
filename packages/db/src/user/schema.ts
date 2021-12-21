@@ -1,7 +1,7 @@
 import { Schema, Types } from 'mongoose';
 import { hash } from 'bcryptjs';
 import CharacterSchema, { Character } from '../characters/schema';
-import { Role, Currency, RoleType } from '@fm-tools/core';
+import { Currency, RoleType } from '@fm-tools/core';
 
 /**
  * User Type

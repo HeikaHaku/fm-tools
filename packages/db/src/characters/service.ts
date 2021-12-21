@@ -1,10 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { HydratedDocument, Model } from 'mongoose';
 import type { Character, Partner, Item } from './schema';
 import { UserService } from '../user/service';
-import { Currency } from '@fm-tools/core';
-import { User } from '../user/schema';
 
 /**
  * Character Service

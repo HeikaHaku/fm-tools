@@ -3,7 +3,6 @@ import { Request, Response } from 'express';
 import { Roles } from '../auth/roles.decorator';
 import { AuditService } from '../admin/service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-import { Shop, Inventory, Item } from './schema';
 import { ShopService, InventoryService } from './service';
 
 /**
