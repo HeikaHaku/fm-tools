@@ -4,10 +4,19 @@ import { UserService } from './service';
 import { AuditService } from '../admin/service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
+/**
+ * User Controller
+ */
 @Controller({ path: 'user', version: '1' })
 export class UserController {
   constructor(private userService: UserService /* private auditService: AuditService */) {}
 
+  /**
+   * Update User.
+   * @param req
+   * @param res
+   * @returns
+   */
   @UseGuards(JwtAuthGuard)
   @Post('update/:id')
   async update(@Req() req: Request, @Res() res: Response) {
@@ -31,6 +40,12 @@ export class UserController {
     });
   }
 
+  /**
+   * Fetch your user data.
+   * @param req
+   * @param res
+   * @returns
+   */
   @UseGuards(JwtAuthGuard)
   @Get('me')
   async getUserDetails(@Req() req: Request, @Res() res: Response) {
@@ -40,6 +55,12 @@ export class UserController {
     return res.status(200).json({ message: 'User Found', user });
   }
 
+  /**
+   * Finds all users.
+   * @param req
+   * @param res
+   * @returns
+   */
   @UseGuards(JwtAuthGuard)
   @Get('all')
   async findAll(@Req() req: Request, @Res() res: Response) {

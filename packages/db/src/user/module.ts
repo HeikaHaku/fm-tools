@@ -4,6 +4,9 @@ import { UserController } from './controller';
 import { UserFactory } from './schema';
 import { UserService } from './service';
 
+/**
+ * User Module
+ */
 @Module({
   controllers: [UserController],
   providers: [UserService],

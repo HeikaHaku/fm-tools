@@ -8,14 +8,30 @@ import { MailerService } from '@nestjs-modules/mailer';
 import { VerifyTokenGuard } from './verify-token.guard';
 import { JwtAuthGuard } from './jwt-auth.guard';
 
+/**
+ * Auth Controller
+ */
 @Controller({ path: 'auth', version: '1' })
 export class AuthController {
+  /**
+   * Constructor
+   * @param authService
+   * @param userService
+   * @param auditService
+   * @param mailer
+   */
   constructor(private authService: AuthService, private userService: UserService, private auditService: AuditService, private readonly mailer: MailerService) {}
 
+  /**
+   * Register a new user
+   * @param req
+   * @param res
+   * @returns
+   */
   @Post('register')
   async register(@Req() req: Request, @Res() res: Response) {
     const user = req.body;
-    const existing = await this.userService.findByUsername(user.name);
+    const existing = await this.userService.findOne(user.name);
     if (existing)
       return res.status(400).json({
         title: 'User Already Exists.',
@@ -35,15 +51,26 @@ export class AuthController {
     });
   }
 
+  /**
+   * Login a user and generate a token
+   * @param req
+   * @returns
+   */
   @UseGuards(LocalAuthGuard)
   @Post('login')
   async login(@Req() req: Request) {
     return this.authService.login(req.user);
   }
 
+  /**
+   * Generate a password reset email
+   * @param req
+   * @param res
+   * @returns
+   */
   @Post('reset/password')
   async resetPassword(@Req() req: Request, @Res() res: Response) {
-    const user = await this.userService.findByUsername(req.body.name);
+    const user = await this.userService.findOne(req.body.name);
     if (!user)
       return res.status(404).json({
         title: 'No User Found',
@@ -71,6 +98,12 @@ export class AuthController {
     if (info) return res.status(201).json({ title: `Message ${info.messageId} Sent`, message: info.response });
   }
 
+  /**
+   * Verify the reset token and reset a user's password.
+   * @param req
+   * @param res
+   * @returns
+   */
   @UseGuards(VerifyTokenGuard)
   @Post('verify/password/:id')
   async verifyPassword(@Req() req: Request, @Res() res: Response) {
@@ -102,6 +135,12 @@ export class AuthController {
     });
   }
 
+  /**
+   * Change a user's password without a reset token.
+   * @param req
+   * @param res
+   * @returns
+   */
   @UseGuards(JwtAuthGuard)
   @Post('change/password')
   async changePassword(@Req() req: Request, @Res() res: Response) {
@@ -140,6 +179,12 @@ export class AuthController {
     });
   }
 
+  /**
+   * Generate a change email token and send an email to the user.
+   * @param req
+   * @param res
+   * @returns
+   */
   @UseGuards(JwtAuthGuard)
   @Post('change/email')
   async changeEmail(@Req() req: Request, @Res() res: Response) {
@@ -183,6 +228,12 @@ export class AuthController {
     if (info) return res.status(201).json({ title: `Message ${info.messageId} Sent`, message: info.response });
   }
 
+  /**
+   * Verify the change email token and change a user's email.
+   * @param req
+   * @param res
+   * @returns
+   */
   @UseGuards(JwtAuthGuard, VerifyTokenGuard)
   @Post('verify/email')
   async verifyEmail(@Req() req: Request, @Res() res: Response) {

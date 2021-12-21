@@ -7,8 +7,18 @@ import { User } from '../user/schema';
 import { HydratedDocument } from 'mongoose';
 import { Character, Item, Partner } from './schema';
 
+/**
+ * Character Controller
+ */
 @Controller({ path: 'characters', version: '1' })
 export class CharacterController {
+  /**
+   * Constructor
+   * @param auditService
+   * @param characterService
+   * @param partnerService
+   * @param itemService
+   */
   constructor(
     private readonly auditService: AuditService,
     private readonly characterService: CharacterService,
@@ -18,6 +28,12 @@ export class CharacterController {
 
   /* ------------Character------------- */
 
+  /**
+   * Fetch one or all of a user's characters.
+   * @param req
+   * @param res
+   * @returns
+   */
   @UseGuards(JwtAuthGuard)
   @Get('me/:id?')
   async fetchCharacter(@Req() req: Request, @Res() res: Response) {
@@ -34,6 +50,12 @@ export class CharacterController {
     }
   }
 
+  /**
+   * Create a character.
+   * @param req
+   * @param res
+   * @returns
+   */
   @UseGuards(JwtAuthGuard)
   @Post('new')
   async createCharacter(@Req() req: Request, @Res() res: Response) {
@@ -45,6 +67,12 @@ export class CharacterController {
     return res.status(200).json({ message: 'Character Created', character });
   }
 
+  /**
+   * Update a character.
+   * @param req
+   * @param res
+   * @returns
+   */
   @UseGuards(JwtAuthGuard)
   @Post('update/:id')
   async updateCharacter(@Req() req: Request, @Res() res: Response) {
@@ -56,6 +84,12 @@ export class CharacterController {
     return res.status(200).json({ message: 'Character Updated', updated });
   }
 
+  /**
+   * Delete a character.
+   * @param req
+   * @param res
+   * @returns
+   */
   @UseGuards(JwtAuthGuard)
   @Delete('delete/:id')
   async deleteCharacter(@Req() req: Request, @Res() res: Response) {
@@ -69,6 +103,12 @@ export class CharacterController {
 
   /* -------------Partner-------------- */
 
+  /**
+   * Create a partner.
+   * @param req
+   * @param res
+   * @returns
+   */
   @UseGuards(JwtAuthGuard)
   @Post('new/partner/:id')
   async createPartner(@Req() req: Request, @Res() res: Response) {
@@ -81,6 +121,12 @@ export class CharacterController {
     return res.status(200).json({ message: 'Partner Created', partner });
   }
 
+  /**
+   * Update a partner.
+   * @param req
+   * @param res
+   * @returns
+   */
   @UseGuards(JwtAuthGuard)
   @Post('update/partner/:character/:id')
   async updatePartner(@Req() req: Request, @Res() res: Response) {
@@ -93,6 +139,12 @@ export class CharacterController {
     return res.status(200).json({ message: 'Partner Updated', updated });
   }
 
+  /**
+   * Delete a partner.
+   * @param req
+   * @param res
+   * @returns
+   */
   @UseGuards(JwtAuthGuard)
   @Delete('delete/partner/:character/:id')
   async deletePartner(@Req() req: Request, @Res() res: Response) {
@@ -106,6 +158,12 @@ export class CharacterController {
 
   /* ---------------Item--------------- */
 
+  /**
+   * Buy items for a character.
+   * @param req
+   * @param res
+   * @returns
+   */
   @UseGuards(JwtAuthGuard)
   @Post('buy/items/:id')
   async buyItems(@Req() req: Request, @Res() res: Response) {
@@ -118,6 +176,12 @@ export class CharacterController {
     return res.status(200).json({ message: 'Items Bought', cart });
   }
 
+  /**
+   * Sell items for a character.
+   * @param req
+   * @param res
+   * @returns
+   */
   @UseGuards(JwtAuthGuard)
   @Post('sell/items/:id')
   async sellItems(@Req() req: Request, @Res() res: Response) {

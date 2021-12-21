@@ -4,6 +4,9 @@ import { EPController } from './controller';
 import { PLSchema, FormulaSchema } from './schema';
 import { FormulaService, PLService } from './service';
 
+/**
+ * EP Module
+ */
 @Module({
   controllers: [EPController],
   providers: [PLService, FormulaService],

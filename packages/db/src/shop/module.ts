@@ -4,6 +4,9 @@ import { ItemController, ShopController } from './controller';
 import { ShopSchema } from './schema';
 import { ShopService, InventoryService } from './service';
 
+/**
+ * Shop Module
+ */
 @Module({
   controllers: [ShopController, ItemController],
   providers: [ShopService, InventoryService],

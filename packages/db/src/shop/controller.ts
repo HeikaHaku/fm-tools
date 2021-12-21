@@ -6,12 +6,26 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { Shop, Inventory, Item } from './schema';
 import { ShopService, InventoryService } from './service';
 
+/**
+ * Shop Controller
+ */
 @Controller({ path: 'shops', version: '1' })
 export class ShopController {
+  /**
+   * Constructor
+   * @param shopService
+   * @param auditService
+   */
   constructor(private readonly shopService: ShopService, private readonly auditService: AuditService) {}
 
   /* ---------------Shop--------------- */
 
+  /**
+   * Find a shop by name or id.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Get('shop/:id?')
   async findShop(@Req() req: Request, @Res() res: Response) {
     const { id } = req.params;
@@ -25,6 +39,12 @@ export class ShopController {
     }
   }
 
+  /**
+   * Create a new shop.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Post('new')
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)
@@ -40,6 +60,12 @@ export class ShopController {
     return res.status(200).json({ message: 'Shop Created', shop: newShop });
   }
 
+  /**
+   * Update Shop.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Post('update/:id')
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)
@@ -56,6 +82,12 @@ export class ShopController {
     return res.status(200).json({ message: 'Shop Updated', shop: updatedShop });
   }
 
+  /**
+   * Deletes a shop.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Delete('delete/:id')
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)
@@ -71,6 +103,12 @@ export class ShopController {
     return res.status(200).json({ message: 'Shop Deleted', shop });
   }
 
+  /**
+   * Upload shops from a json file.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Post('upload')
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)
@@ -90,12 +128,26 @@ export class ShopController {
   }
 }
 
+/**
+ * Shop Item Controller
+ */
 @Controller({ path: 'shops/items', version: '1' })
 export class ItemController {
+  /**
+   * Constructor
+   * @param inventoryService
+   * @param auditService
+   */
   constructor(private readonly inventoryService: InventoryService, private readonly auditService: AuditService) {}
 
   /* ---------------Item--------------- */
 
+  /**
+   * Create an item in a category in a shop.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Post('new/:shopName/:categoryName?')
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)
@@ -112,6 +164,12 @@ export class ItemController {
     return res.status(200).json({ message: 'Item Created', item: newItem });
   }
 
+  /**
+   * Update an item in a category in a shop.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Post('update/:shopName/:categoryName?/:itemName')
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)
@@ -128,6 +186,12 @@ export class ItemController {
     return res.status(200).json({ message: 'Item Updated', item: updatedItem });
   }
 
+  /**
+   * Delete an item in a category in a shop.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Delete('delete/:shopName/:categoryName?/:itemName')
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)

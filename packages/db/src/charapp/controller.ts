@@ -5,12 +5,21 @@ import { AuditService } from '../admin/service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { ClassService, SubclassService } from './service';
 
+/**
+ * CharApp Controller
+ */
 @Controller({ path: 'charapp', version: '1' })
 export class CharAppController {
   constructor(private readonly classService: ClassService, private readonly subclassService: SubclassService, private readonly auditService: AuditService) {}
 
   /* ---------------Class--------------- */
 
+  /**
+   * Find a class by name or all classes.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Get('class/:id?')
   async findClass(@Req() req: Request, @Res() res: Response) {
     const { id } = req.params;
@@ -24,6 +33,12 @@ export class CharAppController {
     }
   }
 
+  /**
+   * Create a class.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Post('new/class')
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)
@@ -39,6 +54,12 @@ export class CharAppController {
     return res.status(200).json({ message: 'Class Created', class: newClass });
   }
 
+  /**
+   * Update a class.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Post('update/class/:id')
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)
@@ -55,6 +76,12 @@ export class CharAppController {
     return res.status(200).json({ message: 'Class Updated', class: cls });
   }
 
+  /**
+   * Delete a class.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Delete('delete/class/:id')
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)
@@ -72,6 +99,12 @@ export class CharAppController {
 
   /* ---------------Subclass--------------- */
 
+  /**
+   * Find a subclass by name or all subclasses.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Get('subclass/:class/:id?')
   async findSubclass(@Req() req: Request, @Res() res: Response) {
     const { class: className, id } = req.params;
@@ -85,6 +118,9 @@ export class CharAppController {
     }
   }
 
+  /**
+   * Create a subclass.
+   */
   @Post('new/subclass/:class')
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)
@@ -100,6 +136,12 @@ export class CharAppController {
     return res.status(200).json({ message: 'Subclass Created', subclass: newSubclass });
   }
 
+  /**
+   * Update a subclass.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Post('update/subclass/:class/:id')
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)
@@ -116,6 +158,12 @@ export class CharAppController {
     return res.status(200).json({ message: 'Subclass Updated', subclass: sub });
   }
 
+  /**
+   * Delete a subclass.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Delete('delete/subclass/:class/:id')
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)

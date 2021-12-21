@@ -11,6 +11,9 @@ import { AdminModule } from '../admin/module';
 import { MongooseModule } from '@nestjs/mongoose';
 import { MailSchema } from './schema';
 
+/**
+ * Auth Module
+ */
 @Module({
   imports: [
     UserModule,

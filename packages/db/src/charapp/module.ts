@@ -4,6 +4,9 @@ import { CharAppController } from './controller';
 import { ClassSchema } from './schema';
 import { ClassService, SubclassService } from './service';
 
+/**
+ * CharApp Module
+ */
 @Module({
   controllers: [CharAppController],
   providers: [ClassService, SubclassService],

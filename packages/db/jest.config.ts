@@ -1,5 +1,10 @@
 import type { Config } from '@jest/types';
 
+/**
+ * @ignore
+ * Jest Configuration
+ * @type {Config.InitialOptions}
+ */
 const config: Config.InitialOptions = {
   preset: 'ts-jest/presets/default-esm',
   verbose: true,

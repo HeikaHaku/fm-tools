@@ -6,10 +6,25 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { PowerLevel } from './schema';
 import { FormulaService, PLService } from './service';
 
+/**
+ * EP Controller
+ */
 @Controller({ path: 'epcalc', version: '1' })
 export class EPController {
+  /**
+   * Constructor
+   * @param formulaService
+   * @param plService
+   * @param auditService
+   */
   constructor(private formulaService: FormulaService, private plService: PLService, private auditService: AuditService) {}
 
+  /**
+   * Finds a formula by name, or returns all formulas.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)
   @Get('formulas/:name?')
@@ -25,6 +40,12 @@ export class EPController {
     }
   }
 
+  /**
+   * Creates a formula.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)
   @Post('new/formula')
@@ -37,6 +58,12 @@ export class EPController {
     return res.status(200).json({ message: 'Formula Created', newFormula });
   }
 
+  /**
+   * Updates a formula.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)
   @Post('update/formula/:name')
@@ -50,6 +77,12 @@ export class EPController {
     return res.status(200).json({ message: 'Formula Updated', updatedFormula });
   }
 
+  /**
+   * Deletes a formula.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)
   @Delete('delete/formula/:name')
@@ -62,6 +95,12 @@ export class EPController {
     return res.status(200).json({ message: 'Formula Deleted', deletedFormula });
   }
 
+  /**
+   * Executes a formula with provided data.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Post('calculate/:name')
   async calculate(@Req() req: Request, @Res() res: Response) {
     const { name } = req.params;
@@ -72,6 +111,12 @@ export class EPController {
     return res.status(200).json({ message: 'Calculated successfully.', result });
   }
 
+  /**
+   * Find a power level by name, or returns all power levels.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Get('pls/:name?')
   async findPL(@Req() req: Request, @Res() res: Response) {
     const { name } = req.params;
@@ -85,6 +130,12 @@ export class EPController {
     }
   }
 
+  /**
+   * Creates a power level.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)
   @Post('new/pl')
@@ -97,6 +148,12 @@ export class EPController {
     return res.status(200).json({ message: 'Power Level Created', newPL });
   }
 
+  /**
+   * Updates a power level.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)
   @Post('update/pl/:name')
@@ -110,6 +167,12 @@ export class EPController {
     return res.status(200).json({ message: 'Power Level Updated', updatedPL });
   }
 
+  /**
+   * Delete a power level.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Roles('Staff')
   @UseGuards(JwtAuthGuard)
   @Delete('delete/pl/:name')

@@ -2,6 +2,9 @@ import fs from 'fs';
 import readline from 'readline';
 import { google } from 'googleapis';
 
+/**
+ * @ignore
+ */
 type Credentials = {
   installed: {
     client_id: string;
@@ -10,8 +13,14 @@ type Credentials = {
   };
 };
 
+/**
+ * @ignore
+ */
 // If modifying these scopes, delete token.json.
 const SCOPES = ['https://mail.google.com/'];
+/**
+ * @ignore
+ */
 // The file token.json stores the user's access and refresh tokens, and is
 // created automatically when the authorization flow completes for the first
 // time.
@@ -25,6 +34,7 @@ fs.readFile('.credentials.json', (err, content) => {
 });
 
 /**
+ * @ignore
  * Create an OAuth2 client with the given credentials, and then execute the
  * given callback function.
  * @param {Object} credentials The authorization client credentials.
@@ -43,6 +53,7 @@ function authorize(credentials: Credentials, callback: CallableFunction) {
 }
 
 /**
+ * @ignore
  * Get and store new token after prompting for user authorization, and then
  * execute the given callback with the authorized OAuth2 client.
  * @param {google.auth.OAuth2} oAuth2Client The OAuth2 client to get token for.
@@ -74,6 +85,7 @@ function getNewToken(oAuth2Client: any, callback: CallableFunction) {
 }
 
 /**
+ * @ignore
  * Lists the labels in the user's account.
  *
  * @param {google.auth.OAuth2} auth An authorized OAuth2 client.

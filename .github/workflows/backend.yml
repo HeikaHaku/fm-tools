@@ -72,6 +72,7 @@ jobs:
       - name: Build
         run: pnpm build --filter @fm-tools/db
       - name: Build Documentation
+        run: yes | cp CHANGELOG.md packages/db/CHANGELOG.md
         run: pnpm gen:docs --filter @fm-tools/db
       - name: Upload Build Artifact.
         if: github.ref == 'refs/tags/staging' || github.ref == 'refs/tags/deploy'

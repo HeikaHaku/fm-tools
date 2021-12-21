@@ -1,15 +1,31 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { Document } from 'mongoose';
+import { Schema } from 'mongoose';
 
-export type Mail = mail & Document;
-
-@Schema()
-export class mail {
-  @Prop({ required: true })
-  to!: string;
-
-  @Prop({ required: true, default: Date.now, expires: 3600 })
+/**
+ * Mail Type
+ */
+export interface Mail {
+  /**
+   * Who the Email was sent to.
+   */
+  to: string;
+  /**
+   * When the email was sent.
+   */
   created?: Date;
 }
 
-export const MailSchema = SchemaFactory.createForClass(mail);
+/**
+ * @ignore
+ */
+export const MailSchema = new Schema({
+  to: {
+    type: String,
+    required: true,
+  },
+  created: {
+    type: Date,
+    required: true,
+    default: Date.now,
+    expires: '1h',
+  },
+});

@@ -10,6 +10,9 @@ import { MailerModule } from '@nestjs-modules/mailer';
 import nodemailer from 'nodemailer';
 import SMTPTransport from 'nodemailer/lib/smtp-transport';
 
+/**
+ * @ignore
+ */
 const Modules: any[] = [
   import('../admin'),
   import('../auth'),
@@ -20,6 +23,9 @@ const Modules: any[] = [
   import('../user'),
 ];
 
+/**
+ * @ignore
+ */
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, load: [Config] }),
@@ -57,6 +63,9 @@ const Modules: any[] = [
 })
 export class AppModule {}
 
+/**
+ * @ignore
+ */
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, load: [Config] }),

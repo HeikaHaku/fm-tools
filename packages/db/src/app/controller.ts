@@ -1,5 +1,8 @@
 import { Controller, Get, HttpCode } from '@nestjs/common';
 
+/**
+ * @ignore
+ */
 @Controller({
   version: '1',
 })

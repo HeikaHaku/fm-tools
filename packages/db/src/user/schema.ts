@@ -3,18 +3,45 @@ import { hash } from 'bcryptjs';
 import CharacterSchema, { Character } from '../characters/schema';
 import { Role, Currency, RoleType } from '@fm-tools/core';
 
+/**
+ * User Type
+ */
 export interface User {
+  /**
+   * User Name
+   */
   name: string;
+  /**
+   * User Email
+   */
   email: string;
+  /**
+   * User Password
+   */
   password: string;
+  /**
+   * User Permissions
+   */
   role: RoleType;
+  /**
+   * User Characters
+   */
   characters: Types.DocumentArray<Character>;
+  /**
+   * User Currencies
+   */
   currencies: {
     [key in Currency]: number;
   };
+  /**
+   * User Last Modified
+   */
   updated: Date;
 }
 
+/**
+ * @ignore
+ */
 export const UserSchema = new Schema<User>({
   name: {
     type: String,
@@ -52,6 +79,10 @@ export const UserSchema = new Schema<User>({
   },
 });
 
+/**
+ * @ignore
+ * @returns
+ */
 export const UserFactory = async () => {
   const schema = UserSchema;
 

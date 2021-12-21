@@ -3,6 +3,9 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app';
 import helmet from 'helmet';
 
+/**
+ * @ignore
+ */
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.use(helmet());

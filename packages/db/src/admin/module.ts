@@ -6,6 +6,9 @@ import { AdminController } from './controller';
 import { AuditService } from './service';
 import { AuditSchema } from './schema';
 
+/**
+ * Admin Module
+ */
 @Global()
 @Module({
   imports: [MongooseModule.forFeature([{ name: 'Audit', schema: AuditSchema }])],

@@ -8,13 +8,27 @@ import { Roles } from '../auth/roles.decorator';
 import { User } from '../user/schema';
 import { HydratedDocument } from 'mongoose';
 
+/**
+ * Admin Controller
+ */
 @Controller({
   path: 'admin',
   version: '1',
 })
 export class AdminController {
+  /**
+   * Constructor
+   * @param auditService
+   * @param userService
+   */
   constructor(private readonly auditService: AuditService, private readonly userService: UserService) {}
 
+  /**
+   * Find a user by name or id.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Roles('Staff')
   @Get('get/user/:id')
   async fetchUser(@Req() req: Request, @Res() res: Response) {
@@ -33,6 +47,12 @@ export class AdminController {
     });
   }
 
+  /**
+   * Update a member.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Roles('Staff')
   @Post('update/user/:id')
   async updateMember(@Req() req: Request, @Res() res: Response) {
@@ -70,6 +90,12 @@ export class AdminController {
     });
   }
 
+  /**
+   * Fetch all audits.
+   * @param req
+   * @param res
+   * @returns
+   */
   @Roles('Staff')
   @Get('fetch/audits')
   async fetchAudits(@Req() req: Request, @Res() res: Response) {
