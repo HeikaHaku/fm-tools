@@ -4,7 +4,7 @@
   "private": true,
   "description": "Back-end database tools for the FM Toolkit",
   "author": "HeikaHaku",
-  "license": "ISC",
+  "license": "MIT",
   "scripts": {
     "prebuild": "rimraf dist",
     "build": "nest build",
