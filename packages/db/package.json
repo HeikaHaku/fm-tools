@@ -1,6 +1,6 @@
 {
   "name": "@fm-tools/db",
-  "version": "2.0.0-alpha.3",
+  "version": "2.0.0-alpha.4",
   "private": true,
   "description": "Back-end database tools for the FM Toolkit",
   "author": "HeikaHaku",
