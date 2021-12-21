@@ -71,8 +71,9 @@ jobs:
       #   run: pnpm run test:e2e --filter @fm-tools/db
       - name: Build
         run: pnpm build --filter @fm-tools/db
-      - name: Build Documentation
+      - name: Copy files
         run: yes | cp CHANGELOG.md packages/db/CHANGELOG.md
+      - name: Build Documentation
         run: pnpm gen:docs --filter @fm-tools/db
       - name: Upload Build Artifact.
         if: github.ref == 'refs/tags/staging' || github.ref == 'refs/tags/deploy'
