@@ -30,6 +30,14 @@ export default defineConfig({
     }),
   ],
 
+  css: {
+    preprocessorOptions: {
+      scss: {
+        additionalData: `@import "@/styles/mixins"; @import "@/styles/variables";`,
+      },
+    },
+  },
+
   resolve: {
     alias: {
       '@': resolve(__dirname, './src'),

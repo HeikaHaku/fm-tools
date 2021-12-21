@@ -103,3 +103,25 @@ jobs:
           source: 'dist/*'
           target: '~/fm-db'
           strip_components: 1
+
+  Documentation:
+    runs-on: ubuntu-latest
+    needs: [Build]
+
+    steps:
+      - uses: actions/checkout@v1
+
+      - name: Build Documentation
+        run: pnpm gen:docs --filter @fm-tools/db
+
+      - name: Upload Documentation
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          port: ${{ secrets.PORT }}
+          key: ${{ secrets.SSHKEY }}
+          source: 'documentation/*'
+          target: '~/fm-docs'
+          strip_components: 1
+          rm: true

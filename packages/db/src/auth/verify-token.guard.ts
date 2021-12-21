@@ -19,36 +19,3 @@ export class VerifyTokenGuard implements CanActivate {
     return !!payload;
   }
 }
-
-/**
- * export const verifyToken = async (req: Request, res: Response, next: NextFunction) => {
-  const user = await Users.findOne({ name: req.body.username });
-  if (!user)
-    return res.status(404).json({
-      title: 'No User Found',
-      err: {
-        message: 'User Not Found.',
-      },
-    });
-  const mail = await Mails.findOne({ name: user.name });
-  if (!mail)
-    return res.status(404).json({
-      title: 'No User Found',
-      err: {
-        message: 'User Not Found.',
-      },
-    });
-  const secret = Buffer.from(`${user._id.toString()}-${SECRET}-${user.password}-${mail.created}`, 'base64');
-  try {
-    const decoded = verify(req.body.token, secret) as JwtPayload;
-    req.params['decoded'] = JSON.stringify(decoded);
-    req.params['user'] = JSON.stringify(user);
-    next();
-  } catch (err) {
-    return res.status(401).json({
-      message: 'Authentication Failed.',
-      err: err,
-    });
-  }
-};
- */
