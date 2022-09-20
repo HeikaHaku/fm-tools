@@ -1,12 +1,6 @@
 <template>
   <v-app :theme="theme">
-    <v-btn elevation="2" fab rounded text small class="nav-button" @click.stop="drawer = !drawer">
-      <transition name="fade" mode="out-in">
-        <v-icon v-if="!drawer" icon="mdi-menu" />
-        <v-icon v-else icon="mdi-close" />
-      </transition>
-    </v-btn>
-    <v-navigation-drawer app clipped v-model="drawer">
+    <v-navigation-drawer bottom temporary v-model="drawer">
       <v-list class="pt-16">
         <v-list-item v-for="(i, index) in nav" :key="index" link :disabled="!i.link" :to="i.link">
           <v-list-item-icon>
@@ -30,15 +24,16 @@
     </v-navigation-drawer>
 
     <v-app-bar app clipped-left>
-      <v-app-bar-title class="nav-title" :class="{ active: drawer }">
-        Fragmented Memories Toolkit
-        <template v-if="currentTitle">
-          &nbsp;—
-          <v-slide-x-transition>
-            <span> {{ currentTitle }} </span>
-          </v-slide-x-transition>
-        </template>
-      </v-app-bar-title>
+        <v-app-bar-nav-icon variant="text" @click.stop="drawer = !drawer" />
+        <v-toolbar-title class="nav-title">
+          Fragmented Memories Toolkit
+          <template v-if="currentTitle">
+            &nbsp;—
+            <v-slide-x-transition>
+              <span> {{ currentTitle }} </span>
+            </v-slide-x-transition>
+          </template>
+        </v-toolbar-title>
 
       <v-spacer></v-spacer>
 

@@ -1,7 +1,6 @@
 import { PowerLevel, Role } from './models';
 export { PowerLevel, Role } from './models';
 import { Component } from 'vue';
-import { Document } from 'mongoose';
 
 export type CharType = 'Human' | 'Digimon';
 export type AppType = CharType | 'Custom Digimon';
@@ -23,7 +22,7 @@ export type PL = {
   name: string;
   value: PowerLevel;
   localized: string;
-} & Document;
+}
 
 export type Formula = {
   name: string;
@@ -67,7 +66,7 @@ export type Item = {
   restriction: string;
   veteran: boolean;
   hidden: boolean;
-} & Document;
+}
 
 export type Inventory = {
   category: string;
@@ -90,7 +89,7 @@ export type InventoryItem = {
   restriction?: string;
   limit?: number;
   veteran: boolean;
-} & Document;
+}
 
 export type Shop = {
   name: string;
@@ -99,13 +98,13 @@ export type Shop = {
   currency: Currency;
   image?: string;
   hidden: boolean;
-} & Document;
+}
 
 export type Subclass = {
   name: string;
   description: string;
   hidden: boolean;
-} & Document;
+}
 
 export type Class = {
   type: CharType;
@@ -113,7 +112,7 @@ export type Class = {
   description: string;
   hidden: boolean;
   subclasses: Subclass[];
-} & Document;
+}
 
 export type Classes = {
   [name: string]: Class;
@@ -123,13 +122,13 @@ export type Credit = {
   name: string;
   shop: string;
   discount: number;
-} & Document;
+}
 
 export type Coupon = {
   name: string;
   shop: string;
   priceLimit: number;
-} & Document;
+}
 
 export type Partner = {
   name: {
@@ -141,7 +140,7 @@ export type Partner = {
     class: string;
     subclass?: string;
   }[];
-} & Document;
+}
 
 export type Character = {
   name: {
@@ -159,7 +158,7 @@ export type Character = {
   veteran: boolean;
   credits: Credit[];
   coupons: Coupon[];
-} & Document;
+}
 
 export type User = {
   name: string;
@@ -171,7 +170,7 @@ export type User = {
     [key in Currency]: number;
   };
   updated: Date;
-} & Document;
+}
 
 export type Rule = (v: string) => boolean | string;
 
@@ -189,7 +188,7 @@ export type Audit = {
   member: string;
   action: string;
   other: string;
-} & Document;
+}
 
 export interface Model {
   id: string;
