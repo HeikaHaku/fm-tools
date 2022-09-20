@@ -1,6 +1,6 @@
 <template>
-  <v-app :theme="theme">
-    <v-btn elevation="2" fab rounded text small class="nav-button" @click.stop="drawer = !drawer">
+  <!--<v-app :theme="theme">
+    <v-btn elevation="2" fab rounded text small class="nav-button" icon @click.stop="drawer = !drawer">
       <transition name="fade" mode="out-in">
         <v-icon v-if="!drawer" icon="mdi-menu" />
         <v-icon v-else icon="mdi-close" />
@@ -55,7 +55,10 @@
         </transition>
       </router-view>
     </v-main>
-  </v-app>
+  </v-app>-->
+  <div>
+    Text
+    </div>
 </template>
 
 <script lang="ts" setup>
@@ -90,7 +93,9 @@ onMounted(() => store.dispatch(CHECK_VERSION));
 #app,
 html,
 body {
-  background: rgb(var(--v-theme-background));
+  /*background: rgb(var(--v-theme-background));*/
+  background: var(--surface-b);
+  color: var(--text-color);
   height: 100%;
   width: 100%;
 }
@@ -99,13 +104,15 @@ body {
 <style lang="scss" scoped>
 .nav-button {
   z-index: 4;
-  width: auto;
+  //width: auto;
   position: absolute;
-  top: 1em;
-  left: 0.5em;
+  //top: 1em;
+  //left: 0.5em;
   //border-radius: 200em;
   //height: 4em;
   //width: 4em;
+  left: 0.5em;
+  top: 0.5em;
 }
 
 .nav-title {

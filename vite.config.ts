@@ -15,10 +15,10 @@ export default defineConfig({
   },
   plugins: [
     vue(),
-    vuetify({
+    /*vuetify({
       autoImport: true,
       styles: 'expose',
-    }),
+    }),*/
     {
       name: 'html-transform',
       transformIndexHtml(html: string) {
