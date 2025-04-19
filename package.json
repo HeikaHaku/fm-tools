@@ -48,6 +48,8 @@
     "@vueuse/core": "^13.1.0",
     "@vueuse/nuxt": "13.1.0",
     "@zod/core": "^0.8.0",
+    "acorn": "^8.14.1",
+    "acorn-walk": "^8.3.4",
     "formidable": "^3.5.3",
     "lucide-vue-next": "^0.501.0",
     "luxon": "^3.6.1",

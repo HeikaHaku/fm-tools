@@ -25,4 +25,13 @@ declare interface Shop {
   hidden?: boolean;
 }
 
-declare module 'eslint-plugin-vuetify';
+declare interface Formula {
+  formula: string;
+  name: string;
+}
+
+declare interface PowerLevel {
+  name: string;
+  value: number;
+  localized: string;
+}

@@ -1,4 +1,4 @@
-import mongoose, { Model, Schema, models } from 'mongoose';
+import mongoose, { type Model, Schema, models } from 'mongoose';
 import { runtimeTypes } from '~/types/runtimeTypes.generated';
 
 const ItemSchema = new Schema<Item>({
