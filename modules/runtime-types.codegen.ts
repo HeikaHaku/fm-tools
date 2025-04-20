@@ -10,6 +10,7 @@ import {
 import path from 'path';
 import fs from 'fs';
 import { defineNuxtModule } from '@nuxt/kit';
+import { format, resolveConfig } from 'prettier';
 
 // Shared generator function.
 async function generateRuntimeTypes(rootDir: string) {
@@ -87,16 +88,23 @@ async function generateRuntimeTypes(rootDir: string) {
   });
 
   const output = `// AUTO-GENERATED FILE — DO NOT EDIT
-// Generated from: ${typeFiles.join(', ')}
-export const runtimeTypes = ${JSON.stringify(runtimeTypes, null, 2)} as const
-  `;
+                  // Generated from: ${typeFiles.join(', ')}
+                  export const runtimeTypes = ${JSON.stringify(runtimeTypes, null, 2)} as const;      
+                  `;
 
   const outputPath = path.resolve(
     __dirname,
     '../types/runtimeTypes.generated.ts',
   );
-  fs.writeFileSync(outputPath, output);
-  // eslint-disable-next-line no-console
+
+  const config = await resolveConfig(outputPath);
+  const formattedOutput = await format(output, {
+    ...config,
+    parser: 'typescript',
+  });
+
+  fs.writeFileSync(outputPath, formattedOutput);
+
   console.log(`[runtime-types-codegen] Generated: ${outputPath}`);
 }
 
