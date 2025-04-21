@@ -1,10 +1,23 @@
 {
   "workbench.iconTheme": "vscode-icons",
+
+  "vsicons.associations.folders": [
+    { "icon": "model", "extensions": ["stores", "store"] },
+    { "icon": "test", "extensions": ["tests/unit"] },
+    { "icon": "hook", "extensions": ["composables"] }
+  ],
+
   "vsicons.associations.files": [
     {
       "icon": "prettier",
       "extensions": ["prettier.config.mts"],
       "filename": true
+    },
+    {
+      "icon": "pinia",
+      "extensions": ["store.ts"],
+      "format": "svg",
+      "filename": false
     }
   ],
   "eslint.format.enable": true,

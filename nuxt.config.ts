@@ -1,5 +1,8 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  auth: {
+    webAuthn: true,
+  },
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
   modules: [
@@ -9,10 +12,10 @@ export default defineNuxtConfig({
     '@nuxtjs/sitemap',
     '@nuxtjs/robots',
     '@vueuse/nuxt',
-    'nuxt-auth-utils',
     '@vee-validate/nuxt',
     'shadcn-nuxt',
     '@nuxt/test-utils',
+    'nuxt-auth-utils',
   ],
 
   imports: {
