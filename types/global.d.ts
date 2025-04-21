@@ -14,7 +14,11 @@ declare type Level =
   | 'Ultra/Super Ultimate';
 declare type Currency = 'Bits' | 'Digitokens';
 
-interface Discount {
+interface WithId {
+  _id?: string; // Only exists after entering the database, but guaranteed thereafter.
+}
+
+interface Discount extends WithId {
   name: string;
   shop: string;
 }
@@ -27,7 +31,7 @@ declare interface Coupon extends Discount {
   discount: number;
 }
 
-declare interface Item {
+declare interface Item extends WithId {
   name: string;
   description?: string;
   price: number;
@@ -38,12 +42,12 @@ declare interface Item {
   hidden?: boolean;
 }
 
-declare interface Inventory {
+declare interface Inventory extends WithId {
   category: string;
   items: Item[];
 }
 
-declare interface Shop {
+declare interface Shop extends WithId {
   name: string;
   inventory: Inventory[];
   visibility?: string;
@@ -52,25 +56,25 @@ declare interface Shop {
   hidden?: boolean;
 }
 
-declare interface Formula {
+declare interface Formula extends WithId {
   formula: string;
   name: string;
 }
 
-declare interface PowerLevel {
+declare interface PowerLevel extends WithId {
   name: string;
   value: number;
   localized: string;
 }
 
-declare interface Audit {
+declare interface Audit extends WithId {
   created: Date;
   member: string;
   action: string;
   other: string;
 }
 
-declare interface InventoryItem {
+declare interface InventoryItem extends WithId {
   name: string;
   description?: string;
   price: {
@@ -88,16 +92,41 @@ declare interface InventoryItem {
   veteran: boolean;
 }
 
-declare interface Character {
-  name: {
-    first: string;
-    last?: string;
-  };
+type CharName = {
+  first: string;
+  last?: string;
+};
+
+type CharClass = {
+  class: string;
+  subclass?: string;
+};
+
+declare interface CharacterSubclass extends WithId {
+  name: string;
+  description: string;
+  hidden: boolean;
+}
+
+declare interface CharacterClass extends WithId {
+  name: string;
   type: CharType;
-  classes: {
-    class: string;
-    subclass?: string;
-  }[];
+  description: string;
+  hidden: boolean;
+  subclasses?: CharacterSubclass[];
+}
+
+declare interface Partner extends WithId {
+  name: CharName;
+  type: CharType;
+  classes: CharClass[];
+}
+
+declare interface Character extends WithId {
+  name: CharName;
+  type: CharType;
+  classes: CharClass[];
+  partners: Partner[];
   inventory: InventoryItem[];
   ep: number;
   veteran: boolean;
@@ -105,7 +134,7 @@ declare interface Character {
   coupons: Coupon[];
 }
 
-declare interface User {
+declare interface User extends WithId {
   name: string;
   email: string;
   //password: string;
