@@ -64,7 +64,7 @@ declare interface PowerLevel {
 }
 
 declare interface Audit {
-  created: luxon.DateTime;
+  created: Date;
   member: string;
   action: string;
   other: string;
@@ -114,5 +114,6 @@ declare interface User {
   currencies: {
     [key in Currency]: number;
   };
-  updated: luxon.DateTime;
+  updated?: luxon.DateTime;
+  created?: luxon.DateTime;
 }
