@@ -1,8 +1,10 @@
 import PowerLevelModel from '~/server/models/powerLevel';
+import Audits from '~/server/models/audit';
 
 export default defineEventHandler(async (event) => {
-  // TODO: Auth check, Role check, Audit
   await connectMongoose();
+
+  const { user } = await requireRole('Staff', event);
 
   const body = await readBody<PowerLevel>(event);
 
@@ -13,6 +15,12 @@ export default defineEventHandler(async (event) => {
       statusMessage: 'Internal Server Error',
       message: 'Failed to create power level.',
     });
+
+  await Audits.create({
+    member: user.username,
+    action: 'Created Power Level',
+    other: powerLevel.name,
+  });
 
   return powerLevel;
 });

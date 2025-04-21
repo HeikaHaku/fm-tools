@@ -1,8 +1,10 @@
 import ShopModel from '~/server/models/shop';
+import Audits from '~/server/models/audit';
 
 export default defineEventHandler(async (event) => {
-  // TODO: Auth check, Role check, Audit
   await connectMongoose();
+
+  const { user } = await requireRole('Staff', event);
 
   const shopId = event.context.params?.shopId;
   // Category is technically optional, but will be set
@@ -45,7 +47,21 @@ export default defineEventHandler(async (event) => {
 
   const deleted = inventory?.splice(index, 1);
 
+  if (!deleted || deleted.length === 0) {
+    throw createError({
+      statusCode: 404,
+      statusMessage: 'Not Found',
+      message: `Item "${item}" not found in category "${category}" in shop "${shopId}".`,
+    });
+  }
+
   await shop.save();
+
+  await Audits.create({
+    member: user.username,
+    action: 'Deleted Item',
+    other: item,
+  });
 
   return {
     message: `Item "${item}" deleted from category "${category}" in shop "${shopId}".`,

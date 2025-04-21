@@ -1,8 +1,10 @@
 import ShopModel from '~/server/models/shop';
+import Audits from '~/server/models/audit';
 
 export default defineEventHandler(async (event) => {
-  // TODO: Auth check, Role check, Audit
   await connectMongoose();
+
+  const { user } = await requireRole('Staff', event);
 
   const shopId = event.context.params?.shopId;
   const category = event.context.params?.category;
@@ -44,7 +46,14 @@ export default defineEventHandler(async (event) => {
     });
 
   shop.inventory.find((inv) => inv.category === category)!.category = name;
+
   await shop.save();
+
+  await Audits.create({
+    member: user.username,
+    action: 'Updated Category',
+    other: category,
+  });
 
   return {
     message: `Category "${category}" updated to "${name}" in shop "${shopId}".`,

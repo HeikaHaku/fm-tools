@@ -1,8 +1,10 @@
 import FormulaModel from '~/server/models/formula';
+import Audits from '~/server/models/audit';
 
 export default defineEventHandler(async (event) => {
-  // TODO: Auth check, Role check, Audit
   await connectMongoose();
+
+  const { user } = await requireRole('Staff', event);
 
   const id = event.context.params?.id;
   if (!id)
@@ -14,7 +16,9 @@ export default defineEventHandler(async (event) => {
 
   const formula = await FormulaModel.findOneAndDelete({
     $or: [{ _id: id }, { name: id }],
-  });
+  })
+    .lean<Formula>()
+    .exec();
 
   if (!formula)
     throw createError({
@@ -22,6 +26,12 @@ export default defineEventHandler(async (event) => {
       statusMessage: 'Not Found',
       message: `Formula ${id} not found`,
     });
+
+  await Audits.create({
+    member: user.username,
+    action: 'Deleted Formula',
+    other: formula.name,
+  });
 
   return {
     message: `Formula ${formula.name} deleted successfully`,

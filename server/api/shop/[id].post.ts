@@ -1,8 +1,10 @@
 import ShopModel from '~/server/models/shop';
+import Audits from '~/server/models/audit';
 
 export default defineEventHandler(async (event) => {
-  // TODO: Auth check, Role check, Audit
   await connectMongoose();
+
+  const { user } = await requireRole('Staff', event);
 
   const id = event.context.params?.id;
   if (!id)
@@ -20,7 +22,9 @@ export default defineEventHandler(async (event) => {
     {
       new: true,
     },
-  );
+  )
+    .lean<Shop>()
+    .exec();
 
   if (!shop)
     throw createError({
@@ -28,6 +32,12 @@ export default defineEventHandler(async (event) => {
       statusMessage: 'Not Found',
       message: 'Shop not found',
     });
+
+  await Audits.create({
+    member: user.username,
+    action: 'Updated Shop',
+    other: shop.name,
+  });
 
   return shop;
 });

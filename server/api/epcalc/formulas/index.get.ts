@@ -1,8 +1,9 @@
 import FormulaModel from '~/server/models/formula';
 
-export default defineEventHandler(async () => {
-  // TODO: Auth check, Role check, Audit
+export default defineEventHandler(async (event) => {
   await connectMongoose();
+
+  await requireRole('Staff', event);
 
   const formulas = await FormulaModel.find()
     .sort({ name: 1 })

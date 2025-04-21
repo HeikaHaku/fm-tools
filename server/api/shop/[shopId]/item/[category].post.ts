@@ -1,8 +1,10 @@
 import ShopModel from '~/server/models/shop';
+import Audits from '~/server/models/audit';
 
 export default defineEventHandler(async (event) => {
-  // TODO: Auth check, Role check, Audit
   await connectMongoose();
+
+  const { user } = await requireRole('Staff', event);
 
   const shopId = event.context.params?.shopId;
   // Category is technically optional, but will be set
@@ -17,7 +19,7 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const body = await readBody(event);
+  const body = await readBody<Item>(event);
 
   const shop = await ShopModel.findOne({
     $and: [
@@ -36,6 +38,12 @@ export default defineEventHandler(async (event) => {
   shop.inventory.find((inv) => inv.category === category)?.items.push(body);
 
   await shop.save();
+
+  await Audits.create({
+    member: user.username,
+    action: 'Created Item',
+    other: body.name,
+  });
 
   return {
     message: `Item "${body.name}" added to category "${category}" in shop "${shopId}".`,

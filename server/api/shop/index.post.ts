@@ -1,8 +1,10 @@
 import ShopModel from '~/server/models/shop';
+import Audits from '~/server/models/audit';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();
-  // TODO: Auth check, Role check, Audit
+
+  const { user } = await requireRole('Staff', event);
 
   const body = await readBody<Shop>(event);
 
@@ -14,6 +16,12 @@ export default defineEventHandler(async (event) => {
       message: 'Failed to create shop',
     });
   }
+
+  await Audits.create({
+    member: user.username,
+    action: 'Created Shop',
+    other: shop.name,
+  });
 
   return shop;
 });

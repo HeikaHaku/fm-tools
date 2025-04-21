@@ -1,8 +1,10 @@
 import PowerLevelModel from '~/server/models/powerLevel';
+import Audits from '~/server/models/audit';
 
 export default defineEventHandler(async (event) => {
-  // TODO: Auth check, Role check, Audit
   await connectMongoose();
+
+  const { user } = await requireRole('Staff', event);
 
   const query = getQuery(event);
   const localized = query.localized === 'true';
@@ -22,7 +24,9 @@ export default defineEventHandler(async (event) => {
     {
       new: true,
     },
-  );
+  )
+    .lean<PowerLevel>()
+    .exec();
 
   if (!powerLevel)
     throw createError({
@@ -30,6 +34,12 @@ export default defineEventHandler(async (event) => {
       statusMessage: 'Not Found',
       message: 'Power level not found',
     });
+
+  await Audits.create({
+    member: user.username,
+    action: 'Updated Power Level',
+    other: powerLevel.name,
+  });
 
   return powerLevel;
 });

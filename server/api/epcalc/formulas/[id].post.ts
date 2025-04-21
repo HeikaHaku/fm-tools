@@ -1,8 +1,10 @@
 import FormulaModel from '~/server/models/formula';
+import Audits from '~/server/models/audit';
 
 export default defineEventHandler(async (event) => {
-  // TODO: Auth check, Role check, Audit
   await connectMongoose();
+
+  const { user } = await requireRole('Staff', event);
 
   const body = await readBody<Formula>(event);
   const id = event.context.params?.id;
@@ -20,7 +22,9 @@ export default defineEventHandler(async (event) => {
     { $or: [{ _id: id }, { name: id }] },
     body,
     { new: true },
-  );
+  )
+    .lean<Formula>()
+    .exec();
 
   if (!formula)
     throw createError({
@@ -28,6 +32,12 @@ export default defineEventHandler(async (event) => {
       statusMessage: 'Not Found',
       message: `Formula ${id} not found`,
     });
+
+  await Audits.create({
+    member: user.username,
+    action: 'Updated Formula',
+    other: formula.name,
+  });
 
   return formula;
 });
