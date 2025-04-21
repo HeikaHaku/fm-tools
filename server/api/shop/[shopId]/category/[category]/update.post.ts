@@ -50,7 +50,7 @@ export default defineEventHandler(async (event) => {
   await shop.save();
 
   await Audits.create({
-    member: user.username,
+    member: user.name,
     action: 'Updated Category',
     other: category,
   });

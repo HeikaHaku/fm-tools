@@ -34,7 +34,7 @@ export default defineEventHandler(async (event) => {
     });
 
   await Audits.create({
-    member: user.username,
+    member: user.name,
     action: 'Updated Formula',
     other: formula.name,
   });

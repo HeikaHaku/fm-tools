@@ -58,7 +58,7 @@ export default defineEventHandler(async (event) => {
   await shop.save();
 
   await Audits.create({
-    member: user.username,
+    member: user.name,
     action: 'Deleted Item',
     other: item,
   });

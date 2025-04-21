@@ -32,7 +32,7 @@ export default defineEventHandler(async (event) => {
     });
 
   await Audits.create({
-    member: user.username,
+    member: user.name,
     action: 'Deleted Power Level',
     other: powerLevel.name,
   });

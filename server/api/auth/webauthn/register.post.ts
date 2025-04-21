@@ -41,7 +41,7 @@ export default defineWebAuthnRegisterEventHandler<WebAuthnUser>({
       existingUser &&
       session.user &&
       (existingUser.email !== session.user.email ||
-        existingUser.name !== session.user.username)
+        existingUser.name !== session.user.name)
     ) {
       throw createError({
         statusCode: 403,
@@ -57,7 +57,7 @@ export default defineWebAuthnRegisterEventHandler<WebAuthnUser>({
 
     try {
       const userData = {
-        email: user.userName,
+        email: user.name,
         name: user.displayName,
         credentials: [],
       };
@@ -104,7 +104,7 @@ export default defineWebAuthnRegisterEventHandler<WebAuthnUser>({
         user: {
           id: dbUser._id.toString(),
           email: dbUser.email,
-          username: dbUser.name,
+          name: dbUser.name,
           role: dbUser.role,
         },
         loggedInAt: Date.now(),

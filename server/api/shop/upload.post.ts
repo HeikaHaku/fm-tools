@@ -22,7 +22,7 @@ export default defineEventHandler(async (event) => {
   const names = shops.map((shop) => shop.name).join(', ');
 
   await Audits.create({
-    member: user.username,
+    member: user.name,
     action: `Uploaded ${shops.length} Shop${shops.length === 1 ? 's' : ''}`,
     other: names,
   });

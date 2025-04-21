@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
   }
 
   await Audits.create({
-    member: user.username,
+    member: user.name,
     action: 'Created Shop',
     other: shop.name,
   });

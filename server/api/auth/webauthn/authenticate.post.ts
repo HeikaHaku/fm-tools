@@ -82,7 +82,7 @@ export default defineWebAuthnAuthenticateEventHandler<WebAuthnCredential>({
       user: {
         id: user._id.toString(),
         email: user.email,
-        username: user.name,
+        name: user.name,
         role: user.role,
       },
       loggedInAt: Date.now(),

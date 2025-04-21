@@ -36,7 +36,7 @@ export default defineEventHandler(async (event) => {
     });
 
   await Audits.create({
-    member: user.username,
+    member: user.name,
     action: 'Updated Power Level',
     other: powerLevel.name,
   });

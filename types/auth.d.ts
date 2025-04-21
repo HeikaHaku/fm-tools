@@ -8,7 +8,7 @@ import 'luxon';
 declare module '#auth-utils' {
   interface User {
     // Add your own fields
-    username: string;
+    name: string;
     email: string;
     role: RoleType;
     id: string;
