@@ -43,7 +43,7 @@ export default defineEventHandler(async (event) => {
   await setUserSession(event, {
     user: {
       id: user._id.toString(),
-      username: user.name,
+      name: user.name,
       email: user.email,
       role: user.role,
     },
