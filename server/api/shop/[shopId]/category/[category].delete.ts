@@ -39,17 +39,15 @@ export default defineEventHandler(async (event) => {
       message: `Shop "${shopId}" or Category "${category}" not found.`,
     });
 
-  const deleted = shop.inventory.splice(
-    shop.inventory.findIndex((inv) => inv.category === category),
-    1,
-  );
-
-  if (!deleted.length)
+  const index = shop.inventory.findIndex((inv) => inv.category === category);
+  if (index === -1)
     throw createError({
       statusCode: 404,
       statusMessage: 'Not Found',
       message: `Category "${category}" not found in shop "${shopId}".`,
     });
+
+  const deleted = shop.inventory.splice(index, 1);
 
   if (!deleteItems) {
     const uncategorized = shop.inventory.find(
