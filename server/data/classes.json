@@ -18,6 +18,11 @@
         {
           "name": "Soul Tamer",
           "description": "A Tamer who supports and evolves their Digimon through Digisouls."
+        },
+        {
+          "name": "Hacker Tamer",
+          "description": "A Tamer who modifies their Digimon partner in battle with Hacks.",
+          "hidden": true
         }
       ]
     },
@@ -56,5 +61,18 @@
       ]
     }
   },
-  "Digimon": []
+  "Digimon": {
+    "Partner Digimon": {
+      "description": "A Tamer who modifies their Digimon partner in battle with Hacks.",
+      "subclasses": []
+    },
+    "Lone Digimon": {
+      "description": "A Digimon who travels alone and who fights entirely with their own power and skill.",
+      "subclasses": []
+    },
+    "Pack Leader": {
+      "description": "A Digimon who, through extraordinary ability or sheer charisma rallies other Digimon alongside them.",
+      "subclasses": []
+    }
+  }
 }
