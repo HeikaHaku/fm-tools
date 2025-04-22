@@ -47,7 +47,7 @@ export default defineEventHandler(async (event) => {
       message: `Category "${category}" not found in shop "${shopId}".`,
     });
 
-  const deleted = shop.inventory.splice(index, 1);
+  const [deleted] = shop.inventory.splice(index, 1);
 
   if (!deleteItems) {
     const uncategorized = shop.inventory.find(
@@ -55,11 +55,11 @@ export default defineEventHandler(async (event) => {
     );
 
     if (uncategorized) {
-      uncategorized.items.push(...deleted[0].items);
+      uncategorized.items.push(...deleted.items);
     } else {
       shop.inventory.push({
         category: 'Uncategorized',
-        items: deleted[0].items,
+        items: deleted.items,
       });
     }
   }

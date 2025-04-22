@@ -44,15 +44,15 @@ export default defineEventHandler(async (event) => {
       message: `Subclass ${subclass} not found`,
     });
 
-  const deleted = cls.subclasses.splice(index, 1);
+  const [deleted] = cls.subclasses.splice(index, 1);
 
   await cls.save();
 
   await Audits.create({
     member: user.name,
     action: `Deleted Subclass for Class: ${cls.name}`,
-    other: deleted[0].name,
+    other: deleted.name,
   });
 
-  return deleted[0];
+  return deleted;
 });

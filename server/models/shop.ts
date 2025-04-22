@@ -1,5 +1,6 @@
 import mongoose, { type Model, Schema, models } from 'mongoose';
 import { runtimeTypes } from '~/types/runtimeTypes.generated';
+import leanDefaults from 'mongoose-lean-defaults';
 
 const ItemSchema = new Schema<Item>({
   name: { type: String, required: true, index: true },
@@ -8,6 +9,12 @@ const ItemSchema = new Schema<Item>({
   limit: Number,
   image: String,
   restriction: String,
+  type: {
+    type: String,
+    enum: runtimeTypes.ItemType,
+    required: true,
+    default: 'Misc',
+  },
   veteran: { type: Boolean, default: false },
   hidden: { type: Boolean, default: false },
 });
@@ -44,6 +51,8 @@ ShopSchema.pre('validate', function (next) {
 
   next();
 });
+
+ShopSchema.plugin(leanDefaults);
 
 const ShopModel: Model<Shop> =
   models.Shop || mongoose.model<Shop>('Shop', ShopSchema);
