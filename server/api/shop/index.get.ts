@@ -42,7 +42,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const [shops, totalShops] = await Promise.all([
-    findQuery.lean<Shop[]>().exec(),
+    findQuery.lean<Shop[]>({ defaults: true }).exec(),
     ShopModel.countDocuments(searchQuery).exec(),
   ]);
 

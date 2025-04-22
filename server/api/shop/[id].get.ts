@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
     });
 
   const shop = await ShopModel.findOne({ $or: [{ _id: id }, { name: id }] })
-    .lean<Shop>()
+    .lean<Shop>({ defaults: true })
     .exec();
 
   if (!shop)
