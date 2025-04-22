@@ -156,3 +156,9 @@ declare interface ConfigSetting extends WithId {
   description?: string;
   // More as needed
 }
+
+declare interface CartItem {
+  name: string;
+  quantity: number;
+  shop: string;
+}

@@ -2,8 +2,6 @@ import { Audits, ShopModel, ConfigModel } from '~/server/models';
 
 export const middleware = ['user'];
 
-type CartItem = { name: string; quantity: number; shop: string };
-
 function flattenShopInventory(
   shop: Shop,
 ): Map<string, Item & { shop: string; currency: Currency }> {
