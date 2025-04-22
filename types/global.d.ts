@@ -13,6 +13,7 @@ declare type Level =
   | 'Mega/Ultimate'
   | 'Ultra/Super Ultimate';
 declare type Currency = 'Bits' | 'Digitokens';
+declare type DiscountMode = 'Add' | 'Multiply';
 
 interface WithId {
   _id?: string; // Only exists after entering the database, but guaranteed thereafter.
@@ -38,6 +39,7 @@ declare interface Item extends WithId {
   limit?: number;
   image?: string;
   restriction: string;
+  type: ItemType;
   veteran?: boolean;
   hidden?: boolean;
 }
@@ -68,7 +70,7 @@ declare interface PowerLevel extends WithId {
 }
 
 declare interface Audit extends WithId {
-  created: Date;
+  created?: Date;
   member: string;
   action: string;
   other: string;
@@ -145,4 +147,12 @@ declare interface User extends WithId {
   };
   updated?: luxon.DateTime;
   created?: luxon.DateTime;
+}
+
+declare interface ConfigSetting extends WithId {
+  name: string;
+  display: string;
+  value: string;
+  description?: string;
+  // More as needed
 }
