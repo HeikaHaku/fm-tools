@@ -17,11 +17,17 @@ export async function connectMongoose() {
       mongoUri = mongoServer.getUri();
     } else {
       mongoUri = process.env.MONGO_URI! || '';
+      if (!mongoUri)
+        throw new Error('MongoDB URI is not defined in environment variables.');
     }
 
     await mongoose.connect(mongoUri);
 
     console.log('Connected to MongoDB');
+
+    console.log('Seeding database...');
+    await seedConfig();
+    console.log('Seeded config settings');
     isConnected = true;
   } catch (err) {
     console.error('Error', err);
