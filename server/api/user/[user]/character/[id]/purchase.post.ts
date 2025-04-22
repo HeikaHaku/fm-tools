@@ -1,0 +1,207 @@
+import { Audits, ShopModel, ConfigModel } from '~/server/models';
+
+export const middleware = ['user'];
+
+type CartItem = { name: string; quantity: number; shop: string };
+
+function flattenShopInventory(
+  shop: Shop,
+): Map<string, Item & { shop: string; currency: Currency }> {
+  const map = new Map<string, Item & { shop: string; currency: Currency }>();
+  for (const category of shop.inventory) {
+    for (const item of category.items) {
+      map.set(item.name, { ...item, shop: shop.name, currency: shop.currency });
+    }
+  }
+  return map;
+}
+
+function hasAll<T extends Discount>(
+  owned: T[],
+  used: T[],
+  compare: (a: T, b: T) => boolean,
+): boolean {
+  return used.every((u) => owned.some((o) => compare(o, u)));
+}
+
+export default defineEventHandler(async (event) => {
+  await connectMongoose();
+
+  const { user, isSelf, session } = event.context;
+  const { user: sessionUser } = session!;
+
+  const { id } = event.context.params!;
+  if (!id)
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Bad Request',
+      message: 'Character ID is required',
+    });
+
+  const { cart, discounts } = await readBody<{
+    cart: CartItem[];
+    discounts?: { coupons?: Coupon[]; credits?: Credit[] };
+  }>(event);
+
+  if (!cart || cart.length === 0)
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Bad Request',
+      message: 'Cart is required',
+    });
+
+  const character = user!.characters.find((c) => c._id!.toString() === id);
+  if (!character)
+    throw createError({
+      statusCode: 404,
+      statusMessage: 'Not Found',
+      message: 'Character not found',
+    });
+
+  // Fetch all shops in the cart
+  const shops = await ShopModel.find({
+    name: { $in: Array.from(new Set(cart.map((item) => item.shop))) },
+  })
+    .lean<Shop[]>({ defaults: true })
+    .exec();
+  const shopMaps = new Map<
+    string,
+    Map<string, Item & { shop: string; currency: Currency }>
+  >();
+
+  for (const shop of shops) {
+    shopMaps.set(shop.name, flattenShopInventory(shop));
+  }
+
+  // Pull config setting for discount mode
+  const discountMode =
+    (
+      await ConfigModel.findOne({ name: 'discountMode' })
+        .lean<ConfigSetting>()
+        .exec()
+    )?.value === 'Add'
+      ? 'Add'
+      : 'Multiply';
+
+  const itemsAdded: { name: string; quantity: number }[] = [];
+  const itemsToAdd: InventoryItem[] = [];
+  const usedCredits: Credit[] = [];
+  const usedCoupons: Coupon[] = [];
+  const currencySpent: { [currency in Currency]?: number } = {};
+
+  for (const cartItem of cart) {
+    const { name, quantity, shop } = cartItem;
+    if (quantity <= 0) continue;
+
+    const shopMap = shopMaps.get(shop);
+    const shopItem = shopMap?.get(name);
+    if (!shopItem) continue;
+
+    const matchingCredits =
+      discounts?.credits?.filter((c) => c.shop === shop) ?? [];
+    const matchingCoupons =
+      discounts?.coupons?.filter((c) => c.shop === shop) ?? [];
+
+    if (
+      (discounts?.credits?.length &&
+        !hasAll(
+          character.credits,
+          matchingCredits,
+          (a, b) => a._id === b._id,
+        )) ||
+      (discounts?.coupons?.length &&
+        !hasAll(character.coupons, matchingCoupons, (a, b) => a._id === b._id))
+    )
+      throw createError({
+        statusCode: 400,
+        statusMessage: 'Bad Request',
+        message: `User does not possess all specified credits or coupons for shop ${shop}`,
+      });
+
+    const subtotal = shopItem.price * quantity;
+    let remainingCost = subtotal;
+
+    for (const credit of matchingCredits) {
+      const creditLimit = credit.priceLimit;
+      const creditUsed = Math.min(creditLimit, remainingCost);
+      remainingCost -= creditUsed;
+      usedCredits.push(credit);
+    }
+
+    // Calculate the final price for storage (pre-credit, coupon only)
+    let finalPricePerItem = shopItem.price;
+
+    if (discountMode === 'Add') {
+      const totalDiscount = matchingCoupons.reduce(
+        (sum, c) => sum + c.discount,
+        0,
+      );
+      finalPricePerItem = Math.round(
+        Math.max(shopItem.price * (1 - totalDiscount / 100), 0),
+      );
+    } else {
+      for (const coupon of matchingCoupons)
+        finalPricePerItem *= 1 - coupon.discount / 100;
+      finalPricePerItem = Math.round(Math.max(finalPricePerItem, 0));
+    }
+
+    const totalCost = remainingCost;
+    currencySpent[shopItem.currency as Currency] =
+      (currencySpent[shopItem.currency as Currency] || 0) + totalCost;
+
+    const existing = character.inventory.find((i) => i.name === shopItem.name);
+
+    itemsAdded.push({ name: shopItem.name, quantity });
+
+    if (existing) {
+      const adjusted = existing.price.adjusted.find(
+        (a) => a.price === finalPricePerItem,
+      );
+      if (adjusted) adjusted.quantity += quantity;
+      else existing.price.adjusted.push({ price: finalPricePerItem, quantity });
+    } else {
+      const { shop: _shop, currency, hidden, veteran, ...item } = shopItem;
+      itemsToAdd.push({
+        ...item,
+        veteran: veteran ?? false,
+        price: {
+          base: shopItem.price,
+          adjusted: [{ price: finalPricePerItem, quantity }],
+          currency,
+        },
+      });
+    }
+  }
+
+  if (isSelf) {
+    for (const [currency, amount] of Object.entries(currencySpent)) {
+      const curr = currency as Currency;
+      if (user!.currencies[curr] < amount!)
+        throw createError({
+          statusCode: 400,
+          statusMessage: 'Bad Request',
+          message: `You do not have enough ${curr} to complete this purchase.`,
+        });
+      user!.currencies[curr] -= amount;
+    }
+  }
+
+  character.inventory.push(...itemsToAdd);
+  character.credits = character.credits.filter(
+    (c) => !usedCredits.some((u) => u._id === c._id),
+  );
+  character.coupons = character.coupons.filter(
+    (c) => !usedCoupons.some((u) => u._id === c._id),
+  );
+
+  await user!.save();
+
+  if (!isSelf && itemsAdded.length > 0)
+    await Audits.create({
+      member: sessionUser!.name,
+      action: `Added Items to Character ${id} from User ${user!.name}`,
+      other: itemsAdded.map((i) => `${i.name} x${i.quantity}`).join(', '),
+    });
+
+  return { success: true, added: itemsToAdd, spent: currencySpent };
+});

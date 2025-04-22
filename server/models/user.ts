@@ -1,14 +1,18 @@
-import mongoose, {
+import {
   type Document,
   type Model,
   Schema,
   models,
+  model,
   type SchemaDefinitionProperty,
+  type Query,
 } from 'mongoose';
 
 import { runtimeTypes } from '~/types/runtimeTypes.generated';
 import { DateTime } from 'luxon';
 import type { WebAuthnCredential } from '#auth-utils';
+import { CharacterSchema } from './character';
+import leanGetters from 'mongoose-lean-getters';
 
 /**
  * Promotes the first user to Root if eligible.
@@ -58,7 +62,7 @@ const UserSchema = new Schema<UserDocument>({
     default: 'Member',
     required: true,
   },
-  // characters: [CharacterSchema],
+  characters: [CharacterSchema],
   currencies: {
     ...runtimeTypes.Currency.reduce(
       (acc, currency) => {
@@ -110,7 +114,18 @@ UserSchema.pre('save', function (next) {
   next();
 });
 
+UserSchema.pre(
+  /^find/,
+  function (this: Query<UserDocument, UserDocument>, next) {
+    this.populate('characters.coupons.shop', 'name');
+    this.populate('characters.credits.shop', 'name');
+    next();
+  },
+);
+
+UserSchema.plugin(leanGetters, { defaultLeanOptions: { getters: true } });
+
 const UserModel: Model<UserDocument> =
-  models.User || mongoose.model<UserDocument>('User', UserSchema);
+  models.User || model<UserDocument>('User', UserSchema);
 
 export default UserModel;
