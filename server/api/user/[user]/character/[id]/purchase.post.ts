@@ -149,6 +149,12 @@ export default defineEventHandler(async (event) => {
     currencySpent[shopItem.currency as Currency] =
       (currencySpent[shopItem.currency as Currency] || 0) + totalCost;
 
+    if (shopItem.name === 'Energy Point') {
+      character.ep += quantity;
+      itemsAdded.push({ name: shopItem.name, quantity });
+      continue;
+    }
+
     const existing = character.inventory.find((i) => i.name === shopItem.name);
 
     itemsAdded.push({ name: shopItem.name, quantity });
