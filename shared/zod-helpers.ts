@@ -25,3 +25,18 @@ export const emailOrUsername = z
       });
     }
   });
+
+export const discount = z.object({
+  name: z.string(),
+  shop: z.string(),
+});
+
+export const charName = z.object({
+  first: z.string(),
+  last: z.string().optional(),
+});
+
+export const charClass = z.object({
+  class: z.string(),
+  subclass: z.string().optional(),
+});
