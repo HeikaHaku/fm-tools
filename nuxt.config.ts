@@ -1,11 +1,18 @@
 import { version } from './package.json';
+import tailwindcss from '@tailwindcss/vite';
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  app: {
+    layoutTransition: { mode: 'out-in', name: 'layout' },
+    pageTransition: { mode: 'out-in', name: 'page' },
+  },
   auth: {
     webAuthn: true,
+    atproto: true,
   },
   compatibilityDate: '2024-11-01',
+  css: ['~/assets/css/tailwind.css'],
   devtools: { enabled: true },
   future: {
     compatibilityVersion: 4,
@@ -64,6 +71,16 @@ export default defineNuxtConfig({
     },
   },
 
+  pinia: {
+    storesDirs: ['~~/stores'],
+  },
+
+  // See: https://nuxtseo.com/docs/robots/getting-started/installation
+  robots: {
+    blockAiBots: true,
+    blockNonSeoBots: true,
+  },
+
   runtimeConfig: {
     public: {
       appVersion: version,
@@ -80,5 +97,19 @@ export default defineNuxtConfig({
      * @default "./components/ui"
      */
     componentDir: './app/components/ui',
+  },
+
+  // See: https://nuxtseo.com/docs/sitemap/getting-started/installation
+  site: {
+    name: 'Fragmented Memories Toolkit',
+    url: 'https://fm.omnious.org',
+  },
+
+  typescript: {
+    typeCheck: true,
+  },
+
+  vite: {
+    plugins: [tailwindcss() as never],
   },
 });
