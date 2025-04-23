@@ -7,6 +7,9 @@ export default defineNuxtConfig({
   },
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
+  future: {
+    compatibilityVersion: 4,
+  },
   modules: [
     '@nuxt/eslint',
     'vuetify-nuxt-module',
@@ -21,7 +24,7 @@ export default defineNuxtConfig({
   ],
 
   imports: {
-    dirs: ['~/shared/zod'],
+    dirs: ['~~/shared/zod'],
     presets: [
       {
         from: 'zod',
@@ -34,7 +37,7 @@ export default defineNuxtConfig({
       },
 
       {
-        from: '~/types/runtimeTypes.generated',
+        from: '~~/types/runtimeTypes.generated',
         imports: [{ name: 'runtimeTypes' }],
       },
     ],
@@ -46,7 +49,7 @@ export default defineNuxtConfig({
     },
 
     imports: {
-      dirs: ['~/shared/zod'],
+      dirs: ['~~/shared/zod'],
       presets: [
         {
           from: 'zod',
@@ -54,7 +57,7 @@ export default defineNuxtConfig({
         },
 
         {
-          from: '~/types/runtimeTypes.generated',
+          from: '~~/types/runtimeTypes.generated',
           imports: [{ name: 'runtimeTypes' }],
         },
       ],
@@ -65,5 +68,17 @@ export default defineNuxtConfig({
     public: {
       appVersion: version,
     },
+  },
+
+  shadcn: {
+    /**
+     * Prefix for all the imported component
+     */
+    prefix: '',
+    /**
+     * Directory that the component lives in.
+     * @default "./components/ui"
+     */
+    componentDir: './app/components/ui',
   },
 });

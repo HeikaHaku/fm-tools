@@ -1,4 +1,4 @@
-import PowerLevelModel from '~/server/models/powerLevel';
+import PowerLevelModel from '~~/server/models/powerLevel';
 
 export default defineEventHandler(async () => {
   await connectMongoose();

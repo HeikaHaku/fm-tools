@@ -1,4 +1,4 @@
-import { ClassModel, Audits } from '~/server/models';
+import { ClassModel, Audits } from '~~/server/models';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();

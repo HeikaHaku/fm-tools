@@ -1,6 +1,6 @@
 import type { UserSession } from '#auth-utils';
 import type { Document } from 'mongoose';
-import { type UserDocument, Users } from '~/server/models';
+import { type UserDocument, Users } from '~~/server/models';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();

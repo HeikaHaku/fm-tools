@@ -8,7 +8,7 @@ import {
   type Query,
 } from 'mongoose';
 
-import { runtimeTypes } from '~/types/runtimeTypes.generated';
+import { runtimeTypes } from '#imports';
 import { DateTime } from 'luxon';
 import type { WebAuthnCredential } from '#auth-utils';
 import { CharacterSchema } from './character';

@@ -1,7 +1,7 @@
 import crypto from 'crypto';
-import Users from '~/server/models/user';
-import MagicTokens, { hashToken } from '~/server/models/magic';
-import { email as emailValidator } from '~/shared/zod-helpers';
+import Users from '~~/server/models/user';
+import MagicTokens, { hashToken } from '~~/server/models/magic';
+import { email as emailValidator } from '~~/shared/zod-helpers';
 
 // const TOKEN_EXPIRY_MINUTES = 60;
 

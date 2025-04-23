@@ -1,5 +1,5 @@
 import { Schema, type Model, models, model } from 'mongoose';
-import { runtimeTypes } from '~/types/runtimeTypes.generated';
+import { runtimeTypes } from '#imports';
 
 const SubclassSchema = new Schema<CharacterSubclass>({
   name: { type: String, required: true, index: true },

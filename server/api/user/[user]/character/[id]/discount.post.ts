@@ -1,4 +1,4 @@
-import { Audits, Users, ShopModel } from '~/server/models';
+import { Audits, Users, ShopModel } from '~~/server/models';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();

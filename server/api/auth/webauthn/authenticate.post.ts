@@ -1,4 +1,4 @@
-import Users from '~/server/models/user';
+import Users from '~~/server/models/user';
 import type { H3Event } from 'h3';
 import type {
   WebAuthnAuthenticateEventHandlerOptions,

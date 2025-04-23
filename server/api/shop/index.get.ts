@@ -1,5 +1,5 @@
 import type { FilterQuery } from 'mongoose';
-import ShopModel from '~/server/models/shop';
+import ShopModel from '~~/server/models/shop';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();

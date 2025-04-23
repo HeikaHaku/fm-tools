@@ -1,4 +1,4 @@
-import { Audits } from '~/server/models';
+import { Audits } from '~~/server/models';
 
 export const middleware = ['user'];
 

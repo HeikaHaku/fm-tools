@@ -1,5 +1,5 @@
-import FormulaModel from '~/server/models/formula';
-import Audits from '~/server/models/audit';
+import FormulaModel from '~~/server/models/formula';
+import Audits from '~~/server/models/audit';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();

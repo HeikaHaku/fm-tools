@@ -1,5 +1,5 @@
 import mongoose, { type Model, Schema, models } from 'mongoose';
-import { runtimeTypes } from '~/types/runtimeTypes.generated';
+import { runtimeTypes } from '#imports';
 import leanDefaults from 'mongoose-lean-defaults';
 
 const ItemSchema = new Schema<Item>({

@@ -1,20 +1,20 @@
-import ShopModel from '~/server/models/shop';
-import Audits from '~/server/models/audit';
+import ShopModel from '~~/server/models/shop';
+import Audits from '~~/server/models/audit';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();
 
   const { user } = await requireRole('Staff', event);
 
-  const shopId = event.context.params?.shopId;
+  const id = event.context.params?.id;
   const category = event.context.params?.category;
 
   const query = getQuery(event);
-  const deleteItems = query.deleteItems === 'true';
+  const preserveItems = query.preserveItems === 'true';
 
   // Don't allow deleting uncategorized or 'all' categories. Those are reserved.
   if (
-    !shopId ||
+    !id ||
     !category ||
     ['all', 'uncategorized'].includes(category.toLowerCase())
   ) {
@@ -27,7 +27,7 @@ export default defineEventHandler(async (event) => {
 
   const shop = await ShopModel.findOne({
     $and: [
-      { $or: [{ _id: shopId, name: shopId }] },
+      { $or: [{ _id: id, name: id }] },
       { 'inventory.category': category },
     ],
   });
@@ -36,7 +36,7 @@ export default defineEventHandler(async (event) => {
     throw createError({
       statusCode: 404,
       statusMessage: 'Not Found',
-      message: `Shop "${shopId}" or Category "${category}" not found.`,
+      message: `Shop "${id}" or Category "${category}" not found.`,
     });
 
   const index = shop.inventory.findIndex((inv) => inv.category === category);
@@ -44,12 +44,12 @@ export default defineEventHandler(async (event) => {
     throw createError({
       statusCode: 404,
       statusMessage: 'Not Found',
-      message: `Category "${category}" not found in shop "${shopId}".`,
+      message: `Category "${category}" not found in shop "${id}".`,
     });
 
   const [deleted] = shop.inventory.splice(index, 1);
 
-  if (!deleteItems) {
+  if (preserveItems) {
     const uncategorized = shop.inventory.find(
       (inv) => inv.category === 'Uncategorized',
     );
@@ -73,6 +73,6 @@ export default defineEventHandler(async (event) => {
   });
 
   return {
-    message: `Category "${category}" deleted in shop "${shopId}"${deleteItems ? ' and items deleted' : ' and items moved to Uncategorized'}.`,
+    message: `Category "${category}" deleted in shop "${id}"${preserveItems ? ' and items deleted' : ' and items moved to Uncategorized'}.`,
   };
 });

@@ -1,5 +1,5 @@
-import PowerLevelModel from '~/server/models/powerLevel';
-import Audits from '~/server/models/audit';
+import PowerLevelModel from '~~/server/models/powerLevel';
+import Audits from '~~/server/models/audit';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();

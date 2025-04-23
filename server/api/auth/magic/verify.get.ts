@@ -1,5 +1,5 @@
-import MagicTokens, { hashToken } from '~/server/models/magic';
-import Users from '~/server/models/user';
+import MagicTokens, { hashToken } from '~~/server/models/magic';
+import Users from '~~/server/models/user';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();

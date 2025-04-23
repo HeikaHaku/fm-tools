@@ -1,5 +1,5 @@
 import type { FilterQuery } from 'mongoose';
-import { Audits } from '~/server/models';
+import { Audits } from '~~/server/models';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();

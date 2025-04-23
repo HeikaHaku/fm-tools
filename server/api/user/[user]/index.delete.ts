@@ -1,4 +1,4 @@
-import { Audits, Users } from '~/server/models';
+import { Audits, Users } from '~~/server/models';
 import { runtimeTypes } from '#imports';
 
 export const middleware = ['user'];

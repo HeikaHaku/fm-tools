@@ -1,4 +1,4 @@
-import FormulaModel from '~/server/models/formula';
+import FormulaModel from '~~/server/models/formula';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();

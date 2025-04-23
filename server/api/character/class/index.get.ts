@@ -1,4 +1,4 @@
-import ClassModel from '~/server/models/class';
+import ClassModel from '~~/server/models/class';
 
 export default defineEventHandler(async () => {
   await connectMongoose();

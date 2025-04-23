@@ -1,5 +1,5 @@
 import 'h3';
-import type { UserDocument } from '~/server/models/User';
+import type { UserDocument } from '~~/server/models/User';
 import type { UserSession } from '#auth-utils';
 import type { Document } from 'mongoose';
 

@@ -1,4 +1,4 @@
-import { ConfigModel } from '~/server/models';
+import { ConfigModel } from '~~/server/models';
 
 let hasSeeded = false;
 

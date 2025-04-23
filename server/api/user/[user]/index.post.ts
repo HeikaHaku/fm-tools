@@ -1,4 +1,4 @@
-import { Audits } from '~/server/models';
+import { Audits } from '~~/server/models';
 
 export const middleware = ['user'];
 
@@ -23,7 +23,7 @@ export default defineEventHandler(async (event) => {
     const newRole: RoleType = role!;
     const sessionRole = runtimeTypes.RoleType.indexOf(sessionUser!.role);
     if (
-      runtimeTypes.RoleType.indexOf(role) > sessionRole ||
+      runtimeTypes.RoleType.indexOf(role!) > sessionRole ||
       runtimeTypes.RoleType.indexOf(user!.role) > sessionRole ||
       (newRole !== user!.role && user!.role === 'Root')
     )

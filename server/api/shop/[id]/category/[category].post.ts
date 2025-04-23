@@ -1,17 +1,17 @@
-import ShopModel from '~/server/models/shop';
-import Audits from '~/server/models/audit';
+import ShopModel from '~~/server/models/shop';
+import Audits from '~~/server/models/audit';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();
 
   const { user } = await requireRole('Staff', event);
 
-  const shopId = event.context.params?.shopId;
+  const id = event.context.params?.id;
   const category = event.context.params?.category;
 
   // Don't allow creating uncategorized or 'all' categories. Those are reserved.
   if (
-    !shopId ||
+    !id ||
     !category ||
     ['all', 'uncategorized'].includes(category.toLowerCase())
   ) {
@@ -23,21 +23,21 @@ export default defineEventHandler(async (event) => {
   }
 
   const shop = await ShopModel.findOne({
-    $or: [{ _id: shopId }, { name: shopId }],
+    $or: [{ _id: id }, { name: id }],
   });
 
   if (!shop)
     throw createError({
       statusCode: 404,
       statusMessage: 'Not Found',
-      message: `Shop "${shopId}" not found.`,
+      message: `Shop "${id}" not found.`,
     });
 
   if (shop.inventory.some((inv) => inv.category === category))
     throw createError({
       statusCode: 409,
       statusMessage: 'Conflict',
-      message: `Category "${category}" already exists in shop "${shopId}".`,
+      message: `Category "${category}" already exists in shop "${id}".`,
     });
 
   shop.inventory.push({
@@ -54,6 +54,6 @@ export default defineEventHandler(async (event) => {
   });
 
   return {
-    message: `Category "${category}" created in shop "${shopId}".`,
+    message: `Category "${category}" created in shop "${id}".`,
   };
 });

@@ -1,4 +1,4 @@
-import Users from '~/server/models/user';
+import Users from '~~/server/models/user';
 
 export default defineEventHandler(async (event) => {
   const session = await getUserSession(event);

@@ -12,11 +12,11 @@ export async function requireRole(role: RoleType, event: H3Event) {
     });
   }
 
-  const requiredIndex = runtimeTypes.roles.indexOf(role);
+  const requiredIndex = runtimeTypes.RoleType.indexOf(role);
 
   if (requiredIndex === 0) return session; // Everyone can access this endpoint
 
-  const roleIndex = runtimeTypes.roles.indexOf(user.role);
+  const roleIndex = runtimeTypes.RoleType.indexOf(user.role);
 
   if (roleIndex === -1 || requiredIndex === -1)
     throw createError({

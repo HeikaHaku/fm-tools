@@ -1,15 +1,15 @@
-import ShopModel from '~/server/models/shop';
-import Audits from '~/server/models/audit';
+import ShopModel from '~~/server/models/shop';
+import Audits from '~~/server/models/audit';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();
 
   const { user } = await requireRole('Staff', event);
 
-  const shopId = event.context.params?.shopId;
+  const id = event.context.params?.id;
   const category = event.context.params?.category;
 
-  if (!shopId || !category)
+  if (!id || !category)
     throw createError({
       statusCode: 400,
       statusMessage: 'Bad Request',
@@ -21,12 +21,12 @@ export default defineEventHandler(async (event) => {
     throw createError({
       statusCode: 400,
       statusMessage: 'Bad Request',
-      message: `Unable to update category "${category}" in shop "${shopId}". New name is required.`,
+      message: `Unable to update category "${category}" in shop "${id}". New name is required.`,
     });
 
   const shop = await ShopModel.findOne({
     $and: [
-      { $or: [{ _id: shopId }, { name: shopId }] },
+      { $or: [{ _id: id }, { name: id }] },
       { 'inventory.category': category },
     ],
   });
@@ -35,14 +35,14 @@ export default defineEventHandler(async (event) => {
     throw createError({
       statusCode: 404,
       statusMessage: 'Not Found',
-      message: `Shop "${shopId}" or category "${category}" not found.`,
+      message: `Shop "${id}" or category "${category}" not found.`,
     });
 
   if (shop.inventory.some((inv) => inv.category === name))
     throw createError({
       statusCode: 409,
       statusMessage: 'Conflict',
-      message: `Category "${name}" already exists in shop "${shopId}".`,
+      message: `Category "${name}" already exists in shop "${id}".`,
     });
 
   shop.inventory.find((inv) => inv.category === category)!.category = name;
@@ -56,6 +56,6 @@ export default defineEventHandler(async (event) => {
   });
 
   return {
-    message: `Category "${category}" updated to "${name}" in shop "${shopId}".`,
+    message: `Category "${category}" updated to "${name}" in shop "${id}".`,
   };
 });

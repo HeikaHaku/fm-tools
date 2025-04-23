@@ -1,6 +1,6 @@
-import Users, { checkFirstUser } from '~/server/models/user';
+import Users, { checkFirstUser } from '~~/server/models/user';
 import type { H3Event } from 'h3';
-import { webauthnValidator } from '~/shared/zod';
+import { webauthnValidator } from '~~/shared/zod';
 import type {
   WebAuthnRegisterEventHandlerOptions,
   WebAuthnUser,

@@ -1,5 +1,5 @@
 import { Schema } from 'mongoose';
-import { runtimeTypes } from '~/types/runtimeTypes.generated';
+import { runtimeTypes } from '#imports';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function docTransform(_: unknown, ret: any) {
