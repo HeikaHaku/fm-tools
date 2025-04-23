@@ -1,4 +1,4 @@
-import { Schema, type Model, models, model } from 'mongoose';
+import mongoose, { Schema, type Model, model } from 'mongoose';
 import crypto from 'crypto';
 
 export function hashToken(token: string) {
@@ -22,6 +22,7 @@ const MagicTokensSchema = new Schema<MagicToken>({
 MagicTokensSchema.index({ token: 1, used: 1 });
 
 const MagicTokenModel: Model<MagicToken> =
-  models.MagicToken || model<MagicToken>('MagicToken', MagicTokensSchema);
+  mongoose.models.MagicToken ||
+  model<MagicToken>('MagicToken', MagicTokensSchema);
 
 export default MagicTokenModel;

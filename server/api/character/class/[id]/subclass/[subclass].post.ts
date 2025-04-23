@@ -46,7 +46,7 @@ export default defineEventHandler(async (event) => {
       message: `Subclass ${subclass} not found`,
     });
 
-  Object.assign(cls.subclasses[index], body);
+  Object.assign(cls.subclasses[index]!, body);
 
   await cls.save();
 

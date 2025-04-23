@@ -1,11 +1,9 @@
 import { Audits } from '~~/server/models';
 
-export const middleware = ['user'];
-
 export default defineEventHandler(async (event) => {
   await connectMongoose();
 
-  const { user, isSelf, session } = event.context;
+  const { user, isSelf, session } = await resolveUser(event);
   const { user: sessionUser } = session!;
 
   const id = event.context.params?.id;
@@ -39,12 +37,12 @@ export default defineEventHandler(async (event) => {
   await user!.save();
 
   if (!isSelf) {
-    const { first, last } = deleted.name;
+    const { first, last } = deleted!.name;
 
     await Audits.create({
       member: sessionUser!.name,
       action: `Deleted Partner from Character ${character._id} from ${user!._id}`,
-      other: `${first}${last ? ` ${last}` : ''} (${deleted._id})`,
+      other: `${first}${last ? ` ${last}` : ''} (${deleted!._id})`,
     });
   }
 

@@ -1,12 +1,10 @@
 import { Audits, Users } from '~~/server/models';
 import { runtimeTypes } from '#imports';
 
-export const middleware = ['user'];
-
 export default defineEventHandler(async (event) => {
   await connectMongoose();
 
-  const { user, isSelf, session } = event.context;
+  const { user, isSelf, session } = await resolveUser(event);
   const { user: sessionUser } = session!;
 
   if (

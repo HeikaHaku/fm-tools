@@ -1,4 +1,4 @@
-import mongoose, { type Model, models, Schema } from 'mongoose';
+import mongoose, { type Model, model, Schema } from 'mongoose';
 
 const FormulaSchema = new Schema<Formula>({
   formula: { type: String, required: true },
@@ -6,6 +6,6 @@ const FormulaSchema = new Schema<Formula>({
 });
 
 const FormulaModel: Model<Formula> =
-  models.Formula || mongoose.model<Formula>('Formula', FormulaSchema);
+  mongoose.models.Formula || model<Formula>('Formula', FormulaSchema);
 
 export default FormulaModel;

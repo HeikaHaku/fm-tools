@@ -1,4 +1,4 @@
-import mongoose, { type Model, models, Schema } from 'mongoose';
+import mongoose, { type Model, model, Schema } from 'mongoose';
 
 const PLSchema = new Schema<PowerLevel>({
   name: { type: String, required: true, unique: true, index: true },
@@ -7,6 +7,6 @@ const PLSchema = new Schema<PowerLevel>({
 });
 
 const PowerLevelModel: Model<PowerLevel> =
-  models.PowerLevel || mongoose.model<PowerLevel>('PowerLevel', PLSchema);
+  mongoose.models.PowerLevel || model<PowerLevel>('PowerLevel', PLSchema);
 
 export default PowerLevelModel;

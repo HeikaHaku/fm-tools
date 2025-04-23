@@ -1,8 +1,7 @@
-import {
+import mongoose, {
   type Document,
   type Model,
   Schema,
-  models,
   model,
   type SchemaDefinitionProperty,
   type Query,
@@ -126,6 +125,6 @@ UserSchema.pre(
 UserSchema.plugin(leanGetters, { defaultLeanOptions: { getters: true } });
 
 const UserModel: Model<UserDocument> =
-  models.User || model<UserDocument>('User', UserSchema);
+  mongoose.models.User || model<UserDocument>('User', UserSchema);
 
 export default UserModel;

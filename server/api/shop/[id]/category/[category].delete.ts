@@ -55,11 +55,11 @@ export default defineEventHandler(async (event) => {
     );
 
     if (uncategorized) {
-      uncategorized.items.push(...deleted.items);
+      uncategorized.items.push(...deleted!.items);
     } else {
       shop.inventory.push({
         category: 'Uncategorized',
-        items: deleted.items,
+        items: deleted!.items,
       });
     }
   }

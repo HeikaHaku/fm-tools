@@ -1,11 +1,9 @@
 import { Audits } from '~~/server/models';
 
-export const middleware = ['user'];
-
 export default defineEventHandler(async (event) => {
   await connectMongoose();
 
-  const { user, isSelf, session } = event.context;
+  const { user, isSelf, session } = await resolveUser(event);
   const { user: sessionUser } = session!;
 
   const id = event.context.params?.id;
@@ -30,17 +28,17 @@ export default defineEventHandler(async (event) => {
   const [updated] = user!.characters.splice(index, 1, {
     ...user!.characters[index],
     ...body,
-  });
+  } as Character);
 
   await user!.save();
 
   if (!isSelf) {
-    const { first, last } = updated.name;
+    const { first, last } = updated!.name;
 
     await Audits.create({
       member: sessionUser!.name,
       action: `Updated Character from ${user!._id}`,
-      other: `${first}${last ? ` ${last}` : ''} (${updated._id})`,
+      other: `${first}${last ? ` ${last}` : ''} (${updated!._id})`,
     });
   }
 

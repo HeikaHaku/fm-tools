@@ -1,4 +1,4 @@
-import { Schema, type Model, models, model } from 'mongoose';
+import mongoose, { Schema, type Model, model } from 'mongoose';
 import { runtimeTypes } from '#imports';
 
 const SubclassSchema = new Schema<CharacterSubclass>({
@@ -31,6 +31,6 @@ ClassSchema.pre('validate', function (next) {
 });
 
 const ClassModel: Model<CharacterClass> =
-  models.Class || model<CharacterClass>('Class', ClassSchema);
+  mongoose.models.Class || model<CharacterClass>('Class', ClassSchema);
 
 export default ClassModel;

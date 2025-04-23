@@ -1,7 +1,5 @@
 import { Audits, ShopModel, ConfigModel } from '~~/server/models';
 
-export const middleware = ['user'];
-
 function flattenShopInventory(
   shop: Shop,
 ): Map<string, Item & { shop: string; currency: Currency }> {
@@ -25,7 +23,7 @@ function hasAll<T extends Discount>(
 export default defineEventHandler(async (event) => {
   await connectMongoose();
 
-  const { user, isSelf, session } = event.context;
+  const { user, isSelf, session } = await resolveUser(event);
   const { user: sessionUser } = session!;
 
   const { id } = event.context.params!;

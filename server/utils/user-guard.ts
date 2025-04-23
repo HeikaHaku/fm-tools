@@ -1,15 +1,16 @@
 import type { UserSession } from '#auth-utils';
 import type { Document } from 'mongoose';
 import { type UserDocument, Users } from '~~/server/models';
+import type { H3Event } from 'h3';
 
-export default defineEventHandler(async (event) => {
+export async function resolveUser(event: H3Event) {
   await connectMongoose();
 
   const userId = event.context.params?.user;
   if (!userId)
     throw createError({
       statusCode: 400,
-      statusMessage: 'User ID is required',
+      statusMessage: 'Bad Request',
       message: 'User ID is required',
     });
 
@@ -54,5 +55,5 @@ export default defineEventHandler(async (event) => {
       message: 'User not found',
     });
 
-  Object.assign(event.context, { user, session, isSelf });
-});
+  return { user, session, isSelf };
+}

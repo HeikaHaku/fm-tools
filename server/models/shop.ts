@@ -1,4 +1,4 @@
-import mongoose, { type Model, Schema, models } from 'mongoose';
+import mongoose, { type Model, Schema, model } from 'mongoose';
 import { runtimeTypes } from '#imports';
 import leanDefaults from 'mongoose-lean-defaults';
 
@@ -52,9 +52,14 @@ ShopSchema.pre('validate', function (next) {
   next();
 });
 
-ShopSchema.plugin(leanDefaults);
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const plugin = (leanDefaults as any)?.default
+  ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (leanDefaults as any).default
+  : leanDefaults;
+ShopSchema.plugin(plugin);
 
 const ShopModel: Model<Shop> =
-  models.Shop || mongoose.model<Shop>('Shop', ShopSchema);
+  mongoose.models.Shop || model<Shop>('Shop', ShopSchema);
 
 export default ShopModel;

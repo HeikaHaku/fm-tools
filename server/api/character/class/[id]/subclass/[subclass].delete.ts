@@ -51,7 +51,7 @@ export default defineEventHandler(async (event) => {
   await Audits.create({
     member: user.name,
     action: `Deleted Subclass for Class: ${cls.name}`,
-    other: deleted.name,
+    other: deleted!.name,
   });
 
   return deleted;

@@ -1,4 +1,4 @@
-import { Schema, model, models, type Model } from 'mongoose';
+import mongoose, { Schema, model, type Model } from 'mongoose';
 
 const ConfigSchema = new Schema<ConfigSetting>({
   name: { type: String, required: true, unique: true, index: true },
@@ -8,6 +8,6 @@ const ConfigSchema = new Schema<ConfigSetting>({
 });
 
 const ConfigModel: Model<ConfigSetting> =
-  models.Config || model('Config', ConfigSchema);
+  mongoose.models.Config || model('Config', ConfigSchema);
 
 export default ConfigModel;

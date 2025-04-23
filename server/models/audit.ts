@@ -1,4 +1,4 @@
-import mongoose, { type Model, Schema, models } from 'mongoose';
+import mongoose, { type Model, Schema, model } from 'mongoose';
 
 const AuditSchema = new Schema<Audit>({
   created: { type: Date, required: true, expires: '30d', default: Date.now },
@@ -8,6 +8,6 @@ const AuditSchema = new Schema<Audit>({
 });
 
 const AuditModel: Model<Audit> =
-  models.Audit || mongoose.model<Audit>('Audit', AuditSchema, 'audit');
+  mongoose.models.Audit || model<Audit>('Audit', AuditSchema, 'audit');
 
 export default AuditModel;
