@@ -1,4 +1,12 @@
+import { useStorage } from '@vueuse/core';
+
 export const useUserStore = defineStore('user', () => {
+  type CartType = 'buy' | 'sell';
+  const cart = useStorage<{ [key in CartType]: Set<CartItem> }>('cart', {
+    buy: new Set<CartItem>(),
+    sell: new Set<CartItem>(),
+  });
+
   const fetchAll = async () =>
     await useFetch('/api/user', {
       method: 'GET',
@@ -118,7 +126,25 @@ export const useUserStore = defineStore('user', () => {
       body: { cart },
     });
 
+  async function addToCart(item: CartItem, type: CartType) {
+    cart.value[type].add(item);
+  }
+
+  async function clearCart(item: CartItem, type: CartType) {
+    cart.value[type].clear();
+  }
+
+  async function removeFromCart(item: CartItem, type: CartType) {
+    cart.value[type].delete(item);
+  }
+
   return {
+    cart,
+
+    addToCart,
+    clearCart,
+    removeFromCart,
+
     fetchAll,
     fetchOne,
     fetchMe,
