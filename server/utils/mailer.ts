@@ -10,7 +10,7 @@ export async function sendEmail({
 }: Omit<CreateEmailOptions, 'from'>) {
   try {
     await resend.emails.send({
-      from: process.env.SMTP_FROM ?? 'FM Tools <no-reply@omnious.org>',
+      from: process.env.SMTP_FROM ?? 'FM Tools <no-reply@fm.omnious.org>',
       to,
       subject,
       text,
