@@ -47,6 +47,14 @@ jobs:
             echo "skip_ci=false" >> $GITHUB_OUTPUT
           fi
 
+      - name: Save last run timestamp to cache
+        if: steps.time-check.outputs.skip_ci != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .ci-cache
+          key: ci-last-run
+
+
       - name: Skip message
         if: steps.time-check.outputs.skip_ci == 'true'
         run: echo "⏱ Skipping CI due to 1-hour limit on non-master branch."
