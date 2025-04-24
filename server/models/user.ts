@@ -8,7 +8,6 @@ import mongoose, {
 } from 'mongoose';
 
 import { runtimeTypes } from '#imports';
-import { DateTime } from 'luxon';
 import type { WebAuthnCredential } from '#auth-utils';
 import { CharacterSchema } from './character';
 import leanGetters from 'mongoose-lean-getters';
@@ -75,26 +74,10 @@ const UserSchema = new Schema<UserDocument>({
       {} as { [key in Currency]: SchemaDefinitionProperty<number> },
     ),
   },
-  updated: {
-    type: Date,
-    get: (val: Date) => DateTime.fromJSDate(val),
-    set: (val: DateTime | Date | number) =>
-      typeof val === 'number'
-        ? new Date(val)
-        : val instanceof DateTime
-          ? val.toJSDate()
-          : val,
-  },
+  updated: Date,
   created: {
     type: Date,
     default: Date.now,
-    get: (val: Date) => DateTime.fromJSDate(val),
-    set: (val: DateTime | Date | number) =>
-      typeof val === 'number'
-        ? new Date(val)
-        : val instanceof DateTime
-          ? val.toJSDate()
-          : val,
   },
   oauth: {},
   credentials: [
@@ -109,7 +92,7 @@ const UserSchema = new Schema<UserDocument>({
 });
 
 UserSchema.pre('save', function (next) {
-  this.updated = DateTime.now();
+  this.updated = new Date();
   next();
 });
 

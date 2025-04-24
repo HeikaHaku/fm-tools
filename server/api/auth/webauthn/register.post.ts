@@ -57,7 +57,7 @@ export default defineWebAuthnRegisterEventHandler<WebAuthnUser>({
 
     try {
       const userData = {
-        email: user.name,
+        email: user.userName,
         name: user.displayName,
         credentials: [],
       };
