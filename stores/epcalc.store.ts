@@ -1,6 +1,8 @@
 export const useEPCalcStore = defineStore('epcalc', () => {
   const fetchAllPowerLevels = async () =>
-    await useFetch('/api/epcalc/power-levels', { method: 'GET' });
+    await useFetch('/api/epcalc/power-levels', {
+      method: 'GET',
+    });
 
   const fetchPowerLevel = async (powerLevel: string, localized: boolean) =>
     await useFetch(`/api/epcalc/power-levels/${powerLevel}`, {
@@ -54,9 +56,10 @@ export const useEPCalcStore = defineStore('epcalc', () => {
     });
 
   const calculate = async (formula: string, data: unknown[]) =>
-    await useFetch(`/api/epcalc/formulas/${formula}/calculate`, {
+    await useFetch<number>(`/api/epcalc/formulas/${formula}/calculate`, {
       method: 'POST',
       body: data,
+      cache: 'no-cache',
     });
 
   return {

@@ -21,7 +21,7 @@ export default defineEventHandler(async (event) => {
     });
 
   const formula = await FormulaModel.findOne({
-    $or: [{ _id: id }, { name: id }],
+    name: id,
   })
     .lean<Formula>()
     .exec();

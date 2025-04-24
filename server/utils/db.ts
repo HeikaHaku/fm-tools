@@ -5,9 +5,9 @@ let isConnected = false;
 
 export async function connectMongoose() {
   if (isConnected) return;
+  console.log('Connecting to database');
 
   try {
-    console.log('Connecting to database');
     const isMock = process.env.NODE_ENV !== 'production';
 
     let mongoUri: string;
@@ -27,6 +27,8 @@ export async function connectMongoose() {
 
     console.log('Seeding database...');
     await seedConfig();
+    await seedPowerLevels();
+    await seedFormulas();
     console.log('Seeded config settings');
     isConnected = true;
   } catch (err) {

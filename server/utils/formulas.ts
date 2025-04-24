@@ -168,10 +168,10 @@ export function validateFormula(formula: string, name: string): void {
  * @param args - The arguments to pass to the formula
  * @returns The result of the formula execution
  */
-export function runFormula<T = unknown>(
+export function runFormula<T = number>(
   formula: string,
   name: string,
-  args: unknown[],
+  args: T[],
 ): T {
   try {
     const script = new Script(`${formula}; ${name}(...args)`);
