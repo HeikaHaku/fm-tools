@@ -1,0 +1,60 @@
+name: Deploy Nuxt 3 App
+
+on:
+  push:
+    tags:
+      - staging
+      - deploy
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+
+      - name: Setup PNPM
+        uses: pnpm/action-setup@v2
+        with:
+          version: latest
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build Nuxt app
+        run: pnpm build
+
+      - name: Copy Nuxt .output contents to server
+        if: startsWith(github.ref, 'refs/tags/deploy')
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSHKEY }}
+          port: ${{ secrets.PORT }}
+          source: ".output/*"
+          target: "~/fm-tools"
+          strip_components: 1
+          rm: true
+
+      - name: Write .env and restart Nuxt with PM2
+        if: startsWith(github.ref, 'refs/tags/deploy')
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSHKEY }}
+          port: ${{ secrets.PORT }}
+          script: |
+            cd ~/fm-tools
+            echo "NUXT_SESSION_PASSWORD=${{ secrets.NUXT_SESSION_PASSWORD }}" > .env
+            echo "RESEND_API_KEY=${{ secrets.RESEND_API_KEY }}" >> .env
+            echo "MONGO_URI=${{ secrets.MONGO_URI }}" >> .env
+
+            pm2 restart fm-tools || pm2 start server/index.mjs --name fm-tools
