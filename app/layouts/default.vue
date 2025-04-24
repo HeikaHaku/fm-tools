@@ -114,8 +114,9 @@
       .getRoutes()
       .filter(
         (r) =>
-          !r.meta.role ||
-          (user.value?.role && r.meta.role === user.value?.role),
+          r.meta.icon &&
+          (!r.meta.role ||
+            (user.value?.role && r.meta.role === user.value?.role)),
       )
       .map((r) => ({
         title: r.name,

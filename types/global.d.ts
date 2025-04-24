@@ -145,8 +145,8 @@ declare interface User extends WithId {
   currencies: {
     [key in Currency]: number;
   };
-  updated?: luxon.DateTime;
-  created?: luxon.DateTime;
+  updated?: Date;
+  created?: Date;
 }
 
 declare interface ConfigSetting extends WithId {

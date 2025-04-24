@@ -36,6 +36,18 @@ export const useUserStore = defineStore('user', () => {
       method: 'DELETE',
     });
 
+  const requestMagicLink = async (email: string) =>
+    await useFetch('/api/auth/magic/request', {
+      method: 'POST',
+      body: { email },
+    });
+
+  const verifyMagicLink = async (token: string) =>
+    await useFetch('/api/auth/magic/verify', {
+      method: 'GET',
+      query: { token },
+    });
+
   const addCharacter = async (
     // Added for clarity on what fields are acceptable
     user: 'me' | User['name'] | NonNullable<User['_id']>,
@@ -150,6 +162,10 @@ export const useUserStore = defineStore('user', () => {
     fetchMe,
     update,
     deleteUser,
+
+    requestMagicLink,
+    verifyMagicLink,
+
     addCharacter,
     updateCharacter,
     deleteCharacter,
