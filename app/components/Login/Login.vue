@@ -70,7 +70,7 @@
 
       <!-- OAuth Login Options (Shared by both login and signup) -->
       <v-row justify="center" class="mb-2" dense>
-        <v-cols v-for="provider in providers" :key="provider.name" cols="auto">
+        <v-col v-for="provider in providers" :key="provider.name" cols="auto">
           <v-btn
             :color="provider.color"
             icon
@@ -80,7 +80,7 @@
           >
             <v-icon>{{ provider.icon }}</v-icon>
           </v-btn>
-        </v-cols>
+        </v-col>
       </v-row>
 
       <v-card-subtitle class="text-caption text-center mt-4 text-wrap">
