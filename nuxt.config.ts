@@ -12,7 +12,10 @@ export default defineNuxtConfig({
     atproto: true,
   },
   compatibilityDate: '2024-11-01',
-  css: ['~/assets/css/tailwind.css'],
+  css: [
+    '~/assets/css/tailwind.css',
+    '@fortawesome/fontawesome-free/css/all.css',
+  ],
   devtools: { enabled: true },
   future: {
     compatibilityVersion: 4,
@@ -72,7 +75,7 @@ export default defineNuxtConfig({
   },
 
   pinia: {
-    storesDirs: ['~~/stores'],
+    storesDirs: ['./stores/**'],
   },
 
   // See: https://nuxtseo.com/docs/robots/getting-started/installation

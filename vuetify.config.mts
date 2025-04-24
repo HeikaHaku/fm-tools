@@ -7,4 +7,8 @@ export default defineVuetifyConfiguration({
     defaultTheme: 'dark',
   },
   blueprint: md3,
+  icons: {
+    defaultSet: 'mdi',
+    sets: ['mdi', 'fa'],
+  },
 });
