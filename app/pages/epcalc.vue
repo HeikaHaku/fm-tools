@@ -12,6 +12,8 @@
   const selected = ref<PowerLevel[]>([]);
   const epCost = ref(0);
 
+  const loading = ref(false);
+
   const { data, refresh } = await epcalc.fetchAllPowerLevels();
   powerLevels.value = data.value || [];
 
@@ -34,11 +36,26 @@
     epCost.value = 0;
   }
 
+  const toggleLoading = () => {
+    loading.value = true;
+    setTimeout(() => {
+      loading.value = false;
+    }, 400);
+  };
+
   async function recalculate() {
+    toggleLoading();
+
+    if (selected.value.length < 2) {
+      epCost.value = 0;
+      return;
+    }
+
     const { data } = await epcalc.calculate(
       'EPCost',
       selected.value.map((t) => t.value),
     );
+
     epCost.value = data.value ?? 0;
   }
 </script>
@@ -100,11 +117,16 @@
       </v-row>
 
       <template v-if="selected.length >= 2">
-        <div class="text-h6 mt-4">EP Cost: {{ epCost }}</div>
+        <v-skeleton-loader
+          v-if="loading"
+          type="text"
+          class="text-h6 w-64 left-1/2 -translate-x-1/2 text-center bg-transparent h-8"
+        />
+        <div v-else class="text-h6 mt-4">EP Cost: {{ epCost }}</div>
 
-        <v-btn color="red-darken-2" class="mt-4 rounded-lg" @click="removeAll"
-          >Remove All</v-btn
-        >
+        <v-btn color="red-darken-2" class="mt-4 rounded-lg" @click="removeAll">
+          Remove All
+        </v-btn>
       </template>
     </div>
   </v-container>
