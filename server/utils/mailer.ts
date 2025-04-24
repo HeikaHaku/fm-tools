@@ -1,49 +1,16 @@
-import nodemailer from 'nodemailer';
+import { type CreateEmailOptions, Resend } from 'resend';
 
-/*
-TODO: For later use, you can set up SMTP configuration in your .env file and access it using runtimeConfig.
-
-SMTP_HOST=smtp.yourprovider.com
-SMTP_PORT=587
-SMTP_USER=your@email.com
-SMTP_PASS=your_password
-
-runtimeConfig: {
-  smtp: {
-    host: process.env.SMTP_HOST,
-    port: process.env.SMTP_PORT,
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
-  }
-}
-
-const config = useRuntimeConfig();
-*/
-
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: Number(process.env.SMTP_PORT),
-  secure: process.env.SMTP_SECURE === 'true', // true for port 465, false for other ports
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
-  },
-});
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function sendEmail({
   to,
   subject,
-  text,
-  html,
-}: {
-  to: string;
-  subject: string;
-  text?: string;
-  html?: string;
-}) {
+  text = '',
+  html = '',
+}: Omit<CreateEmailOptions, 'from'>) {
   try {
-    await transporter.sendMail({
-      from: `"${process.env.SMTP_FROM || 'FM Tools'}" <noreply@${process.env.BASE_URL || 'omnious.org'}>`,
+    await resend.emails.send({
+      from: process.env.SMTP_FROM ?? 'FM Tools <no-reply@omnious.org>',
       to,
       subject,
       text,
@@ -61,7 +28,19 @@ export async function sendMagicLink(email: string, magicLink: string) {
 
   const subject = 'Your Magic Link';
   const text = `Click the link to log in: ${magicLink}`;
-  const html = `<p>Click the link to log in: <a href="${magicLink}">${magicLink}</a></p><p>This link will expire in ${expiry}</p>`;
+  const html = `
+  <div style="font-family: sans-serif; font-size: 16px; line-height: 1.6;">
+    <p>Hi there,</p>
+    <p>Click the button below to log in. This link is valid for ${expiry}:</p>
+    <p>
+      <a href="${magicLink}" style="background: #4f46e5; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none;">
+        Log In
+      </a>
+    </p>
+    <p>If the button doesn’t work, copy and paste this URL into your browser:</p>
+    <p><a href="${magicLink}">${magicLink}</a></p>
+  </div>
+  `;
 
   await sendEmail({ to: email, subject, text, html });
 }
