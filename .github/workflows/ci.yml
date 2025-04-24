@@ -1,34 +1,64 @@
-name: CI
+name: CI (Rate Limited)
 
 on:
   push:
-    branches: [master]
+    branches:
+      - '**'
   pull_request:
-    branches: [master]
+    branches:
+      - master
 
 jobs:
   test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Restore last run timestamp (cache)
+        id: cache
+        uses: actions/cache@v4
         with:
-          node-version: 'lts/*'
+          path: .ci-cache
+          key: ci-last-run
 
-      - name: Setup PNPM
-        uses: pnpm/action-setup@v2
-        with:
-          version: latest
+      - name: Check rate limit
+        id: time-check
+        run: |
+          mkdir -p .ci-cache
+          touch .ci-cache/last-run.txt
+          LAST_RUN=$(cat .ci-cache/last-run.txt || echo 0)
+          NOW=$(date +%s)
+          DIFF=$((NOW - LAST_RUN))
+          echo "Time since last run: $DIFF seconds"
+
+          IS_PR="${{ github.event_name == 'pull_request' }}"
+          IS_MASTER="${{ github.ref_name == 'master' }}"
+
+          if [[ "$IS_PR" == "true" || "$IS_MASTER" == "true" ]]; then
+            echo "Run is for PR or master — always run."
+            echo "skip_ci=false" >> $GITHUB_OUTPUT
+          elif [[ "$DIFF" -lt 3600 ]]; then
+            echo "Not master or PR, and under cooldown — skip CI."
+            echo "skip_ci=true" >> $GITHUB_OUTPUT
+          else
+            echo "$NOW" > .ci-cache/last-run.txt
+            echo "skip_ci=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Skip message
+        if: steps.time-check.outputs.skip_ci == 'true'
+        run: echo "⏱ Skipping CI due to 1-hour limit on non-master branch."
 
       - name: Install dependencies
+        if: steps.time-check.outputs.skip_ci != 'true'
         run: pnpm install
 
       - name: Lint code
+        if: steps.time-check.outputs.skip_ci != 'true'
         run: pnpm lint
 
-      - name: Run unit tests
+      - name: Run tests
+        if: steps.time-check.outputs.skip_ci != 'true'
         run: pnpm test:ci
