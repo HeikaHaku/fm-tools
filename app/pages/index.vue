@@ -23,14 +23,14 @@
       </v-card-title>
 
       <v-card-subtitle class="text-body-1 text-medium-emphasis mt-2 text-wrap">
-        Tools and utilities to support the Fragmented Memories forum:
-        characters, inventories, calculators, and more.
+        Tools and utilities to support the Fragmented Memories forum: character
+        sheets, shops, inventories, calculators, and more.
       </v-card-subtitle>
 
-      <v-divider class="my-6" />
+      <v-divider class="my-6 opacity-50!" />
 
       <v-row dense justify="center">
-        <v-col cols="12" sm="6">
+        <v-col v-if="loggedIn" cols="12" sm="6">
           <v-btn
             to="/characters"
             color="primary"
@@ -56,7 +56,7 @@
         </v-col>
       </v-row>
 
-      <v-divider class="my-6" />
+      <v-divider class="my-6 opacity-50!" />
 
       <v-btn
         href="http://fragmentedmemories.jcink.net"
@@ -77,6 +77,8 @@
     name: 'Home',
     icon: 'mdi-home',
   });
+
+  const { loggedIn } = useUserSession();
 </script>
 
 <style lang="scss" scoped>
