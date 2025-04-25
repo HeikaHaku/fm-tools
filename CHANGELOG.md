@@ -44,9 +44,6 @@ All notable changes to this project will be documented in this file. See [standa
 * Various small fixes ([da00dbc](https://github.com/HeikaHaku/fm-tools/commit/da00dbcbc2acaa64eaaa4191bc528f88dcba2710))
 
 
-* release v2.0.0-alpha.4 ([06b3653](https://github.com/HeikaHaku/fm-tools/commit/06b36535b8bec291bfa61869632a56b21409fc60))
-* release v2.0.0-alpha.4 ([4a524f9](https://github.com/HeikaHaku/fm-tools/commit/4a524f936851201910d677302e1639b5854d760c))
-
 ## [2.0.0-alpha.3](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-alpha.2...v2.0.0-alpha.3) (2021-12-20)
 
 
