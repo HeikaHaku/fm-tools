@@ -13,22 +13,22 @@
       </v-tabs>
 
       <!-- Loading Overlay -->
-      <v-fade-transition>
-        <v-overlay
-          contained
-          class="z-10 flex items-center justify-center size-full backdrop-blur bg-black/20"
-          scrim
-          v-model="isPending"
-        >
-          <v-progress-circular
-            class="drop-shadow-[0_0_8px_rgba(0,245,255,0.6)]"
-            indeterminate
-            color="secondary"
-            :size="96"
-            :width="10"
-          />
-        </v-overlay>
-      </v-fade-transition>
+      <!-- <v-fade-transition> -->
+      <v-overlay
+        contained
+        class="z-10 flex items-center justify-center size-full backdrop-blur bg-black/20"
+        scrim
+        v-model="isPending"
+      >
+        <v-progress-circular
+          class="drop-shadow-[0_0_8px_rgba(0,245,255,0.6)]"
+          indeterminate
+          color="secondary"
+          :size="96"
+          :width="10"
+        />
+      </v-overlay>
+      <!-- </v-fade-transition> -->
 
       <!-- Error Message -->
       <v-alert
