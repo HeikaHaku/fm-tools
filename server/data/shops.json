@@ -472,7 +472,7 @@
             "veteran": true
           },
           {
-            "name": "3rd Stage Ultimate Overwrite",
+            "name": "3rd Stage Champion Overwrite",
             "description": "Takes a Champion form and increases its power level to Ultra. Applies to one digivolution line. This Digivolution line cannot Digivolve past Champion. Requires Champion Base: Second Stage Overwrite prior to this upgrade.",
             "price": 54000,
             "limit": 0,
@@ -499,7 +499,7 @@
           },
           {
             "name": "Mega Overwrite",
-            "description": "Takes a Mega form and increases its power level to Ultra.Applies to one digivolution line. This Digivolution line cannot Digivolve past Mega.",
+            "description": "Takes a Mega form and increases its power level to Ultra. Applies to one digivolution line. This Digivolution line cannot Digivolve past Mega.",
             "price": 54000,
             "limit": 0,
             "veteran": true
