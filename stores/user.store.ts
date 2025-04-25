@@ -142,7 +142,7 @@ export const useUserStore = defineStore('user', () => {
     cart.value[type].add(item);
   }
 
-  async function clearCart(item: CartItem, type: CartType) {
+  async function clearCart(type: CartType) {
     cart.value[type].clear();
   }
 
