@@ -1,4 +1,7 @@
 declare type CharType = 'Human' | 'Digimon';
+/**
+ * @deprecated No longer needed with the new character system.
+ */
 declare type AppType = CharType | 'Custom Digimon';
 declare type RoleType = 'Member' | 'Staff' | 'Admin' | 'Root';
 declare type ItemType = 'Cards' | 'Support' | 'Misc';
