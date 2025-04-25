@@ -5,8 +5,9 @@ import {
   emailOrUsername,
   username,
   discount,
-  charClass,
-  charName,
+  human,
+  digimon,
+  veteran,
 } from './zod-helpers';
 
 export const webauthnSchema = z.object({ identity: emailOrUsername });
@@ -100,23 +101,18 @@ export const classSchema = z.object({
   subclasses: z.array(subclassSchema),
 }) satisfies ZodType<CharacterClass>;
 
-export const partnerSchema = z.object({
-  name: charName,
-  type: z.enum(runtimeTypes.CharType),
-  classes: z.array(charClass),
-}) satisfies ZodType<Partner>;
+export const partnerSchema = human.or(digimon) satisfies ZodType<Partner>;
 
-export const characterSchema = z.object({
-  name: charName,
-  type: z.enum(runtimeTypes.CharType),
-  classes: z.array(charClass),
-  partners: z.array(partnerSchema),
-  inventory: z.array(inventoryItemSchema),
-  ep: z.int(),
-  veteran: z.boolean(),
-  credits: z.array(creditSchema),
-  coupons: z.array(couponSchema),
-}) satisfies ZodType<Character>;
+export const characterSchema = human.or(digimon).and(
+  z.object({
+    partners: z.array(partnerSchema),
+    inventory: z.array(inventoryItemSchema),
+    ep: z.int(),
+    veteran,
+    credits: z.array(creditSchema),
+    coupons: z.array(couponSchema),
+  }),
+) satisfies ZodType<Character>;
 
 export const userSchema = z.object({
   name: z.string(),

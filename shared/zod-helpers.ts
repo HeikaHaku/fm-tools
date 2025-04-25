@@ -1,3 +1,5 @@
+import type { ZodType } from 'zod';
+
 export const email = z.email({ error: 'Must be a valid email' });
 
 export const username = z
@@ -26,17 +28,87 @@ export const emailOrUsername = z
     }
   });
 
+export const withId = z.object({ _id: z.string() });
+
 export const discount = z.object({
   name: z.string(),
   shop: z.string(),
-});
+}) satisfies ZodType<Discount>;
 
 export const charName = z.object({
   first: z.string(),
   last: z.string().optional(),
-});
+}) satisfies ZodType<CharName>;
 
 export const charClass = z.object({
   class: z.string(),
   subclass: z.string().optional(),
-});
+}) satisfies ZodType<CharClass>;
+
+export const veteran = z
+  .object({
+    value: z.literal(true),
+    from: z.enum(runtimeTypes.Board),
+  })
+  .or(
+    z.object({
+      value: z.literal(false),
+    }),
+  ) satisfies ZodType<Veteran>;
+
+function getLines<T>(value: T) {
+  return Object.fromEntries(
+    runtimeTypes.ArmorLevel.filter(
+      (l): l is Exclude<ArmorLevel, 'Egg'> => l !== 'Egg',
+    ).map((l) => [l, value]),
+  ) as { [key in Exclude<ArmorLevel, 'Egg'>]: T };
+}
+
+export const line = z.object(
+  getLines(z.array(z.string())),
+) satisfies ZodType<Line>;
+
+export const rpgCharacter = z.object({
+  name: charName,
+  gender: z.string(),
+  classes: z.tuple([charClass, charClass.optional()]),
+  line,
+  personality: z.string(),
+  history: z.string(),
+  appearance: z.url().or(z.string()), // Description or image URL
+  type: z.enum(runtimeTypes.CharType),
+}) satisfies ZodType<RPGCharacter>;
+
+export const human = rpgCharacter.extend({
+  type: z.literal('Human'),
+}) satisfies ZodType<Human>;
+
+export const digimon = rpgCharacter.extend({
+  type: z.literal('Digimon'),
+  currentForm: z.enum(runtimeTypes.ArmorLevel),
+  mainForm: z.enum(runtimeTypes.ArmorLevel.filter((l) => l !== 'Egg')),
+  defining: z.string(),
+  custom: z.literal(false).optional(), // Used for type narrowing. Not needed for actual Digimon.
+}) satisfies ZodType<Digimon>;
+
+export const customDigimon = digimon.pick({ gender: true, type: true }).extend({
+  custom: z.literal(true),
+  forms: z.object(
+    getLines(
+      z.array(
+        z.object({
+          name: z.string(),
+          attacks: z.array(
+            z.object({ name: z.string(), description: z.string() }),
+          ),
+          description: z.string(),
+          abilities: z.array(
+            z.object({ name: z.string(), description: z.string() }),
+          ),
+          image: z.url().or(z.string()).optional(),
+          other: z.string().optional(),
+        }),
+      ),
+    ),
+  ),
+}) satisfies ZodType<CustomDigimon>;

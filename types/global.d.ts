@@ -12,8 +12,10 @@ declare type Level =
   | 'Ultimate/Perfect'
   | 'Mega/Ultimate'
   | 'Ultra/Super Ultimate';
+declare type ArmorLevel = Level | 'Armor';
 declare type Currency = 'Bits' | 'Digitokens';
 declare type DiscountMode = 'Add' | 'Multiply';
+declare type Gender = 'Male' | 'Female' | string;
 
 interface WithId {
   _id?: string; // Only exists after entering the database, but guaranteed thereafter.
@@ -99,17 +101,20 @@ type CharName = {
   last?: string;
 };
 
+// Character's Class
 type CharClass = {
   class: string;
   subclass?: string;
 };
 
+// Subclass Definition (Named to match CharacterClass)
 declare interface CharacterSubclass extends WithId {
   name: string;
   description: string;
   hidden: boolean;
 }
 
+// Class Definition (Didn't want to call this Class to avoid confusion with JS Class)
 declare interface CharacterClass extends WithId {
   name: string;
   type: CharType;
@@ -118,23 +123,74 @@ declare interface CharacterClass extends WithId {
   subclasses?: CharacterSubclass[];
 }
 
-declare interface Partner extends WithId {
+type Veteran =
+  | {
+      value: true;
+      from: Board;
+    }
+  | { value: false };
+
+type Line = {
+  [key in Exclude<ArmorLevel, 'Egg'>]: string[];
+};
+
+declare interface RPGCharacter extends WithId {
   name: CharName;
+  gender: Gender;
+  classes: [CharClass, CharClass?];
+  line: Line;
+  personality: string;
+  history: string;
+  appearance: string; // Description or image URL
   type: CharType;
-  classes: CharClass[];
 }
 
-declare interface Character extends WithId {
-  name: CharName;
-  type: CharType;
-  classes: CharClass[];
+declare interface Human extends RPGCharacter {
+  type: 'Human';
+}
+
+// TODO: Allow different gender per level?
+declare interface Digimon extends RPGCharacter {
+  type: 'Digimon';
+  currentForm: ArmorLevel; // Current form of the Digimon
+  mainForm: Omit<ArmorLevel, 'Egg'>; // Main form of the Digimon
+  defining: string; // Optional Defining Marks for a Digimon
+  custom?: false; // Used for type narrowing. Not needed for actual Digimon.
+}
+
+// TODO: Allow different gender per form? Or remove gender from Custom Digimon entirely?
+declare interface CustomDigimon
+  extends Pick<Digimon, '_id' | 'gender' | 'type'> {
+  creator?: string; // User ID or Username of creator, depending on where it's being used
+  custom: true;
+  forms: {
+    [key in Omit<ArmorLevel, 'Egg'>]?: {
+      name: string;
+      attacks: {
+        name: string;
+        description: string;
+      }[];
+      description: string;
+      abilities: {
+        name: string;
+        description: string;
+      }[];
+      image: string;
+      other: string;
+    }[];
+  };
+}
+
+declare type Partner = Human | Digimon;
+
+declare type Character = (Human | Digimon) & {
   partners: Partner[];
   inventory: InventoryItem[];
   ep: number;
-  veteran: boolean;
+  veteran: Veteran;
   credits: Credit[];
   coupons: Coupon[];
-}
+};
 
 declare interface User extends WithId {
   name: string;

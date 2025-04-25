@@ -1,4 +1,4 @@
-import { Schema } from 'mongoose';
+import { Schema, type SchemaDefinition } from 'mongoose';
 import { runtimeTypes } from '#imports';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -83,50 +83,90 @@ const ItemSchema = new Schema<InventoryItem>({
   veteran: { type: Boolean, default: false },
 });
 
-const PartnerSchema = new Schema<Partner>(
-  {
-    name: {
-      first: { type: String, required: true },
-      last: String,
-    },
-    type: {
-      type: String,
-      enum: runtimeTypes.CharType,
-      required: true,
-    },
-    classes: {
-      class: {
-        type: String,
-        required: true,
-      },
+const rpgCharacterSchema: SchemaDefinition<Human | Digimon> = {
+  name: {
+    first: { type: String, required: true },
+    last: String,
+  },
+  gender: String,
+  classes: [
+    {
+      class: { type: String, required: true },
       subclass: String,
     },
+  ],
+  line: {
+    type: new Schema(
+      Object.fromEntries(
+        runtimeTypes.ArmorLevel.filter(
+          (l): l is Exclude<ArmorLevel, 'Egg'> => l !== 'Egg',
+        ).map((level) => [level, { type: [String], default: [] }]),
+      ),
+      { _id: false },
+    ),
   },
-  { _id: true },
-);
+  personality: String,
+  history: String,
+  appearance: String, // Description or image URL
+  type: { type: String, enum: runtimeTypes.CharType, required: true },
+  currentForm: {
+    // Not really required, maybe used later?
+    type: String,
+    enum: runtimeTypes.ArmorLevel,
+    required: function (this: { type: string }) {
+      return this.type === 'Digimon';
+    },
+    default: function (this: { type: string }) {
+      return this.type === 'Digimon' ? 'Rookie/Child' : undefined;
+    },
+  },
+  mainForm: {
+    type: String,
+    enum: runtimeTypes.ArmorLevel.filter((l) => l !== 'Egg'),
+    required: function (this: { type: string }) {
+      return this.type === 'Digimon';
+    },
+    default: function (this: { type: string }) {
+      return this.type === 'Digimon' ? 'Rookie/Child' : undefined;
+    },
+  },
+  defining: {
+    type: String,
+    required: function (this: { type: string }) {
+      return this.type === 'Digimon';
+    },
+    default: function (this: { type: string }) {
+      return this.type === 'Digimon' ? '' : undefined;
+    },
+  },
+};
+
+const PartnerSchema = new Schema<Partner>(rpgCharacterSchema);
 
 export const CharacterSchema = new Schema<Character>(
   {
-    name: {
-      first: { type: String, required: true },
-      last: String,
-    },
-    type: {
-      type: String,
-      enum: runtimeTypes.CharType,
-      required: true,
-    },
-    classes: {
-      class: {
-        type: String,
-        required: true,
-      },
-      subclass: String,
-    },
+    ...rpgCharacterSchema,
+
     partners: [PartnerSchema],
     inventory: [ItemSchema],
     ep: { type: Number, default: 0, required: true },
-    veteran: { type: Boolean, default: false, required: true },
+    veteran: {
+      type: new Schema(
+        {
+          value: { type: Boolean, default: false, required: true },
+          from: {
+            type: String,
+            enum: runtimeTypes.Board,
+            required: function (this: { value: boolean }) {
+              return this.value === true;
+            },
+          },
+        },
+        { _id: false },
+      ),
+      required: true,
+      default: () => ({ value: false }),
+    },
     coupons: [CouponSchema],
     credits: [CreditSchema],
   },
