@@ -2,6 +2,51 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.0.0-beta.0](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-alpha.3...v2.0.0-beta.0) (2025-04-25)
+
+
+### Features
+
+* Add cart to user store. ([52c03a6](https://github.com/HeikaHaku/fm-tools/commit/52c03a6a6c43b58b2cda7b99cf67653cd2ba0a41))
+* Add loading animation. ([c694078](https://github.com/HeikaHaku/fm-tools/commit/c6940788afd8a7c1c824b2661aa7313a91a3de40))
+* Add support for font-awesome icons. ([db8fde4](https://github.com/HeikaHaku/fm-tools/commit/db8fde446fc74039f6ab42e45573fdba0b20ad8a))
+* Bump Nuxt compatibility to v4. ([f111c8f](https://github.com/HeikaHaku/fm-tools/commit/f111c8fc0fb56b101eb3ea301ae9716e1a8876df))
+* Character and Custom Digimon type enhancement. ([b7e17b0](https://github.com/HeikaHaku/fm-tools/commit/b7e17b0679744d400740310203302e180ff2481c))
+* Config key-value model to store site-wide settings. ([8a703e1](https://github.com/HeikaHaku/fm-tools/commit/8a703e1da923459d1b1cacc4bcee44497ec79fc1))
+* Custom Digimon Back-end implemented ([acb4aab](https://github.com/HeikaHaku/fm-tools/commit/acb4aab5572528b81bdb0b605880348b971446c6))
+* **db:** Add Documentation ([b51f253](https://github.com/HeikaHaku/fm-tools/commit/b51f253c2b914118cf6a0c34b187e135e02d2634))
+* **db:** Added Doctags for Documentation. ([b8e6394](https://github.com/HeikaHaku/fm-tools/commit/b8e6394e9b22312d6de6d3bc26cac514decd5d92))
+* Initialize Shadcn Vue library ([340cdac](https://github.com/HeikaHaku/fm-tools/commit/340cdac7b60f6ff24e4682d4060155126a641425))
+* New Home Page using Nuxt and Vuetify 3 ([363f652](https://github.com/HeikaHaku/fm-tools/commit/363f6529ef3c43f944a1262d61315c9a28814821))
+* Port Login and Registration to Nuxt with Vuetify 3 and WebAuthN/Passkey and Magic Links ([80ffab2](https://github.com/HeikaHaku/fm-tools/commit/80ffab2a3e34c3b019280d249873b94d7e29ddf5))
+* PrimeVue init. ([6504b0b](https://github.com/HeikaHaku/fm-tools/commit/6504b0bfddc3a579b26a25519804be644e8007ed))
+* Re-implement EPCalc in Nuxt with Vuetify 3. ([c6b1860](https://github.com/HeikaHaku/fm-tools/commit/c6b18607fbfdb34d4ef1e75cdea8bf9d45cc4f80))
+* Set up Resend for Magic Links and later change email requests. ([084ac4c](https://github.com/HeikaHaku/fm-tools/commit/084ac4c6be818a7b095950d40145404dff02015f))
+* Zod Schemas for validation. ([9e46ed8](https://github.com/HeikaHaku/fm-tools/commit/9e46ed8d12841820ee6422a462d9d0e03d6debe5))
+
+
+### Bug Fixes
+
+* Apply defaults to lean calls in shops. ([918441c](https://github.com/HeikaHaku/fm-tools/commit/918441c6db07f3082b8750eb511591c806c95d15))
+* **db:** Change duplicate type name to something else. ([b7fd39a](https://github.com/HeikaHaku/fm-tools/commit/b7fd39a50a12a17b24318a6438e470c23a1f39a3))
+* **db:** Fix tests after changing Character Service. ([1601d94](https://github.com/HeikaHaku/fm-tools/commit/1601d94c9a73dfa01db1dcd1a63f9a82b91434fc))
+* **db:** Get rid of unnecessary imports. ([3f1dda8](https://github.com/HeikaHaku/fm-tools/commit/3f1dda807f792bfafe52a1663a43f5a8ae86a2d1))
+* Filter out Energy Points from purchase. ([e7c1451](https://github.com/HeikaHaku/fm-tools/commit/e7c14512059620ad4127432f4a39e2c06d1b3248))
+* Fix back-end authentication issues ([0051773](https://github.com/HeikaHaku/fm-tools/commit/0051773f150dd18c0241193a2527332f73eb22f3))
+* Fix deleting categories to not delete other category if intended one isn't found. ([7e62ef7](https://github.com/HeikaHaku/fm-tools/commit/7e62ef7ed55e353d3754ee3834257ec3a3d689bc))
+* Format output of runtime type generator with prettier. ([4d1ee69](https://github.com/HeikaHaku/fm-tools/commit/4d1ee69eedba10fe85f20978000dcf0e6eae4687))
+* Hide things that require being logged in. ([506b3e2](https://github.com/HeikaHaku/fm-tools/commit/506b3e20de69c39f41b883a2aae7fa9c6dbb0091))
+* Missed refactor. ([258f485](https://github.com/HeikaHaku/fm-tools/commit/258f485c7f6fd46a542f9dd9e86db4539c3d41ce))
+* Server fixes from runtime errors. ([7bf566f](https://github.com/HeikaHaku/fm-tools/commit/7bf566f27d91e77a6d3b4f502df299c41f569863))
+* Typo (v-cols instead of v-col) ([93930a6](https://github.com/HeikaHaku/fm-tools/commit/93930a6928d69487aa50e6074ef8887f99618c56))
+* Typo in shops.json ([0f0ed68](https://github.com/HeikaHaku/fm-tools/commit/0f0ed68ee112a94258c9990eb2f039f9987fa1d2))
+* Use fm.omnious.org for the email, rather than omnious.org ([e650702](https://github.com/HeikaHaku/fm-tools/commit/e650702f3c8392422cd1e15ee0b56fb03e4b3889))
+* Various small fixes ([da00dbc](https://github.com/HeikaHaku/fm-tools/commit/da00dbcbc2acaa64eaaa4191bc528f88dcba2710))
+
+
+* release v2.0.0-alpha.4 ([06b3653](https://github.com/HeikaHaku/fm-tools/commit/06b36535b8bec291bfa61869632a56b21409fc60))
+* release v2.0.0-alpha.4 ([4a524f9](https://github.com/HeikaHaku/fm-tools/commit/4a524f936851201910d677302e1639b5854d760c))
+
 ## [2.0.0-alpha.3](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-alpha.2...v2.0.0-alpha.3) (2021-12-20)
 
 
