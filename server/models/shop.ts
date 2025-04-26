@@ -19,14 +19,14 @@ const ItemSchema = new Schema<Item>({
   hidden: { type: Boolean, default: false },
 });
 
-const InventorySchema = new Schema<Inventory>({
-  category: { type: String, required: true, unique: true, index: true },
+const CategorySchema = new Schema<Category>({
+  name: { type: String, required: true, unique: true, index: true },
   items: { type: [ItemSchema], required: true },
 });
 
 const ShopSchema = new Schema<Shop>({
   name: { type: String, required: true, unique: true, index: true },
-  inventory: [InventorySchema],
+  inventory: [CategorySchema],
   visibility: String,
   currency: { type: String, default: 'Bits', enum: runtimeTypes.Currency },
   image: String,

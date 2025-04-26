@@ -25,10 +25,7 @@ export default defineEventHandler(async (event) => {
     });
 
   const shop = await ShopModel.findOne({
-    $and: [
-      { $or: [{ _id: id }, { name: id }] },
-      { 'inventory.category': category },
-    ],
+    $and: [{ $or: [{ _id: id }, { name: id }] }, { 'category.name': category }],
   });
 
   if (!shop)
@@ -38,14 +35,14 @@ export default defineEventHandler(async (event) => {
       message: `Shop "${id}" or category "${category}" not found.`,
     });
 
-  if (shop.inventory.some((inv) => inv.category === name))
+  if (shop.inventory.some((cat) => cat.name === name))
     throw createError({
       statusCode: 409,
       statusMessage: 'Conflict',
       message: `Category "${name}" already exists in shop "${id}".`,
     });
 
-  shop.inventory.find((inv) => inv.category === category)!.category = name;
+  shop.inventory.find((cat) => cat.name === category)!.name = name;
 
   await shop.save();
 

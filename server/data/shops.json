@@ -7,37 +7,37 @@
         "items": [
           {
             "name": "Hacker Level One: User Access Key",
-            "description": "A hacker at this level has only just started developing their hacking abilities and as a result, only have access to the very surface of the Digital World's data. Hacks at this level often involve shabby equipment, throw-able projectiles, melee weapons or minor area of effect hacks. Allows the hacker to create armor capable of withstanding rookie level attacks with a hack Allows the hacker to create a weapon capable of piercing rookie level defenses with a hack Allows the hacker to hack any solid material in a 1 meter radius from the point they stand, including above and below them. Any hacks the hacker uses will last 3 turns or until the hacker cancels the hack (whichever is shorter.) A hacker may use up to 3 hacks at a time. Note that equipping oneself with a weapon counts as one hack and equipping oneself in an armor set counts as another. Area of effects attacks as well as attacks in general count as one hack.",
+            "description": "A hacker at this level has only just started developing their hacking abilities and as a result, only have access to the very surface of the Digital World's data. Hacks at this level often involve shabby equipment, throw-able projectiles, melee weapons or minor area of effect hacks. Allows the hacker to create armor capable of withstanding rookie level attacks with a hack allows the hacker to create a weapon capable of piercing rookie level defenses with a hack allows the hacker to hack any solid material in a 1-meter radius from the point they stand, including above and below them. Any hacks the hacker uses will last 3 turns or until the hacker cancels the hack (whichever is shorter.) A hacker may use up to 3 hacks at a time. Note that equipping oneself with a weapon counts as one hack and equipping oneself in an armor set counts as another. Area of effects attacks as well as attacks in general count as one hack.",
             "price": 1500,
-            "limit": 0,
+            "limit": 1,
             "veteran": true
           },
           {
             "name": "Hacker Level Two: Local Access Key",
             "description": "A Hacker at level two has had some experimenting with the Digital Worlds data and as a result, has now achieved the feat of being able to dig deeper into the Digital World's data. Hacks at this level often result in decent equipment, the ability to develop large but uncomplicated structures (such as walls or barriers) as well as traps and larger but relatively uncomplicated area of effects (such as causing objects to fall or landslides.)Weapons may involve guns or similar weapons. Allows you to create armor capable of withstanding champion level attacks through your hacks. Allows you to create a weapon capable of piercing through champion level defenses. Allows the hacker to hack any solid material in a 5 meter radius from the point they stand, including above and below. Any hacks the hacker uses will last 4 turns or until the hacker cancels the hack (whichever is shorter.) A hacker may use up to 4 hacks at a time. Note that equipping oneself with a weapon counts as one hack and equipping oneself in an armor set counts as another. Area of effects attacks as well as attacks in general count as one hack. Note: The person must have already bought Hacker Level One for the character in question.",
             "price": 3000,
-            "limit": 0,
+            "limit": 1,
             "veteran": true
           },
           {
             "name": "Hacker Level Three: Server Access Key",
             "description": "A hacker at this level is no longer a novice and can access a significant amount of the Digital World's data, reaching new layers of Digicode as a result. Allows for the creation of simple machinery as well as energy weapons (such as flamethrowers or guns that shoot electrical pulses), ballista and other powerful stationary weaponry. Allows simplistic vehicles. Allows hackers to change the very properties of the area within their range. Allows you to create armor capable of withstanding ultimate level attacks through your hacks. Allows you to create a weapon capable of piercing through ultimate level defenses. Allows the hacker to hack any solid material in a 20 meter radius from the point they stand, including above and below. Any hacks the hacker uses will last 5 turns or until the hacker cancels the hack (whichever is shorter.) A hacker may give themselves the ability of flight up to the speed of an ultimate level. A hacker may use up to 5 hacks at a time. Note that equipping oneself with a weapon counts as one hack and equipping oneself in an armor set counts as another. Area of effects attacks as well as attacks in general count as one hack. Ability to fly also counts as a hack.Note: The player must have already bought Hacker Level Two for the character in question.",
             "price": 6000,
-            "limit": 0,
+            "limit": 1,
             "veteran": true
           },
           {
             "name": "Hacker Level Four: Admin Access Key",
             "description": "Having achieved an expert level at their hacking abilities, Hackers at this level have access to the majority of the Digital World's with their skills. This allows them to pull off power armor, tanks and similar vehicles with their hacks. They can now cause minor natural disaster effects with their area of effects within their range. Elaborate walled defenses or buildings can be built with these hacks, as well as mobile weaponry and other complex machinery. Allows you to create armor capable of withstanding mega level attacks through your hacks. Allows you to create a weapon capable of piercing through mega level defenses. Allows the hacker to hack any solid material in a 100 meter radius from the point they are standing, including above and below. Any hacks the hacker uses will last 6 turns or until the hacker cancels the hack (whichever is shorter.) A hacker may give themselves the ability of flight up to the speed of a mega level. A hacker may use up to 5 hacks at a time. Note that equipping oneself with a weapon counts as one hack and equipping oneself in an armor set counts as another. Area of effects attacks as well as attacks in general count as one hack. Ability to fly also counts as a hack. Note: The player must have already bought Hacker Level Three for the character in question.",
             "price": 18000,
-            "limit": 0,
+            "limit": 1,
             "veteran": true
           },
           {
             "name": "Hacker Level Five: Root Access Key",
             "description": "Having achieved mastery at hacking, a hacker of this level can access almost all the data in the Digital World with their abilities. What they can do with their skills is limited only by their imagination (and the hacking rules.) Allows you to create armor capable of withstanding ultra level attacks through your hacks. Allows you to create a weapon capable of piercing through ultra level defenses. Allows the hacker to hack any solid material in a 500 meter radius from the point they are standing, including above and below. Any hacks the hacker uses will last 7 turns or until the hacker cancels the hack (whichever is shorter.) A hacker may give themselves the ability of flight up to the speed of an ultra level. A hacker may use up to 6 hacks at a time. Note that equipping oneself with a weapon counts as one hack and equipping oneself in an armor set counts as another. Area of effects attacks as well as attacks in general count as one hack. Ability to fly also counts as a hack.Note: The player must have already bought Hacker Level Four for the character in question.",
             "price": 54000,
-            "limit": 0,
+            "limit": 1,
             "veteran": true
           }
         ]

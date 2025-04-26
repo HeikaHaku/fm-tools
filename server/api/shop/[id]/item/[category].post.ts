@@ -22,10 +22,7 @@ export default defineEventHandler(async (event) => {
   const body = await readBody<Item>(event);
 
   const shop = await ShopModel.findOne({
-    $and: [
-      { $or: [{ _id: id, name: id }] },
-      { 'inventory.category': category },
-    ],
+    $and: [{ $or: [{ _id: id, name: id }] }, { 'category.name': category }],
   });
 
   if (!shop)
@@ -35,7 +32,7 @@ export default defineEventHandler(async (event) => {
       message: `Shop "${id}" or Category "${category}" not found.`,
     });
 
-  shop.inventory.find((inv) => inv.category === category)?.items.push(body);
+  shop.inventory.find((cat) => cat.name === category)?.items.push(body);
 
   await shop.save();
 

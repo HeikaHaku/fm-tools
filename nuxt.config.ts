@@ -34,7 +34,7 @@ export default defineNuxtConfig({
   ],
 
   imports: {
-    dirs: ['~~/shared/zod'],
+    dirs: ['~~/shared/zod', '~~/shared/type-guards'],
     presets: [
       {
         from: 'zod',
@@ -59,7 +59,7 @@ export default defineNuxtConfig({
     },
 
     imports: {
-      dirs: ['~~/shared/zod'],
+      dirs: ['~~/shared/zod', '~~/shared/type-guards'],
       presets: [
         {
           from: 'zod',

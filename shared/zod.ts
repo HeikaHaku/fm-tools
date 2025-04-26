@@ -8,7 +8,7 @@ import {
   human,
   digimon,
   veteran,
-} from './zod-helpers';
+} from '~~/shared/zod-helpers';
 
 export const webauthnSchema = z.object({ identity: emailOrUsername });
 export const webauthnLoginSchema = webauthnSchema.extend({
@@ -42,14 +42,14 @@ export const itemSchema = z.object({
   hidden: z.boolean().optional(),
 }) satisfies ZodType<Item>;
 
-export const inventorySchema = z.object({
-  category: z.string(),
+export const categorySchema = z.object({
+  name: z.string(),
   items: z.array(itemSchema),
-}) satisfies ZodType<Inventory>;
+}) satisfies ZodType<Category>;
 
 export const shopSchema = z.object({
   name: z.string(),
-  inventory: z.array(inventorySchema),
+  inventory: z.array(categorySchema),
   visibility: z.string().optional(),
   currency: z.enum(runtimeTypes.Currency),
   image: z.string().optional(),

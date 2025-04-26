@@ -26,10 +26,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const shop = await ShopModel.findOne({
-    $and: [
-      { $or: [{ _id: id, name: id }] },
-      { 'inventory.category': category },
-    ],
+    $and: [{ $or: [{ _id: id, name: id }] }, { 'category.name': category }],
   });
 
   if (!shop)
@@ -39,7 +36,7 @@ export default defineEventHandler(async (event) => {
       message: `Shop "${id}" or Category "${category}" not found.`,
     });
 
-  const index = shop.inventory.findIndex((inv) => inv.category === category);
+  const index = shop.inventory.findIndex((cat) => cat.name === category);
   if (index === -1)
     throw createError({
       statusCode: 404,
@@ -51,14 +48,14 @@ export default defineEventHandler(async (event) => {
 
   if (preserveItems) {
     const uncategorized = shop.inventory.find(
-      (inv) => inv.category === 'Uncategorized',
+      (cat) => cat.name === 'Uncategorized',
     );
 
     if (uncategorized) {
       uncategorized.items.push(...deleted!.items);
     } else {
       shop.inventory.push({
-        category: 'Uncategorized',
+        name: 'Uncategorized',
         items: deleted!.items,
       });
     }

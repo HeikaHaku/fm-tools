@@ -49,14 +49,14 @@ declare interface Item extends WithId {
   hidden?: boolean;
 }
 
-declare interface Inventory extends WithId {
-  category: string;
+declare interface Category extends WithId {
+  name: string;
   items: Item[];
 }
 
 declare interface Shop extends WithId {
   name: string;
-  inventory: Inventory[];
+  inventory: Category[];
   visibility?: string;
   currency: Currency;
   image?: string;

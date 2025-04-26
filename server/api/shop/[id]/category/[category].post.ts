@@ -33,7 +33,7 @@ export default defineEventHandler(async (event) => {
       message: `Shop "${id}" not found.`,
     });
 
-  if (shop.inventory.some((inv) => inv.category === category))
+  if (shop.inventory.some((cat) => cat.name === category))
     throw createError({
       statusCode: 409,
       statusMessage: 'Conflict',
@@ -41,7 +41,7 @@ export default defineEventHandler(async (event) => {
     });
 
   shop.inventory.push({
-    category,
+    name: category,
     items: [],
   });
 
