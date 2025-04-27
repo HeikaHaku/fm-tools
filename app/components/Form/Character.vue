@@ -133,7 +133,7 @@
               outlined
               dense
               clearable
-              hint="Select a gender or enter your own"
+              hint="Select a gender or enter your own."
               persistent-hint
               v-model="character.gender"
             />
@@ -230,7 +230,7 @@
               label="Appearance"
               outlined
               rows="8"
-              hint="What does your character look like? Can be a image link."
+              hint="What does your character look like? Can be an image link."
               persistent-hint
               no-resize
               v-model="character.appearance"
