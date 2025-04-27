@@ -7,8 +7,13 @@
     </template>
 
     <v-card class="pa-6 rounded">
-      <v-card-title class="text-h5 text-center mb-4">
-        Create New Character
+      <v-card-title class="text-center mb-4">
+        <span class="text-h5">Create New Character</span>
+        <br />
+        <span class="text-caption text-wrap">
+          Note that this form is for your main character(s). You can add
+          partners through the Manage Partners button.
+        </span>
       </v-card-title>
 
       <v-divider />
