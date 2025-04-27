@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.0.0-beta.1](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-beta.0...v2.0.0-beta.1) (2025-04-27)
+
+
+### Features
+
+* Rebuild Enhanced Character Creator in Nuxt with Vuetify 3. ([3fb638e](https://github.com/HeikaHaku/fm-tools/commit/3fb638e8579d3ef09c01bbeceab97a363c55b74a))
+
 ## [2.0.0-beta.0](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-alpha.3...v2.0.0-beta.0) (2025-04-25)
 
 
