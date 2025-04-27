@@ -1,4 +1,4 @@
-name: CI (Rate Limited)
+name: CI
 
 on:
   push:
