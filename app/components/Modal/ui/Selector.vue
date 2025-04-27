@@ -1,4 +1,5 @@
 <template>
+  <!-- Desktop -->
   <div v-if="$vuetify.display.mdAndUp">
     <v-btn class="my-4" color="secondary" rounded="2" block @click="add">
       {{ characters.length > 0 ? `Add A ${label}` : `Create ${label}` }}
@@ -35,45 +36,44 @@
     </v-btn>
   </div>
 
+  <!-- Mobile -->
   <v-row v-else dense>
-    <template v-if="characters.length > 0">
-      <v-col cols="12" class="text-center">
-        <v-slide-group
-          class="pa-2"
-          mandatory="force"
-          show-arrows
-          v-model="selected"
+    <v-col v-if="characters.length > 0" cols="12" class="text-center">
+      <v-slide-group
+        class="pa-2"
+        mandatory="force"
+        show-arrows
+        v-model="selected"
+      >
+        <v-slide-group-item
+          v-slot="{ isSelected, toggle }"
+          v-for="(item, index) in characters"
+          :key="index"
         >
-          <v-slide-group-item
-            v-slot="{ isSelected, toggle }"
-            v-for="(item, index) in characters"
-            :key="index"
+          <v-btn
+            class="mx-2"
+            :color="isSelected ? 'primary' : 'default'"
+            rounded
+            @click="toggle"
           >
-            <v-btn
-              class="mx-2"
-              :color="isSelected ? 'primary' : 'default'"
-              rounded
-              @click="toggle"
-            >
-              {{ getName(item, index) }}
-            </v-btn>
-          </v-slide-group-item>
-        </v-slide-group>
-      </v-col>
+            {{ getName(item, index) }}
+          </v-btn>
+        </v-slide-group-item>
+      </v-slide-group>
+    </v-col>
 
-      <v-col :cols="characters.length === 0 ? 12 : 6" class="text-start">
-        <v-btn icon="mdi-plus" color="secondary" rounded="1" @click="add" />
-      </v-col>
+    <v-col :cols="characters.length === 0 ? 12 : 6" class="text-start">
+      <v-btn icon="mdi-plus" color="secondary" rounded="1" @click="add" />
+    </v-col>
 
-      <v-col cols="6" class="text-end">
-        <v-btn
-          icon="mdi-delete"
-          rounded="1"
-          color="red-lighten-1"
-          @click="deleteChar"
-        />
-      </v-col>
-    </template>
+    <v-col v-if="characters.length > 0" cols="6" class="text-end">
+      <v-btn
+        icon="mdi-delete"
+        rounded="1"
+        color="red-lighten-1"
+        @click="deleteChar"
+      />
+    </v-col>
   </v-row>
 </template>
 
