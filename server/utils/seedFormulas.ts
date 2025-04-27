@@ -6,6 +6,8 @@ export async function seedFormulas() {
   if (hasSeeded) return; // Prevent multiple seeds
   hasSeeded = true;
 
+  console.log('Seeding formulas...');
+
   const formulas: Formula[] = [
     {
       name: 'EPCost',

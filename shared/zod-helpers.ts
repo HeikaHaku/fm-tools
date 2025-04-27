@@ -72,7 +72,7 @@ export const rpgCharacter = z.object({
   name: charName,
   gender: z.string(),
   classes: z.tuple([charClass, charClass.optional()]),
-  line,
+  line: line.optional(),
   personality: z.string(),
   history: z.string(),
   appearance: z.url().or(z.string()), // Description or image URL
@@ -81,12 +81,14 @@ export const rpgCharacter = z.object({
 
 export const human = rpgCharacter.extend({
   type: z.literal('Human'),
+  age: z.int(), //.min(5, { error: 'Age must be at least 5' }),
 }) satisfies ZodType<Human>;
 
 export const digimon = rpgCharacter.extend({
   type: z.literal('Digimon'),
-  currentForm: z.enum(runtimeTypes.ArmorLevel),
-  mainForm: z.enum(runtimeTypes.ArmorLevel.filter((l) => l !== 'Egg')),
+  line,
+  currentForm: z.string(),
+  mainForm: z.string(),
   defining: z.string(),
   custom: z.literal(false).optional(), // Used for type narrowing. Not needed for actual Digimon.
 }) satisfies ZodType<Digimon>;

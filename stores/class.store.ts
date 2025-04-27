@@ -1,9 +1,15 @@
 export const useClassStore = defineStore('class', () => {
   const fetchAll = async () =>
-    await useFetch('/api/character/class', { method: 'GET', lazy: true });
+    await useFetch<CharacterClass[]>('/api/character/class', {
+      method: 'GET',
+      lazy: true,
+    });
 
   const fetchOne = async (id: NonNullable<CharacterClass['_id']>) =>
-    await useFetch(`/api/character/class/${id}`, { method: 'GET', lazy: true });
+    await useFetch<CharacterClass>(`/api/character/class/${id}`, {
+      method: 'GET',
+      lazy: true,
+    });
 
   const addClass = async (characterClass: CharacterClass) =>
     await useFetch('/api/character/class', {

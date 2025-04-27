@@ -141,7 +141,7 @@ declare interface RPGCharacter extends WithId {
   name: CharName;
   gender: Gender;
   classes: [CharClass, CharClass?];
-  line: Line;
+  line?: Line;
   personality: string;
   history: string;
   appearance: string; // Description or image URL
@@ -150,13 +150,15 @@ declare interface RPGCharacter extends WithId {
 
 declare interface Human extends RPGCharacter {
   type: 'Human';
+  age: number; // Age of the human character
 }
 
 // TODO: Allow different gender per level?
 declare interface Digimon extends RPGCharacter {
   type: 'Digimon';
-  currentForm: ArmorLevel; // Current form of the Digimon
-  mainForm: Omit<ArmorLevel, 'Egg'>; // Main form of the Digimon
+  line: Line; // Digimon line (e.g. Rookie, Champion, etc.)
+  currentForm: string; // Current form of the Digimon
+  mainForm: string; // Main form of the Digimon
   defining: string; // Optional Defining Marks for a Digimon
   custom?: false; // Used for type narrowing. Not needed for actual Digimon.
 }

@@ -10,13 +10,14 @@
         Account
       </v-btn>
     </template>
+
     <v-list>
-      <v-list-item to="/me" title="Profile" prepend-icon="mdi-account" />
       <v-list-item
-        title="Sign Out"
-        prepend-icon="mdi-account-off"
-        @click="logout"
+        to="/me"
+        title="Profile"
+        prepend-icon="mdi-badge-account-horizontal"
       />
+      <v-list-item title="Sign Out" prepend-icon="mdi-logout" @click="logout" />
     </v-list>
   </v-menu>
 </template>

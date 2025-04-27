@@ -112,22 +112,14 @@ const rpgCharacterSchema: SchemaDefinition<Human | Digimon> = {
   currentForm: {
     // Not really required, maybe used later?
     type: String,
-    enum: runtimeTypes.ArmorLevel,
     required: function (this: { type: string }) {
       return this.type === 'Digimon';
-    },
-    default: function (this: { type: string }) {
-      return this.type === 'Digimon' ? 'Rookie/Child' : undefined;
     },
   },
   mainForm: {
     type: String,
-    enum: runtimeTypes.ArmorLevel.filter((l) => l !== 'Egg'),
     required: function (this: { type: string }) {
       return this.type === 'Digimon';
-    },
-    default: function (this: { type: string }) {
-      return this.type === 'Digimon' ? 'Rookie/Child' : undefined;
     },
   },
   defining: {

@@ -9,10 +9,13 @@
         Fragmented Memories Toolkit &#8212; {{ route.name }}
       </v-toolbar-title>
       <v-spacer />
+
       <v-btn icon @click="toggleTheme">
         <v-icon :icon="themeIcon" />
         <v-tooltip activator="parent">Toggle Theme</v-tooltip>
       </v-btn>
+
+      <ModalCharacter />
 
       <UserMenu />
       <!--

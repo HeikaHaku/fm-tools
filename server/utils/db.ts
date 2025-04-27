@@ -29,7 +29,9 @@ export async function connectMongoose() {
     await seedConfig();
     await seedPowerLevels();
     await seedFormulas();
-    console.log('Seeded config settings');
+    await seedClasses();
+    await seedShops();
+    console.log('Seeding complete.');
     isConnected = true;
   } catch (err) {
     console.error('Error', err);

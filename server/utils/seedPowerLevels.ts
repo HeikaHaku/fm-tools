@@ -6,6 +6,8 @@ export async function seedPowerLevels() {
   if (hasSeeded) return; // Prevent multiple seeds
   hasSeeded = true;
 
+  console.log('Seeding power levels...');
+
   const powerLevels: PowerLevel[] = [
     { name: 'Child', value: 10, localized: 'Rookie' },
     { name: 'Adult', value: 30, localized: 'Champion' },

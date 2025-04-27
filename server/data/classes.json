@@ -63,7 +63,7 @@
   },
   "Digimon": {
     "Partner Digimon": {
-      "description": "A Tamer who modifies their Digimon partner in battle with Hacks.",
+      "description": "A Digimon who is a long term companion to a Tamer or Pack Leader.",
       "subclasses": []
     },
     "Lone Digimon": {

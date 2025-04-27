@@ -6,6 +6,8 @@ export async function seedConfig() {
   if (hasSeeded) return; // Prevent multiple seeds
   hasSeeded = true;
 
+  console.log('Seeding config...');
+
   const settings: ConfigSetting[] = [
     {
       name: 'discountMode',
