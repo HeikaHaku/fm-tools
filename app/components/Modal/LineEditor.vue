@@ -39,12 +39,12 @@
           :key="index"
         >
           <v-col cols="10" sm="5" class="text-center">
-            <v-card variant="tonal" class="min-h-[64px]">
+            <v-card variant="tonal" class="min-h-[100px]">
               <v-card-title class="text-h6 text-center">
                 {{ form }}
               </v-card-title>
 
-              <v-row v-if="character.line?.[form]" dense>
+              <v-row v-if="character.line?.[form]?.length" dense>
                 <v-col
                   v-for="(name, nIndex) in character.line[form]"
                   :key="nIndex"
