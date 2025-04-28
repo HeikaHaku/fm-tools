@@ -6,6 +6,7 @@
         :rounded="1"
         prepend-icon="mdi-tournament"
         v-bind="props"
+        :block="$vuetify.display.mdAndDown"
       >
         {{
           isHuman(character) && !character.line

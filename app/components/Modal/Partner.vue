@@ -6,6 +6,7 @@
         color="green-darken-3"
         :rounded="1"
         prepend-icon="mdi-account-multiple"
+        :block="$vuetify.display.mdAndDown"
       >
         Manage Partners
       </v-btn>

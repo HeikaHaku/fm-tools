@@ -7,6 +7,7 @@
           :rounded="1"
           prepend-icon="mdi-code-brackets"
           v-bind="props"
+          :block="$vuetify.display.mdAndDown"
         >
           Generate BBCode
         </v-btn>

@@ -255,12 +255,12 @@
     <v-row dense class="w-full justify-between flex-shrink h-fit flex-grow-0">
       <v-col
         cols="12"
-        :sm="isCharacter(character) ? 4 : 12"
+        :md="isCharacter(character) ? 4 : 12"
         class="text-center justify-center place-self-center"
       >
         <ModalLineEditor v-if="character.type" v-model:character="character" />
       </v-col>
-      <v-col v-if="isCharacter(character)" cols="12" sm="4" class="text-center">
+      <v-col v-if="isCharacter(character)" cols="12" md="4" class="text-center">
         <ModalPartner
           v-if="character.type"
           :classes="classes"
@@ -271,7 +271,7 @@
       <v-col
         v-if="isCharacter(character)"
         cols="12"
-        :sm="4"
+        :md="4"
         class="text-center"
       >
         <ModalBBCode v-if="character.type" :character="character" />

@@ -38,41 +38,69 @@
 
   <!-- Mobile -->
   <v-row v-else dense>
-    <v-col cols="12" class="text-center">
-      <v-btn
-        prepend-icon="mdi-plus"
-        color="secondary"
-        rounded="1"
-        block
-        @click="add"
-      >
-        {{ characters.length > 0 ? `Add A ${label}` : `Create ${label}` }}
-      </v-btn>
-    </v-col>
+    <v-row dense class="mb-1">
+      <v-col :cols="characters.length > 0 ? 6 : 12" class="text-center">
+        <v-tooltip
+          :open-on-hover="false"
+          location="top"
+          v-model="characterAdded"
+        >
+          <template #activator="{ props }">
+            <v-btn
+              v-bind="props"
+              prepend-icon="mdi-plus"
+              color="secondary"
+              rounded="1"
+              size="small"
+              block
+              @click="(add(), handleMobileAdd())"
+            >
+              {{ characters.length > 0 ? `Add A ${label}` : `Create ${label}` }}
+            </v-btn>
+          </template>
+          Character Added
+        </v-tooltip>
+      </v-col>
+
+      <v-col v-if="characters.length > 0" cols="6" class="text-center">
+        <v-btn
+          block
+          prepend-icon="mdi-delete"
+          rounded="1"
+          size="small"
+          color="red-lighten-1"
+          @click="deleteChar"
+        >
+          Delete {{ label }}
+        </v-btn>
+      </v-col>
+    </v-row>
 
     <v-col cols="12" class="text-center">
       <v-select
         :items="characters"
-        item-text="name.first"
-        item-value="name.first"
         label="Select a Character"
         class="my-2"
         hide-details
         variant="outlined"
-        v-model="selected"
-      />
-    </v-col>
-
-    <v-col v-if="characters.length > 0" cols="12" class="text-center">
-      <v-btn
-        block
-        prepend-icon="mdi-delete"
-        rounded="1"
-        color="red-lighten-1"
-        @click="deleteChar"
+        :disabled="characters.length === 0"
+        :model-value="characters[selected]"
+        @update:model-value="
+          (e) => (selected = e ? (characters.indexOf(e as Character) ?? 0) : 0)
+        "
       >
-        Delete {{ label }}
-      </v-btn>
+        <template #item="{ item, index, props }">
+          <v-list-item
+            v-bind="props"
+            :title="getName(item.value, index)"
+            :active="selected === index"
+          />
+        </template>
+
+        <template #selection>
+          <v-list-item :title="getName(characters[selected]!, selected)" />
+        </template>
+      </v-select>
     </v-col>
   </v-row>
 </template>
@@ -87,7 +115,7 @@
   });
 
   defineProps<{
-    add: (c: (typeof characters.value)[number]) => void;
+    add: () => void;
     getName: (c: (typeof characters.value)[number], index: number) => string;
     label: string;
   }>();
@@ -101,4 +129,11 @@
         : characters.value.length - 1,
     );
   }
+
+  const characterAdded = ref(false);
+
+  const handleMobileAdd = () => {
+    characterAdded.value = true;
+    setTimeout(() => (characterAdded.value = false), 2000);
+  };
 </script>
