@@ -24,6 +24,7 @@
             v-for="custom of filtered"
             :key="custom._id"
             :digimon="custom"
+            :to="`/custom-digimon/${custom._id}`"
           />
         </template>
         <template v-else>
