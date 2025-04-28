@@ -1,5 +1,8 @@
 <template>
-  <v-dialog class="max-w-[1200px]" @after-leave="characters = []">
+  <v-dialog
+    class="max-w-[1200px]"
+    @after-leave="((characters = []), addCharacter())"
+  >
     <template #activator="{ props }">
       <v-btn v-bind="props" color="primary" prepend-icon="mdi-account-plus">
         Create Character
