@@ -6,6 +6,9 @@ export default defineNuxtConfig({
   app: {
     layoutTransition: { mode: 'out-in', name: 'layout' },
     pageTransition: { mode: 'out-in', name: 'page' },
+    head: {
+      title: 'Fragmented Memories RPG Toolkit',
+    },
   },
   auth: {
     webAuthn: true,
