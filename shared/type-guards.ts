@@ -1,3 +1,5 @@
+export * from './zod-typeguards';
+
 export function isHuman(
   character: RPGCharacter | CustomDigimon,
 ): character is Human {
@@ -28,10 +30,4 @@ export function getCharType(character: RPGCharacter | CustomDigimon) {
     return 'Digimon';
   }
   throw new Error('Invalid character type');
-}
-
-export function isCharacter(
-  character: Character | Partner,
-): character is Character {
-  return Boolean((character as Character).partners);
 }

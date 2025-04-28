@@ -93,24 +93,21 @@ export const digimon = rpgCharacter.extend({
   custom: z.literal(false).optional(), // Used for type narrowing. Not needed for actual Digimon.
 }) satisfies ZodType<Digimon>;
 
-export const customDigimon = digimon.pick({ gender: true, type: true }).extend({
-  custom: z.literal(true),
-  forms: z.object(
-    getLines(
-      z.array(
-        z.object({
-          name: z.string(),
-          attacks: z.array(
-            z.object({ name: z.string(), description: z.string() }),
-          ),
-          description: z.string(),
-          abilities: z.array(
-            z.object({ name: z.string(), description: z.string() }),
-          ),
-          image: z.url().or(z.string()).optional(),
-          other: z.string().optional(),
-        }),
-      ),
+export const customDigimonForm = z.object(
+  getLines(
+    z.array(
+      z.object({
+        name: z.string(),
+        attacks: z.array(
+          z.object({ name: z.string(), description: z.string() }),
+        ),
+        description: z.string(),
+        abilities: z.array(
+          z.object({ name: z.string(), description: z.string() }),
+        ),
+        image: z.url().or(z.string()).optional(),
+        other: z.string().optional(),
+      }),
     ),
   ),
-}) satisfies ZodType<CustomDigimon>;
+) satisfies ZodType<CustomDigimonForm>;

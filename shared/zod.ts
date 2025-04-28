@@ -8,6 +8,7 @@ import {
   human,
   digimon,
   veteran,
+  customDigimonForm,
 } from '~~/shared/zod-helpers';
 
 export const webauthnSchema = z.object({ identity: emailOrUsername });
@@ -15,6 +16,7 @@ export const webauthnLoginSchema = webauthnSchema.extend({
   identity: email,
   username,
 });
+// Because this is how the webautn api expects the data to be formatted
 export const webauthnValidator = z.object({
   userName: email,
   displayName: username,
@@ -122,9 +124,14 @@ export const userSchema = z.object({
   currencies: z.record(z.enum(runtimeTypes.Currency), z.int()),
 }) satisfies ZodType<User>;
 
+export const customDigimonSchema = digimon.pick({ type: true }).extend({
+  custom: z.literal(true),
+  forms: customDigimonForm,
+}) satisfies ZodType<CustomDigimon>;
+
 export const configSettingSchema = z.object({
   name: z.string(),
   display: z.string(),
   value: z.string(),
   description: z.string().optional(),
-});
+}) satisfies ZodType<ConfigSetting>;

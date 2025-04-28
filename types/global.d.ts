@@ -163,27 +163,27 @@ declare interface Digimon extends RPGCharacter {
   custom?: false; // Used for type narrowing. Not needed for actual Digimon.
 }
 
-// TODO: Allow different gender per form? Or remove gender from Custom Digimon entirely?
-declare interface CustomDigimon
-  extends Pick<Digimon, '_id' | 'gender' | 'type'> {
+type CustomDigimonForm = {
+  [key in Exclude<ArmorLevel, 'Egg'>]: {
+    name: string;
+    attacks: {
+      name: string;
+      description: string;
+    }[];
+    description: string;
+    abilities: {
+      name: string;
+      description: string;
+    }[];
+    image?: string;
+    other?: string;
+  }[];
+};
+
+declare interface CustomDigimon extends Pick<Digimon, '_id' | 'type'> {
   creator?: string; // User ID or Username of creator, depending on where it's being used
   custom: true;
-  forms: {
-    [key in Omit<ArmorLevel, 'Egg'>]?: {
-      name: string;
-      attacks: {
-        name: string;
-        description: string;
-      }[];
-      description: string;
-      abilities: {
-        name: string;
-        description: string;
-      }[];
-      image: string;
-      other: string;
-    }[];
-  };
+  forms: Partial<CustomDigimonForm>; // Custom forms for the Digimon
 }
 
 declare type Partner = Human | Digimon;
