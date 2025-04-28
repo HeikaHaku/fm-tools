@@ -38,41 +38,41 @@
 
   <!-- Mobile -->
   <v-row v-else dense>
-    <v-col v-if="characters.length > 0" cols="12" class="text-center">
-      <v-slide-group
-        class="pa-2"
-        mandatory="force"
-        show-arrows
-        v-model="selected"
-      >
-        <v-slide-group-item
-          v-slot="{ isSelected, toggle }"
-          v-for="(item, index) in characters"
-          :key="index"
-        >
-          <v-btn
-            class="mx-2"
-            :color="isSelected ? 'primary' : 'default'"
-            rounded
-            @click="toggle"
-          >
-            {{ getName(item, index) }}
-          </v-btn>
-        </v-slide-group-item>
-      </v-slide-group>
-    </v-col>
-
-    <v-col :cols="characters.length === 0 ? 12 : 6" class="text-start">
-      <v-btn icon="mdi-plus" color="secondary" rounded="1" @click="add" />
-    </v-col>
-
-    <v-col v-if="characters.length > 0" cols="6" class="text-end">
+    <v-col cols="12" class="text-center">
       <v-btn
-        icon="mdi-delete"
+        prepend-icon="mdi-plus"
+        color="secondary"
+        rounded="1"
+        block
+        @click="add"
+      >
+        {{ characters.length > 0 ? `Add A ${label}` : `Create ${label}` }}
+      </v-btn>
+    </v-col>
+
+    <v-col cols="12" class="text-center">
+      <v-select
+        :items="characters"
+        item-text="name.first"
+        item-value="name.first"
+        label="Select a Character"
+        class="my-2"
+        hide-details
+        variant="outlined"
+        v-model="selected"
+      />
+    </v-col>
+
+    <v-col v-if="characters.length > 0" cols="12" class="text-center">
+      <v-btn
+        block
+        prepend-icon="mdi-delete"
         rounded="1"
         color="red-lighten-1"
         @click="deleteChar"
-      />
+      >
+        Delete {{ label }}
+      </v-btn>
     </v-col>
   </v-row>
 </template>
