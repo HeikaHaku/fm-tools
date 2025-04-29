@@ -22,12 +22,14 @@ export function isCustomDigimon(
 }
 
 export function getCharType(character: RPGCharacter | CustomDigimon) {
-  if (isHuman(character)) {
-    return 'Human';
-  } else if (isCustomDigimon(character)) {
-    return 'Custom Digimon';
-  } else if (isDigimon(character)) {
-    return 'Digimon';
+  switch (true) {
+    case isHuman(character):
+      return 'Human';
+    case isCustomDigimon(character):
+      return 'Custom Digimon';
+    case isDigimon(character):
+      return 'Digimon';
+    default:
+      throw new Error('Invalid character type');
   }
-  throw new Error('Invalid character type');
 }
