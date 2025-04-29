@@ -1,7 +1,7 @@
 <template>
   <v-btn
     :color="color"
-    class="w-14 h-14! hover:rounded-sm! shadow-lg transition-all! duration-300 group hover:w-64 relative"
+    class="min-w-12 w-12 h-12! hover:rounded-sm! shadow-lg transition-all! duration-300 group hover:w-64 relative"
     rounded="circle"
     :to="to"
   >
