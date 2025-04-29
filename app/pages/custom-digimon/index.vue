@@ -2,14 +2,13 @@
   <v-container class="py-8 flex flex-col items-center min-h-full">
     <!-- Header -->
 
-    <div class="w-full max-w-5xl mb-6">
+    <div class="w-full max-w-5xl mb-6 flex flex-row gap-2">
       <v-text-field
         label="Search Custom Digimon"
         prepend-inner-icon="mdi-magnify"
         clearable
         variant="outlined"
         density="comfortable"
-        class="w-full"
         hide-details
         v-model="search"
         @update:model-value="onSearchInput"
@@ -46,6 +45,11 @@
         show-first-last-page
         v-model="page"
       />
+    </div>
+
+    <!-- Create Custom Digimon Button -->
+    <div class="fixed bottom-8 right-8 z-50">
+      <ModalCustomDigimon />
     </div>
   </v-container>
 </template>

@@ -125,7 +125,7 @@
 <script lang="ts" setup>
   defineProps<{
     creator?: string;
-    level: keyof CustomDigimonForm;
-    entry: CustomDigimonForm[keyof CustomDigimonForm][number];
+    level: SelectableLevel;
+    entry: CustomDigimonSingleForm;
   }>();
 </script>
