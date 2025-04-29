@@ -7,10 +7,8 @@
       class="rounded-lg overflow-hidden mb-4 w-full max-w-7xl flex-grow bg-blue-950"
       v-model="index"
     >
-      <v-carousel-item v-for="(form, i) in forms" :key="i">
-        <!-- Placeholder until I implement CustomDigiCardFull -->
-        {{ i }} {{ form }}
-        <CustomDigiCardFull />
+      <v-carousel-item v-for="(form, i) in forms" :key="i" class="h-full">
+        <CustomDigiCardFull v-bind="form" />
       </v-carousel-item>
     </v-carousel>
 
@@ -43,9 +41,19 @@
 
   const forms = computed(() =>
     Object.entries(props.digimon.forms).flatMap(([level, entries]) =>
-      entries.filter(Boolean).map((entry) => ({ level, entry })),
+      entries.filter(Boolean).map((entry) => ({
+        creator: props.digimon.creator,
+        level: level as keyof CustomDigimonForm,
+        entry,
+      })),
     ),
   );
 
   const index = ref(0);
 </script>
+
+<style lang="scss" scoped>
+  :deep(.v-window__container) {
+    height: 100%;
+  }
+</style>
