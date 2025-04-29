@@ -58,10 +58,8 @@ export const veteran = z
 
 function getLines<T>(value: T) {
   return Object.fromEntries(
-    runtimeTypes.ArmorLevel.filter(
-      (l): l is Exclude<ArmorLevel, 'Egg'> => l !== 'Egg',
-    ).map((l) => [l, value]),
-  ) as { [key in Exclude<ArmorLevel, 'Egg'>]: T };
+    runtimeTypes.SelectableLevel.map((l) => [l, value]),
+  ) as { [key in SelectableLevel]: T };
 }
 
 export const line = z.object(
@@ -105,7 +103,7 @@ export const customDigimonForms = z.object(
         abilities: z.array(
           z.object({ name: z.string(), description: z.string() }),
         ),
-        image: z.url().or(z.string()).optional(),
+        image: z.url().optional(),
         other: z.string().optional(),
       }),
     ),
