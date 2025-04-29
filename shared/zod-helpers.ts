@@ -93,7 +93,7 @@ export const digimon = rpgCharacter.extend({
   custom: z.literal(false).optional(), // Used for type narrowing. Not needed for actual Digimon.
 }) satisfies ZodType<Digimon>;
 
-export const customDigimonForm = z.object(
+export const customDigimonForms = z.object(
   getLines(
     z.array(
       z.object({
@@ -110,4 +110,4 @@ export const customDigimonForm = z.object(
       }),
     ),
   ),
-) satisfies ZodType<CustomDigimonForm>;
+) satisfies ZodType<CustomDigimonForms>;

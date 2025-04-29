@@ -8,7 +8,7 @@ import {
   human,
   digimon,
   veteran,
-  customDigimonForm,
+  customDigimonForms,
 } from '~~/shared/zod-helpers';
 
 export const webauthnSchema = z.object({ identity: emailOrUsername });
@@ -126,7 +126,7 @@ export const userSchema = z.object({
 
 export const customDigimonSchema = digimon.pick({ type: true }).extend({
   custom: z.literal(true),
-  forms: customDigimonForm,
+  forms: customDigimonForms,
 }) satisfies ZodType<CustomDigimon>;
 
 export const configSettingSchema = z.object({

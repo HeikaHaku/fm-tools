@@ -16,6 +16,7 @@ declare type Level =
   | 'Mega/Ultimate'
   | 'Ultra/Super Ultimate';
 declare type ArmorLevel = Level | 'Armor';
+declare type SelectableLevel = Exclude<ArmorLevel, 'Egg'>;
 declare type Currency = 'Bits' | 'Digitokens';
 declare type DiscountMode = 'Add' | 'Multiply';
 declare type Gender = 'Male' | 'Female' | string;
@@ -134,7 +135,7 @@ type Veteran =
   | { value: false };
 
 type Line = {
-  [key in Exclude<ArmorLevel, 'Egg'>]: string[];
+  [key in SelectableLevel]: string[];
 };
 
 declare interface RPGCharacter extends WithId {
@@ -163,27 +164,29 @@ declare interface Digimon extends RPGCharacter {
   custom?: false; // Used for type narrowing. Not needed for actual Digimon.
 }
 
-type CustomDigimonForm = {
-  [key in Exclude<ArmorLevel, 'Egg'>]: {
+declare type CustomDigimonSingleForm = {
+  name: string;
+  attacks: {
     name: string;
-    attacks: {
-      name: string;
-      description: string;
-    }[];
     description: string;
-    abilities: {
-      name: string;
-      description: string;
-    }[];
-    image?: string;
-    other?: string;
   }[];
+  description: string;
+  abilities: {
+    name: string;
+    description: string;
+  }[];
+  image?: string;
+  other?: string;
+};
+
+declare type CustomDigimonForms = {
+  [key in SelectableLevel]: CustomDigimonSingleForm[];
 };
 
 declare interface CustomDigimon extends Pick<Digimon, '_id' | 'type'> {
   creator?: string; // User ID or Username of creator, depending on where it's being used
   custom: true;
-  forms: Partial<CustomDigimonForm>; // Custom forms for the Digimon
+  forms: Partial<CustomDigimonForms>; // Custom forms for the Digimon
 }
 
 declare type Partner = Human | Digimon;
