@@ -1,5 +1,5 @@
 <template>
-  <v-dialog>
+  <v-dialog class="w-fit" @after-leave="reset">
     <template #activator="{ props }">
       <ExpandingButton
         v-bind="props"
@@ -7,16 +7,22 @@
         label="Create Custom Digimon"
       />
     </template>
-    <v-card class="pa-4 max-w-7xl w-full text-center place-self-center">
+    <v-card class="pa-4 max-w-4xl w-4xl text-center place-self-center">
       <h1 class="text-h4 font-semibold mb-4">Create A Custom Digimon</h1>
 
-      <CustomDigiCarousel
-        v-slot="{ form }"
-        :digimon="digimon"
-        @selected="handleSelected"
-      >
-        <FormCustomDigimon v-bind="form" />
-      </CustomDigiCarousel>
+      <v-expand-transition mode="out-in">
+        <CustomDigiCarousel
+          v-slot="{ form }"
+          v-if="numForms > 0"
+          key="carousel"
+          :digimon="digimon"
+          @selected="handleSelected"
+        >
+          <FormCustomDigimon v-bind="form" />
+        </CustomDigiCarousel>
+
+        <div v-else key="empty">Click Add Form to get started!</div>
+      </v-expand-transition>
 
       <v-divider class="my-4" />
       <!-- <div class="flex flex-row flex-wrap justify-space-around gap-4 mt-4"> -->
@@ -73,8 +79,6 @@
 </template>
 
 <script lang="ts" setup>
-  import ExpandingButton from '../ExpandingButton.vue';
-
   const digimon = ref({
     type: 'Digimon',
     custom: true,
@@ -112,5 +116,13 @@
       const forms = digimon.value.forms[level];
       if (forms) forms.splice(index, 1);
     }
+  }
+
+  function reset() {
+    digimon.value = {
+      type: 'Digimon',
+      custom: true,
+      forms: {},
+    } as CustomDigimon;
   }
 </script>
