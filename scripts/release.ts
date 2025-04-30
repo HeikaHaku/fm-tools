@@ -61,7 +61,7 @@ if (!newVersion) {
   process.exit(1);
 }
 
-const gitCommand = `git commit --allow-empty -m "chore: release v${newVersion}" -m "Release-As: ${newVersion}"`;
+const gitCommand = `git commit -s --allow-empty -m "chore: release v${newVersion}" -m "Release-As: ${newVersion}"`;
 
 execSync(gitCommand, { stdio: 'inherit' });
 execSync('git push', { stdio: 'inherit' });
