@@ -96,11 +96,11 @@ importers:
         specifier: ^3.6.1
         version: 3.6.1
       mongoose:
-        specifier: ^8.14.0
-        version: 8.14.0
+        specifier: ^8.14.1
+        version: 8.14.1
       mongoose-lean-defaults:
         specifier: ^2.2.1
-        version: 2.2.1(mongoose@8.14.0)
+        version: 2.2.1(mongoose@8.14.1)
       mongoose-lean-getters:
         specifier: ^2.2.1
         version: 2.2.1
@@ -4658,33 +4658,6 @@ packages:
     resolution: {integrity: sha512-+oKQ/kc3CX+816oPFRtaF0CN4vNcGKNjpOQe4bHo/21A3pMD+lC7Xz1EX5HP7siCX4iCpVchDMmCOFXVQSGkUg==}
     engines: {node: '>=16.20.1'}
 
-  mongodb@6.15.0:
-    resolution: {integrity: sha512-ifBhQ0rRzHDzqp9jAQP6OwHSH7dbYIQjD3SbJs9YYk9AikKEettW/9s/tbSFDTpXcRbF+u1aLrhHxDFaYtZpFQ==}
-    engines: {node: '>=16.20.1'}
-    peerDependencies:
-      '@aws-sdk/credential-providers': ^3.188.0
-      '@mongodb-js/zstd': ^1.1.0 || ^2.0.0
-      gcp-metadata: ^5.2.0
-      kerberos: ^2.0.1
-      mongodb-client-encryption: '>=6.0.0 <7'
-      snappy: ^7.2.2
-      socks: ^2.7.1
-    peerDependenciesMeta:
-      '@aws-sdk/credential-providers':
-        optional: true
-      '@mongodb-js/zstd':
-        optional: true
-      gcp-metadata:
-        optional: true
-      kerberos:
-        optional: true
-      mongodb-client-encryption:
-        optional: true
-      snappy:
-        optional: true
-      socks:
-        optional: true
-
   mongodb@6.16.0:
     resolution: {integrity: sha512-D1PNcdT0y4Grhou5Zi/qgipZOYeWrhLEpk33n3nm6LGtz61jvO88WlrWCK/bigMjpnOdAUKKQwsGIl0NtWMyYw==}
     engines: {node: '>=16.20.1'}
@@ -4721,8 +4694,8 @@ packages:
     resolution: {integrity: sha512-ZhAg8D3cAPb2xYZduT5dyWp7ZDKf9PsmaCaPxLrHRyufNLOZoQ/Ss8/FTEuMMMKNErKINLXYi6Nl5Zji5O+Cjg==}
     engines: {node: '>= 14'}
 
-  mongoose@8.14.0:
-    resolution: {integrity: sha512-IxDxIUu42apE7oEknJK535xkQ6Gd7GKx/gNrNHY+vP4+ucVU2TOCWjVVW14Vc79y9DEEElzHDlTOuVNM8glUFA==}
+  mongoose@8.14.1:
+    resolution: {integrity: sha512-ijd12vjqUBr5Btqqflu0c/o8Oed5JpdaE0AKO9TjGxCgywYwnzt6ynR1ySjhgxGxrYVeXC0t1P11f1zlRiE93Q==}
     engines: {node: '>=16.20.1'}
 
   mpath@0.9.0:
@@ -11485,7 +11458,7 @@ snapshots:
       find-cache-dir: 3.3.2
       follow-redirects: 1.15.9(debug@4.4.0)
       https-proxy-agent: 7.0.6
-      mongodb: 6.15.0
+      mongodb: 6.16.0
       new-find-package-json: 2.0.0
       semver: 7.7.1
       tar-stream: 3.1.7
@@ -11515,26 +11488,20 @@ snapshots:
       - socks
       - supports-color
 
-  mongodb@6.15.0:
-    dependencies:
-      '@mongodb-js/saslprep': 1.2.0
-      bson: 6.10.3
-      mongodb-connection-string-url: 3.0.2
-
   mongodb@6.16.0:
     dependencies:
       '@mongodb-js/saslprep': 1.2.0
       bson: 6.10.3
       mongodb-connection-string-url: 3.0.2
 
-  mongoose-lean-defaults@2.2.1(mongoose@8.14.0):
+  mongoose-lean-defaults@2.2.1(mongoose@8.14.1):
     dependencies:
-      mongoose: 8.14.0
+      mongoose: 8.14.1
       mpath: 0.9.0
 
   mongoose-lean-getters@2.2.1:
     dependencies:
-      mongoose: 8.14.0
+      mongoose: 8.14.1
       mpath: 0.9.0
     transitivePeerDependencies:
       - '@aws-sdk/credential-providers'
@@ -11546,7 +11513,7 @@ snapshots:
       - socks
       - supports-color
 
-  mongoose@8.14.0:
+  mongoose@8.14.1:
     dependencies:
       bson: 6.10.3
       kareem: 2.6.3
