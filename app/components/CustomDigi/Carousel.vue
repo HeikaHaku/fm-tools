@@ -4,7 +4,7 @@
     <v-carousel
       hide-delimiters
       :show-arrows="false"
-      class="rounded-lg overflow-hidden mb-4 w-full max-w-7xl flex-grow bg-blue-950"
+      class="rounded-lg overflow-hidden mb-4 w-full max-w-7xl flex-grow"
       v-model="index"
     >
       <v-carousel-item v-for="(form, i) in forms" :key="i" class="h-full">
