@@ -25,18 +25,18 @@ export const webauthnValidator = z.object({
 /* ===================== Data Types ======================= */
 
 export const creditSchema = discount.extend({
-  priceLimit: z.int(),
+  priceLimit: z.int().nonnegative(),
 }) satisfies ZodType<Credit>;
 
 export const couponSchema = discount.extend({
-  discount: z.int(),
+  discount: z.int().nonnegative().lte(100),
 }) satisfies ZodType<Coupon>;
 
 export const itemSchema = z.object({
   name: z.string(),
   description: z.string().optional(),
-  price: z.int(),
-  limit: z.int().optional(),
+  price: z.int().nonnegative(),
+  limit: z.int().nonnegative().optional(),
   image: z.string().optional(),
   restriction: z.string(),
   type: z.enum(runtimeTypes.ItemType),
@@ -65,7 +65,7 @@ export const formulaSchema = z.object({
 
 export const powerLevelSchema = z.object({
   name: z.string(),
-  value: z.int(),
+  value: z.int().nonnegative().gt(0),
   localized: z.string(),
 }) satisfies ZodType<PowerLevel>;
 
@@ -73,11 +73,11 @@ export const inventoryItemSchema = z.object({
   name: z.string(),
   description: z.string().optional(),
   price: z.object({
-    base: z.int(),
+    base: z.int().nonnegative(),
     adjusted: z.array(
       z.object({
-        quantity: z.int(),
-        price: z.int(),
+        quantity: z.int().nonnegative(),
+        price: z.int().nonnegative(),
       }),
     ),
     currency: z.enum(runtimeTypes.Currency),
@@ -85,7 +85,7 @@ export const inventoryItemSchema = z.object({
   image: z.string().optional(),
   type: z.enum(runtimeTypes.ItemType),
   restriction: z.string().optional(),
-  limit: z.int().optional(),
+  limit: z.int().nonnegative().optional(),
   veteran: z.boolean(),
 }) satisfies ZodType<InventoryItem>;
 
@@ -109,7 +109,7 @@ export const characterSchema = human.or(digimon).and(
   z.object({
     partners: z.array(partnerSchema),
     inventory: z.array(inventoryItemSchema),
-    ep: z.int(),
+    ep: z.int().nonnegative(),
     veteran,
     credits: z.array(creditSchema),
     coupons: z.array(couponSchema),
@@ -121,7 +121,7 @@ export const userSchema = z.object({
   email: email,
   role: z.enum(runtimeTypes.RoleType),
   characters: z.array(characterSchema),
-  currencies: z.record(z.enum(runtimeTypes.Currency), z.int()),
+  currencies: z.record(z.enum(runtimeTypes.Currency), z.int().nonnegative()),
 }) satisfies ZodType<User>;
 
 export const customDigimonSchema = digimon.pick({ type: true }).extend({

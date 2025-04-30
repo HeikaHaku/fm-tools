@@ -79,7 +79,7 @@ export const rpgCharacter = z.object({
 
 export const human = rpgCharacter.extend({
   type: z.literal('Human'),
-  age: z.int(), //.min(5, { error: 'Age must be at least 5' }),
+  age: z.int().gte(5, 'Age must be at least 5.'), //.min(5, { error: 'Age must be at least 5' }),
 }) satisfies ZodType<Human>;
 
 export const digimon = rpgCharacter.extend({
