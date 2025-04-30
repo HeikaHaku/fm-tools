@@ -26,6 +26,7 @@
             :to="`/custom-digimon/${custom._id}`"
           />
         </template>
+
         <template v-else>
           <v-skeleton-loader
             v-for="(_, index) in 12"
@@ -69,7 +70,7 @@
 
   // const { data: digimon, isLoading } = await useCustomDigimonStore().fetchAll({
   //   page: page.value,
-  //   limit: 20,
+  //   limit: limit.value,
   //   search: search.value,
   // });
 
