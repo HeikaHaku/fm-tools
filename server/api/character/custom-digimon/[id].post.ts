@@ -1,13 +1,29 @@
 import { CustomDigimonModel, Users, Audits } from '~~/server/models';
 import type { Types } from 'mongoose';
+import { customDigimonSchema } from '~~/shared/zod';
 
 export default defineEventHandler(async (event) => {
   const { id } = event.context.params as { id: string };
 
-  const body = await readBody<Partial<CustomDigimon>>(event);
+  const result = customDigimonSchema
+    .partial()
+    .safeParse(await readBody<Partial<CustomDigimon>>(event));
+
+  if (!result.success) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Bad Request',
+      message: 'Invalid request body.',
+      data: result.error.message,
+    });
+  }
+
+  const body: Partial<CustomDigimon> = result.data;
+
   const { user } = getQuery(event) as { user?: string };
 
   if (body.custom) delete body.custom;
+  if (body._id) delete body._id;
 
   if (!body.forms)
     throw createError({

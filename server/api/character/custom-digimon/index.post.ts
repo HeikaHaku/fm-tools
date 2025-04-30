@@ -1,7 +1,21 @@
 import { CustomDigimonModel } from '~~/server/models';
+import { customDigimonSchema } from '~~/shared/zod';
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody<Partial<CustomDigimon>>(event);
+  const result = z
+    .strictObject(customDigimonSchema.omit({ creator: true }).shape)
+    .safeParse(await readBody<Partial<CustomDigimon>>(event));
+
+  if (!result.success) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Bad Request',
+      message: 'Invalid request body.',
+      data: result.error.message,
+    });
+  }
+
+  const body: Partial<CustomDigimon> = result.data;
 
   if (body.custom) {
     delete body.custom;
@@ -14,6 +28,7 @@ export default defineEventHandler(async (event) => {
       message: 'You cannot set _id or creator',
     });
 
+  // Technically validated by zod, but just in case
   if (!body.forms)
     throw createError({
       statusCode: 400,

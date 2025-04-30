@@ -125,6 +125,7 @@ export const userSchema = z.object({
 }) satisfies ZodType<User>;
 
 export const customDigimonSchema = digimon.pick({ type: true }).extend({
+  creator: z.string().optional(),
   custom: z.literal(true),
   forms: customDigimonForms,
 }) satisfies ZodType<CustomDigimon>;

@@ -91,21 +91,26 @@ export const digimon = rpgCharacter.extend({
   custom: z.literal(false).optional(), // Used for type narrowing. Not needed for actual Digimon.
 }) satisfies ZodType<Digimon>;
 
-export const customDigimonForms = z.object(
-  getLines(
-    z.array(
-      z.object({
-        name: z.string(),
-        attacks: z.array(
-          z.object({ name: z.string(), description: z.string() }),
-        ),
-        description: z.string(),
-        abilities: z.array(
-          z.object({ name: z.string(), description: z.string() }),
-        ),
-        image: z.url().optional(),
-        other: z.string().optional(),
-      }),
+export const customDigimonForms = z
+  .object(
+    getLines(
+      z.array(
+        z.object({
+          name: z.string(),
+          attacks: z.array(
+            z.object({ name: z.string(), description: z.string() }),
+          ),
+          description: z.string(),
+          abilities: z.array(
+            z.object({ name: z.string(), description: z.string() }),
+          ),
+          image: z.url().optional(),
+          other: z.string().optional(),
+        }),
+      ),
     ),
-  ),
-) satisfies ZodType<CustomDigimonForms>;
+  )
+  .partial()
+  .refine((data) => Object.values(data).some((forms) => forms.length > 0), {
+    error: 'You must set at least one form.',
+  }) satisfies ZodType<Partial<CustomDigimonForms>>;
