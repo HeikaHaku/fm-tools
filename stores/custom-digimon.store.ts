@@ -15,6 +15,7 @@ export const useCustomDigimonStore = defineStore('custom-digimon', () => {
       {
         method: 'GET',
         query: { search, user, page, limit },
+        cache: 'no-cache',
       },
     );
 
