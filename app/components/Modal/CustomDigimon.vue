@@ -1,5 +1,5 @@
 <template>
-  <v-dialog class="w-fit" v-model="open" @after-leave="reset">
+  <v-dialog class="w-fit" v-model="open" @after-leave="close">
     <template #activator="{ props: activatorProps }">
       <ExpandingButton
         v-bind="activatorProps"
@@ -130,6 +130,10 @@
     },
   );
 
+  const emit = defineEmits<{
+    (e: 'close'): void;
+  }>();
+
   const store = useCustomDigimonStore();
 
   const digimon = ref({
@@ -174,6 +178,12 @@
       const forms = digimon.value.forms[level];
       if (forms) forms.splice(index, 1);
     }
+  }
+
+  function close() {
+    emit('close');
+
+    reset();
   }
 
   function reset() {
