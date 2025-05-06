@@ -58,6 +58,7 @@
                 prepend-icon="mdi-content-save"
                 color="teal-lighten-1"
                 v-bind="defaultProps"
+                @click="save"
               >
                 <v-tooltip
                   location="top"
@@ -129,6 +130,8 @@
     },
   );
 
+  const store = useCustomDigimonStore();
+
   const digimon = ref({
     type: 'Digimon',
     custom: true,
@@ -180,5 +183,19 @@
       forms: {},
       ...props.customDigimon,
     } as CustomDigimon;
+  }
+
+  async function save() {
+    if (numForms.value === 0) return;
+
+    if (props.mode === 'edit') {
+      if (!digimon.value._id) return;
+      await store.update({
+        id: digimon.value._id,
+        customDigimon: digimon.value,
+      });
+    } else {
+      await store.create(digimon.value);
+    }
   }
 </script>
