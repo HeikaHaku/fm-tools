@@ -2,6 +2,51 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.0.0-beta.2](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-beta.1...v2.0.0-beta.2) (2025-05-06)
+
+
+### Features
+
+* Add note about form usage. ([cc8ad97](https://github.com/HeikaHaku/fm-tools/commit/cc8ad97519583db97c13640e60fa039cc12f3c27))
+* Add/Edit Attack/Ability dialogs for modal ([38d1e4d](https://github.com/HeikaHaku/fm-tools/commit/38d1e4d1aad33fcc53444baf9b8116738a56abb7))
+* Custom Digimon Creator Form ([e29feb5](https://github.com/HeikaHaku/fm-tools/commit/e29feb5ef21d3c04c176fa73e54705e3e9994fb7))
+* Custom Digimon Gallery ([fb50cc5](https://github.com/HeikaHaku/fm-tools/commit/fb50cc5a55f877ca1b68513522c586f244a263f5))
+* Don't cache custom digimon. ([bacc766](https://github.com/HeikaHaku/fm-tools/commit/bacc76684e1dc232bd13095be6f1b0b23db7b861))
+* Emit close event on Custom Digimon Modal ([0348e1f](https://github.com/HeikaHaku/fm-tools/commit/0348e1f16ad00471d3173b5e46ad6dcb9b5fe8f3))
+* Expandable Button component ([f133e4c](https://github.com/HeikaHaku/fm-tools/commit/f133e4cbaddddf58f10853a762910c4180f45ef9))
+* Fallback for Custom Digimon Form Modal ([8cf4182](https://github.com/HeikaHaku/fm-tools/commit/8cf4182b832e9bd4fc8db5cf0aaa630e3ead2d2e))
+* Finalize Custom Digimon prototype builder with edit mode and bbcode output on save. Todo: Hook up api ([176323c](https://github.com/HeikaHaku/fm-tools/commit/176323c8a75218032e42969af07f508275e7651f))
+* Hook up BBCode for Custom Digimon. ([3ed6c95](https://github.com/HeikaHaku/fm-tools/commit/3ed6c95f5bc7086ecbea2a6917f3c8c46b46f6f2))
+* Hook up fetch all route ([56792b8](https://github.com/HeikaHaku/fm-tools/commit/56792b83bf0305f77737837c89a58762cdd625fb))
+* Hook up fetching custom digimon by id to viewer. ([93cd885](https://github.com/HeikaHaku/fm-tools/commit/93cd8857748054184c026ff1181be780b1e7151d))
+* Hook up saving to the Custom Digimon Modal. ([f5a7034](https://github.com/HeikaHaku/fm-tools/commit/f5a7034a49b85734671d21717db20c0edad84479))
+* Hook up Zod validation for Custom Digimon Back-end. ([897caf7](https://github.com/HeikaHaku/fm-tools/commit/897caf7ea9189d9c1894d270ffb731da2b662556))
+* More Zod helpers and type guards ([655a6f8](https://github.com/HeikaHaku/fm-tools/commit/655a6f8d44b47f972dd360483a1558f8080ce3a5))
+* Prototype Create Custom Digimon Modal. ([7196880](https://github.com/HeikaHaku/fm-tools/commit/7196880b161b4bef5c443aff8a9bdb5805cf7c55))
+* Prototype Custom Digimon Viewer implemented. ([4ca7c92](https://github.com/HeikaHaku/fm-tools/commit/4ca7c92d3d4f42e43d5b2b2fb51421c0d43b8de1))
+* Prototype Individual Custom Digimon Viewer. ([7ff95ee](https://github.com/HeikaHaku/fm-tools/commit/7ff95eec7ddf99599ad375e3fd3a1692243929b5))
+* Re-implement Custom Digimon BBCode Template ([ffa1e11](https://github.com/HeikaHaku/fm-tools/commit/ffa1e115fbd0656e1c1faffa0a3432964f3caf12))
+* Show no image icon for Single Cards ([16c753b](https://github.com/HeikaHaku/fm-tools/commit/16c753b7264723bb3a886d0957b03daf824e289a))
+
+
+### Bug Fixes
+
+* Add number validation rules to zod schemas. ([e0e4aea](https://github.com/HeikaHaku/fm-tools/commit/e0e4aeafac259887839d7756bfaf942f5b18a96d))
+* Add site title to nuxt config. ([3e34c61](https://github.com/HeikaHaku/fm-tools/commit/3e34c614a2e1a9a44d7a94d367227aa3bee212d2))
+* Await async functions and use new PaginatedResult typing in custom digimon store. ([d651b4c](https://github.com/HeikaHaku/fm-tools/commit/d651b4c1cf78d06b6c343f082a8063dc9b4b82fa))
+* Back-end route using wrong user from user session on custom digimon creation route. ([71c4e60](https://github.com/HeikaHaku/fm-tools/commit/71c4e60c2d1c48b48923805213ef47972cd94213))
+* Center text on CustomDigiCards ([6787e25](https://github.com/HeikaHaku/fm-tools/commit/6787e253ba4a1342e7a5a265c39adb4092a26b25))
+* Expanding Button height/width ([7409872](https://github.com/HeikaHaku/fm-tools/commit/7409872aac4052b17f359345dda6e07258c46bc8))
+* Expanding Button styling again ([2015add](https://github.com/HeikaHaku/fm-tools/commit/2015addbbb9300c60930271fa4a46c60cce12509))
+* Fix character modal behavior. ([f317b0f](https://github.com/HeikaHaku/fm-tools/commit/f317b0f12fef73963ad16c5d62266ca2dba8f5de))
+* Give Digimon forms _ids for uniqueness tracking where needed ([f677919](https://github.com/HeikaHaku/fm-tools/commit/f6779199d4f53308824b1e52a26953d978ec3e0e))
+* Mobile and tablet styling for character form. ([f086d54](https://github.com/HeikaHaku/fm-tools/commit/f086d54ba89d7d067ad15fc21aff3e56f3e0997f))
+* **mobile:** Fix mobile layout for Character modal selector. ([5260b8e](https://github.com/HeikaHaku/fm-tools/commit/5260b8ec55557ac2eb9aaaa41fce955000e12fc8))
+* removed unintended v-if on mobile modal ([4d475a1](https://github.com/HeikaHaku/fm-tools/commit/4d475a127ef2c28fcc2d4e95582a372b2728caf1))
+* Removing _id: false from here added an _id to forms object, which is incorrect ([119aefc](https://github.com/HeikaHaku/fm-tools/commit/119aefc16a8af80aaad231c33ce38bcb6b00c454))
+* Styling on form manager. ([e318f02](https://github.com/HeikaHaku/fm-tools/commit/e318f02f3a85f78fcb87e9886d273c9756e80a77))
+* Typos ([bf73646](https://github.com/HeikaHaku/fm-tools/commit/bf7364642675d9fc9c814395275820139252143d))
+
 ## [2.0.0-beta.1](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-beta.0...v2.0.0-beta.1) (2025-04-27)
 
 
