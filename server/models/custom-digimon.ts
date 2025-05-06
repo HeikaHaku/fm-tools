@@ -34,6 +34,7 @@ const CustomDigimonSchema = new Schema<CustomDigimon>({
           },
         ]),
       ),
+      { _id: false },
     ),
   },
 });
