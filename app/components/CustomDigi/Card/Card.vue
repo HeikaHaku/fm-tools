@@ -15,7 +15,7 @@
         />
       </v-slide-x-reverse-transition>
     </v-card-title>
-    <v-card-actions class="text-center text-wrap text-lg py-2">
+    <v-card-actions class="text-center text-wrap text-lg py-2 justify-center">
       <v-slide-x-reverse-transition mode="out-in">
         <div :key="currentForm?.name" class="text-wrap overflow-hidden">
           {{ currentForm?.name ?? 'No Form' }}
@@ -28,9 +28,13 @@
 <script setup lang="ts">
   const props = defineProps<{ digimon: CustomDigimon }>();
 
+  console.log(props.digimon, props.digimon.forms);
+
   const forms = computed(() =>
     Object.values(props.digimon.forms).flat().filter(Boolean),
   );
+
+  console.log(forms.value);
 
   const index = ref(0);
 
@@ -39,11 +43,10 @@
   let interval: ReturnType<typeof setInterval> | null = null;
 
   onMounted(() => {
-    interval = setInterval(() => {
-      if (forms.value.length === 0) return;
-
-      index.value = (index.value + 1) % forms.value.length;
-    }, 10_000); // 10 seconds
+    if (forms.value.length >= 2)
+      interval = setInterval(() => {
+        index.value = (index.value + 1) % forms.value.length;
+      }, 10_000); // 10 seconds
   });
 
   onBeforeUnmount(() => {
