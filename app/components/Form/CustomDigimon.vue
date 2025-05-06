@@ -102,7 +102,16 @@
       </v-row>
 
       <v-row dense>
-        <v-btn rounded="1" color="green-lighten-2"> Form BBCode </v-btn>
+        <ModalBBCode v-slot="{ props }" :character="entry" :level="level">
+          <v-btn
+            rounded="1"
+            color="green-lighten-2"
+            prepend-icon="mdi-code-brackets"
+            v-bind="props"
+          >
+            Form BBCode
+          </v-btn>
+        </ModalBBCode>
       </v-row>
     </form>
   </div>

@@ -1,5 +1,5 @@
 <template>
-  <v-dialog class="w-fit">
+  <v-dialog class="w-fit" persistent v-model="open">
     <template #activator="{ props }">
       <slot :props="props">
         <v-btn
@@ -14,8 +14,20 @@
       </slot>
     </template>
 
-    <v-card class="max-w-[420px] place-self-center w-[420px]">
-      <v-card-title class="text-h6 text-center">Copy BBCode</v-card-title>
+    <v-card class="max-w-[420px] place-self-center w-[420px] relative">
+      <v-card-title class="text-h6 text-center flex flex-col text-wrap">
+        <div class="absolute top-0 right-0 w-fit">
+          <v-btn
+            icon="mdi-close"
+            variant="plain"
+            color="white-darken-2"
+            @click="open = false"
+          />
+        </div>
+        Copy BBCode
+        <slot name="note" />
+        <v-divider class="my-2" />
+      </v-card-title>
       <v-textarea
         label="BBCode"
         class="px-6 mb-4"
@@ -26,7 +38,7 @@
         persistent-hint
         v-model="bbCode"
       />
-      <v-card-actions class="justify-center">
+      <v-card-actions class="justify-center flex flex-col">
         <v-tooltip
           location="top"
           :open-on-hover="false"
@@ -53,18 +65,35 @@
 </template>
 
 <script lang="ts" setup>
-  const _props = defineProps<{ character: Character | Character[] }>();
+  import { isCustomDigimonForm } from '~~/shared/type-guards';
+
+  const _props = defineProps<{
+    character:
+      | Character
+      | Character[]
+      | CustomDigimon
+      | CustomDigimon[]
+      | CustomDigimonSingleForm;
+    level?: SelectableLevel;
+  }>();
 
   const { copy } = useClipboard();
 
   const copiedTooltip = ref(false);
+  const open = ref(false);
 
   const bbCode = computed(() => {
     if (Array.isArray(_props.character))
       return _props.character
         .map((char) => getBBCode(char))
         .join('\n\n[hr]\n\n');
-    else return getBBCode(_props.character);
+    else
+      return getBBCode(
+        _props.character,
+        isCustomDigimonForm(_props.character) && _props.level
+          ? { level: _props.level }
+          : undefined,
+      );
   });
 
   const handleCopy = () => {
