@@ -1,5 +1,10 @@
 <template>
-  <CustomDigiCarousel :digimon="digimon" />
+  <div class="h-full relative">
+    <CustomDigiCarousel :digimon="digimon" />
+    <div class="fixed bottom-8 right-8 z-50">
+      <ModalCustomDigimon mode="edit" :custom-digimon="digimon" />
+    </div>
+  </div>
 </template>
 
 <script lang="ts" setup>

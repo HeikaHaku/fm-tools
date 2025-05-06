@@ -1,14 +1,18 @@
 <template>
-  <v-dialog class="w-fit" @after-leave="reset">
-    <template #activator="{ props }">
+  <v-dialog class="w-fit" v-model="open" @after-leave="reset">
+    <template #activator="{ props: activatorProps }">
       <ExpandingButton
-        v-bind="props"
-        icon="mdi-plus"
-        label="Create Custom Digimon"
+        v-bind="activatorProps"
+        :icon="mode === 'edit' ? 'mdi-square-edit-outline' : 'mdi-plus'"
+        :label="
+          mode === 'edit' ? 'Edit Custom Digimon' : 'Create Custom Digimon'
+        "
       />
     </template>
     <v-card class="pa-4 max-w-4xl w-4xl text-center place-self-center">
-      <h1 class="text-h4 font-semibold mb-4">Create A Custom Digimon</h1>
+      <h1 class="text-h4 font-semibold mb-4">
+        {{ mode === 'edit' ? 'Edit' : 'Create A' }} Custom Digimon
+      </h1>
 
       <v-expand-transition mode="out-in">
         <CustomDigiCarousel
@@ -28,20 +32,55 @@
       <!-- <div class="flex flex-row flex-wrap justify-space-around gap-4 mt-4"> -->
       <v-row dense class="mt-2 mb-2">
         <v-col cols="12" md="4" class="text-center">
-          <v-btn
+          <ModalBBCode
             v-if="numForms > 0"
-            rounded="1"
-            prepend-icon="mdi-content-save"
-            color="teal-lighten-1"
+            :character="digimon"
+            @after-leave="open = false"
           >
-            Save All
-          </v-btn>
+            <template #note>
+              <div class="text-caption flex flex-col">
+                <v-divider class="my-2" />
+                <p>
+                  Your Custom Digimon has been saved! You can copy the BBCode
+                  below to share it.
+                </p>
+                <p>
+                  Closing this window will complete the process. If you need to
+                  make changes later, you can edit your Digimon from your
+                  gallery or profile (if signed in).
+                </p>
+              </div>
+            </template>
+
+            <template #default="{ props: defaultProps }">
+              <v-btn
+                rounded="1"
+                prepend-icon="mdi-content-save"
+                color="teal-lighten-1"
+                v-bind="defaultProps"
+              >
+                <v-tooltip
+                  location="top"
+                  activator="parent"
+                  class="text-center"
+                >
+                  This action is final and cannot be undone.<br />Make sure
+                  you've added all the forms you want before saving.
+                </v-tooltip>
+                Save All
+              </v-btn>
+            </template>
+          </ModalBBCode>
         </v-col>
 
         <v-col cols="12" md="4" class="text-center">
           <v-menu>
-            <template #activator="{ props }">
-              <v-btn v-bind="props" rounded="1" prepend-icon="mdi-plus">
+            <template #activator="{ props: activatorProps }">
+              <v-btn
+                v-bind="activatorProps"
+                rounded="1"
+                prepend-icon="mdi-plus"
+              >
                 Add New Form
               </v-btn>
             </template>
@@ -79,10 +118,22 @@
 </template>
 
 <script lang="ts" setup>
+  const props = withDefaults(
+    defineProps<{
+      mode?: 'create' | 'edit';
+      customDigimon?: Partial<CustomDigimon>;
+    }>(),
+    {
+      mode: 'create',
+      customDigimon: () => ({}),
+    },
+  );
+
   const digimon = ref({
     type: 'Digimon',
     custom: true,
     forms: {},
+    ...props.customDigimon,
   } as CustomDigimon);
 
   const selected = ref<{
@@ -97,6 +148,8 @@
     );
   });
 
+  const open = ref(false);
+
   function handleSelected(level: SelectableLevel, index: number) {
     selected.value = { level, index };
   }
@@ -108,6 +161,8 @@
       abilities: [] as CustomDigimonSingleForm['abilities'],
     } as CustomDigimonSingleForm;
     (digimon.value.forms[level] ??= []).push(form);
+
+    if (!selected.value) selected.value = { level, index: 0 };
   }
 
   function removeForm() {
@@ -123,6 +178,7 @@
       type: 'Digimon',
       custom: true,
       forms: {},
+      ...props.customDigimon,
     } as CustomDigimon;
   }
 </script>
