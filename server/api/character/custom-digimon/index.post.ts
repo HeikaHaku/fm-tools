@@ -36,7 +36,7 @@ export default defineEventHandler(async (event) => {
       message: 'You must set at least one form',
     });
 
-  const user = await getUserSession(event);
+  const { user } = await getUserSession(event);
 
   if (user) body.creator = user.id;
 
