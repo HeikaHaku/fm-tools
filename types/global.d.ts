@@ -226,3 +226,15 @@ declare interface CartItem {
   quantity: number;
   shop: string;
 }
+
+type PaginatedResult<T> = {
+  items: T[];
+  pagination: {
+    page: number;
+    limit: number;
+    totalItems: number;
+    totalPages: number;
+    hasNextPage: boolean;
+    hasPrevPage: boolean;
+  } | null;
+};

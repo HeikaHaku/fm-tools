@@ -92,7 +92,7 @@ export default defineEventHandler(async (event) => {
     });
 
   return {
-    customDigimon: customDigimon.map((d) => {
+    items: customDigimon.map((d) => {
       if (user === 'me') {
         delete d.creator;
         return d;
@@ -109,7 +109,7 @@ export default defineEventHandler(async (event) => {
         ? {
             page,
             limit,
-            totalCustomDigimon,
+            totalItems: totalCustomDigimon,
             totalPages: Math.ceil(totalCustomDigimon / limit),
             hasNextPage: page * limit < totalCustomDigimon,
             hasPrevPage: page > 1,
