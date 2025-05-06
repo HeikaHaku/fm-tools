@@ -164,7 +164,7 @@ declare interface Digimon extends RPGCharacter {
   custom?: false; // Used for type narrowing. Not needed for actual Digimon.
 }
 
-declare type CustomDigimonSingleForm = {
+declare type CustomDigimonSingleForm = WithId & {
   name: string;
   attacks: {
     name: string;
