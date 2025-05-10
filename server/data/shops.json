@@ -49,7 +49,7 @@
     "description": "This shop is dedicated to all of the items relating to the Generalist",
     "inventory": [
       {
-        "category": "Rookie DigiMemories",
+        "name": "Rookie DigiMemories",
         "items": [
           {
             "name": "Agumon DigiMemory",
@@ -198,7 +198,7 @@
         ]
       },
       {
-        "category": "Champion DigiMemories",
+        "name": "Champion DigiMemories",
         "items": [
           {
             "name": "Angemon DigiMemory",
@@ -327,25 +327,25 @@
           {
             "name": "Home Server DigiFarm (Initial Expansion)",
             "description": "Allows a home DigiFarm to be set up inside your home, adding digital rooms to your home. These rooms can be individually decorated to resemble both real world homes and areas in the Digital World. Has two rooms by default.",
-            "price": "3000",
+            "price": 3000,
             "limit": 1
           },
           {
             "name": "Home Server Capacity Upgrade",
             "description": "Increases the capacity for Home Server rooms by 1. The owner is then free to customize this new room however they like.",
-            "price": "1500",
+            "price": 1500,
             "limit": 0
           },
           {
             "name": "Mobile DigiFarm (Initial Expansion)",
             "description": "Allows a Mobile DigiFarm inside one's digivice or other portable handheld device of choice. The rooms lack the variety that the Home Servers have and Digimon cannot live in these environment indefinitely, but it allows Digimon to travel around with one's self without raising any suspicion or inconvenience. Starts with 1 room.",
-            "price": "5000",
+            "price": 5000,
             "limit": 1
           },
           {
             "name": "Mobile Server Capacity Upgrade",
             "description": "Increases the capacity for the Mobile DigiFarm by 1.",
-            "price": "2500",
+            "price": 2500,
             "limit": 0
           }
         ]
@@ -422,7 +422,7 @@
     "description": "",
     "inventory": [
       {
-        "category": "Rookie Base",
+        "name": "Rookie Base",
         "items": [
           {
             "name": "1st Stage Rookie Overwrite",
@@ -455,8 +455,8 @@
         ]
       },
       {
-        "category": "Champion Base",
-        "items:": [
+        "name": "Champion Base",
+        "items": [
           {
             "name": "1st Stage Champion Overwrite",
             "description": "Takes a Champion form and increases its power level to Ultimate. All further Digivolutions are treated one level above (So an ultimate is effectively a mega in EP cost and power). Applies to one digivolution line. Digivolution line caps out at Mega as a result of this upgrade.",
@@ -481,7 +481,7 @@
         ]
       },
       {
-        "category": "Ultimate or Mega Base",
+        "name": "Ultimate or Mega Base",
         "items": [
           {
             "name": "1st Stage Ultimate Overwrite",
@@ -601,7 +601,7 @@
     "description": "This shop is for all of your housing needs, whether big or small.",
     "inventory": [
       {
-        "category": "House Presets",
+        "name": "House Presets",
         "items": [
           {
             "name": "Small House",
@@ -708,7 +708,7 @@
         ]
       },
       {
-        "category": "House Upgrades",
+        "name": "House Upgrades",
         "items": [
           {
             "name": "House Room Amount Lv2",
@@ -821,7 +821,7 @@
     "description": "A shop dedicated to all of the abilities and support items for the [Soul Artist] subclass.",
     "inventory": [
       {
-        "category": "Rookie Class",
+        "name": "Rookie Class",
         "items": [
           {
             "name": "Basic Soul Mending",
@@ -840,7 +840,7 @@
         ]
       },
       {
-        "category": "Champion Class",
+        "name": "Champion Class",
         "items": [
           {
             "name": "Full Body Enchant Soul",
@@ -880,7 +880,7 @@
         ]
       },
       {
-        "category": "Ultimate Class",
+        "name": "Ultimate Class",
         "items": [
           {
             "name": "Soul Weapon Level 1",
@@ -934,7 +934,7 @@
         ]
       },
       {
-        "category": "Mega Class",
+        "name": "Mega Class",
         "items": [
           {
             "name": "Soul Weapon Level 2",
@@ -1002,7 +1002,7 @@
         ]
       },
       {
-        "category": "Burst and Ultra Class",
+        "name": "Burst and Ultra Class",
         "items": [
           {
             "name": "Oversoul",
