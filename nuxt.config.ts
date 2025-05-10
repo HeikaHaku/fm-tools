@@ -34,7 +34,12 @@ export default defineNuxtConfig({
     'shadcn-nuxt',
     '@nuxt/test-utils',
     'nuxt-auth-utils',
+    'nuxt-monaco-editor',
   ],
+
+  monacoEditor: {
+    locale: 'en',
+  },
 
   imports: {
     dirs: ['~~/shared/zod', '~~/shared/type-guards'],
