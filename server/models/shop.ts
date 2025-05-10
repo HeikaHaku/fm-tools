@@ -20,7 +20,7 @@ const ItemSchema = new Schema<Item>({
 });
 
 const CategorySchema = new Schema<Category>({
-  name: { type: String, required: true, unique: true, index: true },
+  name: { type: String, required: true, index: true },
   items: { type: [ItemSchema], required: true },
 });
 
@@ -33,19 +33,24 @@ const ShopSchema = new Schema<Shop>({
   hidden: { type: Boolean, default: false },
 });
 
-/**
- * Enforce Unique Item Names Within a Shop
- */
-ShopSchema.pre('validate', function (next) {
-  if (!this.inventory) return next();
-  const unique: string[] = [];
+ShopSchema.pre('save', function (next) {
+  // Check for duplicate category names
+  const categoryNames = new Set<string>();
+  for (const category of this.inventory ?? []) {
+    const name = category.name.trim().toLowerCase();
+    if (categoryNames.has(name))
+      return next(new Error('Category names must be unique within a shop.'));
+    categoryNames.add(name);
+  }
 
-  for (const category of this.inventory) {
-    for (const item of category.items) {
-      if (unique.includes(item.name)) {
+  // Check for duplicate item names across all categories
+  const itemNames = new Set<string>();
+  for (const category of this.inventory ?? []) {
+    for (const item of category.items ?? []) {
+      const name = item.name.trim().toLowerCase();
+      if (itemNames.has(name))
         return next(new Error('Item names must be unique within a shop.'));
-      }
-      unique.push(item.name);
+      itemNames.add(name);
     }
   }
 
