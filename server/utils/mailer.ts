@@ -44,3 +44,32 @@ export async function sendMagicLink(email: string, magicLink: string) {
 
   await sendEmail({ to: email, subject, text, html });
 }
+
+export async function sendChangeEmailLink(
+  email: string,
+  newEmail: string,
+  magicLink: string,
+) {
+  const expiry = '1 hour'; // Set the expiry time for the magic link
+
+  const subject = 'Change Your Email Address';
+  const text = `Click the link to change your email address: ${magicLink}`;
+  const html = `
+  <div style="font-family: sans-serif; font-size: 16px; line-height: 1.6;">
+    <p>Hi there, you requested to change your email to ${newEmail}.</p>
+    <p>Click the button below to change your email address. This link is valid for ${expiry}:</p>
+    <p>
+      <a href="${magicLink}" style="background: #4f46e5; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none;">
+        Change Email
+      </a>
+    </p>
+    <p>If the button doesn’t work, copy and paste this URL into your browser:</p>
+    <p><a href="${magicLink}">${magicLink}</a></p>
+    <p>If you did not request this change, please ignore this email.</p>
+    <p>Thank you!</p>
+    <p>FM Tools Team</p>
+  </div>
+  `;
+
+  await sendEmail({ to: email, subject, text, html });
+}

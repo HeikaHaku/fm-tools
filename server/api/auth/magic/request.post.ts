@@ -8,7 +8,19 @@ import { email as emailValidator } from '~~/shared/zod-helpers';
 export default defineEventHandler(async (event) => {
   await connectMongoose();
 
-  const body = await readBody<{ email: string }>(event);
+  const body = await readBody<{
+    email: string;
+    type?: MagicTokenType;
+    meta?: MagicToken['meta'];
+  }>(event);
+
+  // Should never happen, but just in case
+  if (body.type && body.type === 'change-email' && !body.meta?.newEmail)
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Bad Request',
+      message: 'A new email address is required to change your email.',
+    });
 
   const {
     success,
@@ -22,7 +34,7 @@ export default defineEventHandler(async (event) => {
       message: z.treeifyError(error).errors.join(', '),
     });
 
-  const exists = await MagicTokens.exists({ email });
+  const exists = await MagicTokens.exists({ email, used: false });
   if (exists)
     throw createError({
       statusCode: 400,
@@ -46,7 +58,9 @@ export default defineEventHandler(async (event) => {
   await MagicTokens.create({
     token,
     email,
+    type: body.type,
     used: false,
+    meta: body.meta,
   });
 
   /*
@@ -60,10 +74,21 @@ runtimeConfig: {
 }
   */
 
-  const magicLink = `${process.env.BASE_URL || 'http://localhost:3000'}/auth/magic?token=${rawToken}`;
+  const {
+    public: { baseUrl },
+  } = useRuntimeConfig();
 
-  // TODO: Wire up email sender
-  console.log(`[Magic Link] Send to ${email}: ${magicLink}`);
+  const magicLink = `${baseUrl}/auth/magic?token=${rawToken}`;
+
+  // const magicLink = `${process.env.BASE_URL || 'http://localhost:3000'}/auth/magic?token=${rawToken}`;
+
+  switch (body.type) {
+    case 'change-email':
+      await sendChangeEmailLink(email, body.meta!.newEmail || '', magicLink);
+      break;
+    default:
+      await sendMagicLink(email, magicLink);
+  }
 
   return { success: true };
 });

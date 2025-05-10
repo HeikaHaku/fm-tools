@@ -90,6 +90,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       appVersion: version,
+      // Fallback if NUXT_PUBLIC_BASE_URL is not set
+      baseUrl: 'http://localhost:3000',
     },
   },
 

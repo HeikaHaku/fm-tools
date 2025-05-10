@@ -40,6 +40,18 @@ export default defineEventHandler(async (event) => {
   magic.used = true;
   await magic.save();
 
+  if (magic.type === 'change-email') {
+    if (!magic.meta?.newEmail)
+      throw createError({
+        statusCode: 400,
+        statusMessage: 'Bad Request',
+        message: 'A new email address is required to change your email.',
+      });
+
+    user.email = magic.meta.newEmail;
+    await user.save();
+  }
+
   await setUserSession(event, {
     user: {
       id: user._id.toString(),
