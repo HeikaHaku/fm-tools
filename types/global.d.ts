@@ -239,3 +239,16 @@ type PaginatedResult<T> = {
     hasPrevPage: boolean;
   } | null;
 };
+
+declare type MagicTokenType = 'login' | 'change-email';
+
+declare interface MagicToken {
+  token: string;
+  email: string;
+  type: MagicTokenType;
+  createdAt: Date;
+  used: boolean;
+  meta?: {
+    newEmail?: string;
+  };
+}
