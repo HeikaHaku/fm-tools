@@ -26,12 +26,13 @@ export async function connectMongoose() {
     console.log('Connected to MongoDB');
 
     console.log('Seeding database...');
+    console.time('Seeding complete');
     await seedConfig();
     await seedPowerLevels();
     await seedFormulas();
     await seedClasses();
     await seedShops();
-    console.log('Seeding complete.');
+    console.timeEnd('Seeding complete');
     isConnected = true;
   } catch (err) {
     console.error('Error', err);

@@ -3,7 +3,7 @@ import { PowerLevelModel } from '~~/server/models';
 let hasSeeded = false;
 
 export async function seedPowerLevels() {
-  if (hasSeeded) return; // Prevent multiple seeds
+  if (hasSeeded || (await PowerLevelModel.estimatedDocumentCount()) > 0) return; // Prevent multiple seeds
   hasSeeded = true;
 
   console.log('Seeding power levels...');

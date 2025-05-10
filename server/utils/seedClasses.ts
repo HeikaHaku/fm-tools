@@ -4,7 +4,7 @@ import classList from '~~/server/data/classes.json';
 let hasSeeded = false;
 
 export async function seedClasses() {
-  if (hasSeeded) return; // Prevent multiple seeds
+  if (hasSeeded || (await ClassModel.estimatedDocumentCount()) > 0) return; // Prevent multiple seeds
   hasSeeded = true;
 
   console.log('Seeding classes...');

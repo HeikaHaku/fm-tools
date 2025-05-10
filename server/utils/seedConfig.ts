@@ -3,7 +3,7 @@ import { ConfigModel } from '~~/server/models';
 let hasSeeded = false;
 
 export async function seedConfig() {
-  if (hasSeeded) return; // Prevent multiple seeds
+  if (hasSeeded || (await ConfigModel.estimatedDocumentCount()) > 0) return; // Prevent multiple seeds
   hasSeeded = true;
 
   console.log('Seeding config...');

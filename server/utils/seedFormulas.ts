@@ -3,7 +3,7 @@ import { FormulaModel } from '~~/server/models';
 let hasSeeded = false;
 
 export async function seedFormulas() {
-  if (hasSeeded) return; // Prevent multiple seeds
+  if (hasSeeded || (await FormulaModel.estimatedDocumentCount()) > 0) return; // Prevent multiple seeds
   hasSeeded = true;
 
   console.log('Seeding formulas...');
