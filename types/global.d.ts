@@ -44,7 +44,7 @@ declare interface Item extends WithId {
   price: number;
   limit?: number;
   image?: string;
-  restriction: string;
+  restriction?: string;
   type: ItemType;
   veteran?: boolean;
   hidden?: boolean;
@@ -52,6 +52,7 @@ declare interface Item extends WithId {
 
 declare interface Category extends WithId {
   name: string;
+  description?: string;
   items: Item[];
 }
 
