@@ -1,5 +1,3 @@
-import type { ZodType } from 'zod';
-
 export const email = z.email({ error: 'Must be a valid email' });
 
 export const username = z

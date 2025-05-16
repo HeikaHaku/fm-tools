@@ -1,5 +1,4 @@
 import type { WebAuthnUser } from '#auth-utils';
-import type { ZodType } from 'zod';
 import {
   email,
   emailOrUsername,
