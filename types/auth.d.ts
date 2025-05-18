@@ -1,9 +1,4 @@
 import '#auth-utils';
-import 'luxon';
-// import type {
-//   WebAuthnCredential as BaseWebAuthnCredential,
-//   WebAuthnUser as BaseWebAuthnUser,
-// } from '#auth-utils';
 
 declare module '#auth-utils' {
   interface User {
@@ -24,10 +19,5 @@ declare module '#auth-utils' {
   //   // Add your own fields
   // }
 }
-
-// declare global {
-//   type WebAuthnCredential = BaseWebAuthnCredential;
-//   type WebAuthnUser = BaseWebAuthnUser;
-// }
 
 export {};
