@@ -69,7 +69,7 @@ jobs:
         run: echo "::add-matcher::.github/matchers/eslint.json"
         
       - name: Lint code
-        run: pnpm lint
+        run: pnpm lint -f unix
 
   test:
     needs: setup
