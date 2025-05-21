@@ -37,10 +37,6 @@ export default defineNuxtConfig({
     'nuxt-monaco-editor',
   ],
 
-  monacoEditor: {
-    locale: 'en',
-  },
-
   imports: {
     dirs: ['~~/shared/zod', '~~/shared/type-guards'],
     presets: [
