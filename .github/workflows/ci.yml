@@ -68,7 +68,7 @@ jobs:
       - name: Lint code
         uses: reviewdog/action-eslint@2fee6dd72a5419ff4113f694e2068d2a03bb35dd
         with:
-          reporter: github-pr-check
+          reporter: github-check
           fail_level: error
           level: info
 
