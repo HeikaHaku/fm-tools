@@ -38,18 +38,19 @@
     "push:deploy": "git tag -d deploy ; git push --delete origin deploy ; git tag -s deploy && git push --follow-tags"
   },
   "dependencies": {
-    "@atproto/api": "^0.15.7",
-    "@atproto/oauth-client-node": "^0.2.17",
+    "@atproto/api": "^0.15.8",
+    "@atproto/oauth-client-node": "^0.2.18",
     "@fortawesome/fontawesome-free": "^6.7.2",
     "@fortawesome/fontawesome-svg-core": "^6.7.2",
     "@fortawesome/free-brands-svg-icons": "^6.7.2",
     "@fortawesome/free-regular-svg-icons": "^6.7.2",
     "@fortawesome/free-solid-svg-icons": "^6.7.2",
     "@fortawesome/vue-fontawesome": "^3.0.8",
+    "@insomnia-dev/words-to-numbers": "^2.2.0",
     "@mdi/font": "^7.4.47",
-    "@nuxt/kit": "^3.17.3",
+    "@nuxt/kit": "^3.17.4",
     "@nuxtjs/robots": "5.2.10",
-    "@nuxtjs/sitemap": "7.2.10",
+    "@nuxtjs/sitemap": "7.3.0",
     "@pinia/nuxt": "0.11.0",
     "@simplewebauthn/browser": "^13.1.0",
     "@simplewebauthn/server": "^13.1.1",
@@ -70,7 +71,7 @@
     "mongoose": "^8.15.0",
     "mongoose-lean-defaults": "^2.2.1",
     "mongoose-lean-getters": "^2.2.2",
-    "nuxt": "^3.17.3",
+    "nuxt": "^3.17.4",
     "nuxt-auth-utils": "0.5.20",
     "nuxt-monaco-editor": "1.3.1",
     "pinia": "^3.0.2",
@@ -83,7 +84,7 @@
     "vue": "^3.5.14",
     "vue-router": "^4.5.1",
     "vuetify-nuxt-module": "^0.18.6",
-    "zod": "3.25.0-beta.20250517T081109"
+    "zod": "^3.25.17"
   },
   "packageManager": "pnpm@10.11.0",
   "pnpm": {
@@ -96,7 +97,7 @@
     ]
   },
   "devDependencies": {
-    "@nuxt/eslint": "^1.4.0",
+    "@nuxt/eslint": "^1.4.1",
     "@nuxt/test-utils": "3.19.0",
     "@pinia/testing": "^1.0.1",
     "@simplewebauthn/types": "^12.0.0",
@@ -104,8 +105,8 @@
     "@types/luxon": "^3.6.2",
     "@types/nodemailer": "^6.4.17",
     "@types/semver": "^7.7.0",
-    "@vitest/coverage-v8": "^3.1.3",
-    "@vitest/ui": "^3.1.3",
+    "@vitest/coverage-v8": "^3.1.4",
+    "@vitest/ui": "^3.1.4",
     "@vue/eslint-config-prettier": "^10.2.0",
     "@vue/eslint-config-typescript": "^14.5.0",
     "@vue/test-utils": "^2.4.6",
@@ -121,14 +122,14 @@
     "sass": "^1.89.0",
     "semver": "^7.7.2",
     "standard-version": "^9.5.0",
-    "ts-morph": "^25.0.1",
+    "ts-morph": "^26.0.0",
     "tsx": "^4.19.4",
     "type-fest": "^4.41.0",
     "typescript": "^5.8.3",
     "vite-plugin-vuetify": "^2.1.1",
-    "vitest": "^3.1.3",
+    "vitest": "^3.1.4",
     "vue-component-type-helpers": "^2.2.10",
     "vue-tsc": "^2.2.10",
-    "vuetify": "^3.8.5"
+    "vuetify": "^3.8.6"
   }
 }
