@@ -64,12 +64,13 @@ jobs:
             ${{ runner.os }}-pnpm-
 
       - run: pnpm install
-
-      - name: Enable ESLint Annotations
-        run: echo "::add-matcher::.github/matchers/eslint.json"
         
       - name: Lint code
-        run: pnpm lint -f unix
+        uses: reviewdog/action-eslint@2fee6dd72a5419ff4113f694e2068d2a03bb35dd
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          reporter: github-pr-check
+          fail_level: error
 
   test:
     needs: setup
