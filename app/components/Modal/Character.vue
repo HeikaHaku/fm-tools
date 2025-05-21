@@ -4,7 +4,13 @@
     @after-leave="((characters = []), addCharacter())"
   >
     <template #activator="{ props }">
-      <v-btn v-bind="props" color="primary" prepend-icon="mdi-account-plus">
+      <v-btn
+        v-bind="props"
+        color="primary"
+        prepend-icon="mdi-account-plus"
+        rounded="1"
+        variant="plain"
+      >
         Create Character
       </v-btn>
     </template>

@@ -6,6 +6,7 @@
         variant="text"
         prepend-icon="mdi-account-circle"
         class="ma-2"
+        rounded="1"
       >
         Account
       </v-btn>
