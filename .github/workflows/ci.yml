@@ -47,10 +47,6 @@ jobs:
   lint:
     needs: setup
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write
-      checks: write
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -75,6 +71,7 @@ jobs:
           reporter: github-pr-check
           fail_level: error
           level: info
+          filter_mode: nofilter
 
   test:
     needs: setup
