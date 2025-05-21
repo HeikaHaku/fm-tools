@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.0.0-beta.3](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-beta.2...v2.0.0-beta.3) (2025-05-21)
+
+
+### Features
+
+* Add Monaco Editor to replace Prismjs ([550b46b](https://github.com/HeikaHaku/fm-tools/commit/550b46b4da6af7cef30cc521fdb6d8e46e6f3c22))
+* Adjust seed functions for extra defense ([8ff4a29](https://github.com/HeikaHaku/fm-tools/commit/8ff4a29592f837833ed8465e1a7d9b1ae2c27eda))
+* Allow change email requests and verification, hook up mailer ([977b7cd](https://github.com/HeikaHaku/fm-tools/commit/977b7cdf28fba661a572f3f8895d282bf5b8dd68))
+* Implement Shop Seed function ([8624197](https://github.com/HeikaHaku/fm-tools/commit/8624197b23189a1d842758eeca16077d8c0863d5))
+* **shop:** Reimplemented Shop in Nuxt with enhancements ([e1f1a98](https://github.com/HeikaHaku/fm-tools/commit/e1f1a98e4b9174425b63fae869e3afb59d92c43f))
+
+
+### Bug Fixes
+
+* Fix shop seed data. ([6e929d7](https://github.com/HeikaHaku/fm-tools/commit/6e929d7fda22982ae2f9d7e75777dcfd2e16ca9c))
+* Shop schema pre-save check for category name uniqueness and item uniqueness. ([3b21f4e](https://github.com/HeikaHaku/fm-tools/commit/3b21f4e0207009c4abf9875b72fdcb794fc874fa))
+* Typeguard fixes ([553d5ff](https://github.com/HeikaHaku/fm-tools/commit/553d5ff2123608ba98e53eaadbb2fc556de054c5))
+* Typo in shops.json ([946217f](https://github.com/HeikaHaku/fm-tools/commit/946217faefd4823b4037a6c11f99bfc68a565d7a))
+* Typos in shop data ([5548128](https://github.com/HeikaHaku/fm-tools/commit/554812834f9758e0a6ac180de53ba9d34381504a))
+
 ## [2.0.0-beta.2](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-beta.1...v2.0.0-beta.2) (2025-05-06)
 
 
