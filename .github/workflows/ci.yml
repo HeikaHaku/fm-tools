@@ -64,7 +64,10 @@ jobs:
             ${{ runner.os }}-pnpm-
 
       - run: pnpm install
-      
+
+      - name: Enable ESLint Annotations
+        run: echo "::add-matcher::.github/matchers/eslint.json"
+        
       - name: Lint code
         run: pnpm lint
 
