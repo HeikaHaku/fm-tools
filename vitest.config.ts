@@ -31,5 +31,13 @@ export default defineVitestConfig({
         ...coverageConfigDefaults.exclude,
       ],
     },
+
+    alias: [
+      {
+        find: /^monaco-editor$/,
+        replacement:
+          __dirname + '/node_modules/monaco-editor/esm/vs/editor/editor.api',
+      },
+    ],
   },
 });
