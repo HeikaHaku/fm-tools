@@ -38,7 +38,8 @@
             </v-col>
 
             <v-col cols="12" sm="2">
-              <v-text-field
+              <v-number-input
+                control-variant="hidden"
                 label="Age"
                 outlined
                 dense
@@ -255,12 +256,17 @@
     <v-row dense class="w-full justify-between flex-shrink h-fit flex-grow-0">
       <v-col
         cols="12"
-        :md="isCharacter(character) ? 4 : 12"
+        :md="isMainCharacter(character) ? 4 : 12"
         class="text-center justify-center place-self-center"
       >
         <ModalLineEditor v-if="character.type" v-model:character="character" />
       </v-col>
-      <v-col v-if="isCharacter(character)" cols="12" md="4" class="text-center">
+      <v-col
+        v-if="isMainCharacter(character)"
+        cols="12"
+        md="4"
+        class="text-center"
+      >
         <ModalPartner
           v-if="character.type"
           :classes="classes"
@@ -269,7 +275,7 @@
       </v-col>
 
       <v-col
-        v-if="isCharacter(character)"
+        v-if="isMainCharacter(character)"
         cols="12"
         :md="4"
         class="text-center"
@@ -281,7 +287,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { isHuman, isDigimon, isCharacter } from '~~/shared/type-guards';
+  import { isHuman, isDigimon, isMainCharacter } from '~~/shared/type-guards';
 
   const character = defineModel<Character | Partner>('character', {
     required: true,

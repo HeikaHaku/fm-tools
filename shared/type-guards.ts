@@ -33,3 +33,9 @@ export function getCharType(character: RPGCharacter | CustomDigimon) {
       throw new Error('Invalid character type');
   }
 }
+
+export function isMainCharacter(
+  character: RPGCharacter | CustomDigimon,
+): character is Character {
+  return character && 'partners' in character;
+}
