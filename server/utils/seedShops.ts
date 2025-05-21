@@ -9,7 +9,6 @@ export async function seedShops() {
 
   console.log('Seeding shops...');
 
-  // @ts-expect-error ShopList is not typed to match the Shop interface
   // This is a workaround, as certain properties are excluded in the JSON file
   // which will be set to default values in the model
   const shops: Shop[] = (ShopList as Shop[]).map((shop) => {

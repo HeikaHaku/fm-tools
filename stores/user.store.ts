@@ -1,11 +1,18 @@
 import { useStorage } from '@vueuse/core';
+import { skipHydrate } from 'pinia';
 
 export const useUserStore = defineStore('user', () => {
-  type CartType = 'buy' | 'sell';
-  const cart = useStorage<{ [key in CartType]: Set<CartItem> }>('cart', {
-    buy: new Set<CartItem>(),
-    sell: new Set<CartItem>(),
+  const cart = useStorage<Cart>('cart', {
+    buy: { items: {}, prices: {} },
+    sell: { items: {}, prices: {} },
   });
+
+  const cartSize = computed(() => ({
+    buy: Object.values(cart.value.buy.items).length,
+    sell: Object.values(cart.value.sell.items).length,
+  }));
+
+  // type test = CartStoreState['prices'][keyof CartStoreState['prices']];
 
   const fetchAll = async () =>
     await useFetch('/api/user', {
@@ -138,20 +145,34 @@ export const useUserStore = defineStore('user', () => {
       body: { cart },
     });
 
-  async function addToCart(item: CartItem, type: CartType) {
-    cart.value[type].add(item);
+  async function addToCart(
+    item: CartItem,
+    price: CartItemPrice,
+    type: CartType,
+  ) {
+    const name = `${item.shop}//${item.name}`;
+    if (name in cart.value[type].items)
+      cart.value[type].items[name]!.quantity += item.quantity;
+    else cart.value[type].items[name] = item;
+    cart.value[type].prices[name] = price;
   }
 
   async function clearCart(type: CartType) {
-    cart.value[type].clear();
+    cart.value[type].items = {};
+    cart.value[type].prices = {};
   }
 
   async function removeFromCart(item: CartItem, type: CartType) {
-    cart.value[type].delete(item);
+    const name = `${item.shop}//${item.name}`;
+    // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+    if (name in cart.value[type].items) delete cart.value[type].items[name];
+    // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+    if (name in cart.value[type].prices) delete cart.value[type].prices[name];
   }
 
   return {
-    cart,
+    cart: skipHydrate(cart),
+    cartSize,
 
     addToCart,
     clearCart,

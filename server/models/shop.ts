@@ -31,6 +31,7 @@ const ShopSchema = new Schema<Shop>({
   currency: { type: String, default: 'Bits', enum: runtimeTypes.Currency },
   image: String,
   hidden: { type: Boolean, default: false },
+  description: String,
 });
 
 ShopSchema.pre('save', function (next) {

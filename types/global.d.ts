@@ -63,6 +63,7 @@ declare interface Shop extends WithId {
   currency: Currency;
   image?: string;
   hidden?: boolean;
+  description?: string;
 }
 
 declare interface Formula extends WithId {
@@ -226,9 +227,25 @@ declare interface CartItem {
   name: string;
   quantity: number;
   shop: string;
+  character?: NonNullable<Character['_id']>;
 }
 
-type PaginatedResult<T> = {
+declare type CartType = 'buy' | 'sell';
+
+declare type CartItemPrice = {
+  price: number;
+  currency: Currency;
+  limit?: number;
+};
+
+declare interface CartStoreState {
+  items: Record<string, CartItem>;
+  prices: Record<string, CartItemPrice>;
+}
+
+declare type Cart = { [key in CartType]: CartStoreState };
+
+declare type PaginatedResult<T> = {
   items: T[];
   pagination: {
     page: number;

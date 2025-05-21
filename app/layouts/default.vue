@@ -15,25 +15,11 @@
         <v-tooltip activator="parent">Toggle Theme</v-tooltip>
       </v-btn>
 
+      <ModalShop v-if="route.path !== '/shop'" />
+
       <ModalCharacter />
 
       <UserMenu />
-      <!--
-        <v-menu>
-          <template #activator="{ props }">
-            <v-btn icon v-bind="props">
-              <v-avatar size="32">
-                <v-img src="/avatar.jpg" alt="Avatar" />
-              </v-avatar>
-            </v-btn>
-          </template>
-          <v-list>
-            <v-list-item title="Switch Character" />
-            <v-list-item title="Account Settings" />
-            <v-list-item title="Logout" />
-          </v-list>
-        </v-menu>
-        -->
     </v-app-bar>
 
     <!-- Navigation Drawer -->
@@ -90,8 +76,32 @@
 
     <!-- Main Content -->
     <v-main fill-height class="bg-background">
-      <v-container fluid fill-height class="pa-6">
+      <v-container fluid fill-height class="pa-6 relative">
         <NuxtPage />
+
+        <v-badge
+          v-if="cartSize.buy > 0"
+          color="error"
+          :content="cartSize.buy"
+          class="absolute top-6 right-6"
+        >
+          <v-btn
+            stacked
+            size="x-small"
+            rounded="circle"
+            density="default"
+            class="h-12! w-12! max-h-12! max-w-12! min-w-0!"
+            @click="cartState = { mode: 'buy', active: true }"
+          >
+            <v-icon class="text-2xl!">mdi-cart-variant</v-icon>
+          </v-btn>
+        </v-badge>
+
+        <ShopCart
+          v-if="cartSize.buy > 0 || cartSize.sell > 0"
+          :mode="cartState.mode"
+          v-model:active="cartState.active"
+        />
       </v-container>
     </v-main>
   </v-app>
@@ -106,6 +116,14 @@
   const isMobile = computed(() => _mobile.value);
 
   const { user } = useUserSession();
+  const userStore = useUserStore();
+
+  const { cartSize } = storeToRefs(userStore);
+
+  const cartState = ref({ mode: 'buy', active: false } as {
+    mode: CartType;
+    active: boolean;
+  });
 
   const route = useRoute();
   const router = useRouter();
@@ -126,7 +144,8 @@
         to: r.path,
         icon: r.meta.icon,
         label: r.meta.label,
-      })),
+      }))
+      .sort((a, b) => a.to.localeCompare(b.to)),
   );
 
   const _theme = useTheme();

@@ -41,7 +41,7 @@ export default defineEventHandler(async (event) => {
     findQuery.skip(skip).limit(limit);
   }
 
-  const [shops, totalShops] = await Promise.all([
+  const [shops, totalItems] = await Promise.all([
     findQuery.lean<Shop[]>({ defaults: true }).exec(),
     ShopModel.countDocuments(searchQuery).exec(),
   ]);
@@ -54,15 +54,15 @@ export default defineEventHandler(async (event) => {
     });
 
   return {
-    shops,
+    items: shops,
     pagination:
       limit > 0
         ? {
             page,
             limit,
-            totalShops,
-            totalPages: Math.ceil(totalShops / limit),
-            hasNextPage: page * limit < totalShops,
+            totalItems,
+            totalPages: Math.ceil(totalItems / limit),
+            hasNextPage: page * limit < totalItems,
             hasPrevPage: page > 1,
           }
         : null,

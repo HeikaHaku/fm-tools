@@ -1,16 +1,12 @@
 export const useShopStore = defineStore('shop', () => {
-  const fetchAllShops = async (
-    search?: string,
-    page?: number,
-    limit?: number,
-  ) =>
-    await useFetch('/api/shop', {
+  const fetchAll = async (search?: string, page?: number, limit?: number) =>
+    await useFetch<PaginatedResult<Shop>>('/api/shop', {
       method: 'GET',
       lazy: true,
       query: { search, page, limit },
     });
 
-  const fetchShop = async (shop: string) =>
+  const fetchOne = async (shop: string) =>
     // @ts-expect-error This route exists, but throws an error anyway
     await useFetch(`/api/shop/${shop}`, { method: 'GET', lazy: true });
 
@@ -107,8 +103,8 @@ export const useShopStore = defineStore('shop', () => {
     });
 
   return {
-    fetchAllShops,
-    fetchShop,
+    fetchAll,
+    fetchOne,
     update,
     addShop,
     deleteShop,
