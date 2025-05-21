@@ -51,6 +51,7 @@ jobs:
       contents: read
       pull-requests: write
       checks: write
+      actions: write
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
