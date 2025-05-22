@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
       message: 'ID is required',
     });
 
-  const shop = await ShopModel.findOne({ $or: [{ _id: id }, { name: id }] })
+  const shop = await ShopModel.findOne({ $or: idOrNameQuery(id, 'name') })
     .lean<Shop>({ defaults: true })
     .exec();
 

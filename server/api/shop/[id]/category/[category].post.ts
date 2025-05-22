@@ -23,7 +23,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const shop = await ShopModel.findOne({
-    $or: [{ _id: id }, { name: id }],
+    $or: idOrNameQuery(id, 'name'),
   });
 
   if (!shop)

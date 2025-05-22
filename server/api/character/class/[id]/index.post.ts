@@ -16,7 +16,7 @@ export default defineEventHandler(async (event) => {
   const body = await readBody<CharacterClass>(event);
 
   const cls = await ClassModel.findOneAndUpdate(
-    { $or: [{ _id: id }, { name: id }] },
+    { $or: idOrNameQuery(id, 'name') },
     body,
     {
       new: true,

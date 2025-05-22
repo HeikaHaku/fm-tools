@@ -15,7 +15,7 @@ export default defineEventHandler(async (event) => {
     });
 
   const shop = await ShopModel.findOneAndDelete({
-    $or: [{ _id: id }, { name: id }],
+    $or: idOrNameQuery(id, 'name'),
   })
     .lean<Shop>()
     .exec();

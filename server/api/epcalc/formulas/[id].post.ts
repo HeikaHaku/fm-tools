@@ -19,7 +19,7 @@ export default defineEventHandler(async (event) => {
   await validateFormula(body.formula, body.name);
 
   const formula = await FormulaModel.findOneAndUpdate(
-    { $or: [{ _id: id }, { name: id }] },
+    { $or: idOrNameQuery(id, 'name') },
     body,
     { new: true },
   )

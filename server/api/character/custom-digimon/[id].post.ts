@@ -63,7 +63,7 @@ export default defineEventHandler(async (event) => {
     });
   else if (isStaff && user) {
     const userData = await Users.findOne({
-      $or: [{ _id: user }, { name: user }],
+      $or: idOrNameQuery(user, 'name'),
     })
       .select('_id')
       .lean<User>()

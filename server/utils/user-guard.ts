@@ -32,7 +32,7 @@ export async function resolveUser(event: H3Event) {
       });
 
     user = await Users.findOne({
-      $or: [{ _id: sessionUser.id }, { name: sessionUser.name }],
+      $or: idOrNameQuery(sessionUser.id, 'name'),
     }).exec();
   } else {
     session = await requireRole('Admin', event);
@@ -44,7 +44,7 @@ export async function resolveUser(event: H3Event) {
       });
 
     user = await Users.findOne({
-      $or: [{ _id: userId }, { name: userId }],
+      $or: idOrNameQuery(userId, 'name'),
     }).exec();
   }
 

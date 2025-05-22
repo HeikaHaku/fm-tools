@@ -53,7 +53,7 @@ export default defineEventHandler(async (event) => {
       };
     } else {
       const userData = await Users.findOne({
-        $or: [{ _id: user }, { name: user }],
+        $or: idOrNameQuery(user, 'name'),
       })
         .lean<User>()
         .exec();

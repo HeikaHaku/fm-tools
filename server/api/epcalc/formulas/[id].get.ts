@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
     });
 
   const formula = await FormulaModel.findOne({
-    $or: [{ _id: id }, { name: id }],
+    $or: idOrNameQuery(id, 'name'),
   })
     .lean<Formula>()
     .exec();

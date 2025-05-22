@@ -17,7 +17,7 @@ export default defineEventHandler(async (event) => {
   const body = await readBody<Shop>(event);
 
   const shop = await ShopModel.findOneAndUpdate(
-    { $or: [{ _id: id }, { name: id }] },
+    { $or: idOrNameQuery(id, 'name') },
     body,
     {
       new: true,

@@ -25,8 +25,8 @@ export default defineEventHandler(async (event) => {
 
   const user = await Users.findOne({
     ...(isMe
-      ? { $or: [{ _id: session.user!.id }, { name: session.user!.name }] }
-      : { $or: [{ _id: id }, { name: id }] }),
+      ? { $or: idOrNameQuery(session.user!.id, 'name') }
+      : { $or: idOrNameQuery(id, 'name') }),
   })
     .select('-credentials -oauth')
     .lean<User>()

@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
     });
 
   const cls = await ClassModel.findOneAndDelete({
-    $or: [{ _id: id }, { name: id }],
+    $or: idOrNameQuery(id, 'name'),
   })
     .lean<CharacterClass>()
     .exec();

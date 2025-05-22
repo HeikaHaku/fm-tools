@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
       message: 'ID is required',
     });
 
-  const cls = await ClassModel.findOne({ $or: [{ _id: id }, { name: id }] })
+  const cls = await ClassModel.findOne(idOrNameQuery(id, 'name'))
     .lean<CharacterClass>()
     .exec();
 

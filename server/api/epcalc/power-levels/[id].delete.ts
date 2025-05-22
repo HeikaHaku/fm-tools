@@ -19,7 +19,7 @@ export default defineEventHandler(async (event) => {
     });
 
   const powerLevel = await PowerLevelModel.findOneAndDelete({
-    $or: [{ _id: id }, localized ? { localized: id } : { name: id }],
+    $or: idOrNameQuery(id, localized ? 'localized' : 'name'),
   })
     .lean<PowerLevel>()
     .exec();

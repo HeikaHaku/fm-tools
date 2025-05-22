@@ -25,7 +25,7 @@ export default defineEventHandler(async (event) => {
     });
 
   const user = await Users.findOne({
-    $or: [{ _id: userId }, { name: userId }],
+    $or: idOrNameQuery(userId, 'name'),
   }).exec();
   if (!user)
     throw createError({
