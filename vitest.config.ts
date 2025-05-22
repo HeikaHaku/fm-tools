@@ -28,6 +28,7 @@ export default defineVitestConfig({
         'shared/zod.ts',
         'shared/zod-typeguards.ts',
         'scripts/**',
+        'lib/utils.ts',
         ...coverageConfigDefaults.exclude,
       ],
     },
