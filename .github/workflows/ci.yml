@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - '**'
+    tags:
+      - 'v*'
   pull_request:
     branches:
       - master
@@ -70,13 +72,15 @@ jobs:
 
       - run: pnpm install
         
-      - name: Lint code
+      - name: Run Reviewdog
         uses: reviewdog/action-eslint@2fee6dd72a5419ff4113f694e2068d2a03bb35dd
         with:
           reporter: github-check
-          fail_level: error
           level: info
           filter_mode: nofilter
+
+      - name: Lint Code
+        run: pnpm lint
 
   test:
     needs: setup
@@ -128,3 +132,49 @@ jobs:
       - run: pnpm install
       - name: Build
         run: pnpm build
+
+      - name: Upload build artifacts
+        if: startsWith(github.ref, 'refs/tags/v') && github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@v4
+        with:
+          name: app
+          path: .output
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v') && github.ref == 'refs/heads/master'
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: app
+          path: app
+
+      - name: Deploy to server
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSHKEY }}
+          port: ${{ secrets.PORT }}
+          source: "app/.output/*"
+          target: ${{ contains(github.ref, '-') && '~/staging/fm-tools' || '~/fm-tools' }}
+          rm: true
+          strip_components: 1
+
+      - name: Setup Env
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSHKEY }}
+          port: ${{ secrets.PORT }}
+          script: |
+            PROCESS_NAME="${{ contains(github.ref, '-') && 'fm-tools-dev' || 'fm-tools' }}"
+            cd ${{ contains(github.ref, '-') && '~/staging/fm-tools' || '~/fm-tools' }}
+            echo "NUXT_SESSION_PASSWORD=${{ secrets.NUXT_SESSION_PASSWORD }}" > .env
+            echo "RESEND_API_KEY=${{ secrets.RESEND_API_KEY }}" >> .env
+            echo "MONGO_URI=${{ secrets.MONGO_URI }}" >> .env
+            pm2 restart "$PROCESS_NAME" || pm2 start server/index.mjs --name "$PROCCESS_NAME"
