@@ -72,15 +72,18 @@ jobs:
 
       - run: pnpm install
         
-      - name: Run Reviewdog
+      - name: Lint Code
+        run: pnpm lint
+        continue-on-error: true
+
+      - name: Annotate Lint Results
         uses: reviewdog/action-eslint@2fee6dd72a5419ff4113f694e2068d2a03bb35dd
         with:
           reporter: github-check
+          fail_level: error
           level: info
           filter_mode: nofilter
 
-      - name: Lint Code
-        run: pnpm lint
 
   test:
     needs: setup
