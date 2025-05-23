@@ -107,7 +107,7 @@ jobs:
 
       - run: pnpm install
       - name: Run tests
-        run: pnpm test:ci
+        run: pnpm test:coverage
 
   build:
     needs: [lint, test]
