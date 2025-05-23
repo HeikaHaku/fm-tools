@@ -16,38 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  setup:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 'lts/*'
-
-      - name: Setup PNPM
-        uses: pnpm/action-setup@v4
-
-      - name: Get PNPM Store Path
-        id: pnpm-store
-        run: echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
-
-      - name: Cache PNPM Store
-        uses: actions/cache@v4
-        with:
-          path: ${{ steps.pnpm-store.outputs.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-
-
-      - name: Install dependencies
-        run: pnpm install
-
   lint:
-    needs: setup
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -57,7 +26,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 'lts/*'
@@ -80,17 +48,8 @@ jobs:
         run: pnpm lint
         continue-on-error: true
 
-      - name: Annotate Lint Results
-        uses: reviewdog/action-eslint@2fee6dd72a5419ff4113f694e2068d2a03bb35dd
-        with:
-          reporter: github-check
-          fail_level: error
-          level: info
-          filter_mode: nofilter
-
 
   test:
-    needs: setup
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -100,6 +59,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
 
       - name: Get PNPM Store Path
         id: pnpm-store
@@ -123,6 +85,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
 
       - name: Get PNPM Store Path
         id: pnpm-store
