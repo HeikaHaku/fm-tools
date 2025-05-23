@@ -51,6 +51,7 @@ const UserSchema = new Schema<UserDocument>({
     type: String,
     required: true,
   },
+  avatar: String,
   /*
   password: String,
   */

@@ -205,6 +205,7 @@ declare type Character = (Human | Digimon) & {
 declare interface User extends WithId {
   name: string;
   email: string;
+  avatar?: string;
   //password: string;
   role: RoleType;
   characters: Character[];

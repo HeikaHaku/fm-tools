@@ -118,6 +118,7 @@ export const characterSchema = human.or(digimon).and(
 export const userSchema = z.object({
   name: z.string(),
   email: email,
+  avatar: z.url().optional(),
   role: z.enum(runtimeTypes.RoleType),
   characters: z.array(characterSchema),
   currencies: z.record(z.enum(runtimeTypes.Currency), z.int().nonnegative()),
