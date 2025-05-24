@@ -1,5 +1,5 @@
 import { ConfigModel } from '~~/server/models';
-import config from '~~/server/data/config.json' assert { type: 'json' };
+import config from '~~/server/data/config.json';
 
 let hasSeeded = false;
 

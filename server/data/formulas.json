@@ -1,0 +1,14 @@
+[
+  {
+    "name": "EPCost",
+    "formula": "function EPCost(...digimon) {\n  let sum = 0;\n  for (const i of digimon) {\n    sum += i;\n  }\n  return sum * 1.5;\n}"
+  },
+  {
+    "name": "FormCP",
+    "formula": "function FormCP(...digimon) {\n  let sum = 0;\n  for (const i of digimon) {\n    sum += i;\n  }\n  return sum * 1.5;\n}"
+  },
+  {
+    "name": "topicBits",
+    "formula": "function topicBits(topic, plot = false) {\n  const lengths = {\n    long: plot ? 1750 : 1250,\n    medium: plot ? 1400 : 1000,\n    short: plot ? 1050 : 750\n  };\n\n  const ret = [];\n\n  for (const t of topic) {\n    ret.push({\n      total: lengths[t.length] * t.pages,\n      name: t.name\n    });\n  }\n\n  return ret;\n}"
+  }
+]

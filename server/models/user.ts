@@ -99,7 +99,7 @@ UserSchema.pre('save', async function (next) {
     this.currencies = {
       ...this.currencies,
       ...Object.fromEntries(
-        runtimeTypes.Currency.map((c) => [c, defaultCurrencies[c]]),
+        runtimeTypes.Currency.map((c) => [c, defaultCurrencies[`default${c}`]]),
       ),
     };
   }

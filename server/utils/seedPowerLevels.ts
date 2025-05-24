@@ -1,4 +1,5 @@
 import { PowerLevelModel } from '~~/server/models';
+import powerLevels from '~~/server/data/power-levels.json';
 
 let hasSeeded = false;
 
@@ -8,15 +9,7 @@ export async function seedPowerLevels() {
 
   console.log('Seeding power levels...');
 
-  const powerLevels: PowerLevel[] = [
-    { name: 'Child', value: 10, localized: 'Rookie' },
-    { name: 'Adult', value: 30, localized: 'Champion' },
-    { name: 'Perfect', value: 90, localized: 'Ultimate' },
-    { name: 'Ultimate', value: 270, localized: 'Mega' },
-    { name: 'Super Ultimate', value: 810, localized: 'Ultra' },
-  ];
-
-  for (const pl of powerLevels) {
+  for (const pl of powerLevels as PowerLevel[]) {
     const seeded = await PowerLevelModel.updateOne(
       { name: pl.name },
       { $setOnInsert: pl },
