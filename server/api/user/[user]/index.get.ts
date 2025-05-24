@@ -15,6 +15,9 @@ export default defineEventHandler(async (event) => {
 
   const session = await getUserSession(event);
 
+  const isStaff =
+    runtimeTypes.RoleType.indexOf(session?.user?.role || 'Member') > 0;
+
   if (isMe && !session?.user)
     // TODO: Later just send a redirect to login page.
     throw createError({
@@ -23,17 +26,17 @@ export default defineEventHandler(async (event) => {
       message: 'You do not have permission to access this resource',
     });
 
+  const fields = ['-credentials', '-oauth'];
+  if (!isMe && !isStaff) fields.push('-email');
+
   const user = await Users.findOne({
-    ...(isMe
-      ? { $or: idOrNameQuery(session.user!.id, 'name') }
-      : { $or: idOrNameQuery(id, 'name') }),
+    $or: idOrNameQuery(isMe ? session.user!.id : id, 'name'),
   })
-    .select('-credentials -oauth')
+    .select(fields.join(' '))
     .lean<User>()
     .exec();
 
   if (!user)
-    // Shouldn't happen if isMe, as global middleware ensures user exists
     throw createError({
       statusCode: 404,
       statusMessage: 'Not Found',
