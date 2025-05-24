@@ -219,7 +219,7 @@ declare interface User extends WithId {
 declare interface ConfigSetting extends WithId {
   name: string;
   display: string;
-  value: string;
+  value: string | number;
   description?: string;
   // More as needed
 }

@@ -7,7 +7,6 @@ import mongoose, {
   type Query,
 } from 'mongoose';
 
-import { runtimeTypes } from '#imports';
 import type { WebAuthnCredential } from '#auth-utils';
 import { CharacterSchema } from './character';
 import leanGetters from 'mongoose-lean-getters';
@@ -68,7 +67,6 @@ const UserSchema = new Schema<UserDocument>({
         acc[currency] = {
           type: Number,
           required: true,
-          default: 0,
         };
         return acc;
       },
@@ -92,8 +90,20 @@ const UserSchema = new Schema<UserDocument>({
   ],
 });
 
-UserSchema.pre('save', function (next) {
+UserSchema.pre('save', async function (next) {
   this.updated = new Date();
+
+  if (runtimeTypes.Currency.some((c) => this.currencies?.[c] === undefined)) {
+    const defaultCurrencies = await getDefaultCurrencies();
+
+    this.currencies = {
+      ...this.currencies,
+      ...Object.fromEntries(
+        runtimeTypes.Currency.map((c) => [c, defaultCurrencies[c]]),
+      ),
+    };
+  }
+
   next();
 });
 

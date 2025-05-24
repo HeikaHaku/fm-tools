@@ -44,9 +44,9 @@ export default defineEventHandler(async (event) => {
           (
             (await ConfigModel.findOne({ key: 'sellValue' })
               .lean<ConfigSetting>()
-              .exec()) || { value: '100' }
+              .exec()) || { value: 100 }
           ).value,
-        ),
+        ) || 100,
         100,
       ),
     ) / 100;

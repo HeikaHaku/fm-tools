@@ -1,4 +1,5 @@
 import { ConfigModel } from '~~/server/models';
+import config from '~~/server/data/config.json' assert { type: 'json' };
 
 let hasSeeded = false;
 
@@ -8,22 +9,7 @@ export async function seedConfig() {
 
   console.log('Seeding config...');
 
-  const settings: ConfigSetting[] = [
-    {
-      name: 'discountMode',
-      display: 'Discount Mode',
-      value: 'Multiply',
-      description: 'Whether discounts are added or multiplied',
-    },
-    {
-      name: 'sellValue',
-      display: 'Sellback Percentage',
-      value: '100',
-      description:
-        'Percentage of the adjusted price that is returned when selling an item',
-    },
-    // Add more here
-  ];
+  const settings: ConfigSetting[] = Object.values(config);
 
   for (const setting of settings) {
     const seeded = await ConfigModel.updateOne(
@@ -37,4 +23,26 @@ export async function seedConfig() {
       throw new Error(`Failed to seed config setting: ${setting.name}`);
     }
   }
+}
+
+export async function getDefaultCurrencies() {
+  const currencies = runtimeTypes.Currency.map(
+    (c) => `default${c}`,
+  ) as (keyof typeof config)[];
+
+  const configCurrencies = await ConfigModel.find({ name: { $in: currencies } })
+    .lean<ConfigSetting[]>()
+    .exec();
+
+  const dbValues = Object.fromEntries(
+    configCurrencies.map((c) => [c.name, c.value]),
+  );
+
+  return Object.fromEntries(
+    currencies.map((key) => [
+      key,
+      dbValues[key] ??
+        (typeof config[key].value === 'number' ? config[key].value : 0),
+    ]),
+  );
 }

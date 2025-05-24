@@ -133,6 +133,6 @@ export const customDigimonSchema = digimon.pick({ type: true }).extend({
 export const configSettingSchema = z.object({
   name: z.string(),
   display: z.string(),
-  value: z.string(),
+  value: z.union([z.string(), z.number()]),
   description: z.string().optional(),
 }) satisfies ZodType<ConfigSetting>;
