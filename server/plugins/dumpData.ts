@@ -95,3 +95,5 @@ export default defineNitroPlugin(() => {
   }, ONE_DAY);
 });
 */
+
+export default defineNitroPlugin(() => ({}));
