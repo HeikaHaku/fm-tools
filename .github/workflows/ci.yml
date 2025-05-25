@@ -19,9 +19,24 @@ jobs:
   setup:
     runs-on: ubuntu-latest
 
+    outputs:
+      on_master: ${{ steps.branchcheck.outputs.on_master}}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Check if on master branch
+        id: branchcheck
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG_COMMIT=$(git rev-parse ${{ github.ref }})
+          git fetch origin master
+          if git merge-base --is-ancestor $TAG_COMMIT origin/master; then
+            echo "on_master=true" >> $GITHUB_OUTPUT
+          else
+            echo "on_master=false" >> $GITHUB_OUTPUT
+          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -110,7 +125,7 @@ jobs:
         run: pnpm test:coverage
 
   build:
-    needs: [lint, test]
+    needs: [setup, lint, test]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -136,7 +151,7 @@ jobs:
         run: pnpm build
 
       - name: Upload build artifacts
-        if: startsWith(github.ref, 'refs/tags/v') && github.ref == 'refs/heads/master'
+        if: startsWith(github.ref, 'refs/tags/v') && needs.setup.outputs.on_master == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: app
@@ -144,9 +159,9 @@ jobs:
           retention-days: 1
 
   deploy:
-    needs: build
+    needs: [setup, build]
     runs-on: ubuntu-latest
-    if: startsWith(github.ref, 'refs/tags/v') && github.ref == 'refs/heads/master'
+    if: startsWith(github.ref, 'refs/tags/v') && needs.setup.outputs.on_master == 'true'
     steps:
       - name: Download artifact
         uses: actions/download-artifact@v4
