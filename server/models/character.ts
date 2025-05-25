@@ -109,6 +109,12 @@ const rpgCharacterSchema: SchemaDefinition<Human | Digimon> = {
   history: String,
   appearance: String, // Description or image URL
   type: { type: String, enum: runtimeTypes.CharType, required: true },
+  age: {
+    type: Number,
+    required: function (this: { type: string }) {
+      return this.type === 'Human';
+    },
+  },
   currentForm: {
     // Not really required, maybe used later?
     type: String,
