@@ -14,7 +14,7 @@
 
     <v-list>
       <v-list-item
-        to="/me"
+        to="/profile/me"
         title="Profile"
         prepend-icon="mdi-badge-account-horizontal"
       />
