@@ -26,6 +26,8 @@ export const emailOrUsername = z
     }
   });
 
+export const avatar = z.url();
+
 export const withId = z.object({ _id: z.string() });
 
 export const discount = z.object({
