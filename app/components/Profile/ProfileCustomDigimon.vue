@@ -1,6 +1,5 @@
 <template>
   <v-card class="p-4 mb-4">
-    <h2 class="text-xl font-semibold mb-2">Custom Digimon</h2>
     <div v-if="error && error.statusCode !== 404">
       <v-alert type="error" class="mb-4">
         Error loading custom digimon: {{ error.data.message }}
@@ -8,7 +7,12 @@
     </div>
 
     <div v-else-if="!pending && !items.length">
-      <v-alert type="info" class="place-self-center">
+      <v-alert
+        type="info"
+        class="place-self-center"
+        variant="tonal"
+        elevation="2"
+      >
         No custom digimon created by this user. (Yet?)
       </v-alert>
     </div>
