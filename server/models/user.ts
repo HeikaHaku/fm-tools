@@ -48,7 +48,9 @@ const UserSchema = new Schema<UserDocument>({
   },
   email: {
     type: String,
+    unique: true,
     required: true,
+    index: true,
   },
   avatar: String,
   /*
