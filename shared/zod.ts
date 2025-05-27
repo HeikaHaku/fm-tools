@@ -1,4 +1,5 @@
 import type { WebAuthnUser } from '#auth-utils';
+import type { ZodType } from 'zod/v4';
 import {
   email,
   emailOrUsername,
@@ -8,6 +9,8 @@ import {
   digimon,
   veteran,
   customDigimonForms,
+  inventoryItemSchema,
+  categorySchema,
 } from '~~/shared/zod-helpers';
 
 export const webauthnSchema = z.object({ identity: emailOrUsername });
@@ -31,29 +34,13 @@ export const couponSchema = discount.extend({
   discount: z.int().nonnegative().lte(100),
 }) satisfies ZodType<Coupon>;
 
-export const itemSchema = z.object({
-  name: z.string(),
-  description: z.string().optional(),
-  price: z.int().nonnegative(),
-  limit: z.int().nonnegative().optional(),
-  image: z.string().optional(),
-  restriction: z.string(),
-  type: z.enum(runtimeTypes.ItemType),
-  veteran: z.boolean().optional(),
-  hidden: z.boolean().optional(),
-}) satisfies ZodType<Item>;
-
-export const categorySchema = z.object({
-  name: z.string(),
-  items: z.array(itemSchema),
-}) satisfies ZodType<Category>;
-
 export const shopSchema = z.object({
   name: z.string(),
-  inventory: z.array(categorySchema),
+  description: z.string().optional(),
+  categories: z.array(categorySchema),
   visibility: z.string().optional(),
   currency: z.enum(runtimeTypes.Currency),
-  image: z.string().optional(),
+  image: z.url().optional(),
   hidden: z.boolean().optional(),
 }) satisfies ZodType<Shop>;
 
@@ -67,26 +54,6 @@ export const powerLevelSchema = z.object({
   value: z.int().nonnegative().gt(0),
   localized: z.string(),
 }) satisfies ZodType<PowerLevel>;
-
-export const inventoryItemSchema = z.object({
-  name: z.string(),
-  description: z.string().optional(),
-  price: z.object({
-    base: z.int().nonnegative(),
-    adjusted: z.array(
-      z.object({
-        quantity: z.int().nonnegative(),
-        price: z.int().nonnegative(),
-      }),
-    ),
-    currency: z.enum(runtimeTypes.Currency),
-  }),
-  image: z.string().optional(),
-  type: z.enum(runtimeTypes.ItemType),
-  restriction: z.string().optional(),
-  limit: z.int().nonnegative().optional(),
-  veteran: z.boolean(),
-}) satisfies ZodType<InventoryItem>;
 
 export const subclassSchema = z.object({
   name: z.string(),

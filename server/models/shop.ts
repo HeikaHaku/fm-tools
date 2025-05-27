@@ -21,12 +21,14 @@ const ItemSchema = new Schema<Item>({
 
 const CategorySchema = new Schema<Category>({
   name: { type: String, required: true, index: true },
+  description: String,
+  image: String,
   items: { type: [ItemSchema], required: true },
 });
 
 const ShopSchema = new Schema<Shop>({
   name: { type: String, required: true, unique: true, index: true },
-  inventory: [CategorySchema],
+  categories: [CategorySchema],
   visibility: String,
   currency: { type: String, default: 'Bits', enum: runtimeTypes.Currency },
   image: String,
@@ -37,7 +39,7 @@ const ShopSchema = new Schema<Shop>({
 ShopSchema.pre('save', function (next) {
   // Check for duplicate category names
   const categoryNames = new Set<string>();
-  for (const category of this.inventory ?? []) {
+  for (const category of this.categories ?? []) {
     const name = category.name.trim().toLowerCase();
     if (categoryNames.has(name))
       return next(new Error('Category names must be unique within a shop.'));
@@ -46,7 +48,7 @@ ShopSchema.pre('save', function (next) {
 
   // Check for duplicate item names across all categories
   const itemNames = new Set<string>();
-  for (const category of this.inventory ?? []) {
+  for (const category of this.categories ?? []) {
     for (const item of category.items ?? []) {
       const name = item.name.trim().toLowerCase();
       if (itemNames.has(name))

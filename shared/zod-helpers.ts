@@ -1,3 +1,5 @@
+import type { ZodType } from 'zod/v4';
+
 export const email = z.email({ error: 'Must be a valid email' });
 
 export const username = z
@@ -79,7 +81,7 @@ export const rpgCharacter = z.object({
 
 export const human = rpgCharacter.extend({
   type: z.literal('Human'),
-  age: z.int().gte(5, 'Age must be at least 5.'), //.min(5, { error: 'Age must be at least 5' }),
+  age: z.int().gte(5, 'Age must be at least 5.'),
 }) satisfies ZodType<Human>;
 
 export const digimon = rpgCharacter.extend({
@@ -106,3 +108,42 @@ export const customDigimonForms = z
   .refine((data) => Object.values(data).some((forms) => forms.length > 0), {
     error: 'You must set at least one form.',
   }) satisfies ZodType<Partial<CustomDigimonForms>>;
+
+export const inventoryItemSchema = z.object({
+  name: z.string(),
+  description: z.string().optional(),
+  price: z.object({
+    base: z.int().nonnegative(),
+    adjusted: z.array(
+      z.object({
+        quantity: z.int().nonnegative(),
+        price: z.int().nonnegative(),
+      }),
+    ),
+    currency: z.enum(runtimeTypes.Currency),
+  }),
+  image: z.string().optional(),
+  type: z.enum(runtimeTypes.ItemType),
+  restriction: z.string().optional(),
+  limit: z.int().nonnegative().optional(),
+  veteran: z.boolean(),
+}) satisfies ZodType<InventoryItem>;
+
+export const itemSchema = z.object({
+  name: z.string(),
+  description: z.string().optional(),
+  price: z.int().nonnegative(),
+  limit: z.int().nonnegative().optional(),
+  image: z.string().optional(),
+  restriction: z.string(),
+  type: z.enum(runtimeTypes.ItemType),
+  veteran: z.boolean().optional(),
+  hidden: z.boolean().optional(),
+}) satisfies ZodType<Item>;
+
+export const categorySchema = z.object({
+  name: z.string(),
+  description: z.string().optional(),
+  image: z.url().optional(),
+  items: z.array(itemSchema),
+}) satisfies ZodType<Category>;

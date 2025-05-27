@@ -53,12 +53,13 @@ declare interface Item extends WithId {
 declare interface Category extends WithId {
   name: string;
   description?: string;
+  image?: string;
   items: Item[];
 }
 
 declare interface Shop extends WithId {
   name: string;
-  inventory: Category[];
+  categories: Category[];
   visibility?: string;
   currency: Currency;
   image?: string;
