@@ -42,7 +42,7 @@ export default defineNuxtConfig({
     presets: [
       {
         from: 'zod/v4',
-        imports: [{ name: 'z' }, { name: 'ZodType', type: true }],
+        imports: [{ name: 'z' }],
       },
 
       {
@@ -63,11 +63,10 @@ export default defineNuxtConfig({
     },
 
     imports: {
-      dirs: ['~~/shared/zod', '~~/shared/type-guards'],
       presets: [
         {
           from: 'zod/v4',
-          imports: [{ name: 'z' }, { name: 'ZodType', type: true }],
+          imports: [{ name: 'z' }],
         },
 
         {
