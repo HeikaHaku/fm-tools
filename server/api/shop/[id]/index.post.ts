@@ -1,5 +1,6 @@
 import ShopModel from '~~/server/models/shop';
 import Audits from '~~/server/models/audit';
+import { shopSchema } from '~~/shared/zod';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();
@@ -14,7 +15,15 @@ export default defineEventHandler(async (event) => {
       message: 'ID is required',
     });
 
-  const body = await readBody<Shop>(event);
+  const result = shopSchema.safeParse(await readBody<Shop>(event));
+  if (!result.success)
+    return createError({
+      statusCode: 400,
+      message: 'Invalid shop data',
+      data: z.treeifyError(result.error),
+    });
+
+  const { categories, ...body } = result.data;
 
   const shop = await ShopModel.findOneAndUpdate(
     { $or: idOrNameQuery(id, 'name') },

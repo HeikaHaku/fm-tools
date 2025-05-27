@@ -1,4 +1,5 @@
 import { Audits } from '~~/server/models';
+import { partnerSchema } from '~~/shared/zod';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();
@@ -22,7 +23,15 @@ export default defineEventHandler(async (event) => {
       message: 'Character not found',
     });
 
-  const body = await readBody<Partner>(event);
+  const result = partnerSchema.safeParse(await readBody<Partner>(event));
+  if (!result.success)
+    return createError({
+      statusCode: 400,
+      message: 'Invalid partner data',
+      data: z.treeifyError(result.error),
+    });
+
+  const body = result.data;
 
   character.partners.push(body);
 

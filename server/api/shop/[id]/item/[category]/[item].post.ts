@@ -1,5 +1,6 @@
 import ShopModel from '~~/server/models/shop';
 import Audits from '~~/server/models/audit';
+import { itemSchema } from '~~/shared/zod-helpers';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();
@@ -20,10 +21,18 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const body = await readBody<Item>(event);
+  const result = itemSchema.safeParse(await readBody<Item>(event));
+  if (!result.success)
+    return createError({
+      statusCode: 400,
+      message: 'Invalid item data',
+      data: z.treeifyError(result.error),
+    });
+
+  const body = result.data;
 
   const shop = await ShopModel.findOne({
-    $and: [{ $or: idOrNameQuery(id, 'name') }, { 'inventory.name': category }],
+    $and: [{ $or: idOrNameQuery(id, 'name') }, { 'categories.name': category }],
   });
 
   if (!shop)
@@ -33,7 +42,7 @@ export default defineEventHandler(async (event) => {
       message: `Shop "${id}" or Category "${category}" not found.`,
     });
 
-  const cat = shop.inventory.find((cat) => cat.name === category)?.items;
+  const cat = shop.categories.find((cat) => cat.name === category)?.items;
   const index = cat?.findIndex((i) => i.name === item);
 
   if (index === undefined || index === -1)

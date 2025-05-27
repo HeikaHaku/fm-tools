@@ -33,14 +33,14 @@ export default defineEventHandler(async (event) => {
       message: `Shop "${id}" not found.`,
     });
 
-  if (shop.inventory.some((cat) => cat.name === category))
+  if (shop.categories.some((cat) => cat.name === category))
     throw createError({
       statusCode: 409,
       statusMessage: 'Conflict',
       message: `Category "${category}" already exists in shop "${id}".`,
     });
 
-  shop.inventory.push({
+  shop.categories.push({
     name: category,
     items: [],
   });

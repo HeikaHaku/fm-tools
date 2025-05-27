@@ -1,12 +1,21 @@
 import FormulaModel from '~~/server/models/formula';
 import Audits from '~~/server/models/audit';
+import { formulaSchema } from '~~/shared/zod';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();
 
   const { user } = await requireRole('Staff', event);
 
-  const body = await readBody<Formula>(event);
+  const result = formulaSchema.safeParse(await readBody<Formula>(event));
+  if (!result.success)
+    return createError({
+      statusCode: 400,
+      message: 'Invalid formula data',
+      data: z.treeifyError(result.error),
+    });
+
+  const body = result.data;
   const id = event.context.params?.id;
 
   if (!id)

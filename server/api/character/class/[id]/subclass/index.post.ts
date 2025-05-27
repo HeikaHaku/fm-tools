@@ -1,4 +1,5 @@
 import { ClassModel, Audits } from '~~/server/models';
+import { subclassSchema } from '~~/shared/zod';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();
@@ -13,7 +14,16 @@ export default defineEventHandler(async (event) => {
       message: 'Class is required',
     });
 
-  const body = await readBody<CharacterSubclass>(event);
+  const result = subclassSchema.safeParse(await readBody(event));
+  if (!result.success)
+    return createError({
+      statusCode: 400,
+      statusMessage: 'Bad Request',
+      message: 'Invalid subclass data',
+      data: z.treeifyError(result.error),
+    });
+
+  const body = result.data;
   const cls = await ClassModel.findOne({
     $or: idOrNameQuery(id, 'name'),
   }).exec();

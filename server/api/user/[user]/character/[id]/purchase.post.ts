@@ -4,7 +4,7 @@ function flattenShopInventory(
   shop: Shop,
 ): Map<string, Item & { shop: string; currency: Currency }> {
   const map = new Map<string, Item & { shop: string; currency: Currency }>();
-  for (const category of shop.inventory) {
+  for (const category of shop.categories) {
     for (const item of category.items) {
       map.set(item.name, { ...item, shop: shop.name, currency: shop.currency });
     }

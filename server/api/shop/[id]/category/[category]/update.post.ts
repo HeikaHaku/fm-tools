@@ -1,5 +1,6 @@
 import ShopModel from '~~/server/models/shop';
 import Audits from '~~/server/models/audit';
+import { categorySchema } from '~~/shared/zod-helpers';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();
@@ -16,16 +17,25 @@ export default defineEventHandler(async (event) => {
       message: 'Shop ID and category are required',
     });
 
-  const { name } = (await readBody(event)) as { name: string };
-  if (!name)
+  const result = categorySchema.safeParse(await readBody<Category>(event));
+  if (!result.success)
+    return createError({
+      statusCode: 400,
+      message: 'Invalid category data',
+      data: z.treeifyError(result.error),
+    });
+
+  const { items, ...body } = result.data;
+
+  if (!body.name)
     throw createError({
       statusCode: 400,
       statusMessage: 'Bad Request',
-      message: `Unable to update category "${category}" in shop "${id}". New name is required.`,
+      message: `Unable to update category "${category}" in shop "${id}". Name is required.`,
     });
 
   const shop = await ShopModel.findOne({
-    $and: [{ $or: idOrNameQuery(id, 'name') }, { 'category.name': category }],
+    $and: [{ $or: idOrNameQuery(id, 'name') }, { 'categories.name': category }],
   });
 
   if (!shop)
@@ -35,14 +45,26 @@ export default defineEventHandler(async (event) => {
       message: `Shop "${id}" or category "${category}" not found.`,
     });
 
-  if (shop.inventory.some((cat) => cat.name === name))
+  if (
+    shop.categories.some(
+      (cat) => cat.name === body.name && cat.name !== category,
+    )
+  )
     throw createError({
       statusCode: 409,
       statusMessage: 'Conflict',
-      message: `Category "${name}" already exists in shop "${id}".`,
+      message: `Category "${body.name}" already exists in shop "${id}".`,
     });
 
-  shop.inventory.find((cat) => cat.name === category)!.name = name;
+  // Guaranteed not -1 by above shop query
+  const index = shop.categories.findIndex((cat) => cat.name === category);
+
+  // Preserve category items, since they were removed from body
+  // as modifying category items is not allowed in this route.
+  shop.categories = shop.categories.splice(index, 1, {
+    ...shop.categories[index],
+    ...body,
+  });
 
   await shop.save();
 

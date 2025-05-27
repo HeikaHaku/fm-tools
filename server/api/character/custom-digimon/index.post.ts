@@ -3,7 +3,10 @@ import { customDigimonSchema } from '~~/shared/zod';
 
 export default defineEventHandler(async (event) => {
   const result = z
-    .strictObject(customDigimonSchema.omit({ creator: true }).shape)
+    .strictObject(
+      customDigimonSchema.omit({ creator: true, custom: true, type: true })
+        .shape,
+    )
     .safeParse(await readBody<Partial<CustomDigimon>>(event));
 
   if (!result.success) {

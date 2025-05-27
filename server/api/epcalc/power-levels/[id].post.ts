@@ -1,5 +1,6 @@
 import PowerLevelModel from '~~/server/models/powerLevel';
 import Audits from '~~/server/models/audit';
+import { powerLevelSchema } from '~~/shared/zod';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();
@@ -9,7 +10,15 @@ export default defineEventHandler(async (event) => {
   const query = getQuery(event);
   const localized = query.localized === 'true';
 
-  const body = await readBody<PowerLevel>(event);
+  const result = powerLevelSchema.safeParse(await readBody<PowerLevel>(event));
+  if (!result.success)
+    return createError({
+      statusCode: 400,
+      message: 'Invalid power level data',
+      data: z.treeifyError(result.error),
+    });
+
+  const body = result.data;
   const id = event.context.params?.id;
   if (!id)
     throw createError({

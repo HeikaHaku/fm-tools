@@ -1,4 +1,5 @@
 import { Audits } from '~~/server/models';
+import { userSchema } from '~~/shared/zod';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();
@@ -6,8 +7,18 @@ export default defineEventHandler(async (event) => {
   const { user, isSelf, session } = await resolveUser(event);
   const { user: sessionUser } = session!;
 
-  const { characters, role, currencies, _id, ...body } =
-    await readBody<Partial<User>>(event);
+  const result = userSchema
+    .extend({ _id: z.string() })
+    .safeParse(await readBody<User>(event));
+
+  if (!result.success)
+    return createError({
+      statusCode: 400,
+      message: 'Invalid user data',
+      data: z.treeifyError(result.error),
+    });
+
+  const { characters, role, currencies, _id, ...body } = result.data;
 
   if (_id !== user!._id!.toString())
     throw createError({

@@ -1,4 +1,5 @@
 import { Audits } from '~~/server/models';
+import { partnerSchema } from '~~/shared/zod';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();
@@ -33,8 +34,27 @@ export default defineEventHandler(async (event) => {
       message: 'Partner not found',
     });
 
+  const result = partnerSchema
+    .and(z.object({ _id: z.string() }))
+    .safeParse(await readBody<Partner>(event));
+  if (!result.success)
+    return createError({
+      statusCode: 400,
+      message: 'Invalid partner data',
+      data: z.treeifyError(result.error),
+    });
+
   // Minimize payload by checking for different values on front-end, only update changed values
-  const body = await readBody<Partial<Partner>>(event);
+  const { _id, custom, type, ...body } = result.data as typeof result.data & {
+    custom?: boolean;
+  };
+
+  if (_id !== partner)
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Bad Request',
+      message: 'Partner ID does not match',
+    });
 
   const [updated] = character.partners.splice(index, 1, {
     ...character.partners[index],

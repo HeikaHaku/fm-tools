@@ -1,5 +1,6 @@
 import ShopModel from '~~/server/models/shop';
 import Audits from '~~/server/models/audit';
+import { itemSchema } from '~~/shared/zod-helpers';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();
@@ -8,8 +9,9 @@ export default defineEventHandler(async (event) => {
 
   const id = event.context.params?.id;
   // Category is technically optional, but will be set
-  // to Uncategorized on front-end before calling this route.
-  const category = event.context.params?.category;
+  // to Uncategorized on front-end before calling this route,
+  // and set here as well just in case.
+  const category = event.context.params?.category || 'Uncategorized';
 
   if (!id || !category) {
     throw createError({
@@ -19,10 +21,18 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const body = await readBody<Item>(event);
+  const result = itemSchema.safeParse(await readBody<Item>(event));
+  if (!result.success)
+    return createError({
+      statusCode: 400,
+      message: 'Invalid item data',
+      data: z.treeifyError(result.error),
+    });
+
+  const body = result.data;
 
   const shop = await ShopModel.findOne({
-    $and: [{ $or: idOrNameQuery(id, 'name') }, { 'category.name': category }],
+    $and: [{ $or: idOrNameQuery(id, 'name') }, { 'categories.name': category }],
   });
 
   if (!shop)
@@ -32,7 +42,7 @@ export default defineEventHandler(async (event) => {
       message: `Shop "${id}" or Category "${category}" not found.`,
     });
 
-  const categoryToUpdate = shop.inventory.find((cat) => cat.name === category);
+  const categoryToUpdate = shop.categories.find((cat) => cat.name === category);
   if (!categoryToUpdate)
     throw createError({
       statusCode: 404,

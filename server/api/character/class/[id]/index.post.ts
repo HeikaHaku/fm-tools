@@ -1,4 +1,5 @@
 import { ClassModel, Audits } from '~~/server/models';
+import { classSchema } from '~~/shared/zod';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();
@@ -13,7 +14,16 @@ export default defineEventHandler(async (event) => {
       message: 'ID is required',
     });
 
-  const body = await readBody<CharacterClass>(event);
+  const result = classSchema.safeParse(await readBody<CharacterClass>(event));
+  if (!result.success)
+    return createError({
+      statusCode: 400,
+      statusMessage: 'Bad Request',
+      message: 'Invalid class data',
+      data: z.treeifyError(result.error),
+    });
+
+  const { subclasses, ...body } = result.data;
 
   const cls = await ClassModel.findOneAndUpdate(
     { $or: idOrNameQuery(id, 'name') },

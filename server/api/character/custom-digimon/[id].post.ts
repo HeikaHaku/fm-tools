@@ -5,9 +5,9 @@ import { customDigimonSchema } from '~~/shared/zod';
 export default defineEventHandler(async (event) => {
   const { id } = event.context.params as { id: string };
 
-  const result = customDigimonSchema
-    .partial()
-    .safeParse(await readBody<Partial<CustomDigimon>>(event));
+  const result = customDigimonSchema.safeParse(
+    await readBody<CustomDigimon>(event),
+  );
 
   if (!result.success) {
     throw createError({
@@ -18,12 +18,9 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const body: Partial<CustomDigimon> = result.data;
+  const { custom, creator, type, ...body } = result.data;
 
   const { user } = getQuery(event) as { user?: string };
-
-  if (body.custom) delete body.custom;
-  if (body._id) delete body._id;
 
   if (!body.forms)
     throw createError({
@@ -76,11 +73,7 @@ export default defineEventHandler(async (event) => {
         message: 'User not found.',
       });
 
-    body.creator = userData._id;
-  } else if (isOwner) {
-    // If the user is the owner, this field is actually the username, not the ID
-    // So delete it from the body to avoid confusion
-    delete body.creator;
+    (body as Partial<CustomDigimon>).creator = userData._id;
   }
 
   customDigimon.set(body);
