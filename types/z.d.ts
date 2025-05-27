@@ -2,6 +2,6 @@
 // so we need to use a temporary workaround
 declare const z: (typeof import('zod/v4'))['z'];
 
-declare const z4 = z;
+declare const z4: typeof z;
 
-declare const z3 = (typeof import('zod/v3'))['z'];
+declare const z3: (typeof import('zod/v3'))['z'];
