@@ -11,7 +11,7 @@ export async function seedShops() {
   const shops: Shop[] = (ShopList as Shop[]).map((shop) => {
     let uncategorized: Category | undefined;
 
-    shop.inventory = (shop.inventory ??= []).reduce((acc, category) => {
+    shop.categories = (shop.categories ??= []).reduce((acc, category) => {
       if (!category.name) {
         if (!uncategorized)
           // Check if we already found an uncategorized category

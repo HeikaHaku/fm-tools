@@ -278,7 +278,7 @@
         : [];
 
     for (const shop of shops) {
-      for (const category of shop.inventory) {
+      for (const category of shop.categories) {
         const enrichedItems = category.items.map((item) => ({
           ...item,
           _currency: shop.currency,

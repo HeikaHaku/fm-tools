@@ -33,7 +33,7 @@
   });
 
   const category = computed(() => {
-    return shop.value?.inventory.find(
+    return shop.value?.categories.find(
       (category) => category.name === categoryName.value,
     );
   });
@@ -41,7 +41,7 @@
   const item = computed(() => {
     return (
       category.value?.items.find((item) => item.name === itemName.value) ||
-      shop.value?.inventory
+      shop.value?.categories
         .flatMap((cat) => cat.items)
         .find((item) => item.name === itemName.value)
     );

@@ -36,7 +36,7 @@ export default defineEventHandler(async (event) => {
 
   const shop = await ShopModel.findOne({
     $and: [{ $or: idOrNameQuery(id, 'name') }, { 'categories.name': category }],
-  });
+  }).exec();
 
   if (!shop)
     throw createError({
@@ -61,10 +61,10 @@ export default defineEventHandler(async (event) => {
 
   // Preserve category items, since they were removed from body
   // as modifying category items is not allowed in this route.
-  shop.categories = shop.categories.splice(index, 1, {
+  shop.categories.splice(index, 1, {
     ...shop.categories[index],
     ...body,
-  });
+  } as Category);
 
   await shop.save();
 

@@ -14,7 +14,7 @@
       <div class="h-full flex flex-col ma-2 pb-4">
         <div class="flex-grow-2">
           <v-list-item
-            v-if="shop.inventory.length > 1"
+            v-if="shop.categories.length > 1"
             class="justify-center text-center rounded-md! mt-2"
             :color="!category ? 'primary' : 'grey'"
             variant="text"
@@ -23,7 +23,7 @@
           >
             All
           </v-list-item>
-          <v-virtual-scroll :items="shop.inventory" class="h-full">
+          <v-virtual-scroll :items="shop.categories" class="h-full">
             <template #default="{ item: scrollItem }">
               <v-list-item
                 :key="scrollItem._id"
@@ -35,7 +35,7 @@
                 }"
                 :color="
                   scrollItem.name === category?.name ||
-                  shop.inventory.length === 1
+                  shop.categories.length === 1
                     ? 'primary'
                     : 'grey'
                 "
@@ -196,7 +196,7 @@
         ),
       );
     } else {
-      return props.shop.inventory
+      return props.shop.categories
         .flatMap((cat) => cat.items)
         .sort((a, b) =>
           collator.compare(

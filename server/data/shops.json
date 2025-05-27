@@ -2,7 +2,7 @@
   {
     "name": "Cheat Codes",
     "description": "This shop is dedicated all items relating to the Materializer subclass.",
-    "inventory": [
+    "categories": [
       {
         "items": [
           {
@@ -47,7 +47,7 @@
   {
     "name": "Cutemon's DigiMemories",
     "description": "This shop is dedicated to all of the items relating to the Generalist",
-    "inventory": [
+    "categories": [
       {
         "name": "Rookie DigiMemories",
         "items": [
@@ -321,7 +321,7 @@
   {
     "name": "Dave's DigiFarms",
     "description": "This shop is dedicated to DigiFarms. DigiFarms are personalized digital habitats for Digimon partners. You need to buy the initial expansions before you can upgrade them.",
-    "inventory": [
+    "categories": [
       {
         "items": [
           {
@@ -355,7 +355,7 @@
   {
     "name": "Level Up",
     "description": "This store is dedicated to digivolution. Here you may buy EP to digivolve, or related items.",
-    "inventory": [
+    "categories": [
       {
         "items": [
           {
@@ -420,7 +420,7 @@
   {
     "name": "Overload",
     "description": "",
-    "inventory": [
+    "categories": [
       {
         "name": "Rookie Base",
         "items": [
@@ -511,7 +511,7 @@
   {
     "name": "Shining Evolution",
     "description": "This shop is dedicated to all sorts of Digivolution line related items.",
-    "inventory": [
+    "categories": [
       {
         "items": [
           {
@@ -599,7 +599,7 @@
   {
     "name": "The Digital Estate",
     "description": "This shop is for all of your housing needs, whether big or small.",
-    "inventory": [
+    "categories": [
       {
         "name": "House Presets",
         "items": [
@@ -819,7 +819,7 @@
   {
     "name": "The Soul Shrine",
     "description": "A shop dedicated to all of the abilities and support items for the [Soul Artist] subclass.",
-    "inventory": [
+    "categories": [
       {
         "name": "Rookie Class",
         "items": [
@@ -1039,7 +1039,7 @@
   {
     "name": "Turbo",
     "description": "A shop dedicated to purchasing and upgrades to ones DigiCycle or DigiBeetle.",
-    "inventory": [
+    "categories": [
       {
         "items": [
           {
