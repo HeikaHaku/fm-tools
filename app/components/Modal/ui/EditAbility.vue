@@ -47,12 +47,11 @@
 </template>
 
 <script lang="ts" setup>
-  defineModel<CustomDigimonSingleForm['abilities' | 'attacks'][number]>(
-    'entry',
-    {
-      required: true,
-    },
-  );
+  const entry = defineModel<
+    CustomDigimonSingleForm['abilities' | 'attacks'][number]
+  >('entry', {
+    required: true,
+  });
 
   const props = defineProps<{
     type: 'ability' | 'attack';
