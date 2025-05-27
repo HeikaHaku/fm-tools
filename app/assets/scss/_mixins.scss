@@ -5,7 +5,7 @@
   transition: $animation $time $easing;
 }
 
-@mixin animation($time: 0.3s, $ease: ease, $iterations: infinite, $direction: alternate, $name: bounceRight, $delay: 0s) {
+@mixin animation($time: 0.3s, $ease: ease, $iterations: infinite, $direction: alternate, $name, $delay: 0s) {
   animation: $time $ease $delay $iterations $direction $name;
 }
 

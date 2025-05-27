@@ -4,7 +4,7 @@ export default defineEventHandler(async (event) => {
   await connectMongoose();
 
   const { user, isSelf, session } = await resolveUser(event);
-  const { user: sessionUser } = session!;
+  const { user: sessionUser } = session;
 
   const id = event.context.params?.id;
   const partner = event.context.params?.partner;

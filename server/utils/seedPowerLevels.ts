@@ -1,11 +1,8 @@
 import { PowerLevelModel } from '~~/server/models';
 import powerLevels from '~~/server/data/power-levels.json';
 
-let hasSeeded = false;
-
 export async function seedPowerLevels() {
-  if (hasSeeded || (await PowerLevelModel.estimatedDocumentCount()) > 0) return; // Prevent multiple seeds
-  hasSeeded = true;
+  if ((await PowerLevelModel.estimatedDocumentCount()) > 0) return; // Prevent multiple seeds
 
   console.log('Seeding power levels...');
 
@@ -16,9 +13,7 @@ export async function seedPowerLevels() {
       { upsert: true },
     ).exec();
 
-    if (seeded.upsertedCount === 0 && seeded.matchedCount === 0) {
-      hasSeeded = false; // Reset the flag on error
+    if (seeded.upsertedCount === 0 && seeded.matchedCount === 0)
       throw new Error(`Failed to seed power level: ${pl.name}`);
-    }
   }
 }

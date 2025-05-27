@@ -26,7 +26,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const shop = await ShopModel.findOne({
-    $and: [{ $or: idOrNameQuery(id, 'name') }, { 'category.name': category }],
+    $and: [{ $or: idOrNameQuery(id, 'name') }, { 'inventory.name': category }],
   });
 
   if (!shop)
@@ -70,6 +70,6 @@ export default defineEventHandler(async (event) => {
   });
 
   return {
-    message: `Category "${category}" deleted in shop "${id}"${preserveItems ? ' and items deleted' : ' and items moved to Uncategorized'}.`,
+    message: `Category "${category}" deleted in shop "${id}"${preserveItems ? ' and items moved to Uncategorized' : ' and items deleted'}.`,
   };
 });

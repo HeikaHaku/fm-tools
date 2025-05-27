@@ -1,11 +1,8 @@
 import { ShopModel } from '~~/server/models';
 import ShopList from '~~/server/data/shops.json';
 
-let hasSeeded = false;
-
 export async function seedShops() {
-  if (hasSeeded || (await ShopModel.estimatedDocumentCount()) > 0) return; // Prevent multiple seeds
-  hasSeeded = true;
+  if ((await ShopModel.estimatedDocumentCount()) > 0) return; // Prevent multiple seeds
 
   console.log('Seeding shops...');
 
@@ -40,9 +37,7 @@ export async function seedShops() {
       { upsert: true },
     ).exec();
 
-    if (seeded.upsertedCount === 0 && seeded.matchedCount === 0) {
-      hasSeeded = false; // Reset the flag on error
+    if (seeded.upsertedCount === 0 && seeded.matchedCount === 0)
       throw new Error(`Failed to seed shop: ${shop.name}`);
-    }
   }
 }

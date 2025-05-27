@@ -1,11 +1,8 @@
 import { FormulaModel } from '~~/server/models';
 import formulas from '~~/server/data/formulas.json';
 
-let hasSeeded = false;
-
 export async function seedFormulas() {
-  if (hasSeeded || (await FormulaModel.estimatedDocumentCount()) > 0) return; // Prevent multiple seeds
-  hasSeeded = true;
+  if ((await FormulaModel.estimatedDocumentCount()) > 0) return; // Prevent multiple seeds
 
   console.log('Seeding formulas...');
 
@@ -16,9 +13,7 @@ export async function seedFormulas() {
       { upsert: true },
     ).exec();
 
-    if (seeded.upsertedCount === 0 && seeded.matchedCount === 0) {
-      hasSeeded = false; // Reset the flag on error
+    if (seeded.upsertedCount === 0 && seeded.matchedCount === 0)
       throw new Error(`Failed to seed formula: ${formula.name}`);
-    }
   }
 }

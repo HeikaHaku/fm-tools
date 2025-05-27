@@ -32,7 +32,15 @@ export default defineEventHandler(async (event) => {
       message: `Shop "${id}" or Category "${category}" not found.`,
     });
 
-  shop.inventory.find((cat) => cat.name === category)?.items.push(body);
+  const categoryToUpdate = shop.inventory.find((cat) => cat.name === category);
+  if (!categoryToUpdate)
+    throw createError({
+      statusCode: 404,
+      statusMessage: 'Not Found',
+      message: `Category "${category}" not found in shop "${id}".`,
+    });
+
+  categoryToUpdate.items.push(body);
 
   await shop.save();
 

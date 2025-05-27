@@ -1,11 +1,8 @@
 import { ConfigModel } from '~~/server/models';
 import config from '~~/server/data/config.json';
 
-let hasSeeded = false;
-
 export async function seedConfig() {
-  if (hasSeeded || (await ConfigModel.estimatedDocumentCount()) > 0) return; // Prevent multiple seeds
-  hasSeeded = true;
+  if ((await ConfigModel.estimatedDocumentCount()) > 0) return; // Prevent multiple seeds
 
   console.log('Seeding config...');
 
@@ -18,10 +15,8 @@ export async function seedConfig() {
       { upsert: true },
     ).exec();
 
-    if (seeded.upsertedCount === 0 && seeded.matchedCount === 0) {
-      hasSeeded = false; // Reset the flag on error
+    if (seeded.upsertedCount === 0 && seeded.matchedCount === 0)
       throw new Error(`Failed to seed config setting: ${setting.name}`);
-    }
   }
 }
 

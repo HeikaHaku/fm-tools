@@ -5,7 +5,7 @@
         closable
         v-bind="dialogProps"
         class="cursor-pointer! [&_*]:cursor-pointer!"
-        @click:close="emit('clear')"
+        @click:close.stop="emit('clear')"
       >
         <v-tooltip activator="parent" location="bottom">
           {{ entry.description }}
@@ -19,13 +19,13 @@
       <v-divider class="mb-4" />
       <v-row dense>
         <v-col cols="12">
-          <v-text-field label="Name" outlined v-model="entry.name" />
+          <v-text-field label="Name" variant="outlined" v-model="entry.name" />
         </v-col>
 
         <v-col cols="12">
           <v-textarea
             label="Description"
-            outlined
+            variant="outlined"
             no-resize
             rows="6"
             v-model="entry.description"
@@ -48,7 +48,8 @@
 
 <script lang="ts" setup>
   const entry = defineModel<
-    CustomDigimonSingleForm['abilities' | 'attacks'][number]
+    | CustomDigimonSingleForm['abilities'][number]
+    | CustomDigimonSingleForm['attacks'][number]
   >('entry', {
     required: true,
   });

@@ -1,11 +1,8 @@
 import { ClassModel } from '~~/server/models';
 import classList from '~~/server/data/classes.json';
 
-let hasSeeded = false;
-
 export async function seedClasses() {
-  if (hasSeeded || (await ClassModel.estimatedDocumentCount()) > 0) return; // Prevent multiple seeds
-  hasSeeded = true;
+  if ((await ClassModel.estimatedDocumentCount()) > 0) return; // Prevent multiple seeds
 
   console.log('Seeding classes...');
 
@@ -40,9 +37,7 @@ export async function seedClasses() {
       { upsert: true },
     ).exec();
 
-    if (seeded.upsertedCount === 0 && seeded.matchedCount === 0) {
-      hasSeeded = false; // Reset the flag on error
+    if (seeded.upsertedCount === 0 && seeded.matchedCount === 0)
       throw new Error(`Failed to seed class: ${cls.name}`);
-    }
   }
 }

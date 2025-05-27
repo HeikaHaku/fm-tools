@@ -85,13 +85,35 @@ export default defineEventHandler(async (event) => {
   const usedCoupons: Coupon[] = [];
   const currencySpent: { [currency in Currency]?: number } = {};
 
+  const failedPurchases: CartItem[] = [];
+
   for (const cartItem of cart) {
     const { name, quantity, shop } = cartItem;
+
     if (quantity <= 0) continue;
 
     const shopMap = shopMaps.get(shop);
     const shopItem = shopMap?.get(name);
-    if (!shopItem) continue;
+    if (!shopItem) {
+      failedPurchases.push(cartItem);
+      continue;
+    }
+
+    const existingQty =
+      character.inventory
+        .find((i) => i.name === name)
+        ?.price.adjusted.reduce(
+          (sum, adjusted) => sum + adjusted.quantity,
+          0,
+        ) ?? 0;
+
+    if (shopItem.limit && existingQty + quantity > shopItem.limit) {
+      throw createError({
+        statusCode: 400,
+        statusMessage: 'Bad Request',
+        message: `Cannot purchase more than ${shopItem.limit} of ${name}`,
+      });
+    }
 
     const matchingCredits =
       discounts?.credits?.filter((c) => c.shop === shop) ?? [];
@@ -188,6 +210,13 @@ export default defineEventHandler(async (event) => {
     }
   }
 
+  if (itemsToAdd.length === 0 && failedPurchases.length > 0)
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Bad Request',
+      message: 'No valid items to add to character inventory.',
+    });
+
   character.inventory.push(...itemsToAdd);
   character.credits = character.credits.filter(
     (c) => !usedCredits.some((u) => u._id === c._id),
@@ -205,5 +234,10 @@ export default defineEventHandler(async (event) => {
       other: itemsAdded.map((i) => `${i.name} x${i.quantity}`).join(', '),
     });
 
-  return { success: true, added: itemsToAdd, spent: currencySpent };
+  return {
+    success: true,
+    added: itemsToAdd,
+    spent: currencySpent,
+    failedPurchases,
+  };
 });
