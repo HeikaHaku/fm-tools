@@ -15,7 +15,12 @@ export function idOrNameQuery<T>(id: string, fieldName: string) {
     throw new Error('Both id and fieldName are required');
   }
 
-  return Types.ObjectId.isValid(id) && new Types.ObjectId(id).toString() === id
-    ? ([{ [fieldName]: id }, { _id: id }] as FilterQuery<T>[])
-    : ([{ [fieldName]: id }] as FilterQuery<T>[]);
+  if (Types.ObjectId.isValid(id)) {
+    // Validate that the ObjectId string representation matches input
+    const objectId = new Types.ObjectId(id);
+    if (objectId.toString() === id) {
+      return [{ _id: id }, { [fieldName]: id }] as FilterQuery<T>[];
+    }
+  }
+  return [{ [fieldName]: id }] as FilterQuery<T>[];
 }

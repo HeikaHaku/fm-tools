@@ -6,8 +6,8 @@
 }
 
 @mixin animation($time: 0.3s, $ease: ease, $iterations: infinite, $direction: alternate, $name, $delay: 0s) {
-  animation: $time $ease $delay $iterations $direction $name;
-}
+  animation: $name $time $ease $delay $iterations $direction;
+ }
 
 @mixin customAnimation($name) {
   @-webkit-keyframes #{$name} {
