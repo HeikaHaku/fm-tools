@@ -1,6 +1,7 @@
 import mongoose, { Schema, model, type Model } from 'mongoose';
 
 const CustomDigimonSchema = new Schema<CustomDigimon>({
+  type: { type: String, required: true, default: 'Digimon' },
   creator: { type: mongoose.Types.ObjectId, ref: 'User', index: true },
   custom: { type: Boolean, required: true, default: true },
   forms: {
