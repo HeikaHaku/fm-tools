@@ -4,6 +4,14 @@ import { Audits } from '~~/server/models';
 export default defineEventHandler(async (event) => {
   await connectMongoose();
 
+  const { user } = await requireRole('Staff', event);
+  if (!user)
+    throw createError({
+      statusCode: 401,
+      statusMessage: 'Unauthorized',
+      message: 'You must be logged in to access this resource',
+    });
+
   const query = getQuery(event);
   const search = (query.search as string)?.trim() || null;
   const page = Math.max(parseInt(query.page as string) || 1, 1);
@@ -27,9 +35,13 @@ export default defineEventHandler(async (event) => {
       new Set([...directIndexes, ...compoundIndexes]),
     );
 
+    // Escape special regex characters
+    const escapedSearch = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     if (indexableFields.length > 0)
       for (const field of indexableFields)
-        searchConditions.push({ [field]: { $regex: search, $options: 'i' } });
+        searchConditions.push({
+          [field]: { $regex: escapedSearch, $options: 'i' },
+        });
   }
 
   const searchQuery = searchConditions.length ? { $or: searchConditions } : {};

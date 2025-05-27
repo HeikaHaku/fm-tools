@@ -21,7 +21,8 @@ export default defineEventHandler(async (event) => {
 
   const body = result.data;
 
-  // Not strictly required, but doing a spread to show it's meant to be an array
+  // Not strictly required, but spreading to show it's meant to be an array
+  // Using create instead of insertMany to run the pre-save hooks
   const shops = await ShopModel.create<Shop>(...body);
 
   if (!shops) {
@@ -36,7 +37,7 @@ export default defineEventHandler(async (event) => {
 
   await Audits.create({
     member: user.name,
-    action: `Uploaded ${shops.length} Shop${shops.length === 1 ? 's' : ''}`,
+    action: `Uploaded ${shops.length} Shop${shops.length === 1 ? '' : 's'}`,
     other: names,
   });
 
