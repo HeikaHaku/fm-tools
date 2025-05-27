@@ -29,12 +29,11 @@ export default defineEventHandler(async (event) => {
 
   if (isSelf) await user!.set(body).save();
   else {
-    const newRole: RoleType = role!;
     const sessionRole = runtimeTypes.RoleType.indexOf(sessionUser!.role);
     if (
-      runtimeTypes.RoleType.indexOf(role!) > sessionRole ||
-      runtimeTypes.RoleType.indexOf(user!.role) > sessionRole ||
-      (newRole !== user!.role && user!.role === 'Root')
+      runtimeTypes.RoleType.indexOf(role) > sessionRole ||
+      runtimeTypes.RoleType.indexOf(user.role) > sessionRole ||
+      (role !== user.role && user.role === 'Root')
     )
       throw createError({
         statusCode: 403,
@@ -43,7 +42,7 @@ export default defineEventHandler(async (event) => {
       });
     await user!
       .set({
-        ...(newRole === user!.role ? {} : { role: newRole }),
+        ...(role === user!.role ? {} : { role }),
         currencies,
         ...body,
       })
