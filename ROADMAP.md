@@ -16,3 +16,11 @@ Here's a roadmap to the next stable build.
 | 2.0.0-rc.1      | Unit Tests                                                    | :x:                |
 | 2.0.0-rc.2      | Code cleanup/refactoring, if needed                           | :x:                |
 
+## Stable
+| Version | Description             | Finished           |
+| ------- | ----------------------- | ------------------ |
+| 1.0.0   | Original Release        | :white_check_mark: |
+| 2.0.0   | Nuxt rebuild            | :x:                |
+| 2.1.0   | Discounts               | :x:                |
+| 2.2.0   | Card System             | :x:                |
+| 2.3.0   | End of Topic Calculator | :x:                |
