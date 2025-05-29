@@ -1,4 +1,8 @@
 # Roadmap
+> :white_check_mark: = Finished
+> :x: = Not finished
+> :no_entry_sign: = Abandoned
+
 ## Beta
 
 Here's a roadmap to the next stable build.
