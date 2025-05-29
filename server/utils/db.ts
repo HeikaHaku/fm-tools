@@ -5,6 +5,7 @@ let isConnected = false;
 
 export async function connectMongoose() {
   if (isConnected) return;
+  isConnected = true;
   console.log('Connecting to database');
 
   try {
@@ -24,9 +25,8 @@ export async function connectMongoose() {
     await mongoose.connect(mongoUri);
 
     console.log('Connected to MongoDB');
-
-    isConnected = true;
   } catch (err) {
     console.error('Error', err);
+    isConnected = false;
   }
 }

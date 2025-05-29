@@ -11,11 +11,12 @@ export default defineEventHandler(async (event) => {
   const exists = await Users.exists({ _id: session.user.id });
   if (!exists) {
     await clearUserSession(event);
-    throw createError({
-      statusCode: 401,
-      statusMessage: 'Unauthorized',
-      message: 'User not found. Please log in again.',
-    });
+    return;
+    // throw createError({
+    //   statusCode: 401,
+    //   statusMessage: 'Unauthorized',
+    //   message: 'User not found. Please log in again.',
+    // });
   }
 
   const now = Date.now();
@@ -23,11 +24,12 @@ export default defineEventHandler(async (event) => {
 
   if (now > expires) {
     await clearUserSession(event);
-    throw createError({
-      statusCode: 401,
-      statusMessage: 'Unauthorized',
-      message: 'Session expired. Please log in again.',
-    });
+    return;
+    // throw createError({
+    //   statusCode: 401,
+    //   statusMessage: 'Unauthorized',
+    //   message: 'Session expired. Please log in again.',
+    // });
   }
 
   // Optional: Refresh session expiration time
