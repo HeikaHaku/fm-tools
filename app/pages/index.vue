@@ -1,5 +1,8 @@
 <template>
-  <!-- <v-row align="center" justify="center" no-gutters>
+  <v-container
+    class="fill-height d-flex flex-column align-center justify-center text-center"
+  >
+    <!-- <v-row align="center" justify="center" no-gutters>
     <v-card class="pa-16">
       <p>Welcome to Haku's Fragmented Memories RP Toolkit.</p>
       Select a tool from the Navbar or click
@@ -13,10 +16,6 @@
       </p>
     </v-card>
   </v-row> -->
-
-  <v-container
-    class="fill-height d-flex flex-column align-center justify-center text-center"
-  >
     <v-card elevation="1" class="pa-8 rounded-xl" max-width="600">
       <v-card-title class="text-h4 font-weight-medium text-wrap">
         Welcome to the Fragmented Memories Toolkit
@@ -32,7 +31,7 @@
       <v-row dense justify="center">
         <v-col v-if="loggedIn" cols="12" sm="6">
           <v-btn
-            to="/characters"
+            :to="`/profile/${user!.name}/?tab=characters`"
             color="primary"
             block
             variant="flat"
@@ -78,7 +77,7 @@
     icon: 'mdi-home',
   });
 
-  const { loggedIn } = useUserSession();
+  const { loggedIn, user } = useUserSession();
 </script>
 
 <style lang="scss" scoped>
