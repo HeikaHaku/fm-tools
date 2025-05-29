@@ -1,6 +1,7 @@
 <template>
   <v-dialog
     class="max-w-[1200px]"
+    v-model="open"
     @after-leave="((characters = []), addCharacter())"
   >
     <template #activator="{ props }">
@@ -158,6 +159,8 @@
   const characters = ref([] as Character[]);
   const selected = ref(0);
 
+  const open = ref(false);
+
   addCharacter();
 
   function addCharacter() {
@@ -173,6 +176,7 @@
     if (characters.value.length === 0) return;
     for (const character of characters.value)
       await userStore.addCharacter('me', character);
+    open.value = false;
   }
 
   const getName = (character: Character | Partner, index: number) =>
