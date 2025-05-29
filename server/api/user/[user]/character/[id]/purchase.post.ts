@@ -1,3 +1,4 @@
+import type { ZodType } from 'zod/v4';
 import { Audits, ShopModel, ConfigModel } from '~~/server/models';
 
 function flattenShopInventory(
@@ -20,6 +21,15 @@ function hasAll<T extends Discount>(
   return used.every((u) => owned.some((o) => compare(o, u)));
 }
 
+const cartItemSchema = z.array(
+  z.object({
+    name: z.string(),
+    quantity: z.number().int().positive(),
+    shop: z.string(),
+    user: z.string(),
+  }),
+) satisfies ZodType<CartItem[]>;
+
 export default defineEventHandler(async (event) => {
   await connectMongoose();
 
@@ -34,10 +44,21 @@ export default defineEventHandler(async (event) => {
       message: 'Character ID is required',
     });
 
-  const { cart, discounts } = await readBody<{
+  const { cart: body, discounts } = await readBody<{
     cart: CartItem[];
     discounts?: { coupons?: Coupon[]; credits?: Credit[] };
   }>(event);
+
+  const result = cartItemSchema.safeParse(body);
+  if (!result.success)
+    return createError({
+      statusCode: 400,
+      statusMessage: 'Bad Request',
+      message: 'Invalid cart data',
+      data: z.treeifyError(result.error),
+    });
+
+  const cart = result.data;
 
   if (!cart || cart.length === 0)
     throw createError({

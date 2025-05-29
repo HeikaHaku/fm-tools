@@ -129,31 +129,49 @@ export const useUserStore = defineStore('user', () => {
     character: NonNullable<Character['_id']>,
     cart: CartItem[],
     discounts?: { coupons?: Coupon[]; credits?: Credit[] },
-  ) =>
-    await useFetch(`/api/user/${user}/character/${character}/purchase`, {
-      method: 'POST',
-      body: { cart, discounts },
-    });
+  ) => {
+    const ret = await useFetch(
+      `/api/user/${user}/character/${character}/purchase`,
+      {
+        method: 'POST',
+        body: { cart, discounts },
+      },
+    );
+
+    await fetchMe();
+
+    return ret;
+  };
 
   const sell = async (
     user: 'me' | User['name'] | NonNullable<User['_id']>,
     character: NonNullable<Character['_id']>,
     cart: CartItem[],
-  ) =>
-    await useFetch(`/api/user/${user}/character/${character}/sell`, {
-      method: 'POST',
-      body: { cart },
-    });
+  ) => {
+    const ret = await useFetch(
+      `/api/user/${user}/character/${character}/sell`,
+      {
+        method: 'POST',
+        body: { cart },
+      },
+    );
+
+    await fetchMe();
+
+    return ret;
+  };
 
   async function addToCart(
     item: CartItem,
     price: CartItemPrice,
     type: CartType,
   ) {
-    const name = `${item.shop}//${item.name}`;
-    if (name in cart.value[type].items)
-      cart.value[type].items[name]!.quantity += item.quantity;
-    else cart.value[type].items[name] = item;
+    const name = type === 'buy' ? `${item.shop}//${item.name}` : item.name;
+    if (name in cart.value[type].items) {
+      if (type === 'buy')
+        cart.value[type].items[name]!.quantity += item.quantity;
+      else cart.value[type].items[name]!.quantity = item.quantity;
+    } else cart.value[type].items[name] = item;
     cart.value[type].prices[name] = price;
   }
 
@@ -163,7 +181,7 @@ export const useUserStore = defineStore('user', () => {
   }
 
   async function removeFromCart(item: CartItem, type: CartType) {
-    const name = `${item.shop}//${item.name}`;
+    const name = type === 'buy' ? `${item.shop}//${item.name}` : item.name;
     // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
     if (name in cart.value[type].items) delete cart.value[type].items[name];
     // eslint-disable-next-line @typescript-eslint/no-dynamic-delete

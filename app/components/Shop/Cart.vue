@@ -39,6 +39,7 @@
             </v-btn>
           </div>
           <div
+            v-if="mode === 'buy'"
             :class="[
               'text-sm',
               'text-center',
@@ -53,8 +54,14 @@
             Quantity: {{ item.item.quantity }}
           </div>
           <div v-if="item.item.quantity > 1" class="font-semibold">
-            Subtotal: {{ formatter(item.item.quantity * item.price.price) }}
-            {{ item.price.currency }}
+            Subtotal:
+            <span v-if="mode === 'buy'">
+              {{ formatter(item.item.quantity * item.price.price) }}
+              {{ item.price.currency }}
+            </span>
+            <span v-else>
+              {{ formatter(item.price.price) }}
+            </span>
           </div>
         </div>
 
@@ -68,6 +75,7 @@
             density="compact"
             hide-details
             mandatory
+            :disabled="mode === 'sell'"
             v-model="item.item.character"
           />
         </div>
@@ -100,10 +108,17 @@
                 &rightarrow;
                 <span
                   :class="{
-                    'text-red-500': funds[currency]! - amount! < 0,
+                    'text-red-500':
+                      mode === 'buy' && funds[currency]! - amount! < 0,
+                    'text-green-500': mode === 'sell',
                   }"
                 >
-                  {{ formatter(funds[currency]! - amount!) }} {{ currency }}
+                  {{
+                    formatter(
+                      funds[currency]! - amount! * (mode === 'sell' ? -1 : 1),
+                    )
+                  }}
+                  {{ currency }}
                 </span>
               </div>
             </template>
@@ -225,7 +240,8 @@
       (acc, price) => {
         acc[price.currency] =
           price.currency in acc
-            ? acc[price.currency]! + price.price
+            ? acc[price.currency]! +
+              price.price * (props.mode === 'sell' ? 1 : price.quantity)
             : price.price;
         return acc;
       },
@@ -238,6 +254,7 @@
 
   const hasFunds = computed(() => {
     if (!loggedIn.value) return false;
+    if (props.mode === 'sell') return true;
 
     return Object.entries(total.value).every(([currency, amount]) => {
       const userAmount = funds.value[currency as Currency];
@@ -256,6 +273,16 @@
     }
   });
 
+  watch(
+    items,
+    (newItems) => {
+      if (newItems.length === 0) {
+        active.value = false;
+      }
+    },
+    { immediate: true },
+  );
+
   const canPurchase = computed(() => {
     if (!loggedIn.value) return false;
 
@@ -272,12 +299,23 @@
 
     const cb = props.mode === 'buy' ? userStore.purchase : userStore.sell;
 
+    let hasError = false;
+
     for (const [character, items] of Object.entries(grouped)) {
       const { error } = await cb('me', character, items!);
 
       if (error.value) {
+        hasError = true;
         console.error(error.value);
       }
+    }
+
+    if (!hasError) {
+      userStore.clearCart(props.mode);
+      active.value = false;
+    } else {
+      // Handle error (e.g., show a notification)
+      console.error('Transaction failed');
     }
   }
 </script>

@@ -228,7 +228,7 @@ declare interface ConfigSetting extends WithId {
 declare interface CartItem {
   name: string;
   quantity: number;
-  shop: string;
+  shop?: string; // Required for purchases, not for selling
   character?: NonNullable<Character['_id']>;
 }
 
@@ -238,6 +238,7 @@ declare type CartItemPrice = {
   price: number;
   currency: Currency;
   limit?: number;
+  quantity: number;
 };
 
 declare interface CartStoreState {

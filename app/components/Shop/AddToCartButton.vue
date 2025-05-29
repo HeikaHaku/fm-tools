@@ -72,6 +72,7 @@
       price: props.item.price,
       currency: props.currency || 'Bits',
       limit: props.item.limit,
+      quantity: props.quantity,
     };
 
     userStore.addToCart(item, price, 'buy');
