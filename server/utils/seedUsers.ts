@@ -16,9 +16,11 @@ export async function seedUsers() {
             name: username.trim(),
             email: email.trim(),
             currencies: {
-              Bits: 3e18,
-              Digitokens: 3e18,
+              Bits: 3e15,
+              Digitokens: 3e15,
             },
+            avatar:
+              'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
             characters:
               // Dummy Data for testing
               process.env.NODE_ENV !== 'production'
@@ -89,12 +91,21 @@ export async function seedUsers() {
                             'Increases the capacity for Home Server rooms by 1. The owner is then free to customize this new room however they like.',
                           price: {
                             base: 1500,
-                            adjusted: [{ price: 1500, quantity: 3 }],
+                            adjusted: [
+                              { price: 1500, quantity: 3 },
+                              { price: 1000, quantity: 4 },
+                              { price: 1200, quantity: 5 },
+                              { price: 800, quantity: 6 },
+                              { price: 600, quantity: 7 },
+                              { price: 500, quantity: 8 },
+                            ],
                             currency: 'Bits',
                           },
                           type: 'Misc',
                           limit: 0,
                           veteran: false,
+                          image:
+                            'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
                         },
                         {
                           name: 'Angemon DigiMemory',
@@ -160,6 +171,8 @@ export async function seedUsers() {
                           type: 'Misc',
                           limit: 1,
                           veteran: true,
+                          image:
+                            'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
                         },
                         {
                           name: 'Hacker Level Two: Local Access Key',
@@ -231,6 +244,7 @@ export async function seedUsers() {
                       coupons: [],
                       credits: [],
                     },
+
                     {
                       name: { first: 'Eos', last: 'Hawke' },
                       gender: 'Female',
@@ -268,6 +282,71 @@ export async function seedUsers() {
                         },
                         {
                           name: { first: 'Kuro' },
+                          gender: 'Female',
+                          classes: [{ class: 'Partner Digimon' }],
+                          line: {
+                            'Fresh/Baby I': ['YukimiBotamon'],
+                            'In-Training/Baby II': ['Nyaromon'],
+                            'Rookie/Child': ['Salamon'],
+                            'Champion/Adult': ['Gatomon'],
+                            'Ultimate/Perfect': ['Angewomon'],
+                            'Mega/Ultimate': ['Ophanimon'],
+                            'Ultra/Super Ultimate': [],
+                            Armor: [],
+                          },
+                          personality: 'Blah',
+                          history: 'Blah',
+                          appearance: 'Blah',
+                          type: 'Digimon',
+                          currentForm: 'Gatomon',
+                          mainForm: 'Gatomon',
+                          defining: 'Scar',
+                        },
+                      ],
+                      ep: 3000,
+                      inventory: [],
+                      veteran: { value: false },
+                      coupons: [],
+                      credits: [],
+                    },
+
+                    {
+                      name: { first: 'Ashley', last: 'Hawke' },
+                      gender: 'Female',
+                      classes: [
+                        { class: 'Hunter', subclass: 'Medium' },
+                        { class: 'Summoner', subclass: 'Xros Summoner' },
+                      ],
+                      personality: 'Blah',
+                      history: 'Blah',
+                      appearance: 'Blah',
+                      type: 'Human',
+                      age: 18,
+                      partners: [
+                        {
+                          name: { first: 'White' },
+                          gender: 'Female',
+                          classes: [{ class: 'Partner Digimon' }],
+                          line: {
+                            'Fresh/Baby I': ['YukimiBotamon'],
+                            'In-Training/Baby II': ['Nyaromon'],
+                            'Rookie/Child': ['Salamon'],
+                            'Champion/Adult': ['BlackGatomon'],
+                            'Ultimate/Perfect': ['LadyDevimon'],
+                            'Mega/Ultimate': ['Lilithmon'],
+                            'Ultra/Super Ultimate': [],
+                            Armor: [],
+                          },
+                          personality: 'Blah',
+                          history: 'Blah',
+                          appearance: 'Blah',
+                          type: 'Digimon',
+                          currentForm: 'BlackGatomon',
+                          mainForm: 'BlackGatomon',
+                          defining: 'Scar',
+                        },
+                        {
+                          name: { first: 'Black' },
                           gender: 'Female',
                           classes: [{ class: 'Partner Digimon' }],
                           line: {
