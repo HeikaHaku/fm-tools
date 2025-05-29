@@ -79,29 +79,50 @@
       <v-container fluid fill-height class="pa-6 relative">
         <NuxtPage />
 
-        <v-badge
-          v-if="cartSize.buy > 0"
-          color="error"
-          :content="cartSize.buy"
-          class="absolute top-6 right-6"
-        >
-          <v-btn
-            stacked
-            size="x-small"
-            rounded="circle"
-            density="default"
-            class="h-12! w-12! max-h-12! max-w-12! min-w-0!"
-            @click="cartState = { mode: 'buy', active: true }"
-          >
-            <v-icon class="text-2xl!">mdi-cart-variant</v-icon>
-          </v-btn>
-        </v-badge>
+        <ClientOnly>
+          <div class="absolute top-0 right-0 mr-6 mt-6 flex flex-col gap-4">
+            <v-badge
+              v-if="cartSize.buy > 0"
+              color="error"
+              :content="cartSize.buy"
+            >
+              <v-btn
+                stacked
+                size="x-small"
+                rounded="circle"
+                density="default"
+                class="h-12! w-12! max-h-12! max-w-12! min-w-0!"
+                @click="cartState = { mode: 'buy', active: true }"
+              >
+                <v-icon class="text-2xl!">mdi-cart-variant</v-icon>
+              </v-btn>
+            </v-badge>
 
-        <ShopCart
-          v-if="cartSize.buy > 0 || cartSize.sell > 0"
-          :mode="cartState.mode"
-          v-model:active="cartState.active"
-        />
+            <v-badge
+              v-if="cartSize.sell > 0"
+              color="error"
+              :content="cartSize.sell"
+            >
+              <v-btn
+                stacked
+                size="x-small"
+                rounded="circle"
+                density="default"
+                class="h-12! w-12! max-h-12! max-w-12! min-w-0!"
+                color="error"
+                @click="cartState = { mode: 'sell', active: true }"
+              >
+                <v-icon class="text-2xl!">mdi-cart-variant</v-icon>
+              </v-btn>
+            </v-badge>
+          </div>
+
+          <ShopCart
+            v-if="cartSize.buy > 0 || cartSize.sell > 0"
+            :mode="cartState.mode"
+            v-model:active="cartState.active"
+          />
+        </ClientOnly>
       </v-container>
     </v-main>
   </v-app>
