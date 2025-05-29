@@ -81,40 +81,21 @@
 
         <ClientOnly>
           <div class="absolute top-0 right-0 mr-6 mt-6 flex flex-col gap-4">
-            <v-badge
-              v-if="cartSize.buy > 0"
-              color="error"
-              :content="cartSize.buy"
-            >
-              <v-btn
-                stacked
-                size="x-small"
-                rounded="circle"
-                density="default"
-                class="h-12! w-12! max-h-12! max-w-12! min-w-0!"
-                @click="cartState = { mode: 'buy', active: true }"
-              >
-                <v-icon class="text-2xl!">mdi-cart-variant</v-icon>
-              </v-btn>
-            </v-badge>
-
-            <v-badge
-              v-if="cartSize.sell > 0"
-              color="error"
-              :content="cartSize.sell"
-            >
-              <v-btn
-                stacked
-                size="x-small"
-                rounded="circle"
-                density="default"
-                class="h-12! w-12! max-h-12! max-w-12! min-w-0!"
-                color="error"
-                @click="cartState = { mode: 'sell', active: true }"
-              >
-                <v-icon class="text-2xl!">mdi-cart-variant</v-icon>
-              </v-btn>
-            </v-badge>
+            <template v-for="(value, key) in cartSize" :key="key">
+              <v-badge v-if="value > 0" color="error" :content="value">
+                <v-btn
+                  stacked
+                  size="x-small"
+                  rounded="circle"
+                  density="default"
+                  class="h-12! w-12! max-h-12! max-w-12! min-w-0!"
+                  :color="key === 'buy' ? 'primary' : 'error'"
+                  @click="cartState = { mode: key, active: true }"
+                >
+                  <v-icon class="text-2xl!">mdi-cart-variant</v-icon>
+                </v-btn>
+              </v-badge>
+            </template>
           </div>
 
           <ShopCart
