@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Child",
+    "value": 10,
+    "localized": "Rookie"
+  },
+  {
+    "name": "Adult",
+    "value": 30,
+    "localized": "Champion"
+  },
+  {
+    "name": "Perfect",
+    "value": 90,
+    "localized": "Ultimate"
+  },
+  {
+    "name": "Ultimate",
+    "value": 270,
+    "localized": "Mega"
+  },
+  {
+    "name": "Super Ultimate",
+    "value": 810,
+    "localized": "Ultra"
+  }
+]

@@ -1,0 +1,1187 @@
+[
+  {
+    "name": "Cheat Codes",
+    "description": "This shop is dedicated all items relating to the Materializer subclass.",
+    "categories": [
+      {
+        "items": [
+          {
+            "name": "Hacker Level One: User Access Key",
+            "description": "A hacker at this level has only just started developing their hacking abilities and as a result, only have access to the very surface of the Digital World's data. Hacks at this level often involve shabby equipment, throw-able projectiles, melee weapons or minor area of effect hacks. Allows the hacker to create armor capable of withstanding rookie level attacks with a hack allows the hacker to create a weapon capable of piercing rookie level defenses with a hack allows the hacker to hack any solid material in a 1-meter radius from the point they stand, including above and below them. Any hacks the hacker uses will last 3 turns or until the hacker cancels the hack (whichever is shorter.) A hacker may use up to 3 hacks at a time. Note that equipping oneself with a weapon counts as one hack and equipping oneself in an armor set counts as another. Area of effects attacks as well as attacks in general count as one hack.",
+            "price": 1500,
+            "limit": 1,
+            "veteran": true
+          },
+          {
+            "name": "Hacker Level Two: Local Access Key",
+            "description": "A Hacker at level two has had some experimenting with the Digital Worlds data and as a result, has now achieved the feat of being able to dig deeper into the Digital World's data. Hacks at this level often result in decent equipment, the ability to develop large but uncomplicated structures (such as walls or barriers) as well as traps and larger but relatively uncomplicated area of effects (such as causing objects to fall or landslides.)Weapons may involve guns or similar weapons. Allows you to create armor capable of withstanding champion level attacks through your hacks. Allows you to create a weapon capable of piercing through champion level defenses. Allows the hacker to hack any solid material in a 5 meter radius from the point they stand, including above and below. Any hacks the hacker uses will last 4 turns or until the hacker cancels the hack (whichever is shorter.) A hacker may use up to 4 hacks at a time. Note that equipping oneself with a weapon counts as one hack and equipping oneself in an armor set counts as another. Area of effects attacks as well as attacks in general count as one hack. Note: The person must have already bought Hacker Level One for the character in question.",
+            "price": 3000,
+            "limit": 1,
+            "veteran": true
+          },
+          {
+            "name": "Hacker Level Three: Server Access Key",
+            "description": "A hacker at this level is no longer a novice and can access a significant amount of the Digital World's data, reaching new layers of Digicode as a result. Allows for the creation of simple machinery as well as energy weapons (such as flamethrowers or guns that shoot electrical pulses), ballista and other powerful stationary weaponry. Allows simplistic vehicles. Allows hackers to change the very properties of the area within their range. Allows you to create armor capable of withstanding ultimate level attacks through your hacks. Allows you to create a weapon capable of piercing through ultimate level defenses. Allows the hacker to hack any solid material in a 20 meter radius from the point they stand, including above and below. Any hacks the hacker uses will last 5 turns or until the hacker cancels the hack (whichever is shorter.) A hacker may give themselves the ability of flight up to the speed of an ultimate level. A hacker may use up to 5 hacks at a time. Note that equipping oneself with a weapon counts as one hack and equipping oneself in an armor set counts as another. Area of effects attacks as well as attacks in general count as one hack. Ability to fly also counts as a hack.Note: The player must have already bought Hacker Level Two for the character in question.",
+            "price": 6000,
+            "limit": 1,
+            "veteran": true
+          },
+          {
+            "name": "Hacker Level Four: Admin Access Key",
+            "description": "Having achieved an expert level at their hacking abilities, Hackers at this level have access to the majority of the Digital World's with their skills. This allows them to pull off power armor, tanks and similar vehicles with their hacks. They can now cause minor natural disaster effects with their area of effects within their range. Elaborate walled defenses or buildings can be built with these hacks, as well as mobile weaponry and other complex machinery. Allows you to create armor capable of withstanding mega level attacks through your hacks. Allows you to create a weapon capable of piercing through mega level defenses. Allows the hacker to hack any solid material in a 100 meter radius from the point they are standing, including above and below. Any hacks the hacker uses will last 6 turns or until the hacker cancels the hack (whichever is shorter.) A hacker may give themselves the ability of flight up to the speed of a mega level. A hacker may use up to 5 hacks at a time. Note that equipping oneself with a weapon counts as one hack and equipping oneself in an armor set counts as another. Area of effects attacks as well as attacks in general count as one hack. Ability to fly also counts as a hack. Note: The player must have already bought Hacker Level Three for the character in question.",
+            "price": 18000,
+            "limit": 1,
+            "veteran": true
+          },
+          {
+            "name": "Hacker Level Five: Root Access Key",
+            "description": "Having achieved mastery at hacking, a hacker of this level can access almost all the data in the Digital World with their abilities. What they can do with their skills is limited only by their imagination (and the hacking rules.) Allows you to create armor capable of withstanding ultra level attacks through your hacks. Allows you to create a weapon capable of piercing through ultra level defenses. Allows the hacker to hack any solid material in a 500 meter radius from the point they are standing, including above and below. Any hacks the hacker uses will last 7 turns or until the hacker cancels the hack (whichever is shorter.) A hacker may give themselves the ability of flight up to the speed of an ultra level. A hacker may use up to 6 hacks at a time. Note that equipping oneself with a weapon counts as one hack and equipping oneself in an armor set counts as another. Area of effects attacks as well as attacks in general count as one hack. Ability to fly also counts as a hack.Note: The player must have already bought Hacker Level Four for the character in question.",
+            "price": 54000,
+            "limit": 1,
+            "veteran": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cutemon's DigiMemories",
+    "description": "This shop is dedicated to all of the items relating to the Generalist",
+    "categories": [
+      {
+        "name": "Rookie DigiMemories",
+        "items": [
+          {
+            "name": "Agumon DigiMemory",
+            "description": "Summons an Agumon to your aid. Agumon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Armadillomon DigiMemory",
+            "description": "Summons an Armadillomon to your aid. Armadillomon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Biyomon DigiMemory",
+            "description": "Summons a Biyomon to your aid. Biyomon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "DemiDevimon DigiMemory",
+            "description": "Summons a DemiDevimon to your aid. DemiDevimon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Gabumon DigiMemory",
+            "description": "Summons a Gabumon to your aid. Gabumon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Gaomon DigiMemory",
+            "description": "Summons a Gaomon to your aid. Gaomon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Gomamon DigiMemory",
+            "description": "Summons a Gomamon to your aid. Gomamon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Guilmon DigiMemory",
+            "description": "Summons a Guilmon to your aid. Guilmon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Hawkmon DigiMemory",
+            "description": "Summons a Hawkmon to your aid. Hawkmon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Impmon DigiMemory",
+            "description": "Summons an Impmon to your aid. Impmon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Kamemon DigiMemory",
+            "description": "Summons a Kamemon to your aid. Kamemon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Kudamon DigiMemory",
+            "description": "Summons a Kudamon to your aid. Kudamon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Lalamon DigiMemory",
+            "description": "Summons a Lalamon to your aid. Lalamon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Lopmon DigiMemory",
+            "description": "Summons a Lopmon to your aid. Lopmon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Palmon DigiMemory",
+            "description": "Summons a Palmon to your aid. Palmon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Patamon DigiMemory",
+            "description": "Summons a Patamon to your aid. Patamon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "PawnChessmon(Black) DigiMemory",
+            "description": "Summons a PawnChessmon(Black) to your aid. PawnChessmon(Black) lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "PawnChessmon(White) DigiMemory",
+            "description": "Summons a PawnChessmon(White) to your aid. PawnChessmon(White) lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Renamon DigiMemory",
+            "description": "Summons a Renamon to your aid. Renamon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Salamon DigiMemory",
+            "description": "Summons a Salamon to your aid. Salamon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Tentomon DigiMemory",
+            "description": "Summons a Tentomon to your aid. Tentomon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Terriermon DigiMemory",
+            "description": "Summons a Terriermon to your aid. Terriermon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Veemon DigiMemory",
+            "description": "Summons a Veemon to your aid. Veemon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Wormmon DigiMemory",
+            "description": "Summons a Wormmon to your aid. Wormmon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 500,
+            "limit": 0
+          }
+        ]
+      },
+      {
+        "name": "Champion DigiMemories",
+        "items": [
+          {
+            "name": "Angemon DigiMemory",
+            "description": "Summons an Angemon to your aid. Angemon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Ankylomon DigiMemory",
+            "description": "Summons an Ankylomon to your aid. Ankylomon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Aquilamon DigiMemory",
+            "description": "Summons an Aquilamon to your aid. Aquilamon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Birdramon DigiMemory",
+            "description": "Summons a Birdramon to your aid. Birdramon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Devimon DigiMemory",
+            "description": "Summons a Devimon to your aid. Devimon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Exveemon DigiMemory",
+            "description": "Summons an Exveemon to your aid. Exveemon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Gaogamon DigiMemory",
+            "description": "Summons a Gaogamon to your aid. Gaogamon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass. ",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Gargomon DigiMemory",
+            "description": "Summons a Gargomon to your aid. Gargomon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Garurumon DigiMemory",
+            "description": "Summons a Garurumon to your aid. Garurumon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Gatomon DigiMemory",
+            "description": "Summons a Gatomon to your aid. Gatomon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "GeoGreymon DigiMemory",
+            "description": "Summons a GeoGreymon to your aid. GeoGreymon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Greymon DigiMemory",
+            "description": "Summons a Greymon to your aid. Greymon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Growlmon DigiMemory",
+            "description": "Summons a Growlmon to your aid. Growlmon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Ikkakumon DigiMemory",
+            "description": "Summons an Ikkakumon to your aid. Ikkakumon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Kabuterimon DigiMemory",
+            "description": "Summons a Kabuterimon to your aid. Kabuterimon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Kyubimon DigiMemory",
+            "description": "Summons a Kyubimon to your aid. Kyubimon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Stingmon DigiMemory",
+            "description": "Summons a Stingmon to your aid. Stingmon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Sunflowmon DigiMemory",
+            "description": "Summons a Sunflowmon to your aid. Sunflowmon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Togemon DigiMemory",
+            "description": "Summons a Togemon to your aid. Togemon lasts three turns including the one summoned, after which the Digimon disappears. This item is reusable, although it can only be used once per topic per copy of this item. Can only be used by somebody of the [Composer] subclass.",
+            "price": 1000,
+            "limit": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Dave's DigiFarms",
+    "description": "This shop is dedicated to DigiFarms. DigiFarms are personalized digital habitats for Digimon partners. You need to buy the initial expansions before you can upgrade them.",
+    "categories": [
+      {
+        "items": [
+          {
+            "name": "Home Server DigiFarm (Initial Expansion)",
+            "description": "Allows a home DigiFarm to be set up inside your home, adding digital rooms to your home. These rooms can be individually decorated to resemble both real world homes and areas in the Digital World. Has two rooms by default.",
+            "price": 3000,
+            "limit": 1
+          },
+          {
+            "name": "Home Server Capacity Upgrade",
+            "description": "Increases the capacity for Home Server rooms by 1. The owner is then free to customize this new room however they like.",
+            "price": 1500,
+            "limit": 0
+          },
+          {
+            "name": "Mobile DigiFarm (Initial Expansion)",
+            "description": "Allows a Mobile DigiFarm inside one's digivice or other portable handheld device of choice. The rooms lack the variety that the Home Servers have and Digimon cannot live in these environment indefinitely, but it allows Digimon to travel around with one's self without raising any suspicion or inconvenience. Starts with 1 room.",
+            "price": 5000,
+            "limit": 1
+          },
+          {
+            "name": "Mobile Server Capacity Upgrade",
+            "description": "Increases the capacity for the Mobile DigiFarm by 1.",
+            "price": 2500,
+            "limit": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Level Up",
+    "description": "This store is dedicated to digivolution. Here you may buy EP to digivolve, or related items.",
+    "categories": [
+      {
+        "items": [
+          {
+            "name": "Energy Point",
+            "description": "Energy Points represent willpower and emotion. They are used to Digivolve Digimon in a topic to forms greater than Rookie. At the end of a topic, they are restored to the amount at the beginning of the topic and all evolutions are reset.",
+            "price": 100,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Permanent Digivolution: Fresh to In-training",
+            "description": "Useful if you're starting from Egg. Grants permanent Digivolution for one character from Fresh to In-training. One use only.",
+            "price": 500,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Permanent Digivolution: In-Training to Rookie.",
+            "description": "Useful if you're starting lower than Rookie. Must have In-Training as main form prior to use. Grants permanent digivolution from In-training to Rookie for one character. One time use only.",
+            "price": 1000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Alternate Evolution: Rookie to Champion",
+            "description": "An alternate way to reach Champion without the use of EP. Lacks the flexibility that comes with EP, but allows a Digimon or Bio-warrior to stay in Champion form indefinitely without using EP. Useful for those who wish to have a Champion or higher level form as their main form. Applies to one Digimon line. This item is one time use.",
+            "price": 3000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Alternate Evolution: Champion to Ultimate",
+            "description": "An alternate way to reach Ultimate without the use of EP. Lacks the flexibility that comes with EP, but allows a Digimon or Bio-warrior to stay in Ultimate form indefinitely without using EP. Useful for those who wish to have an Ultimate or higher level form as their main form. Applies to one Digimon line. Requires that you have already bought an 'Alternate Evolution: Rookie to Champion' on the line you wish to use this item on. This item is one time use.",
+            "price": 6000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Alternate Evolution: Ultimate to Mega",
+            "description": "An alternate way to reach Mega without the use of EP. Lacks the flexibility that comes with EP, but allows a Digimon or Bio-warrior to stay in Mega form indefinitely without using EP. Useful for those who wish to have an Mega or higher level form as their main form. Applies to one Digimon line. Requires that you have already bought an 'Alternate Evolution: Champion to Ultimate' on the line you wish to use this item on. This item is one time use.",
+            "price": 18000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Alternate Evolution: Mega to Ultra",
+            "description": "An alternate way to reach Ultra without the use of EP. Lacks the flexibility that comes with EP, but allows a Digimon or Bio-warrior to stay in Ultra form indefinitely without using EP. Useful for those who wish to have an Ultra form as their main form. Applies to one Digimon line. Requires that you have already bought an 'Alternate Evolution: Ultimate to Mega' on the line you wish to use this item on. This item is one time use.",
+            "price": 54000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Tertiary Class Upgrade",
+            "description": "This allows a human character to obtain a third subclass of their choosing. One per character only.",
+            "price": 15000,
+            "limit": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Overload",
+    "description": "",
+    "categories": [
+      {
+        "name": "Rookie Base",
+        "items": [
+          {
+            "name": "1st Stage Rookie Overwrite",
+            "description": "Takes a Rookie form and increases its power level to Champion. All further Digivolutions are treated one level above (So a champion is effectively an ultimate in cost and power and so forth). Applies to one digivolution line. Digivolution line caps out at Mega as a result of this upgrade.",
+            "price": 3000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "2nd Stage Rookie Overwrite",
+            "description": "Takes a Rookie form and increases its power level to Ultimate. All further Digivolutions are treated two levels above (So a champion is effectively a mega in EP cost and power). Applies to one digivolution line. Digivolution line caps out at Ultimate as a result of this upgrade. Requires Rookie Base: First Stage Overwrite prior to this upgrade.",
+            "price": 6000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "3rd Stage Rookie Overwrite",
+            "description": "Takes a Rookie form and increases its power level to Mega. All further Digivolutions are treated three levels above (So a champion is effectively an Ultra in EP cost and power). Applies to one digivolution line. Digivolution line caps out at Champion as a result of this upgrade. Requires Rookie Base: Second Stage Overwrite prior to this upgrade.",
+            "price": 18000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "4th Stage Rookie Overwrite",
+            "description": "Takes a Rookie form and increases its power level to Ultra. Applies to one digivolution line. This Digimon cannot Digivolve past Rookie. Requires Rookie Base: Third Stage Overwrite prior to this upgrade.",
+            "price": 54000,
+            "limit": 0,
+            "veteran": true
+          }
+        ]
+      },
+      {
+        "name": "Champion Base",
+        "items": [
+          {
+            "name": "1st Stage Champion Overwrite",
+            "description": "Takes a Champion form and increases its power level to Ultimate. All further Digivolutions are treated one level above (So an ultimate is effectively a mega in EP cost and power). Applies to one digivolution line. Digivolution line caps out at Mega as a result of this upgrade.",
+            "price": 6000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "2nd Stage Champion Overwrite",
+            "description": "Takes a Champion form and increases its power level to Mega. All further Digivolutions are treated two levels above (So an Ultimate is effectively an Ultra in EP cost and power). Applies to one digivolution line. Digivolution line caps out at Ultimate as a result of this upgrade. Requires Champion Base: First Stage Overwrite prior to this upgrade.",
+            "price": 18000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "3rd Stage Champion Overwrite",
+            "description": "Takes a Champion form and increases its power level to Ultra. Applies to one digivolution line. This Digivolution line cannot Digivolve past Champion. Requires Champion Base: Second Stage Overwrite prior to this upgrade.",
+            "price": 54000,
+            "limit": 0,
+            "veteran": true
+          }
+        ]
+      },
+      {
+        "name": "Ultimate or Mega Base",
+        "items": [
+          {
+            "name": "1st Stage Ultimate Overwrite",
+            "description": "Takes an Ultimate form and increases its power level to Mega. All further Digivolutions are treated one level above (So a Mega is effectively an Ultra in EP cost and power). Applies to one digivolution line. Digivolution line caps out at Mega as a result of this upgrade.",
+            "price": 18000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "2nd Stage Ultimate Overwrite",
+            "description": "Takes an Ultimate form and increases its power level to Ultra. Applies to one digivolution line. This digivolution line cannot digivolve past Ultimate. Requires Ultimate Base: First Stage Overwrite prior to this upgrade.",
+            "price": 54000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Mega Overwrite",
+            "description": "Takes a Mega form and increases its power level to Ultra. Applies to one digivolution line. This Digivolution line cannot Digivolve past Mega.",
+            "price": 54000,
+            "limit": 0,
+            "veteran": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Shining Evolution",
+    "description": "This shop is dedicated to all sorts of Digivolution line related items.",
+    "categories": [
+      {
+        "items": [
+          {
+            "name": "Fresh Add on",
+            "description": "Adds a fresh form of your choice to a pre-existing line. The new form must be earned appropriately. Disappears once used",
+            "price": 100,
+            "limit": 0
+          },
+          {
+            "name": "In-Training Add On",
+            "description": "Adds an In-training form of your choice to a pre-existing line. The new form must be earned appropriately. Disappears once used",
+            "price": 200,
+            "limit": 0
+          },
+          {
+            "name": "Rookie Add on",
+            "description": "Adds a rookie form of your choice to a pre-existing line. The new form must be earned appropriately. Disappears once used",
+            "price": 300,
+            "limit": 0
+          },
+          {
+            "name": "Champion Add On",
+            "description": "Adds a champion form of your choice to a pre-existing line. The new form must be earned appropriately. Disappears once used.",
+            "price": 600,
+            "limit": 0
+          },
+          {
+            "name": "Ultimate Add On",
+            "description": "Adds an ultimate form of your choice to a pre-existing line. The new form must be earned appropriately. Disappears once used.",
+            "price": 1200,
+            "limit": 0
+          },
+          {
+            "name": "Mega Add On",
+            "description": "Adds a mega form of your choice to a pre-existing line. The new form must be earned appropriately. Disappears once used.",
+            "price": 3600,
+            "limit": 0
+          },
+          {
+            "name": "Ultra Add On",
+            "description": "Adds an Ultra form of your choice to a pre-existing line. The new form must be earned appropriately. Disappears once used",
+            "price": 10800,
+            "limit": 0
+          },
+          {
+            "name": "Separate Evolution Line",
+            "description": "Creates a new evolution line for one Digimon. Rookie to mega evolutions only. Disappears once used.",
+            "price": 5000,
+            "limit": 0
+          },
+          {
+            "name": "Super Separate Evolution Line",
+            "description": "Creates a new evolution line for one Digimon. Includes forms ranging from fresh to Super Ultimate, including Digi-armors. Disappears once used.",
+            "price": 15000,
+            "limit": 0
+          },
+          {
+            "name": "Evolution Changer",
+            "description": "Allows the change of one form on a pre-existing line to another Digimon. Disappears once used.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Evolution Line Changer",
+            "description": "Allows the change of one entire line on a pre-existing Digimon line. Disappears once used.",
+            "price": 4000,
+            "limit": 0
+          },
+          {
+            "name": "Calumon Cookie",
+            "description": "A cookie, with a Calumon symbol on it. When eaten, it has a 20% chance of digivolving the digimon to the next level for 4 turns. Form it digivolves into is random and may not necessarily be a part of the Digimon's digivolution line. Does not stack with other Calumon cookies or Mischief cookies. Whether the item succeeds or fails and what the digivolution is, is chosen by a moderator or staff member.",
+            "price": 500,
+            "limit": 0
+          },
+          {
+            "name": "Impmon Cookie",
+            "description": "A cookie, with an Impmon symbol on it. When eaten, it has a 30% chance of dark digivolving the digimon to the next level for 5 turns. Form it digivolves into is a random dark digimon and may not necessarily be a part of the Digimon's digivolution line. Does not stack with other Calumon cookies or Mischief cookies. Whether the item succeeds or fails and what the digivolution is, is chosen by a moderator or staff member.",
+            "price": 800,
+            "limit": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "The Digital Estate",
+    "description": "This shop is for all of your housing needs, whether big or small.",
+    "categories": [
+      {
+        "name": "House Presets",
+        "items": [
+          {
+            "name": "Small House",
+            "description": "A small house in a forgettable neighbourhood that is quite cramped but might appeal to people with a minimalistic mindset. Purchases a house with the following upgrades:\n-Lv1 Room Number\n-Lv1 Room Size\n-Lv1 Location",
+            "price": 2000,
+            "limit": 0
+          },
+          {
+            "name": "Normal House",
+            "description": "Your standard run of the mill sized house. Nothing particularly unusual about it however. Purchases a house with the following upgrades:\n-Lv1 Room Number\n-Lv2 Room Size\n-Lv1 Location",
+            "price": 4000,
+            "limit": 0
+          },
+          {
+            "name": "Large House",
+            "description": "A house with slightly larger rooms. Perfect for families. Purchases a house with the following upgrades:\n-Lv1 Room Number\n-Lv3 Room Size\n-Lv1 Location",
+            "price": 7000,
+            "limit": 0
+          },
+          {
+            "name": "Very Large House",
+            "description": "A house suitable for people who like to brag a little, or entertain lots of guests. More room space than one needs. Purchases a house with the following upgrades:\n-Lv1 Room Number\n-Lv4 Room Size\n-Lv1 Location",
+            "price": 11000,
+            "limit": 0
+          },
+          {
+            "name": "Mansion",
+            "description": "A house in which a single room is probably bigger than some of the other houses in their entirety. For those who want a grandiose home. Purchases a house with the following upgrades:\n-Lv1 Room Number\n-Lv5 Room Size\n-Lv1 Location",
+            "price": 16000,
+            "limit": 0
+          },
+          {
+            "name": "Segregated Flat",
+            "description": "A building with enough rooms to be split into two segregated apartments should one choose. Purchases a house with the following upgrades:\n-Lv2 Room Number\n-Lv1 Room Size\n-Lv1 Location",
+            "price": 4000,
+            "limit": 0
+          },
+          {
+            "name": "Apartment Complex",
+            "description": "A set of nearby buildings, each one big enough to be an apartment. Purchases a house with the following upgrades:\n-Lv 3 Room Number\n-Lv1 Room Size\n-Lv1 Location",
+            "price": 7000,
+            "limit": 0
+          },
+          {
+            "name": "Dormitory",
+            "description": "An entire dormitory, once abandoned but now refitted for use. Purchases a house with the following upgrades:\n-Lv4 Room Number\n-Lv1 Room Size\n-Lv1 Location",
+            "price": 11000,
+            "limit": 0
+          },
+          {
+            "name": "High Rise Building",
+            "description": "An entire high rise building. Purchases a house with the following upgrades:\n-Lv5 Room Number\n-Lv1 Room Size\n-Lv1 Location",
+            "price": 16000,
+            "limit": 0
+          },
+          {
+            "name": "House with a view",
+            "description": "A pretty ordinary house, but with a nice view. Could have a beachside view, or be an apartment somewhere with a nice view of the city. Purchases a house with the following upgrades:\n-Lv1 Room Number\n-Lv1 Room Size\n-Lv2 Location",
+            "price": 4000,
+            "limit": 0
+          },
+          {
+            "name": "Digital World Home",
+            "description": "A home located somewhere in the Digital World. Where exactly, is to your choosing. Purchases a house with the following upgrades:\n-Lv1 Room Number\n-Lv1 Room Size\n-Lv3 Location",
+            "price": 7000,
+            "limit": 0
+          },
+          {
+            "name": "Remote Island Home",
+            "description": "A house located on a remote island, away from those pesky neighbours! May be in the Real World or Digital World. Purchases a house with the following upgrades:\n-Lv1 Room Number\n-Lv1 Room Size\n-Lv4 Location",
+            "price": 11000,
+            "limit": 0
+          },
+          {
+            "name": "Space Home",
+            "description": "A house on a space station. Enough said. Purchases a house with the following upgrades:\n-Lv1 Room Number\n-Lv1 Room Size\n-Lv5 Location",
+            "price": 16000,
+            "limit": 0
+          },
+          {
+            "name": "Comfortable Home",
+            "description": "A normal sized house, with decent rooms and a nice view. What more could you ask for? Purchases a house with the following upgrades:\n-Lv2 Room Number\n-Lv2 Room Size\n-Lv2 Location",
+            "price": 8000,
+            "limit": 0
+          },
+          {
+            "name": "Castle",
+            "description": "It’s a castle- a freaking castle. I don’t need to explain this one, do I? May or may not be in the Digital World. Purchases a house with the following upgrades:\n-Lv3 Room Number\n-Lv3 Room Size\n-Lv3 Location",
+            "price": 17000,
+            "limit": 0
+          },
+          {
+            "name": "University/Secret Facility",
+            "description": "A university, or similar state of the art facility. May be public or secret. Purchases a house with the following upgrades:\n-Lv4 Room Number\n-Lv4 Room Size\n-Lv4 Location\n-Lv4 Science",
+            "price": 39000,
+            "limit": 0
+          },
+          {
+            "name": "Satellite Mansion",
+            "description": "A mansion, on a space station! Doesn’t really make sense, but for those who want everything, here it is! Purchases a house with the following upgrades:\n-Lv5 Room Number\n-Lv5 Room Size\n-Lv5 Location\n-Lv5 Science",
+            "price": 59000,
+            "limit": 0
+          }
+        ]
+      },
+      {
+        "name": "House Upgrades",
+        "items": [
+          {
+            "name": "House Room Amount Lv2",
+            "description": "Your house now has extra rooms that most houses don’t have but only a few. Includes the likes of extra bedrooms, guests rooms, study rooms or extra bathrooms. Good for large families or people living communally in the same house. Must have House Room Amount Lv1 on a house to use this item.",
+            "price": 2000,
+            "limit": 0
+          },
+          {
+            "name": "House Room Amount Lv3",
+            "description": "You have several times the ordinary amount of rooms. Good for small settlements of people living communally on one property or living together in a block of houses. Must have House Room Amount Lv2 on a house to use this item.",
+            "price": 3000,
+            "limit": 0
+          },
+          {
+            "name": "House Room Amount Lv4",
+            "description": "A large number of rooms, more than one person could reasonably use. Good for dormitories or other public living spaces. Must have House Room Amount Lv3 on a house to use this item.",
+            "price": 4000,
+            "limit": 0
+          },
+          {
+            "name": "House Room Amount Lv5",
+            "description": "Just an absurd amount of rooms, suitable for entire institutions, or skyrise buildings. Must have House Room Amount Lv4 on a house to use this item.",
+            "price": 5000,
+            "limit": 0
+          },
+          {
+            "name": "House Room Size Lv2",
+            "description": "Upgrades your homes rooms from small and cramped to regular size. Must have House Room Size Lv1 on a house to use this item.",
+            "price": 2000,
+            "limit": 0
+          },
+          {
+            "name": "House Room Size Lv3",
+            "description": "Upgrade your home's regular size rooms to one a half times as large. Must have House Room Size Lv2 on a house to use this item.",
+            "price": 3000,
+            "limit": 0
+          },
+          {
+            "name": "House Room Size Lv4",
+            "description": "Upgrade your home’s large rooms so that they are easily twice as big as an ordinary house. Must have House Room Size Lv3 on a house to use this item.",
+            "price": 4000,
+            "limit": 0
+          },
+          {
+            "name": "House Room Size Lv5",
+            "description": "Rooms that will be as big as an entire house. Must have House Room Size Lv4 on a house to use this item.",
+            "price": 5000,
+            "limit": 0
+          },
+          {
+            "name": "Location Lv2",
+            "description": "Moves your house to a place with a view (or replaces it with a location that has a view.) Views include beachside properties, houses with a mountain-side view, or apartments with views of a city. Must have Location Lv1 on a house to use this item.",
+            "price": 2000,
+            "limit": 0
+          },
+          {
+            "name": "Location Lv3",
+            "description": "Moves your house to a place in the Digital World if desired (or replaces it with a location that has a view.) Can be anywhere in the Digital World of your choose. Alternatively, is also used for homes in the Real World that are at prized or symbolic locations- locations that might have been home to significant people, or were locations where significant things happened in the past. Must have Location Lv2 on a house to use this item.",
+            "price": 3000,
+            "limit": 0
+          },
+          {
+            "name": "Location Lv4",
+            "description": "A home with this upgrade is in a location that most people cannot gain access to. A remote island, or part of some institution or with similar barrier to entry. Must have Location Lv3 on a house to use this item.",
+            "price": 4000,
+            "limit": 0
+          },
+          {
+            "name": "Location Lv5",
+            "description": "Allows a house anywhere in the world (Real, Digital or in between), even in space. Must have Location Lv4 on a house to use this item.",
+            "price": 5000,
+            "limit": 0
+          },
+          {
+            "name": "Science Upgrade Lv1",
+            "description": "After receiving this upgrade, the house gains some minor equipment that you wouldn’t expect in the average home, but nothing to sneeze at.",
+            "price": 1000,
+            "limit": 0
+          },
+          {
+            "name": "Science Upgrade Lv2",
+            "description": "After receiving this upgrade, the house gains an entire laboratory, suitable for a lone scientist doing run of the mill work. Pretty neat. Must have Science Upgrade Lv1 on a house to use this item.",
+            "price": 2000,
+            "limit": 0
+          },
+          {
+            "name": "Science Upgrade Lv3",
+            "description": "Upgrades your lone lab, to an entire facility. Great for labs that will need multiple people. Must have Science Upgrade Lv2 on a house to use this item.",
+            "price": 3000,
+            "limit": 0
+          },
+          {
+            "name": "Science Upgrade Lv4",
+            "description": "Turns your facility into a state of the art facility, on the cutting edge of current technology. Must have Science Upgrade Lv3 on a house to use this item.",
+            "price": 4000,
+            "limit": 0
+          },
+          {
+            "name": "Science Upgrade Lv5",
+            "description": "Upgrades your state of the art facility into futuristic technology. How on Earth did you get all of this futuristic tech anyway? Must have Science Upgrade Lv4 on a house to use this item.",
+            "price": 5000,
+            "limit": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "The Soul Shrine",
+    "description": "A shop dedicated to all of the abilities and support items for the [Soul Artist] subclass.",
+    "categories": [
+      {
+        "name": "Rookie Class",
+        "items": [
+          {
+            "name": "Basic Soul Mending",
+            "description": "An attack type Digisoul. A Soul Master Julia teaches you the very basics of soul melding- the art of learning how to control the shape of your Digisoul. With this, a Tamer learns how to summon their Digisoul if they haven't learnt how to do so already, and can make small basic shapes they can use attack with, ones that are just a little bigger than the users hand. They can be any shape, such as stars, spheres, or some kind of knife shape are the typical shapes people use.",
+            "price": 1500,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Enchant Soul",
+            "description": "An enhancement type Digisoul. A Soul Master teaches you the very basics of Digisoul body enhancements, allowing you to strengthen an arm, or a leg temporarily for added damage, or to toughen a certain part of your body for defensive purposes. Note: Also increases the Tamer's EP by 20. Can only be purchased once per Tamer however. Requires Basic Soul Melding.",
+            "price": 1500,
+            "limit": 0,
+            "veteran": true
+          }
+        ]
+      },
+      {
+        "name": "Champion Class",
+        "items": [
+          {
+            "name": "Full Body Enchant Soul",
+            "description": "An enhancement type Digisoul. A Soul Master teaches you how to make your very first full body Digisoul, allowing for you to strengthen your entire body at once. With this, the user is now comparable to a champion level. Requires Enchant Soul",
+            "price": 600,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Moderate Soul Melding",
+            "description": "An attack Digisoul. A Soul Master teaches you how to use more advanced Soul Melding. Most notably beam and wave type attacks. Requires Full Body Enchant Soul.",
+            "price": 600,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Defense Soul",
+            "description": "An attack Digisoul. A Soul Master teaches you how to make a basic Digisoul barrier. The barrier protects you from one side and can withstand champion level attacks. Requires Moderate Soul Melding.",
+            "price": 600,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Soul Walk",
+            "description": "A materialize type Digisoul. A Soul Master teaches you how to create small Digisoul platforms of Digisoul that you can stand on. It's not as effective as flight, but it allows you to traverse large gaps and walk or run on surface that you may not have been able to before, such as water. Requires Defense Soul.",
+            "price": 600,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Signature Attack I",
+            "description": "A Soul Master teaches you how to develop your own signature attack, a named attack with enhanced strength compared to other champion class digisouls that can be used once per battle. Requires Soul Walk.",
+            "price": 600,
+            "limit": 0,
+            "veteran": true
+          }
+        ]
+      },
+      {
+        "name": "Ultimate Class",
+        "items": [
+          {
+            "name": "Soul Weapon Level 1",
+            "description": "A materialize type Digisoul. A Soul Master teaches you how to take your Digisoul and transform it into a solid object temporarily, allowing you to forge a Soul Weapon out of it. What kind of weapon this is, is entirely the user's choice and it can be either melee or long ranged. Requires Signature Attack I.",
+            "price": 800,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Soul Armor Level 1",
+            "description": "A materialize Digisoul. A Soul Master teaches you how to take the concept you learned with the Soul Weapon one step further and craft an entire set of clothing or armour to protect yourself with. Requires Soul Weapon Level 1.",
+            "price": 800,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Full Defense Soul",
+            "description": "An attack Digisoul. You will improve your barrier skill, and now be able to make a full barrier- one that not only protects you from all sides, but can withstand higher level attacks. Requires Soul Armor Level 1.",
+            "price": 800,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Digisoul Flight",
+            "description": "A materialise type Digisoul. A Soul Master teaches you how to materialise an item that will allow you to fly. This is typically wings, but it can be other things of the user's idea, such as but not limited to, wings boots or a jet pack. Requires Full Defense Soul",
+            "price": 800,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Primary Element Mastery",
+            "description": "An enhancement type Digisoul. A Soul Master Julia teaches you how to turn your Digisoul into one of the four elements (Fire, Water, Wind and Earth) of your choice. You'll only be able to do basic elemental attacks at first, but even so, your elemental attacks will outclass all but the strongest energy based Digisouls. Requires Digisoul Flight",
+            "price": 800,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Secondary Element Mastery",
+            "description": "An enhancement type Digisoul. Allows you to to use the second element of your choice. Requires Primary Element Mastery.",
+            "price": 1000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Signature Attack II",
+            "description": "A Soul Master teaches you how to develop your own signature attack, a named attack with enhanced strength compared to other ultimate class digisouls that can be used once per battle. Requires Secondary Element Mastery.",
+            "price": 1200,
+            "limit": 0,
+            "veteran": true
+          }
+        ]
+      },
+      {
+        "name": "Mega Class",
+        "items": [
+          {
+            "name": "Soul Weapon Level 2",
+            "description": "A materialize type Digisoul. Gives your Soul Weapon a new form, that is much stronger than the last. It also allows you to change between the two forms at will. Once again, the appearance is completely left up to the user to decide. Requires Primary Element Mastery.",
+            "price": 3000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Soul Armor Level 2",
+            "description": "A materialise type Digisoul. Gives your Soul Armour a new form, that is much sturdier than the last. It also allows you to change between the two forms at will. Once again, the appearance is completely left up to the user to decide. Requires Soul Weapon Level 2.",
+            "price": 3000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Digisoul Flight Level 2",
+            "description": "A materialise type Digisoul. Gives your Digisoul Flight a new form, that is much faster than the last. It also allows you to change between the two forms at will. Once again, the appearance is completely left up to the user to decide. Requires Soul Armor Level 2",
+            "price": 3000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Advanced Elemental Souls",
+            "description": "An attack type Digisoul. A Soul Master Julia teaches you how to combine your advanced knowledge of Digisoul energy attacks and combine it fully with your elemental understanding, allowing you to use any of your energy attack Digisouls now with an element imbued with them. Now your elemental Digisouls can hit as hard as any mega level. Requires Digisoul Flight Level 2",
+            "price": 3000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Soul Giant",
+            "description": "An attack type Digisoul. The most advanced technique of regular energy attacks. Creates a giant-like figure made out of Digisoul, which the arms and head can be controlled by the user. It is incredibly powerful, able to overwhelm most megas, however its somewhat inefficient, requiring a lot of Digisoul, making it difficult to use in succession and the user has to stay in one spot to use it. However, when you can slam a giant fist of energy into your opponents and push them across the entire battlefield, who needs efficiency!? Requires Advanced Elemental Souls.",
+            "price": 3000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Tertiary Element Mastery",
+            "description": "An enhancement type Digisoul. Allows you to use the third element of your choice. Requires Secondary Element Mastery and Advanced Elemental Souls.",
+            "price": 3000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Final Element Mastery",
+            "description": "An enhancement type Digisoul. Allows you to use the fourth and final basic element. Requires Tertiary Element Mastery",
+            "price": 3000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Complete Element Mastery",
+            "description": "A materialise type Digisoul. Gives your Digisoul Flight a new form, that is much faster than the last. It also allows you to change between the two forms at will. Once again, the appearance is completely left up to the user to decide. Requires Mega Class: Soul Armor Level 2 ",
+            "price": 3000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Signature Attack III",
+            "description": "A Soul Master teaches you how to develop your own signature attack, a named attack with enhanced strength compared to other mega class digisouls that can be used once per battle. Requires Soul Giant.",
+            "price": 3000,
+            "limit": 0,
+            "veteran": true
+          }
+        ]
+      },
+      {
+        "name": "Burst and Ultra Class",
+        "items": [
+          {
+            "name": "Oversoul",
+            "description": "A Soul Master teaches you how to pour all of your latent Digisoul out on command, creating a strong Digisoul-like aura around you continuously. While doing this all of your Digisouls are enhanced to the Burst level, including any materialise type Digisouls.",
+            "price": 9000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Signature Attack IV",
+            "description": "A Soul Master teaches you how to develop your own signature attack, a named attack with enhanced strength compared to other burst class digisouls that can be used once per battle. Requires Oversoul",
+            "price": 9000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Soul Ascend",
+            "description": "The pinnacle of the Soul Artist’s development. In this state, the Soul Artist achieves a zen-like calm and perfect concentration. Gone are the big, showy Digisouls of the Oversoul, having been replaced with ruthless efficiency. Despite their smaller, more precise movements and Digisouls, each and every single one of their Digisouls is as strong as Ultra-level (including materialise Digisouls.) Signs of a Soul Artist using this state is the change of their Digisoul colour, turning into a whiter variant of their natural Digisoul, as well as the faint glow around their eyes and rest of their body. This form is often equated to a state of enlightenment, or ascendance, hence the name. Requires Signature Attack IV",
+            "price": 36000,
+            "limit": 0,
+            "veteran": true
+          },
+          {
+            "name": "Signature Attack V",
+            "description": "A Soul Master teaches you how to develop your own signature attack, a named attack with enhanced strength compared to other Ultra class digisouls that can be used once per battle. Requires Soul Ascend",
+            "price": 9000,
+            "limit": 0,
+            "veteran": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Turbo",
+    "description": "A shop dedicated to purchasing and upgrades to ones DigiCycle or DigiBeetle.",
+    "categories": [
+      {
+        "items": [
+          {
+            "name": "DigiBeetle (5 seater version)",
+            "description": "The standard DigiBeetle. It fits 5 people in it.",
+            "price": 10000,
+            "limit": 0
+          },
+          {
+            "name": "DigiBeetle (8 seater Version)",
+            "description": "A slightly bigger variant of the standard DigiBeetle.",
+            "price": 16000,
+            "limit": 0
+          },
+          {
+            "name": "DigiCycle",
+            "description": "A motorcyle like version of the DigiBeetle. It fits two people.",
+            "price": 8000,
+            "limit": 0
+          },
+          {
+            "name": "Acid Tires",
+            "description": "Allows for the DigiBeetle or DigiCycle to allow to traverse wet domains.",
+            "price": 1500,
+            "limit": 0
+          },
+          {
+            "name": "Speed Armour 1- Tiger Armour",
+            "description": "An armour built around allowing the DigiBeetle or DigiCycle to move at high speeds. Built for champion level encounters.",
+            "price": 2000,
+            "limit": 0
+          },
+          {
+            "name": "Speed Armour 2-Pegasus Armour",
+            "description": "An armour built around allowing the DigiBeetle or DigiCycle to move at high speeds. Built for ultimate level encounters.",
+            "price": 10000,
+            "limit": 0
+          },
+          {
+            "name": "Speed Armour 3- Wyvern Armour",
+            "description": "An armour built around allowing the DigiBeetle or DigiCycle to move at high speeds. Built for mega level encounters.",
+            "price": 27500,
+            "limit": 0
+          },
+          {
+            "name": "Defense Armour 1- Wolf Armour",
+            "description": "An armour built for taking hits. It's strong, allowing for less damage. Built for champion level encounters.",
+            "price": 2000,
+            "limit": 0
+          },
+          {
+            "name": "Defense Armour 2-Giant Armour",
+            "description": "An armour built for taking hits. It's strong, allowing for less damage. Built for ultimate level encounters.",
+            "price": 10000,
+            "limit": 0
+          },
+          {
+            "name": "Defense Armour 3- Mammoth Armour",
+            "description": "An armour built for taking hits. It's strong, allowing for less damage. Built for mega level encounters.",
+            "price": 27500,
+            "limit": 0
+          },
+          {
+            "name": "Attack Armour 1- Lion Armor",
+            "description": "An armour built to specialize in getting the most damage out of your weapons. Built for champion level encounters.",
+            "price": 2000,
+            "limit": 0
+          },
+          {
+            "name": "Attack Armour 2-Griffin Armour",
+            "description": "An armour built to specialize in getting the most damage out of your weapons. Built for ultimate level encounters.",
+            "price": 10000,
+            "limit": 0
+          },
+          {
+            "name": "Attack Armour 3-Dragon Armour",
+            "description": "An armour built to specialize in getting the most damage out of your weapons. Built for mega level encounters.",
+            "price": 27500,
+            "limit": 0
+          },
+          {
+            "name": "Balanced Armour- Ape Armour",
+            "description": "A balanced armour. It's not as as fast as the speed armour, as sturdy as the defensive armour, or as suited for offence as the attack armour. However it's a good middle ground. Designed for champion level encounters.",
+            "price": 5000,
+            "limit": 0
+          },
+          {
+            "name": "Balanced Armour 2- Angel Armour",
+            "description": "An upgraded version of the Ape Armour. Designed for ultimate level encounters.",
+            "price": 20000,
+            "limit": 0
+          },
+          {
+            "name": "Submarine Mode",
+            "description": "Equips your DigiBeetle or DigiCycle with the ability to initiate submarine mode- a mode in which the vehicle coats itself with special armour, allowing it to withstand even the deepest depths of the Net Ocean with ease. This mode has an oxygen supply of a few hours, so you can go adventuring down in the sea for quite some time before you need to resurface.",
+            "price": 5000,
+            "limit": 0
+          },
+          {
+            "name": "Flight Mode",
+            "description": "Equips your DigiBeetle or DigiCycle with the ability to initiate flight mode- a mode which is equipped with wings and thrusters allowing your vehicle to fly through the sky!",
+            "price": 5000,
+            "limit": 0
+          },
+          {
+            "name": "Energy Cannon",
+            "description": "Installs a cannon that can be used during Battle Mode. Shoots out energy balls at the target.",
+            "price": 15000,
+            "limit": 0
+          },
+          {
+            "name": "Energy Shield",
+            "description": "Upon command, coats the DigiBeetle is an energy shield that surrounds the entire DigiBeetle or DigiCycle Lasts for an attack, then de-activates in order to conserve energy.",
+            "price": 15000,
+            "limit": 0
+          },
+          {
+            "name": "Machine Gun",
+            "description": "Installs a miniature machine gun that can fire bullets rapidly at its opponent while in Battle Mode.",
+            "price": 15000,
+            "limit": 0
+          },
+          {
+            "name": "Spike Roll",
+            "description": "Installs a roll of spikes on the front or back of the DigiBeetle, hurting opponents that are up close to the DigiBeetle.",
+            "price": 15000,
+            "limit": 0
+          },
+          {
+            "name": "Flamethrower",
+            "description": "Installs a flamethrower that can shoots a wave of flames up to several meters away while in Battle Mode. The flames are also capable of burning the opponent.",
+            "price": 15000,
+            "limit": 0
+          },
+          {
+            "name": "Shuriken Shooter",
+            "description": "Installs a gun that can shoot shurikens at its opponent. The shurikens don't do a whole lot of damage, but can hurt in quick succession and can pierce some objects.",
+            "price": 15000,
+            "limit": 0
+          }
+        ]
+      }
+    ]
+  }
+]

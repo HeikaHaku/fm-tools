@@ -1,0 +1,25 @@
+@mixin transitions($time: 0.5s, $easing: ease, $animation: all) {
+  -webkit-transition: $animation $time $easing;
+  -moz-transition: $animation $time $easing;
+  -o-transition: $animation $time $easing;
+  transition: $animation $time $easing;
+}
+
+@mixin animation($time: 0.3s, $ease: ease, $iterations: infinite, $direction: alternate, $name, $delay: 0s) {
+  animation: $name $time $ease $delay $iterations $direction;
+ }
+
+@mixin customAnimation($name) {
+  @-webkit-keyframes #{$name} {
+    @content;
+  }
+  @-moz-keyframes #{$name} {
+    @content;
+  }
+  @-ms-keyframes #{$name} {
+    @content;
+  }
+  @keyframes #{$name} {
+    @content;
+  }
+}

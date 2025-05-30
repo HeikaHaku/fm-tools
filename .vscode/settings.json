@@ -1,0 +1,36 @@
+{
+  "workbench.iconTheme": "vscode-icons",
+
+  "vsicons.associations.folders": [
+    { "icon": "model", "extensions": ["stores", "store"] },
+    { "icon": "test", "extensions": ["tests/unit"] },
+    { "icon": "hook", "extensions": ["composables"] }
+  ],
+
+  "vsicons.associations.files": [
+    {
+      "icon": "prettier",
+      "extensions": ["prettier.config.mts"],
+      "filename": true
+    },
+    {
+      "icon": "pinia",
+      "extensions": ["store.ts"],
+      "format": "svg",
+      "filename": false
+    }
+  ],
+  "eslint.format.enable": true,
+  "editor.tabSize": 2,
+  "editor.detectIndentation": false,
+  "eslint.lintTask.enable": true,
+  "eslint.useFlatConfig": true,
+  "vs-code-prettier-eslint.prettierLast": true,
+  "eslint.useESLintClass": true,
+  "editor.defaultFormatter": "dbaeumer.vscode-eslint",
+  "editor.formatOnSave": true,
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "typescript.tsdk": "node_modules\\typescript\\lib"
+}

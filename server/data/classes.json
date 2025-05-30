@@ -1,0 +1,78 @@
+{
+  "Human": {
+    "Tamer": {
+      "description": "Someone who bonds with and uses Digimon to fight.",
+      "subclasses": [
+        {
+          "name": "Crest Tamer",
+          "description": "A Tamer who uses standard evolution only, or DNA Digivolution (or both.)"
+        },
+        {
+          "name": "Armor Tamer",
+          "description": "A Tamer who utilises digivolution through digi-armors."
+        },
+        {
+          "name": "Power Tamer",
+          "description": "A Tamer who utilises Digi-modify cards and biomerge."
+        },
+        {
+          "name": "Soul Tamer",
+          "description": "A Tamer who supports and evolves their Digimon through Digisouls."
+        },
+        {
+          "name": "Hacker Tamer",
+          "description": "A Tamer who modifies their Digimon partner in battle with Hacks.",
+          "hidden": true
+        }
+      ]
+    },
+    "Hunter": {
+      "description": "Someone who is capable of fighting Digimon through means other than a partner Digimon.",
+      "subclasses": [
+        {
+          "name": "Medium",
+          "description": "Become a Digimon through Spirits."
+        },
+        {
+          "name": "Bio-Warrior",
+          "description": "Become a Digimon through science."
+        },
+        {
+          "name": "Soul Artist",
+          "description": "Fight using your Digisoul."
+        },
+        {
+          "name": "Materializer",
+          "description": "Fight by hacking the environment."
+        }
+      ]
+    },
+    "Summoner": {
+      "description": "A person who summons Digimon to fight on their behalf.",
+      "subclasses": [
+        {
+          "name": "Xros Summoner",
+          "description": "A summoner who utilises DigiXros."
+        },
+        {
+          "name": "Generalist",
+          "description": "A summoner who has no speciality. Can summon any Digimon."
+        }
+      ]
+    }
+  },
+  "Digimon": {
+    "Partner Digimon": {
+      "description": "A Digimon who is a long term companion to a Tamer or Pack Leader.",
+      "subclasses": []
+    },
+    "Lone Digimon": {
+      "description": "A Digimon who travels alone and who fights entirely with their own power and skill.",
+      "subclasses": []
+    },
+    "Pack Leader": {
+      "description": "A Digimon who, through extraordinary ability or sheer charisma rallies other Digimon alongside them.",
+      "subclasses": []
+    }
+  }
+}

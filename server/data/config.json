@@ -1,0 +1,32 @@
+{
+  "discountMode": {
+    "name": "discountMode",
+    "display": "Discount Mode",
+    "value": "Multiply",
+    "description": "Whether discounts are added or multiplied"
+  },
+  "sellValue": {
+    "name": "sellValue",
+    "display": "Sellback Percentage",
+    "value": 100,
+    "description": "Percentage of the adjusted price that is returned when selling an item"
+  },
+  "defaultBits": {
+    "name": "defaultBits",
+    "display": "Default Bits",
+    "value": 3000,
+    "description": "Default amount of bits given to new users"
+  },
+  "defaultDigitokens": {
+    "name": "defaultDigitokens",
+    "display": "Default Digitokens",
+    "value": 0,
+    "description": "Default amount of digitokens given to new users"
+  },
+  "defaultCurrency": {
+    "name": "defaultCurrency",
+    "display": "Default Currency",
+    "value": "Bits",
+    "description": "Default currency for shops and items"
+  }
+}

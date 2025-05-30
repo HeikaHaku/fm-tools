@@ -1,34 +1,77 @@
-###### Front End
-![CI](https://github.com/HeikaHaku/fm-tools/workflows/CI/badge.svg) ![Deploy](https://github.com/HeikaHaku/fm-tools/workflows/Deploy/badge.svg)
-###### Back End
-![CI](https://github.com/HeikaHaku/fm-db/workflows/CI/badge.svg) ![Deploy](https://github.com/HeikaHaku/fm-db/workflows/Deploy/badge.svg)
+[![CI](https://github.com/HeikaHaku/fm-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/HeikaHaku/fm-tools/actions/workflows/ci.yml)
 
-# fm-tools
+# Nuxt Minimal Starter
 
-## Project setup
+Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
 
-```
+## Setup
+
+Make sure to install dependencies:
+
+```bash
+# npm
 npm install
+
+# pnpm
+pnpm install
+
+# yarn
+yarn install
+
+# bun
+bun install
 ```
 
-### Compiles and hot-reloads for development
+## Development Server
 
-```
-npm run serve
+Start the development server on `http://localhost:3000`:
+
+```bash
+# npm
+npm run dev
+
+# pnpm
+pnpm dev
+
+# yarn
+yarn dev
+
+# bun
+bun run dev
 ```
 
-### Compiles and minifies for production
+## Production
 
-```
+Build the application for production:
+
+```bash
+# npm
 npm run build
+
+# pnpm
+pnpm build
+
+# yarn
+yarn build
+
+# bun
+bun run build
 ```
 
-### Lints and fixes files
+Locally preview production build:
 
+```bash
+# npm
+npm run preview
+
+# pnpm
+pnpm preview
+
+# yarn
+yarn preview
+
+# bun
+bun run preview
 ```
-npm run lint
-```
 
-### Customize configuration
-
-See [Configuration Reference](https://cli.vuejs.org/config/).
+Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
