@@ -12,9 +12,9 @@ export default defineEventHandler(async (event) => {
   const skip = (page - 1) * limit;
   const paginationEnabled = limit > 0;
 
-  const items = await Users.aggregate([
+  const items = await Users.aggregate<InventoryStat>([
     { $unwind: '$characters' },
-    { $unwind: '$characters.items' },
+    { $unwind: '$characters.inventory' },
     { $unwind: '$characters.inventory.price.adjusted' },
     {
       $match: {
@@ -38,10 +38,10 @@ export default defineEventHandler(async (event) => {
     },
   ]).exec();
 
-  let pagination;
+  let pagination: PaginatedResult<InventoryStat>['pagination'] = null;
 
   if (paginationEnabled) {
-    const total = await Users.aggregate([
+    const total = await Users.aggregate<{ total: number }>([
       { $unwind: '$characters' },
       { $unwind: '$characters.inventory' },
       { $unwind: '$characters.inventory.price.adjusted' },
@@ -71,8 +71,10 @@ export default defineEventHandler(async (event) => {
     };
   }
 
-  return {
+  const result = {
     items,
-    ...(paginationEnabled && { pagination }),
+    pagination,
   };
+
+  return result;
 });

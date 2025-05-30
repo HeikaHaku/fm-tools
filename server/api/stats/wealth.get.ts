@@ -1,3 +1,4 @@
+import type { PipelineStage } from 'mongoose';
 import { Users } from '~~/server/models';
 
 export default defineEventHandler(async (event) => {
@@ -10,55 +11,47 @@ export default defineEventHandler(async (event) => {
     Math.max(parseInt(query.limit as string) || 0, 0),
     100,
   );
+  const skip = (page - 1) * limit;
+  const paginationEnabled = limit > 0;
 
-  const usersByCurr: {
-    [key in Currency]?: {
-      users: User[];
-      pagination?: {
-        page: number;
-        limit: number;
-        totalUsers: number;
-        totalPages: number;
-        hasNextPage: boolean;
-        hasPrevPage: boolean;
-      };
-    };
-  } = {};
+  const pipeline: PipelineStage[] = [
+    { $project: { name: 1, currencies: 1 } },
+    ...(currency
+      ? [{ $sort: { [`currencies.${currency}`]: -1 as const } }]
+      : [
+          {
+            $addFields: {
+              totalCurrency: {
+                $reduce: {
+                  input: { $objectToArray: '$currencies' },
+                  initialValue: 0,
+                  in: { $add: ['$$value', '$$this.v'] },
+                },
+              },
+            },
+          },
+          { $sort: { totalCurrency: -1 as const } },
+        ]),
+    ...(paginationEnabled ? [{ $skip: skip }, { $limit: limit }] : []),
+  ];
 
-  const allUsers = Users.countDocuments().exec();
+  const users = await Users.aggregate<WealthStat>(pipeline).exec();
 
-  for (const curr of runtimeTypes.Currency) {
-    if (currency && currency !== curr) continue;
+  let pagination: PaginatedResult<WealthStat>['pagination'] = null;
 
-    const findQuery = Users.find()
-      .select('-credentials -oauth')
-      .sort({ [`currencies.${curr}`]: -1 });
+  if (paginationEnabled) {
+    const totalUsers = await Users.countDocuments().exec();
+    const totalPages = Math.ceil(totalUsers / limit);
 
-    if (limit > 0) {
-      const skip = (page - 1) * limit;
-      findQuery.skip(skip).limit(limit);
-    }
-
-    const [users, totalUsers] = await Promise.all([
-      findQuery.lean<User[]>().exec(),
-      allUsers,
-    ]);
-
-    usersByCurr[curr as Currency] = {
-      users,
-      pagination:
-        limit > 0
-          ? {
-              page,
-              limit,
-              totalUsers,
-              totalPages: Math.ceil(totalUsers / limit),
-              hasNextPage: page * limit < totalUsers,
-              hasPrevPage: page > 1,
-            }
-          : undefined,
+    pagination = {
+      page,
+      limit,
+      totalItems: totalUsers,
+      totalPages,
+      hasNextPage: page < totalPages,
+      hasPrevPage: page > 1,
     };
   }
 
-  return usersByCurr;
+  return { items: users, pagination } satisfies PaginatedResult<WealthStat>;
 });

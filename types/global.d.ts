@@ -273,3 +273,23 @@ declare interface MagicToken {
     newEmail?: string;
   };
 }
+
+// Stats
+
+declare type InventoryStat = {
+  name: string;
+  count: number;
+};
+
+declare type WealthStat = {
+  name: string;
+  currencies: User['currencies'];
+  totalCurrency?: number; // Only used if sorting by total currency
+};
+
+declare type UserStat = {
+  name: string;
+  avatar?: string;
+  role: RoleType;
+  characterCount: number;
+};
