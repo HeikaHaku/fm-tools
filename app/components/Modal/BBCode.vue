@@ -44,9 +44,9 @@
           :open-on-hover="false"
           v-model="copiedTooltip"
         >
-          <template #activator="{ props }">
+          <template #activator="{ props: tooltipProps }">
             <v-btn
-              v-bind="props"
+              v-bind="tooltipProps"
               color="primary"
               variant="flat"
               :rounded="1"
