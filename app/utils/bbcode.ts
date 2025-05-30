@@ -99,7 +99,6 @@ function _customDigimonFormBBCode(
   return bbcode.filter(Boolean).join('\n');
 }
 
-// TODO: Implement this function
 function _customDigimonToBBCode(character: CustomDigimon) {
   const bbcode: string[] = [];
 
@@ -149,6 +148,7 @@ export function getBBCode(
   character: Character | CustomDigimon | CustomDigimonSingleForm,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   args?: any,
+  partners: boolean = true,
 ) {
   if (isCustomDigimonForm(character))
     return _customDigimonFormBBCode(character, args!);
@@ -158,15 +158,14 @@ export function getBBCode(
         return _customDigimonToBBCode(character as CustomDigimon);
       case 'Human':
       case 'Digimon':
-        return (
-          _rpgCharacterToBBCode(
-            character as Character,
-            (character as Character).veteran,
-          ) +
-          (character as Character).partners
-            .map((partner) => _rpgCharacterToBBCode(partner))
-            .join('\n[hr]\n')
-        );
+        return _rpgCharacterToBBCode(
+          character as Character,
+          (character as Character).veteran,
+        ) + partners
+          ? (character as Character).partners
+              .map((partner) => _rpgCharacterToBBCode(partner))
+              .join('\n[hr]\n')
+          : '';
       default:
         throw new Error('Invalid character type');
     }

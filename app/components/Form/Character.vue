@@ -262,16 +262,26 @@
         <ModalLineEditor v-if="character.type" v-model:character="character" />
       </v-col>
       <v-col
-        v-if="isMainCharacter(character)"
+        v-if="isMainCharacter(character) || edit"
         cols="12"
         md="4"
         class="text-center"
       >
         <ModalPartner
-          v-if="character.type"
+          v-if="character.type && !edit && isMainCharacter(character)"
           :classes="classes"
           v-model:character="character"
         />
+
+        <v-btn
+          v-else-if="edit"
+          prepend-icon="mdi-account-edit"
+          rounded="1"
+          :block="$vuetify.display.mdAndDown"
+          @click="emit('submit')"
+        >
+          Update Character
+        </v-btn>
       </v-col>
 
       <v-col
@@ -280,7 +290,11 @@
         :md="4"
         class="text-center"
       >
-        <ModalBBCode v-if="character.type" :character="character" />
+        <ModalBBCode
+          v-if="character.type"
+          :character="character"
+          :edit="edit"
+        />
       </v-col>
     </v-row>
   </div>
@@ -293,7 +307,17 @@
     required: true,
   });
 
-  const props = defineProps<{ classes: CharacterClass[] }>();
+  const props = withDefaults(
+    defineProps<{
+      classes: CharacterClass[];
+      edit?: boolean;
+    }>(),
+    { edit: false },
+  );
+
+  const emit = defineEmits<{
+    (e: 'submit'): void;
+  }>();
 
   const classOptions = computed(() =>
     props.classes.filter((c) => c.type === character.value.type),

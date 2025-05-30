@@ -1,12 +1,12 @@
 <template>
   <v-dialog class="w-fit" persistent v-model="open">
-    <template #activator="{ props }">
+    <template #activator="{ props: dialogProps }">
       <slot :props="props">
         <v-btn
           color="indigo"
           :rounded="1"
           prepend-icon="mdi-code-brackets"
-          v-bind="props"
+          v-bind="dialogProps"
           :block="$vuetify.display.mdAndDown"
         >
           Generate BBCode
@@ -67,7 +67,7 @@
 <script lang="ts" setup>
   import { isCustomDigimonForm } from '~~/shared/type-guards';
 
-  const _props = defineProps<{
+  const props = defineProps<{
     character:
       | Character
       | Character[]
@@ -75,6 +75,7 @@
       | CustomDigimon[]
       | CustomDigimonSingleForm;
     level?: SelectableLevel;
+    edit?: boolean;
   }>();
 
   const { copy } = useClipboard();
@@ -83,16 +84,17 @@
   const open = ref(false);
 
   const bbCode = computed(() => {
-    if (Array.isArray(_props.character))
-      return _props.character
+    if (Array.isArray(props.character))
+      return props.character
         .map((char) => getBBCode(char))
         .join('\n\n[hr]\n\n');
     else
       return getBBCode(
-        _props.character,
-        isCustomDigimonForm(_props.character) && _props.level
-          ? { level: _props.level }
+        props.character,
+        isCustomDigimonForm(props.character) && props.level
+          ? { level: props.level }
           : undefined,
+        !props.edit,
       );
   });
 

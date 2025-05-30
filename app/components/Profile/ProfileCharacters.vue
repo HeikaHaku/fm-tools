@@ -31,7 +31,7 @@
             >
               {{ isSelected ? 'Put Away' : 'Open Bag' }}
             </v-btn>
-            <v-btn v-if="isMe" rounded="1" size="small">Edit</v-btn>
+            <ModalCharacterEdit v-if="isMe" :character="character" />
             <ModalProfileCard :character="character" />
           </div>
         </div>
@@ -74,6 +74,10 @@
   import { isMainCharacter } from '~~/shared/type-guards';
 
   const props = defineProps<{ user: User; isMe: boolean }>();
+
+  watch(props.user, (newUser) => console.log('User updated:', newUser), {
+    immediate: true,
+  });
 
   const characters = computed(() => {
     return props.user.characters.flatMap((character) => {
