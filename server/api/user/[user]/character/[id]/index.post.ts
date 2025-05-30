@@ -55,7 +55,7 @@ export default defineEventHandler(async (event) => {
     });
 
   const [updated] = user!.characters.splice(index, 1, {
-    ...user!.characters[index],
+    ...user!.toObject().characters[index],
     ...body,
   } as Character);
 
