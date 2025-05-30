@@ -43,19 +43,14 @@ export const useUserStore = defineStore('user', () => {
       method: 'DELETE',
     });
 
-  const changeAvatar = async (
-    id: 'me' | NonNullable<WithId['_id']>,
-    avatar: string,
+  const requestMagicLink = async (
+    email: string,
+    type: MagicTokenType = 'login',
+    meta?: MagicToken['meta'],
   ) =>
-    await useFetch(`/api/user/${id}/change-avatar`, {
-      method: 'PATCH',
-      body: { avatar },
-    });
-
-  const requestMagicLink = async (email: string) =>
     await useFetch('/api/auth/magic/request', {
       method: 'POST',
-      body: { email },
+      body: { email, type, meta },
     });
 
   const verifyMagicLink = async (token: string) =>
@@ -210,7 +205,6 @@ export const useUserStore = defineStore('user', () => {
     fetchMe,
     update,
     deleteUser,
-    changeAvatar,
 
     requestMagicLink,
     verifyMagicLink,
