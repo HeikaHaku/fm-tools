@@ -7,9 +7,17 @@ export default defineEventHandler(async (event) => {
   const { user, isSelf, session } = await resolveUser(event);
   const { user: sessionUser } = session!;
 
-  const result = userSchema
-    .extend({ _id: z.string() })
-    .safeParse(await readBody<User>(event));
+  const data = await readBody<Partial<User>>(event);
+
+  if (!data)
+    return createError({
+      statusCode: 400,
+      message: 'No user data provided',
+    });
+
+  const spreadUser = { ...user.toObject(), ...data };
+
+  const result = userSchema.extend({ _id: z.string() }).safeParse(spreadUser);
 
   if (!result.success)
     return createError({
