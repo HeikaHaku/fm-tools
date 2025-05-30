@@ -16,7 +16,7 @@ const ItemSchema = new Schema<Item>({
     default: 'Misc',
   },
   veteran: { type: Boolean, default: false },
-  hidden: { type: Boolean, default: false },
+  hidden: { type: Boolean, default: false, required: true },
 });
 
 const CategorySchema = new Schema<Category>({
@@ -24,6 +24,7 @@ const CategorySchema = new Schema<Category>({
   description: String,
   image: String,
   items: { type: [ItemSchema], required: true },
+  hidden: { type: Boolean, required: true, default: false },
 });
 
 const ShopSchema = new Schema<Shop>({

@@ -1,5 +1,5 @@
 <template>
-  <v-dialog class="max-w-[1200px]">
+  <v-dialog class="max-w-[1200px]" v-model="open">
     <template #activator="{ props }">
       <v-btn
         v-bind="props"
@@ -16,6 +16,14 @@
   </v-dialog>
 </template>
 
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+  const open = ref(false);
+
+  const store = useShopStore();
+
+  watch(open, async (val) => {
+    if (val) await store.fetchAll();
+  });
+</script>
 
 <style lang="scss" scoped></style>

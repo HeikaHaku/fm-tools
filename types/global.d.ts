@@ -55,6 +55,7 @@ declare interface Category extends WithId {
   description?: string;
   image?: string;
   items: Item[];
+  hidden?: boolean;
 }
 
 declare interface Shop extends WithId {

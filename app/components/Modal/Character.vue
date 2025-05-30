@@ -161,6 +161,10 @@
 
   const open = ref(false);
 
+  watch(open, async (val) => {
+    if (val) await classStore.fetchAll();
+  });
+
   addCharacter();
 
   function addCharacter() {
