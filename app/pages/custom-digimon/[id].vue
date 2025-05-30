@@ -2,7 +2,7 @@
   <!-- TODO: Error state -->
   <div v-if="digimon" class="h-full relative">
     <CustomDigiCarousel :digimon="digimon" />
-    <div class="fixed bottom-8 right-8 z-50">
+    <div v-if="canEdit" class="fixed bottom-8 right-8 z-50">
       <ModalCustomDigimon mode="edit" :custom-digimon="digimon" />
     </div>
   </div>
@@ -19,6 +19,8 @@
   const route = useRoute();
   const { id } = route.params as { id: string };
 
+  const { user } = useUserSession();
+
   const store = useCustomDigimonStore();
 
   const {
@@ -26,6 +28,14 @@
     error: _error,
     pending: _pending,
   } = await store.fetchOne(id);
+
+  const canEdit = computed(() => {
+    return (
+      user.value &&
+      (user.value.role !== 'Member' ||
+        user.value.name === digimon.value?.creator)
+    );
+  });
 
   //   const digimon: CustomDigimon = {
   //     _id: id,
