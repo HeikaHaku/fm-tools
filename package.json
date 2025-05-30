@@ -17,7 +17,6 @@
     "test": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:ci": "vitest run",
-    "gh-pages-deploy": "node scripts/gh-pages-deploy.js",
     "release:major:prea": "standard-version -s --prerelease alpha --release-as major ; git push --follow-tags",
     "release:minor:prea": "standard-version -s --prerelease alpha --release-as minor ; git push --follow-tags",
     "release:patch:prea": "standard-version -s --prerelease alpha --release-as patch ; git push --follow-tags",
