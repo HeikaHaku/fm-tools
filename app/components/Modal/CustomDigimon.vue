@@ -204,6 +204,8 @@
         id: digimon.value._id,
         customDigimon: digimon.value,
       });
+
+      await store.fetchOne(digimon.value._id);
     } else {
       await store.create(digimon.value);
     }
