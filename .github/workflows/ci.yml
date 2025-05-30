@@ -7,14 +7,13 @@ on:
     tags:
       - 'v*'
   pull_request:
-    branches:
-      - master
+    types: [opened, reopened, review_requested, unlocked]
   release:
     types: [published]
 
 
 concurrency:
-  group: ci-${{ github.head_ref || github.ref_name }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
