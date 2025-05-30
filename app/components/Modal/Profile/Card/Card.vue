@@ -35,46 +35,49 @@
           />
 
           <div
-            class="flex flex-col h-full w-120 outline-1 shadow-md shadow-gray-500 rounded-md"
+            class="grid auto-rows-fr h-full w-120 outline-1 shadow-md shadow-gray-500 rounded-md justify-evenly"
           >
-            <div class="flex-grow text-center">
+            <div class="text-center flex flex-col">
               <h2 class="font-semibold">Personality</h2>
               <v-divider class="my-1 opacity-50!" />
-              <div class="text-wrap overflow-y-auto">
+              <div class="text-wrap overflow-y-auto h-full px-4 pb-2 flex-grow">
                 {{
                   character.personality ||
                   "Report on personality not found in subject's file. Please request a copy from the organization."
                 }}
               </div>
+              <v-divider class="my-1 opacity-50!" />
             </div>
 
-            <v-divider class="my-1 opacity-50!" />
-
-            <div class="flex-grow text-center">
+            <div class="text-center flex flex-col">
               <h2 class="font-semibold">History</h2>
               <v-divider class="my-1 opacity-50!" />
-              <div class="text-wrap overflow-y-auto">
+              <div class="text-wrap overflow-y-auto h-full flex-grow px-4 pb-2">
                 {{
                   character.history ||
                   "Background report on subject's history not found in subject's file. Please request a copy from the organization."
                 }}
               </div>
+
+              <v-divider
+                v-if="!isAvatar(character.appearance)"
+                class="my-1 opacity-50!"
+              />
             </div>
 
-            <template v-if="!isAvatar(character.appearance)">
+            <div
+              v-if="!isAvatar(character.appearance)"
+              class="text-center flex flex-col"
+            >
+              <h2 class="font-semibold">Appearance</h2>
               <v-divider class="my-1 opacity-50!" />
-
-              <div class="flex-grow text-center">
-                <h2 class="font-semibold">Appearance</h2>
-                <v-divider class="my-1 opacity-50!" />
-                <div class="text-wrap overflow-y-auto">
-                  {{
-                    character.appearance ||
-                    "Details about subject's appearance not found in subject's file. Please request a copy from the organization."
-                  }}
-                </div>
+              <div class="text-wrap overflow-y-auto h-full flex-grow px-4 pb-2">
+                {{
+                  character.appearance ||
+                  "Details about subject's appearance not found in subject's file. Please request a copy from the organization."
+                }}
               </div>
-            </template>
+            </div>
           </div>
         </div>
       </v-card-text>
