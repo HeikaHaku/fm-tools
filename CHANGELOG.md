@@ -2,6 +2,67 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.0.0-beta.4](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-beta.3...v2.0.0-beta.4) (2025-05-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* **shop:** Add more Shop Properties
+
+### Features
+
+* **account:** Add endpoint for just changing avatar ([9b8d2ec](https://github.com/HeikaHaku/fm-tools/commit/9b8d2ecc4e878fcebed1183906c55c428a803b49))
+* **account:** Edit Character Modal ([4005c7c](https://github.com/HeikaHaku/fm-tools/commit/4005c7ca7b06a6024414d1a31c6bb163f616cd6b))
+* **account:** Hook up Change Avatar, Change Email, and Delete Account modals ([895462c](https://github.com/HeikaHaku/fm-tools/commit/895462c10120aad1da7c19372bef2a149764bb6e))
+* **account:** Look Closer Profile Card Modal ([347dba8](https://github.com/HeikaHaku/fm-tools/commit/347dba8bf798a319b0a6a6d44e04174e81ed596d))
+* **account:** Redirect alias routes to profile page or login page ([09f261d](https://github.com/HeikaHaku/fm-tools/commit/09f261d23125520814e5ee2e240f5782c62af01f))
+* Character Modal controlled now, closes on finish ([99e04a3](https://github.com/HeikaHaku/fm-tools/commit/99e04a3948f85b1bd970586df63550e5e1dfffb3))
+* Clear Sell Cart if not logged in ([5bb7ce0](https://github.com/HeikaHaku/fm-tools/commit/5bb7ce02677cab94010751df5b628c2775d7b48a))
+* Commented out for now, but data dump script scaffolding ([9e969ee](https://github.com/HeikaHaku/fm-tools/commit/9e969eeee5f79d8d08e240b59e2e1ba71b780e8d))
+* **config:** Config endpoints and store ([b9ee5cb](https://github.com/HeikaHaku/fm-tools/commit/b9ee5cb1c0449ab286c3bc4dd49145cfd7ef1cce))
+* **db:** Hook up Zod to back-end and minor fixes ([0f234f1](https://github.com/HeikaHaku/fm-tools/commit/0f234f1533520f1f88b5ba46605cbda0737a9314))
+* **db:** Implement User Seeding for testing ([aa53d68](https://github.com/HeikaHaku/fm-tools/commit/aa53d68e0271f4da767bb564a438431ae98e066b))
+* Magic Link landing page ([41c7718](https://github.com/HeikaHaku/fm-tools/commit/41c77182891a733dc2137e3df14f49e2b0d0d492))
+* Migrate other data models to json ([8b09506](https://github.com/HeikaHaku/fm-tools/commit/8b09506fad33ce47fd07c5e374713990c55cf82d))
+* Move Config to json and allow setting default values for other models ([b8f3405](https://github.com/HeikaHaku/fm-tools/commit/b8f340547eb24cd187c08aae09dbf236be3a0fb2))
+* Profile Enhancements ([43594c8](https://github.com/HeikaHaku/fm-tools/commit/43594c80cb8443d661afe1e3418f6fd1f7412ee9))
+* **profile:** Custom Digimon Tab on profile, basic layout ([101973a](https://github.com/HeikaHaku/fm-tools/commit/101973a42e529a87bf43b42462a13711cc960d29))
+* **profile:** Overview tab on profile, basic layout ([2e4658b](https://github.com/HeikaHaku/fm-tools/commit/2e4658b6538edfa05cf1d60226e653bdc889d43f))
+* Role Emblem for displaying Roles ([a1fe30d](https://github.com/HeikaHaku/fm-tools/commit/a1fe30d7f3e05b0c42decfec349281a92bfc2dfd))
+* **zod:** Add avatar helper ([38a8b36](https://github.com/HeikaHaku/fm-tools/commit/38a8b36349e4f92a52da8ecb49fd3e42bc36f2b1))
+
+
+### Bug Fixes
+
+* **account:** Fix Card Modal layout spacing ([a215932](https://github.com/HeikaHaku/fm-tools/commit/a215932f824df6d054cdcf7d2a599e0291e4a820))
+* Add default export to dump script so it doesn't error out before implementation ([90b531a](https://github.com/HeikaHaku/fm-tools/commit/90b531a72ecb7a2ba41cf1080a2d5cb4ef78a8a4))
+* Assign defineModel to variable, per new Vue requirements ([584c500](https://github.com/HeikaHaku/fm-tools/commit/584c500891a5e5b0e2509ed686020fe6702ea0fe))
+* **auth:** Fix Magic Link Store Helper ([448f8c0](https://github.com/HeikaHaku/fm-tools/commit/448f8c0f8177794be762e66739f3947369362c18))
+* **backend:** Fix name or id check on db calls ([4c435f5](https://github.com/HeikaHaku/fm-tools/commit/4c435f5b46306b34198d0517d728130d296f1b84))
+* **custom-digimon:** Fetch after editing custom digimon, to update cache and other components that render custom digimon ([c1b9ebf](https://github.com/HeikaHaku/fm-tools/commit/c1b9ebf39d004d41ba30dbe49137a251806c90e3))
+* **custom-digimon:** Fix rendering and layout of custom digimon in profile ([d9b3a95](https://github.com/HeikaHaku/fm-tools/commit/d9b3a9501d70fe844380c3bddc05a458080230c7))
+* **custom-digimon:** Properly guard editing for custom digimon. ([842db2f](https://github.com/HeikaHaku/fm-tools/commit/842db2f4dc91c360db6cb26671cbec54422120c8))
+* **db:** Add Age to Character Mongoose Schema ([8bbf13e](https://github.com/HeikaHaku/fm-tools/commit/8bbf13e80f07b2ba4b05e4f69f5751318b486dc2))
+* **db:** Add missing Custom Digimon Property to model ([7e6dd47](https://github.com/HeikaHaku/fm-tools/commit/7e6dd47fb692f773df25dafa45fddca6c0696d6a))
+* **db:** Allow partial data for user update route ([4d1da82](https://github.com/HeikaHaku/fm-tools/commit/4d1da8214cec04005ffad9ed2f66390198abeb37))
+* **db:** Clean up fetch user and strip email if not 'me' or staff ([3f3197c](https://github.com/HeikaHaku/fm-tools/commit/3f3197c42ca99328215587fe1b6bd0f2d47aeb28))
+* **db:** Don't crash the site on user not existing, handle gracefully. ([3d9c972](https://github.com/HeikaHaku/fm-tools/commit/3d9c972298f198e37ab8b5b08c01593ff7d8074d))
+* **db:** Fix character update endpoint ([0255699](https://github.com/HeikaHaku/fm-tools/commit/02556998c62d9e71e46b754d3aafeedc41b97159))
+* **db:** Fix Custom Digimon Creation Endpoint ([a042104](https://github.com/HeikaHaku/fm-tools/commit/a04210448555c73f228ddd6b5265eed920f3c15f))
+* **db:** Make emails unique ([8b15dcb](https://github.com/HeikaHaku/fm-tools/commit/8b15dcbe6b42129e1f692bf60e7c3946d81eaba8))
+* Fix EPCalc Removing All Forms Bug. ([798a20a](https://github.com/HeikaHaku/fm-tools/commit/798a20a59077d1b2d328368b368e230786f9c43a))
+* Fix link in user menu dropdown ([925de07](https://github.com/HeikaHaku/fm-tools/commit/925de07b316e6bd3d726625a2b4177dd410bf0a7))
+* Index page "root" element ([b0076a7](https://github.com/HeikaHaku/fm-tools/commit/b0076a72854743fddf981cce1a25ca4e175cbab9))
+* **shop:** Fix shop components after rename from inventory to categories ([e0f644b](https://github.com/HeikaHaku/fm-tools/commit/e0f644b7958c15ed28021daf7e5f86459ca5eeb2))
+* **shop:** Fixed cart logic for buy and sell ([0253db9](https://github.com/HeikaHaku/fm-tools/commit/0253db99b75ff5ba3d1ddd0cb47db39db10c47ea))
+* **shop:** Hydration issue with carts ([4fb0cc1](https://github.com/HeikaHaku/fm-tools/commit/4fb0cc129bbdae545d81c0e5703c2124285b9b09))
+* Zod type workaround for backend ([5b2b179](https://github.com/HeikaHaku/fm-tools/commit/5b2b179c8b61a45c21a857c9c6b68323dc438fff))
+
+
+### type
+
+* **shop:** Add more Shop Properties ([60dae51](https://github.com/HeikaHaku/fm-tools/commit/60dae513579bac9a30a6fa1981b6f4caf3a662a5))
+
 ## [2.0.0-beta.3](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-beta.2...v2.0.0-beta.3) (2025-05-21)
 
 
