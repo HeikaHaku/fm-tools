@@ -14,7 +14,7 @@ on:
 
 
 concurrency:
-  group: ci-${{ github.sha }}
+  group: ci-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
 jobs:
