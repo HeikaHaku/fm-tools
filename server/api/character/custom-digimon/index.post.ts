@@ -2,11 +2,8 @@ import { CustomDigimonModel } from '~~/server/models';
 import { customDigimonSchema } from '~~/shared/zod';
 
 export default defineEventHandler(async (event) => {
-  const result = z
-    .strictObject(
-      customDigimonSchema.omit({ creator: true, custom: true, type: true })
-        .shape,
-    )
+  const result = customDigimonSchema
+    .omit({ creator: true, custom: true, type: true })
     .safeParse(await readBody<Partial<CustomDigimon>>(event));
 
   if (!result.success) {
