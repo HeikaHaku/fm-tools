@@ -4,7 +4,7 @@ import Users from '~~/server/models/user';
 export default defineEventHandler(async (event) => {
   await connectMongoose();
 
-  const { token } = getQuery(event);
+  const token = await readBody<string>(event);
 
   if (!token || typeof token !== 'string')
     throw createError({
@@ -63,5 +63,5 @@ export default defineEventHandler(async (event) => {
     expiresAt: Date.now() + 1_000 * 60 * 60 * 24 * 7, // 7 days
   });
 
-  return { success: true };
+  return { success: true, message: 'Verification successful. Redirecting...' };
 });

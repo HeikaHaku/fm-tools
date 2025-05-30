@@ -84,10 +84,15 @@ runtimeConfig: {
 
   switch (body.type) {
     case 'change-email':
-      await sendChangeEmailLink(email, body.meta!.newEmail || '', magicLink);
+      await sendChangeEmailLink(
+        email,
+        body.meta!.newEmail || '',
+        magicLink,
+        rawToken,
+      );
       break;
     default:
-      await sendMagicLink(email, magicLink);
+      await sendMagicLink(email, magicLink, rawToken);
   }
 
   return { success: true };

@@ -60,8 +60,8 @@ export const useUserStore = defineStore('user', () => {
 
   const verifyMagicLink = async (token: string) =>
     await useFetch('/api/auth/magic/verify', {
-      method: 'GET',
-      query: { token },
+      method: 'POST',
+      body: token,
     });
 
   const addCharacter = async (
