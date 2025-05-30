@@ -32,7 +32,7 @@
               {{ isSelected ? 'Put Away' : 'Open Bag' }}
             </v-btn>
             <v-btn v-if="isMe" rounded="1" size="small">Edit</v-btn>
-            <v-btn rounded="1" size="small">Look Closer</v-btn>
+            <ModalProfileCard :character="character" />
           </div>
         </div>
       </v-slide-group-item>
