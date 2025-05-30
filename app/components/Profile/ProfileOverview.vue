@@ -21,9 +21,8 @@
                 <strong>Email: </strong>
                 <span>{{ user.email }}</span>
               </div>
-              <v-btn size="small" class="mt-2" variant="outlined" rounded="1">
-                Change Email
-              </v-btn>
+
+              <ModalProfileChangeEmail />
             </template>
           </div>
 
@@ -44,50 +43,7 @@
               </div>
             </div>
 
-            <v-dialog
-              v-if="isMe"
-              v-model="changeAvatarDialog"
-              @after-leave="avatar = ''"
-            >
-              <template #activator="{ props: dialogProps }">
-                <v-btn
-                  variant="outlined"
-                  v-bind="dialogProps"
-                  size="small"
-                  @click="changeAvatar"
-                >
-                  Change Avatar
-                </v-btn>
-              </template>
-
-              <v-card class="h-25 w-[400px] place-self-center pa-4">
-                <v-card-title class="text-lg font-semibold">
-                  Change Avatar
-                </v-card-title>
-                <v-card-text>
-                  <v-text-field
-                    label="New Avatar (URL)"
-                    class="min-w-75"
-                    density="compact"
-                    :error-messages="
-                      (avatar &&
-                        avatarSchema
-                          .safeParse(avatar)
-                          .error?.issues.map((issue) => issue.message)) ||
-                      []
-                    "
-                    v-model="avatar"
-                  />
-                </v-card-text>
-
-                <v-card-actions class="flex justify-between! w-full">
-                  <v-btn color="error" @click="changeAvatarDialog = false">
-                    Cancel
-                  </v-btn>
-                  <v-btn color="secondary" @click="changeAvatar">Submit</v-btn>
-                </v-card-actions>
-              </v-card>
-            </v-dialog>
+            <ModalProfileChangeAvatar v-if="isMe" />
           </div>
         </div>
       </v-card>
@@ -132,9 +88,7 @@
           </v-card-title>
           <v-divider class="mb-2 opacity-33!" />
           <div class="space-y-1 flex flex-col">
-            <v-btn color="error" variant="tonal" rounded="1">
-              Delete Account
-            </v-btn>
+            <ModalProfileDelete />
             <span class="text-xs text-center text-red-400">
               (Warning, this cannot be undone.)
             </span>
@@ -146,11 +100,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { avatar as avatarSchema } from '~~/shared/zod-helpers';
-
   const props = defineProps<{ user: User; isMe: boolean }>();
-
-  const userStore = useUserStore();
 
   const format = new Intl.NumberFormat().format;
 
@@ -312,18 +262,4 @@
         ]
       : []),
   ]);
-
-  const avatar = ref('');
-
-  const changeAvatar = async () => {
-    if (!avatarSchema.safeParse(avatar.value).success) {
-      // Show an error message or handle invalid URL
-      return;
-    }
-    await userStore.changeAvatar('me', avatar.value);
-    changeAvatarDialog.value = false;
-    avatar.value = '';
-  };
-
-  const changeAvatarDialog = ref(false);
 </script>
