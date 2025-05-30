@@ -78,20 +78,12 @@
     userStore.addToCart(item, price, 'buy');
   };
 
-  const disabled = computed(() => {
-    console.log('disabled', {
-      item: !props.item,
-      quantity: !props.quantity,
-      limit: !props.item?.limit,
-      addReady: !addReady.value,
-      canAddToCart: !canAddToCart.value,
-    });
-    return (
+  const disabled = computed(
+    () =>
       !props.item ||
       !props.quantity ||
       (props.item.limit && props.quantity > props.item.limit) ||
       !addReady.value ||
-      !canAddToCart.value
-    );
-  });
+      !canAddToCart.value,
+  );
 </script>

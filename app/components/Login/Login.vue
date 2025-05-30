@@ -140,8 +140,6 @@
         username?: string;
       };
 
-      console.log(values, identity, username);
-
       const doWebAuthnSignup = async () => {
         await register({ userName: identity, displayName: username }).then(
           fetchUserSession,

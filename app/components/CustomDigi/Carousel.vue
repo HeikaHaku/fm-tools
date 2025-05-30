@@ -58,7 +58,7 @@
     (e: 'selected', level: SelectableLevel, index: number): void;
   }>();
 
-  const _levels = runtimeTypes.SelectableLevel;
+  const levels = runtimeTypes.SelectableLevel;
 
   const forms = computed(() =>
     Object.entries(props.digimon.forms)
@@ -70,7 +70,7 @@
           index,
         })),
       )
-      .sort((a, b) => _levels.indexOf(a.level) - _levels.indexOf(b.level)),
+      .sort((a, b) => levels.indexOf(a.level) - levels.indexOf(b.level)),
   );
 
   watch(forms, () => {
@@ -78,8 +78,6 @@
     if (forms.value.length)
       emit('selected', forms.value[0]!.level, forms.value[0]!.index);
   });
-
-  console.log(forms.value);
 
   const index = ref(0);
 </script>

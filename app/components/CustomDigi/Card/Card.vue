@@ -28,13 +28,9 @@
 <script setup lang="ts">
   const props = defineProps<{ digimon: CustomDigimon }>();
 
-  console.log(props.digimon, props.digimon.forms);
-
   const forms = computed(() =>
     Object.values(props.digimon.forms).flat().filter(Boolean),
   );
-
-  console.log(forms.value);
 
   const index = ref(0);
 
