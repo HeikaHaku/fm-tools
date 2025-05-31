@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.0.0-beta.5](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-beta.4...v2.0.0-beta.5) (2025-05-31)
+
+
+### Features
+
+* **admin:** Enable hidden data filtering ([b87530f](https://github.com/HeikaHaku/fm-tools/commit/b87530f8dadb6665c459f6a3e3056139431a7885))
+* **stats:** Stats enhancements and consistency updates, and dedicated user list stat ([40d9e88](https://github.com/HeikaHaku/fm-tools/commit/40d9e883180f6e946dbae7429d9b54b73ec34d0a))
+* **stats:** Stats page implemented ([cea0367](https://github.com/HeikaHaku/fm-tools/commit/cea0367110306b704b28d4db5b0041b1373df0ee))
+
+
+### Bug Fixes
+
+* **account:** Handle Profile loading better with SSR and data fetching ([6daac08](https://github.com/HeikaHaku/fm-tools/commit/6daac084f9ee7e672d3370ef9989a3e8486bcbd7))
+* Fix tooltip props binding in BBCode Modal ([b44e245](https://github.com/HeikaHaku/fm-tools/commit/b44e2453cb606533343ad64493bfa06219a13576))
+
 ## [2.0.0-beta.4](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-beta.3...v2.0.0-beta.4) (2025-05-30)
 
 
