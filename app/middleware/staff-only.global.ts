@@ -6,6 +6,8 @@ export default defineNuxtRouteMiddleware((to) => {
   // Note: All staff or higher roles are allowed to access protected routes
   // but they'll be hidden from nav if the role is higher than theirs
   // though they can still access the route if they know the URL
+  // This is intentional, as role guards higher than Staff are just for visiblity
+  // while in development, not for security
   if (to.meta.role && to.meta.role !== 'Member') {
     if (!user.value) return navigateTo('/login', { redirectCode: 302 });
     else if (user.value.role === 'Member')
