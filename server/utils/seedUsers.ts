@@ -382,6 +382,163 @@ export async function seedUsers() {
     })
     .filter(Boolean) as Partial<User>[];
 
+  const defaultCurrencies = await getDefaultCurrencies();
+
+  const currencies = {
+    ...(Object.fromEntries(
+      runtimeTypes.Currency.map((c) => [c, defaultCurrencies[`default${c}`]]),
+    ) as { [key in Currency]: number }),
+  };
+
+  users.push(
+    ...([
+      {
+        name: 'CrimsonFang',
+        email: 'crimsonfang@example.com',
+        role: 'Staff',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'LunaByte',
+        email: 'lunabyte@example.com',
+        role: 'Admin',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'NeoShroud',
+        email: 'neoshroud@example.com',
+        role: 'Staff',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'ZetaStorm',
+        email: 'zetastorm@example.com',
+        role: 'Admin',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'PixelWraith',
+        email: 'pixelwraith@example.com',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'EchoDrift',
+        email: 'echodrift@example.com',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'MidnightGlitch',
+        email: 'midnightglitch@example.com',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'NovaSaber',
+        email: 'novasaber@example.com',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'FrostKoi',
+        email: 'frostkoi@example.com',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'VelvetCircuit',
+        email: 'velvetcircuit@example.com',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'IronCryptid',
+        email: 'ironcryptid@example.com',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'CyberBloom',
+        email: 'cyberbloom@example.com',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'AetherHowl',
+        email: 'aetherhowl@example.com',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'QuantumRune',
+        email: 'quantumrune@example.com',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'JadeHex',
+        email: 'jadehex@example.com',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'SynthKnight',
+        email: 'synthknight@example.com',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'ChromeVine',
+        email: 'chromevine@example.com',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'VoidWhisper',
+        email: 'voidwhisper@example.com',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'RuneSpark',
+        email: 'runespark@example.com',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+      {
+        name: 'GhostPatch',
+        email: 'ghostpatch@example.com',
+        avatar:
+          'https://cdn.discordapp.com/avatars/113040263206715392/b5fe4a50a36606d9947939627ecdc52a.webp',
+        currencies,
+      },
+    ] as const),
+  );
+
   for (const user of users) {
     const seeded = await Users.updateOne(
       { name: user.name },
