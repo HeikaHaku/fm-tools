@@ -9,7 +9,7 @@
       </v-tabs>
 
       <v-card-text class="flex-grow">
-        <v-tabs-window class="h-full" v-model="active">
+        <v-tabs-window v-if="user" class="h-full" v-model="active">
           <v-tabs-window-item
             v-for="tab in tabs"
             :key="tab.key"
@@ -24,6 +24,8 @@
             />
           </v-tabs-window-item>
         </v-tabs-window>
+
+        <v-progess-circular v-else indeterminate :size="128" />
       </v-card-text>
     </v-card>
   </v-container>
@@ -77,123 +79,21 @@
 
   const {
     data: user,
-    pending: _pending,
+    pending,
     error: _error,
   } = await (isMe.value ? store.fetchMe() : store.fetchOne(id));
 
-  if (!user.value) {
-    router.replace('/');
-  }
+  onMounted(() => {
+    watch(
+      pending,
+      (val) => {
+        if (!val && !user.value) {
+          router.replace({ path: '/' });
+        }
+      },
+      { immediate: true },
+    );
+  });
 
   watch(active, (val) => router.replace({ query: { tab: val } }));
-</script>
-
-<script lang="ts">
-  // <template>
-  //   <v-container class="py-4">
-  //     <v-tabs v-model="tab" class="mb-4">
-  //       <v-tab>Overview</v-tab>
-  //       <v-tab>Characters</v-tab>
-  //       <v-tab>Custom Digimon</v-tab>
-  //     </v-tabs>
-
-  //     <v-window v-model="tab" class="mt-2">
-  //       <!-- Overview Tab -->
-  //       <v-window-item>
-  //         <v-card class="p-4 mb-4">
-  //           <h2 class="text-xl font-semibold mb-2">User Info</h2>
-  //           <div class="space-y-2">
-  //             <div><strong>Username:</strong> {{ /* user.name */ '' }}</div>
-  //             <div><strong>Role:</strong> {{ /* user.role */ '' }}</div>
-  //             <div><strong>Joined:</strong> {{ /* format date */ '' }}</div>
-  //             <!-- Private -->
-  //             <div class="mt-4">
-  //               <div><strong>Email:</strong> {{ /* user.email */ '' }}</div>
-  //               <v-btn size="small" class="mt-2" variant="outlined">
-  //                 Change Email
-  //               </v-btn>
-  //             </div>
-  //           </div>
-  //         </v-card>
-
-  //         <v-card class="p-4">
-  //           <h2 class="text-xl font-semibold mb-2">Currencies</h2>
-  //           <div class="space-y-1">
-  //             <div><strong>Bits:</strong> {{ /* user.currencies.bits */ '' }}</div>
-  //             <div><strong>Digitokens:</strong> {{ /* user.currencies.digitokens */ '' }}</div>
-  //           </div>
-  //         </v-card>
-
-  //         <!-- Private -->
-  //         <div class="mt-6">
-  //           <v-btn color="error" variant="text">
-  //             Delete Account
-  //           </v-btn>
-  //         </div>
-  //       </v-window-item>
-
-  //       <!-- Characters Tab -->
-  //       <v-window-item>
-  //         <!-- Loop over user.characters -->
-  //         <div class="space-y-4">
-  //           <v-card
-  //             class="p-4"
-  //             v-for="/* each character */"
-  //             :key="/* character._id */"
-  //           >
-  //             <div class="flex justify-between items-start">
-  //               <div>
-  //                 <h3 class="text-lg font-semibold">{{ /* character.name */ '' }}</h3>
-  //                 <div class="text-sm text-muted">
-  //                   <!-- Display character gender, classes, veteran status, etc. -->
-  //                 </div>
-  //               </div>
-
-  //               <!-- Private -->
-  //               <div class="flex gap-2">
-  //                 <v-btn size="small" variant="outlined">Edit</v-btn>
-  //               </div>
-  //             </div>
-
-  //             <div class="mt-4">
-  //               <strong>EP:</strong> {{ /* character.ep */ '' }}
-  //             </div>
-
-  //             <div class="mt-4">
-  //               <h4 class="font-semibold mb-2">Inventory</h4>
-  //               <!-- Loop over character.inventory -->
-  //               <ul class="list-disc pl-5 space-y-1">
-  //                 <li>
-  //                   {{ /* item.name */ '' }} —
-  //                   {{ /* item.price.adjusted?.[0]?.price */ '' }}
-  //                   {{ /* item.price.currency */ '' }}
-  //                   <!-- Private -->
-  //                   <v-btn size="x-small" variant="text" class="ml-2">
-  //                     Sell
-  //                   </v-btn>
-  //                 </li>
-  //               </ul>
-  //             </div>
-
-  //             <div class="mt-4">
-  //               <h4 class="font-semibold mb-2">Partners</h4>
-  //               <!-- Loop over character.partners -->
-  //               <ul class="list-disc pl-5 space-y-1">
-  //                 <li>
-  //                   {{ /* partner.name */ '' }} —
-  //                   {{ /* partner.type */ '' }}
-  //                 </li>
-  //               </ul>
-  //             </div>
-  //           </v-card>
-  //         </div>
-  //       </v-window-item>
-
-  //       <!-- Custom Digimon Tab -->
-  //       <v-window-item>
-  //         <CustomDigimonGallery />
-  //       </v-window-item>
-  //     </v-window>
-  //   </v-container>
-  // </template>
 </script>
