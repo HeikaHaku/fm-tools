@@ -17,6 +17,7 @@ export default defineEventHandler(async (event) => {
 
   const pipeline: PipelineStage[] = [
     ...(isStaff ? [{ $match: { role: { $ne: 'Member' } } }] : []),
+    { $sort: { created: -1 } }, // Sort by creation date, most recent first
     {
       $project: {
         name: 1,
@@ -38,7 +39,7 @@ export default defineEventHandler(async (event) => {
         },
       },
     },
-    { $sort: { created: -1 } }, // Sort by creation date, most recent first
+
     ...(paginationEnabled ? [{ $skip: skip }, { $limit: limit }] : []),
   ];
 
@@ -62,11 +63,11 @@ export default defineEventHandler(async (event) => {
     };
   }
 
-  if (!users || users.length === 0)
+  if (!users)
     throw createError({
       statusCode: 500,
       statusMessage: 'Internal Server Error',
-      message: users ? 'No users found' : 'Failed to fetch users',
+      message: 'Failed to fetch users',
     });
 
   return { items: users, pagination } satisfies PaginatedResult<UserStat>;
