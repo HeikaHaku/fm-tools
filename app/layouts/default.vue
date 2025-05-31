@@ -110,6 +110,9 @@
 </template>
 
 <script lang="ts" setup>
+  import type { User } from '#auth-utils';
+  import type { RouteRecordNormalized } from 'vue-router';
+
   const drawer = ref(true);
   const mini = ref(false);
   const copiedTooltip = ref(false);
@@ -132,14 +135,26 @@
 
   const { copy } = useClipboard();
 
+  function isAuthorized(
+    route: RouteRecordNormalized,
+    user: User | null,
+  ): boolean {
+    if (!route.meta.role) return true;
+    if (!user) return false;
+    const requiredRole =
+      runtimeTypes.RoleType.findIndex(
+        (r) => r === route.meta.role || 'Member',
+      ) || 0;
+    const userRoleIndex =
+      runtimeTypes.RoleType.findIndex((r) => r === user.role || 'Member') || 0;
+    return userRoleIndex >= requiredRole;
+  }
+
   const navItems = computed(() =>
     router
       .getRoutes()
       .filter(
-        (r) =>
-          r.meta.icon &&
-          (!r.meta.role ||
-            (user.value?.role && r.meta.role === user.value?.role)),
+        (r) => r.meta.icon && (!r.meta.role || isAuthorized(r, user.value)),
       )
       .map((r) => ({
         title: r.name,
