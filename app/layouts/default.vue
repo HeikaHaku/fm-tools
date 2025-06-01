@@ -135,6 +135,12 @@
 
   const { copy } = useClipboard();
 
+  // Check if the user is authorized to access the route based on their role
+  // Note: This is only hiding the nav items, not preventing access to the route.
+  // All staff can access all routes, this is only for hiding unfinished features
+  // from staff who may not want to see unfinished features.
+  // Actual route prevention is handled in middleware, which, as noted,
+  // does not block staff access to any routes.
   function isAuthorized(
     route: RouteRecordNormalized,
     user: User | null,
@@ -143,10 +149,11 @@
     if (!user) return false;
     const requiredRole =
       runtimeTypes.RoleType.findIndex(
-        (r) => r === route.meta.role || 'Member',
+        (r) => r === (route.meta.role || 'Member'),
       ) || 0;
     const userRoleIndex =
-      runtimeTypes.RoleType.findIndex((r) => r === user.role || 'Member') || 0;
+      runtimeTypes.RoleType.findIndex((r) => r === (user.role || 'Member')) ||
+      0;
     return userRoleIndex >= requiredRole;
   }
 
