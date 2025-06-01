@@ -51,7 +51,10 @@ export function validateFormulaSyntax(formula: Formula): void {
   let ast;
 
   try {
-    ast = parse(`(${formula.formula})`, { ecmaVersion: 'latest' });
+    ast = parse(formula.formula, {
+      ecmaVersion: 'latest',
+      sourceType: 'script',
+    });
   } catch (err) {
     throw createError({
       statusCode: 400,
@@ -61,6 +64,8 @@ export function validateFormulaSyntax(formula: Formula): void {
   }
 
   // Validate the formula name and ensure it doesn't contain disallowed identifiers
+  // Name is reflected from the formula string,
+  // so formula.name should always equal function name()
   const VALID_NAME = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/;
   if (
     !VALID_NAME.test(formula.name) ||
