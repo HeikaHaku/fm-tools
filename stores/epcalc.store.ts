@@ -1,11 +1,11 @@
 export const useEPCalcStore = defineStore('epcalc', () => {
   const fetchAllPowerLevels = async () =>
-    await useFetch('/api/epcalc/power-levels', {
+    await useFetch<PowerLevel[]>('/api/epcalc/power-levels', {
       method: 'GET',
     });
 
   const fetchPowerLevel = async (powerLevel: string, localized: boolean) =>
-    await useFetch(`/api/epcalc/power-levels/${powerLevel}`, {
+    await useFetch<PowerLevel>(`/api/epcalc/power-levels/${powerLevel}`, {
       method: 'GET',
       query: { localized },
     });
@@ -33,10 +33,12 @@ export const useEPCalcStore = defineStore('epcalc', () => {
     });
 
   const fetchAllFormulas = async () =>
-    await useFetch('/api/epcalc/formulas', { method: 'GET' });
+    await useFetch<Formula[]>('/api/epcalc/formulas', { method: 'GET' });
 
   const fetchFormula = async (formula: string) =>
-    await useFetch(`/api/epcalc/formulas/${formula}`, { method: 'GET' });
+    await useFetch<Formula>(`/api/epcalc/formulas/${formula}`, {
+      method: 'GET',
+    });
 
   const addFormula = async (formula: Formula) =>
     await useFetch('/api/epcalc/formulas', {
@@ -50,8 +52,8 @@ export const useEPCalcStore = defineStore('epcalc', () => {
       body: formula,
     });
 
-  const deleteFormula = async (formula: Formula) =>
-    await useFetch(`/api/epcalc/formulas/${formula._id}`, {
+  const deleteFormula = async (formula: NonNullable<Formula['_id']>) =>
+    await useFetch(`/api/epcalc/formulas/${formula}`, {
       method: 'DELETE',
     });
 
