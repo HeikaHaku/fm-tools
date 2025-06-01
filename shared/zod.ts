@@ -104,4 +104,10 @@ export const configSettingSchema = z.object({
   display: z.string(),
   value: z.union([z.string(), z.number()]),
   description: z.string().optional(),
-}) satisfies ZodType<ConfigSetting>;
+  options: z
+    .array(z.union([z.string(), z.number()]))
+    .or(z.string())
+    .optional(),
+  inputOptions: z.object().optional(),
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+}) satisfies ZodType<ConfigSetting<any>>;

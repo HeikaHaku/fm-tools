@@ -3,13 +3,21 @@
     "name": "discountMode",
     "display": "Discount Mode",
     "value": "Multiply",
-    "description": "Whether discounts are added or multiplied"
+    "description": "Whether discounts are added or multiplied",
+    "options": "DiscountMode"
   },
   "sellValue": {
     "name": "sellValue",
     "display": "Sellback Percentage",
     "value": 100,
-    "description": "Percentage of the adjusted price that is returned when selling an item"
+    "description": "Percentage of the adjusted price that is returned when selling an item",
+    "inputOptions": {
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "append-inner-icon": "mdi-percent",
+      "reverse": true
+    }
   },
   "defaultBits": {
     "name": "defaultBits",
@@ -27,6 +35,7 @@
     "name": "defaultCurrency",
     "display": "Default Currency",
     "value": "Bits",
-    "description": "Default currency for shops and items"
+    "description": "Default currency for shops and items",
+    "options": "Currency"
   }
 }
