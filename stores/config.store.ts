@@ -13,11 +13,11 @@ export const useConfigStore = defineStore('config', () => {
 
   const update = async (
     id: NonNullable<ConfigSetting['_id']>,
-    characterClass: ConfigSetting,
+    config: ConfigSetting,
   ) =>
     await useFetch(`/api/config/${id}`, {
       method: 'POST',
-      body: characterClass,
+      body: config,
     });
 
   return { fetchAll, fetchOne, update };
