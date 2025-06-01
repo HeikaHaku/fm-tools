@@ -190,6 +190,8 @@
             delete clone.id.typeAnnotation;
 
           try {
+            // Intentionally using eval() here for accurate type inference of default values.
+            // Input is restricted to admin-only usage and runs in the user's own browser.
             const val = eval(`(${generate(clone.init).code})`);
             if (name === 'testData' && Array.isArray(val)) {
               result.testData = val;
