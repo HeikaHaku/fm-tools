@@ -45,48 +45,53 @@ export function getTypedParameterList(
   code: Formula['formula'],
   testData: unknown[],
 ): string {
-  const ast = parse(code, { sourceType: 'module', plugins: ['typescript'] });
+  try {
+    const ast = parse(code, { sourceType: 'module', plugins: ['typescript'] });
 
-  let params: (t.Identifier | t.AssignmentPattern | t.RestElement)[] = [];
+    let params: (t.Identifier | t.AssignmentPattern | t.RestElement)[] = [];
 
-  traverse(ast, {
-    FunctionDeclaration(path) {
-      params = path.node.params as (
-        | t.Identifier
-        | t.AssignmentPattern
-        | t.RestElement
-      )[];
-      path.stop(); // Stop traversing after finding the first function declaration
-    },
-  });
+    traverse(ast, {
+      FunctionDeclaration(path) {
+        params = path.node.params as (
+          | t.Identifier
+          | t.AssignmentPattern
+          | t.RestElement
+        )[];
+        path.stop(); // Stop traversing after finding the first function declaration
+      },
+    });
 
-  const sample = testData.find(Boolean);
+    const sample = testData.find(Boolean);
 
-  const args = Array.isArray(sample) ? sample : sample ? [sample] : [];
+    const args = Array.isArray(sample) ? sample : sample ? [sample] : [];
 
-  return params
-    .map((param, index) => {
-      const name = getParamName(param);
-      let defaultValue = getDefaultValue(param);
+    return params
+      .map((param, index) => {
+        const name = getParamName(param);
+        let defaultValue = getDefaultValue(param);
 
-      let type = 'any';
-      if (
-        param.type === 'RestElement' &&
-        param.argument.type === 'Identifier'
-      ) {
-        const val = args[index];
-        type = `${inferTypeFromValue(val)}[]`;
-        defaultValue = null;
-      } else if (param.type === 'AssignmentPattern' && param.right)
-        try {
-          type = inferTypeFromValue(JSON.parse(generate(param.right).code));
-        } catch {
-          type = 'any';
-        }
-      else if (args.length) type = inferTypeFromValue(args[index]);
+        let type = 'any';
+        if (
+          param.type === 'RestElement' &&
+          param.argument.type === 'Identifier'
+        ) {
+          const val = args[index];
+          type = `${inferTypeFromValue(val)}[]`;
+          defaultValue = null;
+        } else if (param.type === 'AssignmentPattern' && param.right)
+          try {
+            type = inferTypeFromValue(JSON.parse(generate(param.right).code));
+          } catch {
+            type = 'any';
+          }
+        else if (args.length) type = inferTypeFromValue(args[index]);
 
-      const typedParam = `${name}: ${type}`;
-      return defaultValue ? `${typedParam} = ${defaultValue}` : typedParam;
-    })
-    .join(', ');
+        const typedParam = `${name}: ${type}`;
+        return defaultValue ? `${typedParam} = ${defaultValue}` : typedParam;
+      })
+      .join(', ');
+  } catch (error) {
+    console.error('Error parsing formula code:', error);
+    throw new Error('Invalid formula code');
+  }
 }

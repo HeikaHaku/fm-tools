@@ -336,19 +336,25 @@
       let content: string = '';
 
       if (formula.formula) {
-        const params = getTypedParameterList(
-          formula.formula,
-          formula.testData ?? [],
-        );
-        const bodyStart = formula.formula?.indexOf('{') ?? -1;
-        const body = bodyStart >= 0 ? formula.formula.slice(bodyStart) : '{}';
-        const typedFunction = `function ${formula.name}(${params}) ${body}`;
+        try {
+          const params = getTypedParameterList(
+            formula.formula,
+            formula.testData ?? [],
+          );
+          const bodyStart = formula.formula?.indexOf('{') ?? -1;
+          const body = bodyStart >= 0 ? formula.formula.slice(bodyStart) : '{}';
+          const typedFunction = `function ${formula.name}(${params}) ${body}`;
 
-        content = typedFunction;
-        if (formula.testData)
-          content += `\n\nconst testData = ${JSON.stringify(formula.testData, null, 2)};`;
-        if (formula.result)
-          content += `\n\nconst result = ${JSON.stringify(formula.result, null, 2)};`;
+          content = typedFunction;
+          if (formula.testData)
+            content += `\n\nconst testData = ${JSON.stringify(formula.testData, null, 2)};`;
+          if (formula.result)
+            content += `\n\nconst result = ${JSON.stringify(formula.result, null, 2)};`;
+        } catch {
+          // Error already logged in getTypedParameterList
+          // Just fall back to the original formula
+          content = formula.formula;
+        }
       }
 
       editor.value = content;
