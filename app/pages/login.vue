@@ -17,7 +17,7 @@
 
   if (route.query.token)
     verifyMagicLink(route.query.token as string).then(() => {
-      navigateTo('/me');
+      navigateTo('/profile/me');
     });
 
   onMounted(() => {
