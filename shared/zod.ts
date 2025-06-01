@@ -47,6 +47,8 @@ export const shopSchema = z.object({
 export const formulaSchema = z.object({
   formula: z.string(),
   name: z.string(),
+  testData: z.array(z.array(z.unknown())),
+  result: z.array(z.unknown()),
 }) satisfies ZodType<Formula>;
 
 export const powerLevelSchema = z.object({

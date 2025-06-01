@@ -1,6 +1,7 @@
 import { parse } from 'acorn';
 import { simple } from 'acorn-walk';
 import { Script } from 'vm';
+import { isEqual } from 'lodash-es';
 
 /**
  * Identifiers that should never appear in a formula
@@ -33,19 +34,43 @@ const DISALLOWED_IDENTIFIERS = new Set([
  * Parses and validates the formula AST.
  * Throws if the formula contains disallowed syntax or access to dangerous globals.
  * @param formula - The function string to validate (e.g. '(x, y) => x + y').
+ * @throws {Error} If the formula syntax is invalid or contains disallowed identifiers
+ * @throws {Error} If the formula contains disallowed node types or syntax
+ * @throws {Error} If the formula name is invalid or disallowed
+ * @throws {Error} If the formula fails to parse
+ * @throws {Error} If the formula contains disallowed import/export statements
+ * @throws {Error} If the formula contains disallowed control flow statements
+ * @throws {Error} If the formula contains disallowed identifiers
+ * @throws {Error} If the formula contains disallowed import expressions
+ * @throws {Error} If the formula contains disallowed export declarations
+ * @throws {Error} If the formula contains disallowed while/do-while statements
+ * @throws {Error} If the formula contains disallowed with statements
+ * @throws {Error} If the formula contains disallowed try-catch statements
  */
-export function validateFormulaSyntax(formula: string): void {
+export function validateFormulaSyntax(formula: Formula): void {
   let ast;
 
   try {
-    ast = parse(`(${formula})`, { ecmaVersion: 'latest' });
+    ast = parse(`(${formula.formula})`, { ecmaVersion: 'latest' });
   } catch (err) {
     throw createError({
       statusCode: 400,
       statusMessage: 'Bad Request',
-      message: `Formula failed to parse: ${(err as Error).message}`,
+      message: `Formula failed to parse "${formula.name}": ${(err as Error).message}`,
     });
   }
+
+  // Validate the formula name and ensure it doesn't contain disallowed identifiers
+  const VALID_NAME = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/;
+  if (
+    !VALID_NAME.test(formula.name) ||
+    DISALLOWED_IDENTIFIERS.has(formula.name)
+  )
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Bad Request',
+      message: `Formula name "${formula.name}" is invalid or disallowed.`,
+    });
 
   simple(ast, {
     Identifier(node) {
@@ -124,20 +149,60 @@ export function validateFormulaSyntax(formula: string): void {
 
 /**
  * Runs the formula once with dummy input to ensure it works as expected.
- * @param formula - The validated function string
- * @param dummyInput - Dummy input to test the formula with (e.g. [1, 2])
+ * @param formula - The validated function to validate
+ * @throws {Error} If the formula fails to execute or returns unexpected results
  */
-export function validateFormulaExecution(
-  formula: string,
-  name: string,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  dummyInput: any[] = [1, 2],
-): void {
+export function validateFormulaExecution(formula: Formula): void {
   try {
-    const script = new Script(`${formula}; ${name}(...args)`);
+    // This should never be run on its own normally, so the name should be safe
+    // as it is validated in the syntax check
+    const script = new Script(`${formula.formula}; ${formula.name}(...args)`);
 
-    script.runInNewContext({ args: dummyInput }, { timeout: 200 });
+    if (
+      !formula.testData ||
+      !Array.isArray(formula.testData) ||
+      !formula.result ||
+      !Array.isArray(formula.result)
+    )
+      throw createError({
+        statusCode: 400,
+        statusMessage: 'Bad Request',
+        message: `Formula "${formula.name}" must have valid testData and result arrays.`,
+      });
+
+    if (formula.testData.length !== formula.result.length)
+      throw createError({
+        statusCode: 400,
+        statusMessage: 'Bad Request',
+        message: `Formula "${formula.name}" testData and result arrays must have the same length.`,
+      });
+
+    if (formula.testData.length === 0)
+      throw createError({
+        statusCode: 400,
+        statusMessage: 'Bad Request',
+        message: `Formula "${formula.name}" must have at least one test case.`,
+      });
+
+    formula.testData.forEach((data, index) => {
+      const test = Array.isArray(data) ? data : [data];
+
+      const result = script.runInNewContext({ args: test }, { timeout: 200 });
+
+      if (!isEqual(result, formula.result[index])) {
+        throw createError({
+          statusCode: 400,
+          statusMessage: 'Bad Request',
+          message: `Formula "${formula.name}" test case ${index + 1}\nInput: ${JSON.stringify(test)} returned unexpected result: ${JSON.stringify(result)}. Expected: ${JSON.stringify(formula.result[index])}`,
+        });
+      }
+    });
   } catch (err) {
+    // Re-throw if it's already a properly formatted error
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    if ((err as any).statusCode) {
+      throw err;
+    }
     throw createError({
       statusCode: 400,
       statusMessage: 'Bad Request',
@@ -151,14 +216,14 @@ export function validateFormulaExecution(
  * - Syntax checked with Acorn
  * - Optionally executed safely with Node vm
  * @param formula - The function string to validate
- * @param name - The name of the formula (for error messages)
+ * @throws {Error} If the formula is invalid or fails execution
  */
-export function validateFormula(formula: string, name: string): void {
+export function validateFormula(formula: Formula): void {
   // Validate syntax
   validateFormulaSyntax(formula);
 
   // Validate execution
-  validateFormulaExecution(formula, name);
+  validateFormulaExecution(formula);
 }
 
 /**

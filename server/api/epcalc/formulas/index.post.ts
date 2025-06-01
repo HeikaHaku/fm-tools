@@ -17,7 +17,7 @@ export default defineEventHandler(async (event) => {
 
   const body = result.data;
 
-  await validateFormula(body.formula, body.name);
+  await validateFormula(body);
 
   const formula = await FormulaModel.create<Formula>(body);
 

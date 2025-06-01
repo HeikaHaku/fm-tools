@@ -71,6 +71,8 @@ declare interface Shop extends WithId {
 declare interface Formula extends WithId {
   formula: string;
   name: string;
+  testData: unknown[][];
+  result: unknown[]; // Result of the formula execution
 }
 
 declare interface PowerLevel extends WithId {

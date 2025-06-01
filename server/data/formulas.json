@@ -1,14 +1,65 @@
 [
   {
     "name": "EPCost",
-    "formula": "function EPCost(...digimon) {\n  let sum = 0;\n  for (const i of digimon) {\n    sum += i;\n  }\n  return sum * 1.5;\n}"
+    "formula": "function EPCost(...digimon) {\n  let sum = 0;\n  for (const i of digimon) {\n    sum += i;\n  }\n  return sum * 1.5;\n}",
+    "testData": [
+      [100, 200, 300],
+      [100, 200],
+      [100, 200, 300, 400]
+    ],
+    "result": [900, 450, 1500]
   },
   {
     "name": "FormCP",
-    "formula": "function FormCP(...digimon) {\n  let sum = 0;\n  for (const i of digimon) {\n    sum += i;\n  }\n  return sum * 1.5;\n}"
+    "formula": "function FormCP(...digimon) {\n  let sum = 0;\n  for (const i of digimon) {\n    sum += i;\n  }\n  return sum * 1.5;\n}",
+    "testData": [
+      [100, 200, 300],
+      [100, 200],
+      [100, 200, 300, 400]
+    ],
+    "result": [900, 450, 1500]
   },
   {
     "name": "topicBits",
-    "formula": "function topicBits(topic, plot = false) {\n  const lengths = {\n    long: plot ? 1750 : 1250,\n    medium: plot ? 1400 : 1000,\n    short: plot ? 1050 : 750\n  };\n\n  const ret = [];\n\n  for (const t of topic) {\n    ret.push({\n      total: lengths[t.length] * t.pages,\n      name: t.name\n    });\n  }\n\n  return ret;\n}"
+    "formula": "function topicBits(topic, plot = false) {\n  const lengths = {\n    long: plot ? 1750 : 1250,\n    medium: plot ? 1400 : 1000,\n    short: plot ? 1050 : 750\n  };\n\n  const ret = [];\n\n  for (const t of topic) {\n    ret.push({\n      total: lengths[t.length] * t.pages,\n      name: t.name\n    });\n  }\n\n  return ret;\n}",
+    "testData": [
+      [
+        [
+          { "name": "Alice", "length": "long", "pages": 2 },
+          { "name": "Bob", "length": "medium", "pages": 3 }
+        ],
+        true
+      ],
+      [
+        [
+          { "name": "Carol", "length": "short", "pages": 1 },
+          { "name": "Dave", "length": "medium", "pages": 2 },
+          { "name": "Eve", "length": "long", "pages": 1 }
+        ],
+        false
+      ],
+      [
+        [
+          { "name": "Frank", "length": "medium", "pages": 2 },
+          { "name": "Grace", "length": "short", "pages": 3 }
+        ],
+        true
+      ]
+    ],
+    "result": [
+      [
+        { "total": 3500, "name": "Alice" },
+        { "total": 4200, "name": "Bob" }
+      ],
+      [
+        { "total": 750, "name": "Carol" },
+        { "total": 2000, "name": "Dave" },
+        { "total": 1250, "name": "Eve" }
+      ],
+      [
+        { "total": 2800, "name": "Frank" },
+        { "total": 3150, "name": "Grace" }
+      ]
+    ]
   }
 ]

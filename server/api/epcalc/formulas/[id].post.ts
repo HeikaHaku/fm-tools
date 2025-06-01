@@ -25,13 +25,9 @@ export default defineEventHandler(async (event) => {
       message: 'Formula ID or Name is required',
     });
 
-  await validateFormula(body.formula, body.name);
+  await validateFormula(body);
 
-  const formula = await FormulaModel.findOneAndUpdate(
-    { $or: idOrNameQuery(id, 'name') },
-    body,
-    { new: true },
-  )
+  const formula = await FormulaModel.findByIdAndUpdate(id, body, { new: true })
     .lean<Formula>()
     .exec();
 
