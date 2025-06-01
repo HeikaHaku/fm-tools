@@ -28,48 +28,80 @@
   const route = useRoute();
   const router = useRouter();
 
+  const adminStore = useAdminStore();
+  const classStore = useClassStore();
+  const configStore = useConfigStore();
+  const epcalcStore = useEPCalcStore();
+  const digimonStore = useCustomDigimonStore();
+  const shopStore = useShopStore();
+  const userStore = useUserStore();
+
+  const { refresh: refreshAdmin } = await adminStore.fetchAudits();
+  const { refresh: refreshClasses } = await classStore.fetchAll();
+  const { refresh: refreshConfig } = await configStore.fetchAll();
+  const { refresh: refreshPowerLevels } =
+    await epcalcStore.fetchAllPowerLevels();
+  const { refresh: refreshFormulas } = await epcalcStore.fetchAllFormulas();
+  const { refresh: refreshCustomDigimon } = await digimonStore.fetchAll({});
+  const { refresh: refreshShops } = await shopStore.fetchAll();
+  const { refresh: refreshUsers } = await userStore.fetchAll();
+
   const tabs = [
     {
       name: 'Users',
       key: 'users',
       icon: 'mdi-account-multiple',
       component: resolveComponent('AdminUsers'),
+      cb: refreshUsers,
     },
     {
       name: 'Custom Digimon',
       key: 'custom-digimon',
       icon: 'mdi-pokeball',
       component: resolveComponent('AdminCustomDigimon'),
+      cb: refreshCustomDigimon,
     },
     {
       name: 'Formulas',
       key: 'formulas',
       icon: 'mdi-function-variant',
       component: resolveComponent('AdminFormulas'),
+      cb: refreshFormulas,
     },
     {
       name: 'Shops',
       key: 'shops',
       icon: 'mdi-store',
       component: resolveComponent('AdminShops'),
+      cb: refreshShops,
     },
     {
       name: 'Classes',
       key: 'classes',
       icon: 'mdi-drama-masks',
       component: resolveComponent('AdminClasses'),
+      cb: refreshClasses,
     },
     {
       name: 'Power Levels',
       key: 'power-levels',
       icon: 'mdi-gauge',
       component: resolveComponent('AdminPowerLevels'),
+      cb: refreshPowerLevels,
     },
     {
       name: 'Toolkit Config',
       key: 'config',
       icon: 'mdi-cog',
       component: resolveComponent('AdminConfig'),
+      cb: refreshConfig,
+    },
+    {
+      name: 'Audits',
+      key: 'audits',
+      icon: 'mdi-file-document',
+      component: resolveComponent('AdminAudits'),
+      cb: refreshAdmin,
     },
   ] as const;
 
@@ -77,5 +109,8 @@
 
   const active = ref<TabKey>((route.query?.tab as TabKey) || tabs[0]!.key);
 
-  watch(active, (val) => router.replace({ query: { tab: val } }));
+  watch(active, async (val) => {
+    router.replace({ query: { tab: val } });
+    await tabs.find((tab) => tab.key === val)?.cb();
+  });
 </script>
