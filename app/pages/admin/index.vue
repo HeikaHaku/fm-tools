@@ -1,4 +1,4 @@
-<template><span /></template>
+<template><AdminCP /></template>
 
 <script lang="ts" setup>
   definePageMeta({
