@@ -16,6 +16,8 @@ const DISALLOWED_IDENTIFIERS = new Set([
   'eval',
   'module',
   'exports',
+  'globalThis',
+  'self',
 ]);
 
 /**
