@@ -3,6 +3,11 @@ import generate from '@babel/generator';
 import { packages as Babel } from '@babel/standalone';
 import { parse } from '@babel/parser';
 
+// Would love to use `@babel/traverse` directly, but it fails at runtime
+// Also would love to do import { traverse } from `@babel/standalone`, but it's not exported.
+// It's only part of packages, which *is* exported, meaning I need to import packages
+// and then access traverse from it.
+// Annoying, but it works.
 const traverse = Babel.traverse.default;
 
 function getParamName(
@@ -28,7 +33,9 @@ function inferTypeFromValue(value: unknown): string {
 
   if (Array.isArray(value)) {
     if (value.length === 0) return 'any[]';
-    return `${inferTypeFromValue(value[0])}[]`;
+    const types = new Set(value.map((v) => inferTypeFromValue(v)));
+    if (types.size === 1) return `${[...types][0]}[]`;
+    else return `(${[...types].join(' | ')})[]`;
   }
 
   if (typeof value === 'object') {
@@ -75,8 +82,10 @@ export function getTypedParameterList(
           param.type === 'RestElement' &&
           param.argument.type === 'Identifier'
         ) {
-          const val = args[index];
-          type = `${inferTypeFromValue(val)}[]`;
+          // Collect rest parameters as an array
+          const restArgs = args.slice(index);
+          if (restArgs.length > 0) type = inferTypeFromValue(restArgs);
+          else type = 'any[]';
           defaultValue = null;
         } else if (param.type === 'AssignmentPattern' && param.right)
           try {

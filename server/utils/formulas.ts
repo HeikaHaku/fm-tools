@@ -1,6 +1,6 @@
 import { parse } from 'acorn';
 import { simple } from 'acorn-walk';
-import { Script } from 'vm';
+import { Script, createContext } from 'vm';
 import { isEqual } from 'lodash-es';
 
 /**
@@ -53,6 +53,8 @@ export function validateFormulaSyntax(formula: Formula): void {
   let ast;
 
   try {
+    // formula.formula should always be a named function string, not an arrow function
+    // e.g. 'function myFormula(x, y) { return x + y; }'
     ast = parse(formula.formula, {
       ecmaVersion: 'latest',
       sourceType: 'script',
@@ -163,7 +165,7 @@ export function validateFormulaExecution(formula: Formula): void {
   try {
     // This should never be run on its own normally, so the name should be safe
     // as it is validated in the syntax check
-    const script = new Script(`${formula.formula}; ${formula.name}(...args)`);
+    const script = new Script(`${formula.formula};\n${formula.name}(...args)`);
 
     if (
       !formula.testData ||
@@ -194,7 +196,19 @@ export function validateFormulaExecution(formula: Formula): void {
     formula.testData.forEach((data, index) => {
       const test = Array.isArray(data) ? data : [data];
 
-      const result = script.runInNewContext({ args: test }, { timeout: 200 });
+      const sandbox = {
+        args: test,
+        Math,
+        Number,
+        String,
+        Boolean,
+        Object,
+        Array,
+      };
+      const context = createContext(sandbox, {
+        codeGeneration: { strings: false, wasm: false },
+      });
+      const result = script.runInContext(context, { timeout: 200 });
 
       if (!isEqual(result, formula.result[index])) {
         throw createError({
