@@ -2,7 +2,6 @@ on:
   push:
     branches:
       - master
-      - admin-cp
 
 permissions:
   contents: write
