@@ -79,10 +79,7 @@ export function getTypedParameterList(
         defaultValue = null;
       } else if (param.type === 'AssignmentPattern' && param.right)
         try {
-          // Intentionally using eval() here for accurate type inference of default values.
-          // Input is restricted to admin-only usage and runs in the user's own browser.
-          const evaluated = eval(`(${generate(param.right).code})`);
-          type = inferTypeFromValue(evaluated);
+          type = inferTypeFromValue(JSON.parse(generate(param.right).code));
         } catch {
           type = 'any';
         }
