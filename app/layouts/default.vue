@@ -147,10 +147,13 @@
   ): boolean {
     if (!route.meta.role) return true;
     if (!user) return false;
+    // If no role is specified, it's public, therefore index 0
     const requiredRole =
       runtimeTypes.RoleType.findIndex(
         (r) => r === (route.meta.role || 'Member'),
       ) || 0;
+    // If the user has no role, they are a Member by default
+    // Or if the role is not found, default to Member
     const userRoleIndex =
       runtimeTypes.RoleType.findIndex((r) => r === (user.role || 'Member')) ||
       0;
