@@ -14,7 +14,7 @@
             v-for="tab in tabs"
             :key="tab.key"
             :value="tab.key"
-            class="h-full"
+            class="h-full relative"
           >
             <component :is="tab.component" class="h-full" />
           </v-tabs-window-item>
