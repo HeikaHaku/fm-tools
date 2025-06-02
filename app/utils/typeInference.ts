@@ -68,6 +68,8 @@ export function getTypedParameterList(
       },
     });
 
+    // All test data should be truthy, as the formulas are used to calculate
+    // an additive value. If ever that changes, the following logic should be adjusted.
     const sample = testData.find(Boolean);
 
     const args = Array.isArray(sample) ? sample : sample ? [sample] : [];
@@ -89,11 +91,12 @@ export function getTypedParameterList(
           defaultValue = null;
         } else if (param.type === 'AssignmentPattern' && param.right)
           try {
+            // Only accept JSON-serializable values
             type = inferTypeFromValue(JSON.parse(generate(param.right).code));
           } catch {
             type = 'any';
           }
-        else if (args.length) type = inferTypeFromValue(args[index]);
+        else if (index < args.length) type = inferTypeFromValue(args[index]);
 
         const typedParam = `${name}: ${type}`;
         return defaultValue ? `${typedParam} = ${defaultValue}` : typedParam;
