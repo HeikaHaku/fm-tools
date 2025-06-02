@@ -148,12 +148,18 @@
     if (!route.meta.role) return true;
     if (!user) return false;
     // If no role is specified, it's public, therefore index 0
+    // route.meta.role is required to be one of the RoleType values
+    // and so cannot be invalid, just undefined, in which case it
+    // is a public route.
     const requiredRole =
       runtimeTypes.RoleType.findIndex(
         (r) => r === (route.meta.role || 'Member'),
       ) || 0;
-    // If the user has no role, they are a Member by default
-    // Or if the role is not found, default to Member
+
+    // If the user has no role, restrict them to public routes
+    // For example, a user who has not logged in
+    // Route middleware will handle requiring login for protected routes
+    // but public routes will still be shown in the nav
     const userRoleIndex =
       runtimeTypes.RoleType.findIndex((r) => r === (user.role || 'Member')) ||
       0;
