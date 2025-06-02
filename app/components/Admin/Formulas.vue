@@ -9,7 +9,11 @@
         <v-list-item
           class="rounded-md! my-2"
           prepend-icon="mdi-plus"
-          :disabled="Boolean(newFormulas.find((f) => f.name === 'NewFormula'))"
+          :disabled="
+            Boolean(
+              newFormulas.find((f) => f.name?.toLowerCase() === 'newformula'),
+            )
+          "
           @click="addNewFormula"
         >
           <span class="ml-2">Add New Formula</span>
@@ -190,9 +194,8 @@
             delete clone.id.typeAnnotation;
 
           try {
-            // Intentionally using eval() here for accurate type inference of default values.
-            // Input is restricted to admin-only usage and runs in the user's own browser.
-            const val = eval(`(${generate(clone.init).code})`);
+            // Only accept JSON-serializable values
+            const val = JSON.parse(generate(clone.init).code);
             if (name === 'testData' && Array.isArray(val)) {
               result.testData = val;
             } else if (name === 'result') {
@@ -281,6 +284,9 @@
         const index =
           formulas.value?.findIndex((f) => f._id === active.value!._id) ?? -1;
         if (index !== -1) {
+          // These aren't store values, but from a useFetch, so we can mutate them
+          // temporarily to preserve modifications that haven't been uploaded yet.
+          // The values will be reset next time the useFetch is refreshed.
           formulas.value![index] = {
             ...formulas.value![index],
             ...(name ? { name } : {}),
@@ -311,6 +317,9 @@
 
   const invalid = computed(() => {
     if (!active.value || !active.value.formula) return true;
+    // Lowercase 'newformula' check in case the user tries to get around the
+    // block on saving a formula named 'NewFormula' by changing the case.
+    // Must actually provide a proper name to save.
     if (!active.value.name || active.value.name.toLowerCase() === 'newformula')
       return true;
     return (
@@ -364,7 +373,7 @@
   function addNewFormula() {
     const newFormula: Partial<Formula> = {
       name: 'NewFormula',
-      formula: `function newFormula() {\n  // Your code here\n}\n\n`,
+      formula: `function NewFormula() {\n  // Your code here\n}\n\n`,
       testData: [],
       result: [],
     };
@@ -377,7 +386,9 @@
     if (!active.value) return;
 
     if (!active.value._id) {
-      newFormulas.value.splice(newFormulas.value.indexOf(active.value), 1);
+      const index = newFormulas.value.indexOf(active.value);
+      if (index === -1) return; // Not sure how you got here, as this shouldn't be possible
+      newFormulas.value.splice(index, 1);
       active.value = null;
       return;
     }
