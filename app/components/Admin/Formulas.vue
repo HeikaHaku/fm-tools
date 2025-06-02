@@ -145,6 +145,7 @@
   const deleteDialog = ref(false);
 
   let monaco: typeof import('monaco-editor') | null = null;
+  const marker = ref<Monaco.IDisposable>();
 
   function extractMetadata(code: string) {
     try {
@@ -220,7 +221,7 @@
       if (!model) return;
 
       // Listen for diagnostics (errors/warnings) in the Monaco editor
-      monaco!.editor.onDidChangeMarkers(() => {
+      marker.value = monaco!.editor.onDidChangeMarkers(() => {
         const markers = monaco!.editor.getModelMarkers({
           resource: model.uri,
         });
@@ -236,6 +237,13 @@
       monaco = await import('monaco-editor');
     }
     refresh();
+  });
+
+  onBeforeUnmount(() => {
+    if (marker.value) {
+      marker.value.dispose();
+      marker.value = undefined;
+    }
   });
 
   watch(
