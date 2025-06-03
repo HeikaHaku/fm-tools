@@ -1,6 +1,7 @@
 <template>
-  <div class="w-full h-full">
+  <div class="w-full h-full absolute top-0 left-0">
     <CustomDigiGallery
+      class="pt-0"
       :loading="pending || loading"
       :error="error"
       :total-pages="data?.pagination?.totalPages || 1"
