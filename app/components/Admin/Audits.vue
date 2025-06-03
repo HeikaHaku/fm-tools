@@ -7,7 +7,12 @@
     }"
   >
     <div v-if="error">
-      <v-alert type="error" variant="tonal" class="w-full">
+      <v-alert
+        v-if="error.statusCode !== 404"
+        type="error"
+        variant="tonal"
+        class="w-full"
+      >
         {{ error.data?.message || error.message }}
       </v-alert>
     </div>
