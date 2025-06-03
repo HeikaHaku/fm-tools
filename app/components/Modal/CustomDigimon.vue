@@ -295,6 +295,7 @@
       return;
     }
 
+    deleteDialog.value = false; // Close delete dialog
     open.value = false; // Close dialog after deletion
   }
 </script>
