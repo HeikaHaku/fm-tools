@@ -162,7 +162,7 @@
 <script lang="ts" setup>
   const props = withDefaults(
     defineProps<{
-      mode?: 'create' | 'edit' | 'admin';
+      mode?: 'create' | 'edit';
       customDigimon?: Partial<CustomDigimon>;
     }>(),
     {
@@ -248,6 +248,8 @@
       const { error: saveError } = await store.update({
         id: digimon.value._id,
         customDigimon: digimon.value,
+        // Only staff can change the creator, and all non Member roles are staff
+        // This is also properly guarded in the backend
         user:
           (user.value &&
             user.value.role !== 'Member' &&
