@@ -11,14 +11,14 @@
  *
  * @param {RoleType} role - The role of the user (e.g., 'Member', 'Staff', 'Admin', 'Root').
  */
-function isProtectedRoute(role?: RoleType): boolean {
+function requiresStaffAccess(role?: RoleType): boolean {
   return role !== undefined && role !== 'Member';
 }
 
 export default defineNuxtRouteMiddleware((to) => {
   const { user } = useUserSession();
 
-  if (isProtectedRoute(to.meta.role)) {
+  if (requiresStaffAccess(to.meta.role)) {
     if (!user.value) return navigateTo('/login', { redirectCode: 302 });
     else if (user.value.role === 'Member')
       return navigateTo('/', { redirectCode: 302 });
