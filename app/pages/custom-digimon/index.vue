@@ -23,7 +23,6 @@
   const search = ref('');
   const page = ref(1);
   const limit = ref(12);
-  // const digimon = ref<CustomDigimon[]>([]);
 
   const digimon = computed(() => data.value?.items);
 
