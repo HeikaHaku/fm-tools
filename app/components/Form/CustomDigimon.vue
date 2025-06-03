@@ -101,13 +101,17 @@
         </v-col>
       </v-row>
 
-      <v-row dense>
-        <ModalBBCode v-slot="{ props }" :character="entry" :level="level">
+      <v-row dense class="w-full justify-center mt-6">
+        <ModalBBCode
+          v-slot="{ props: modalProps }"
+          :character="entry"
+          :level="level"
+        >
           <v-btn
             rounded="1"
             color="green-lighten-2"
             prepend-icon="mdi-code-brackets"
-            v-bind="props"
+            v-bind="modalProps"
           >
             Form BBCode
           </v-btn>

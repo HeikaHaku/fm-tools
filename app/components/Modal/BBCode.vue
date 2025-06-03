@@ -1,7 +1,7 @@
 <template>
   <v-dialog class="w-fit" persistent v-model="open">
     <template #activator="{ props: dialogProps }">
-      <slot :props="props">
+      <slot :props="dialogProps">
         <v-btn
           color="indigo"
           :rounded="1"

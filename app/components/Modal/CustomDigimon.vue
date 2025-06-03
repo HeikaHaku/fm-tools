@@ -1,13 +1,15 @@
 <template>
   <v-dialog class="w-fit" v-model="open" @after-leave="close">
-    <template #activator="{ props: activatorProps }">
-      <ExpandingButton
-        v-bind="activatorProps"
-        :icon="mode === 'edit' ? 'mdi-square-edit-outline' : 'mdi-plus'"
-        :label="
-          mode === 'edit' ? 'Edit Custom Digimon' : 'Create Custom Digimon'
-        "
-      />
+    <template #activator="activator">
+      <slot name="activator" v-bind="activator">
+        <ExpandingButton
+          v-bind="activator.props"
+          :icon="mode === 'edit' ? 'mdi-square-edit-outline' : 'mdi-plus'"
+          :label="
+            mode === 'edit' ? 'Edit Custom Digimon' : 'Create Custom Digimon'
+          "
+        />
+      </slot>
     </template>
     <v-card class="pa-4 max-w-4xl w-4xl text-center place-self-center">
       <h1 class="text-h4 font-semibold mb-4">
@@ -15,15 +17,17 @@
       </h1>
 
       <v-expand-transition mode="out-in">
-        <CustomDigiCarousel
-          v-slot="{ form }"
-          v-if="numForms > 0"
-          key="carousel"
-          :digimon="digimon"
-          @selected="handleSelected"
-        >
-          <FormCustomDigimon v-bind="form" />
-        </CustomDigiCarousel>
+        <div v-if="numForms > 0">
+          <slot name="formExtra" :digimon="digimon" />
+          <CustomDigiCarousel
+            v-slot="{ form }"
+            key="carousel"
+            :digimon="digimon"
+            @selected="handleSelected"
+          >
+            <FormCustomDigimon v-bind="form" />
+          </CustomDigiCarousel>
+        </div>
 
         <div v-else key="empty">Click Add Form to get started!</div>
       </v-expand-transition>
@@ -113,6 +117,43 @@
           </v-btn>
         </v-col>
       </v-row>
+
+      <v-row v-if="mode === 'edit'" dense>
+        <v-col cols="12" class="text-center">
+          <v-dialog persistent v-model="deleteDialog">
+            <template #activator="{ props: dialogProps }">
+              <v-btn
+                v-bind="dialogProps"
+                rounded="1"
+                color="red-lighten-1"
+                prepend-icon="mdi-delete-forever"
+              >
+                Delete Custom Digimon
+              </v-btn>
+            </template>
+
+            <v-card class="h-25 w-[400px] place-self-center pa-4">
+              <v-card-title class="text-lg font-semibold text-center">
+                Delete Custom Digimon
+              </v-card-title>
+              <v-divider class="mb-2" />
+
+              <v-card-subtitle class="text-sm text-wrap text-center">
+                Are you sure you want to delete this custom digimon? This action
+                cannot be undone.
+                <br />
+              </v-card-subtitle>
+
+              <v-card-actions class="flex justify-between! w-full">
+                <v-btn color="error" @click="deleteDialog = false">
+                  Cancel
+                </v-btn>
+                <v-btn color="secondary" @click="deleteAll"> Submit </v-btn>
+              </v-card-actions>
+            </v-card>
+          </v-dialog>
+        </v-col>
+      </v-row>
       <!-- </div> -->
     </v-card>
   </v-dialog>
@@ -121,7 +162,7 @@
 <script lang="ts" setup>
   const props = withDefaults(
     defineProps<{
-      mode?: 'create' | 'edit';
+      mode?: 'create' | 'edit' | 'admin';
       customDigimon?: Partial<CustomDigimon>;
     }>(),
     {
@@ -129,6 +170,8 @@
       customDigimon: () => ({}),
     },
   );
+
+  const { user } = useUserSession();
 
   const emit = defineEmits<{
     (e: 'close'): void;
@@ -155,7 +198,8 @@
     );
   });
 
-  const open = ref(false);
+  const open = defineModel<boolean>('open', { default: false });
+  const deleteDialog = ref(false);
 
   function handleSelected(level: SelectableLevel, index: number) {
     selected.value = { level, index };
@@ -200,14 +244,57 @@
 
     if (props.mode === 'edit') {
       if (!digimon.value._id) return;
-      await store.update({
+
+      const { error: saveError } = await store.update({
         id: digimon.value._id,
         customDigimon: digimon.value,
+        user:
+          (user.value &&
+            user.value.role !== 'Member' &&
+            digimon.value.creator) ||
+          undefined,
       });
 
-      await store.fetchOne(digimon.value._id);
+      if (saveError.value) {
+        // TODO: Display error to user
+        console.error('Error saving custom Digimon:', saveError.value);
+        return;
+      }
+
+      const { error: fetchError } = await store.fetchOne(digimon.value._id);
+
+      if (fetchError.value) {
+        console.error(
+          'Error fetching updated custom Digimon:',
+          fetchError.value,
+        );
+        return;
+      }
     } else {
-      await store.create(digimon.value);
+      const { error: createError } = await store.create(digimon.value);
+
+      if (createError.value) {
+        // TODO: Display error to user
+        console.error('Error creating custom Digimon:', createError.value);
+        return;
+      }
     }
+    // open.value = false; // Close dialog after saving
+  }
+
+  async function deleteAll() {
+    if (!digimon.value._id) return;
+
+    const { error: deleteError } = await store.deleteCustomDigimon(
+      digimon.value._id,
+    );
+
+    if (deleteError.value) {
+      // TODO: Display error to user
+      console.error('Error deleting custom Digimon:', deleteError.value);
+      return;
+    }
+
+    open.value = false; // Close dialog after deletion
   }
 </script>
