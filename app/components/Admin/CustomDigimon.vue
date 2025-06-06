@@ -18,7 +18,7 @@
           @click="setActive(custom)"
         />
       </template>
-      <template #actions></template>
+      <template #actions><span /></template>
     </CustomDigiGallery>
 
     <!-- <v-dialog :model-value="dialog">
