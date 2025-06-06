@@ -15,7 +15,7 @@
           </div>
 
           <!-- Desktop: Slide Group -->
-          <div v-else class="flex">
+          <div v-else class="grid grid-cols-[1fr_auto] gap-2">
             <v-slide-group
               show-arrows
               center-active
@@ -25,7 +25,7 @@
             >
               <v-slide-group-item
                 v-slot="{ isSelected, toggle }"
-                v-for="(shop, index) in data?.items || []"
+                v-for="(shop, index) in shops || []"
                 :key="index"
                 :value="shop"
               >
@@ -45,7 +45,6 @@
               inset
               hide-details
               density="compact"
-              class="w-2/12"
               color="primary"
               v-model="multi"
             />
@@ -265,6 +264,12 @@
   const collator = new Intl.Collator(undefined, {
     numeric: true,
     sensitivity: 'base',
+  });
+
+  const shops = computed(() => {
+    return (data.value?.items ?? []).sort((a, b) =>
+      collator.compare(a.name, b.name),
+    );
   });
 
   const selectedShop = ref<Shop | Shop[] | null>(null);
