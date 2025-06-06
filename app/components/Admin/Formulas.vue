@@ -363,8 +363,17 @@
           const typedFunction = `function ${formula.name}(${params}) ${body}`;
 
           content = typedFunction;
-          if (formula.testData)
-            content += `\n\nconst testData = ${JSON.stringify(formula.testData, null, 2)};`;
+          if (formula.testData) {
+            content += `\n\n// Test Data \u2014 Used to validate the formula. At least one test case is required, and the result must be an array of the same length as the test data.\n`;
+            content += `// The result must match the expected output for each test case.\n`;
+            content += `// The test data should be an array of objects, where each object contains the parameters for the formula.\n`;
+            content += `// The result should be an array of the expected results for each test case.\n`;
+            content += `// Example:\n`;
+            content += `// const testData = [{ param1: value1, param2: value2 }, ...];\n`;
+            content += `// const result = [expectedResult1, expectedResult2, ...];\n`;
+
+            content += `const testData = ${JSON.stringify(formula.testData, null, 2)};`;
+          }
           if (formula.result)
             content += `\n\nconst result = ${JSON.stringify(formula.result, null, 2)};`;
         } catch {
