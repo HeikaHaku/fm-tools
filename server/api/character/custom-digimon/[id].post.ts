@@ -3,7 +3,7 @@ import type { Types } from 'mongoose';
 import { customDigimonSchema } from '~~/shared/zod';
 
 export default defineEventHandler(async (event) => {
-  const { id } = event.context.params as { id: string };
+  const id = getRouterParam(event, 'id', { decode: true });
 
   const result = customDigimonSchema.safeParse(
     await readBody<CustomDigimon>(event),

@@ -6,11 +6,11 @@ export default defineEventHandler(async (event) => {
 
   const { user } = await requireRole('Staff', event);
 
-  const id = event.context.params?.id;
+  const id = getRouterParam(event, 'id', { decode: true });
   // Category is technically optional, but will be set
   // to Uncategorized on front-end before calling this route.
-  const category = event.context.params?.category;
-  const item = event.context.params?.item;
+  const category = getRouterParam(event, 'category', { decode: true });
+  const item = getRouterParam(event, 'item', { decode: true });
 
   if (!id || !category || !item)
     throw createError({

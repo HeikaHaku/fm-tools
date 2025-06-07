@@ -3,7 +3,7 @@ import { ClassModel } from '~~/server/models';
 export default defineEventHandler(async (event) => {
   await connectMongoose();
 
-  const id = event.context.params?.id;
+  const id = getRouterParam(event, 'id', { decode: true });
   if (!id)
     throw createError({
       statusCode: 400,

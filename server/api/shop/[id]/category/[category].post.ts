@@ -6,8 +6,8 @@ export default defineEventHandler(async (event) => {
 
   const { user } = await requireRole('Staff', event);
 
-  const id = event.context.params?.id;
-  const category = event.context.params?.category;
+  const id = getRouterParam(event, 'id', { decode: true });
+  const category = getRouterParam(event, 'category', { decode: true });
 
   // Don't allow creating uncategorized or 'all' categories. Those are reserved.
   if (

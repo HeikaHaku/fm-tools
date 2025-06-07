@@ -3,7 +3,7 @@ import PowerLevelModel from '~~/server/models/powerLevel';
 export default defineEventHandler(async (event) => {
   await connectMongoose();
 
-  const id = event.context.params?.id;
+  const id = getRouterParam(event, 'id', { decode: true });
 
   const query = getQuery(event);
   const localized = query.localized === 'true';

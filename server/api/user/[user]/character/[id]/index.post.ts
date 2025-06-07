@@ -7,7 +7,7 @@ export default defineEventHandler(async (event) => {
   const { user, isSelf, session } = await resolveUser(event);
   const { user: sessionUser } = session!;
 
-  const id = event.context.params?.id;
+  const id = getRouterParam(event, 'id', { decode: true });
   if (!id)
     throw createError({
       statusCode: 400,
