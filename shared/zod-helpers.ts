@@ -29,6 +29,7 @@ export const emailOrUsername = z
   });
 
 export const avatar = z.url();
+export const imageLink = z.url().or(z.literal('')); // Allow empty string for no image
 
 export const withId = z.object({ _id: z.string() });
 

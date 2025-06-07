@@ -11,6 +11,7 @@ import {
   customDigimonForms,
   inventoryItemSchema,
   categorySchema,
+  imageLink,
 } from '~~/shared/zod-helpers';
 
 export const webauthnSchema = z.object({ identity: emailOrUsername });
@@ -40,7 +41,7 @@ export const shopSchema = z.object({
   categories: z.array(categorySchema),
   visibility: z.string().optional(),
   currency: z.enum(runtimeTypes.Currency),
-  image: z.url().optional(),
+  image: imageLink.optional(),
   hidden: z.boolean().optional(),
 }) satisfies ZodType<Shop>;
 
@@ -87,7 +88,7 @@ export const characterSchema = human.or(digimon).and(
 export const userSchema = z.object({
   name: z.string(),
   email: email,
-  avatar: z.url().optional(),
+  avatar: imageLink.optional(),
   role: z.enum(runtimeTypes.RoleType),
   characters: z.array(characterSchema),
   currencies: z.record(z.enum(runtimeTypes.Currency), z.int().nonnegative()),
