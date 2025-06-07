@@ -5,8 +5,8 @@ export default defineEventHandler(async (event) => {
 
   const { user } = await requireRole('Staff', event);
 
-  const id = event.context.params?.id;
-  const subclass = event.context.params?.subclass;
+  const id = getRouterParam(event, 'id', { decode: true });
+  const subclass = getRouterParam(event, 'subclass', { decode: true });
 
   if (!id || !subclass)
     throw createError({
