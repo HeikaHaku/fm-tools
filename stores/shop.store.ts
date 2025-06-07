@@ -74,10 +74,11 @@ export const useShopStore = defineStore('shop', () => {
       lazy: true,
     });
 
-  const addCategory = async (shop: string, category: string) =>
-    await useFetch(`/api/shop/${shop}/category/${category}`, {
+  const addCategory = async (shop: string, category: Category) =>
+    await useFetch(`/api/shop/${shop}/category`, {
       method: 'POST',
       lazy: true,
+      body: category,
     });
 
   const updateCategory = async (
