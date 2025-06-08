@@ -19,20 +19,22 @@ export default defineEventHandler(async (event) => {
       message: 'Shop ID/Name, Category Name, and Item are required.',
     });
 
-  const shop = await ShopModel.findOne({
-    $and: [{ $or: idOrNameQuery(id, 'name') }, { 'categories.name': category }],
-  });
+  const shop = await ShopModel.findOne({ $or: idOrNameQuery(id, 'name') });
 
   if (!shop)
     throw createError({
       statusCode: 404,
       statusMessage: 'Not Found',
-      message: `Shop "${id}" or Category "${category}" not found.`,
+      message: `Shop "${id}" not found.`,
     });
 
-  const cat = shop.categories.find((cat) => cat.name === category)?.items;
+  const cat = shop.categories.find(
+    (cat) => cat.name === category || cat._id!.toString() === category,
+  )?.items;
 
-  const index = cat?.findIndex((i) => i.name === item);
+  const index = cat?.findIndex(
+    (i) => i.name === item || i._id!.toString() === item,
+  );
   if (index === undefined || index === -1)
     throw createError({
       statusCode: 404,

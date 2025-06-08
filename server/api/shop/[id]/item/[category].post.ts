@@ -32,26 +32,32 @@ export default defineEventHandler(async (event) => {
 
   const body = result.data;
 
-  const shop = await ShopModel.findOne({
-    $and: [{ $or: idOrNameQuery(id, 'name') }, { 'categories.name': category }],
-  });
+  const shop = await ShopModel.findOne({ $or: idOrNameQuery(id, 'name') });
 
   if (!shop)
     throw createError({
       statusCode: 404,
       statusMessage: 'Not Found',
-      message: `Shop "${id}" or Category "${category}" not found.`,
+      message: `Shop "${id}" not found.`,
     });
 
-  const categoryToUpdate = shop.categories.find((cat) => cat.name === category);
-  if (!categoryToUpdate)
-    throw createError({
-      statusCode: 404,
-      statusMessage: 'Not Found',
-      message: `Category "${category}" not found in shop "${id}".`,
-    });
+  const categoryToUpdate = shop.categories.find(
+    (cat) => cat.name === category || cat._id!.toString() === category,
+  );
 
-  categoryToUpdate.items.push(body);
+  if (!categoryToUpdate) {
+    if (category.toLowerCase() === 'uncategorized')
+      shop.categories.push({
+        name: 'Uncategorized',
+        items: [body],
+      });
+    else
+      throw createError({
+        statusCode: 404,
+        statusMessage: 'Not Found',
+        message: `Category "${category}" not found in shop "${id}".`,
+      });
+  } else categoryToUpdate.items.push(body);
 
   await shop.save();
 
