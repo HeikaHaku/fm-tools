@@ -72,7 +72,7 @@
       name: 'Shops',
       key: 'shops',
       icon: 'mdi-store',
-      component: resolveComponent('AdminShops'),
+      component: resolveComponent('AdminShop'),
       cb: refreshShops,
     },
     {
