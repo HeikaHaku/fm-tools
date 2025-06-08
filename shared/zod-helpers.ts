@@ -123,7 +123,7 @@ export const inventoryItemSchema = z.object({
     ),
     currency: z.enum(runtimeTypes.Currency),
   }),
-  image: z.string().optional(),
+  image: imageLink.optional(),
   type: z.enum(runtimeTypes.ItemType),
   restriction: z.string().optional(),
   limit: z.int().nonnegative().optional(),
@@ -135,8 +135,8 @@ export const itemSchema = z.object({
   description: z.string().optional(),
   price: z.int().nonnegative(),
   limit: z.int().nonnegative().optional(),
-  image: z.string().optional(),
-  restriction: z.string(),
+  image: imageLink.optional(),
+  restriction: z.string().optional(),
   type: z.enum(runtimeTypes.ItemType),
   veteran: z.boolean().optional(),
   hidden: z.boolean().optional(),
@@ -145,6 +145,6 @@ export const itemSchema = z.object({
 export const categorySchema = z.object({
   name: z.string(),
   description: z.string().optional(),
-  image: z.url().optional(),
+  image: imageLink.optional(),
   items: z.array(itemSchema),
 }) satisfies ZodType<Category>;
