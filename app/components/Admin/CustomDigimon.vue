@@ -103,6 +103,5 @@
     active.value = custom;
     active.value.creator =
       active.value.creator === 'Guest' ? '' : active.value.creator;
-    console.log('Active Custom Digimon:', active.value);
   }
 </script>

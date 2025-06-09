@@ -276,8 +276,6 @@
     );
   });
 
-  watch(items, () => console.log('Items updated:', items.value));
-
   function reset() {
     active.value = JSON.parse(JSON.stringify(props.user));
   }

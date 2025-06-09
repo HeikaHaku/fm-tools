@@ -235,7 +235,6 @@
             break;
           }
           case 'category': {
-            console.log('Saving category:', activeCategory.value);
             if (!isDirty.value) return;
             // If category is dirty, there must be an active category
             await store.updateCategory(
@@ -255,7 +254,6 @@
             );
             if (!category) return; // If no category found, can't save item
 
-            console.log('Saving item:', activeItem.value);
             const result = itemSchema.safeParse(activeItem.value);
             if (!result.success) {
               console.error('Item validation failed:', result.error);
