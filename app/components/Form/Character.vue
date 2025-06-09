@@ -250,13 +250,15 @@
             />
           </v-col>
         </v-row>
+
+        <slot name="extra-fields" />
       </template>
     </form>
 
     <v-row dense class="w-full justify-between flex-shrink h-fit flex-grow-0">
       <v-col
         cols="12"
-        :md="isMainCharacter(character) ? 4 : 12"
+        :md="isMainCharacter(character) && edit ? 4 : edit ? 6 : 12"
         class="text-center justify-center place-self-center"
       >
         <ModalLineEditor v-if="character.type" v-model:character="character" />
@@ -264,7 +266,7 @@
       <v-col
         v-if="isMainCharacter(character) || edit"
         cols="12"
-        md="4"
+        :md="!isMainCharacter(character) && edit ? 6 : 4"
         class="text-center"
       >
         <ModalPartner
@@ -280,7 +282,7 @@
           :block="$vuetify.display.mdAndDown"
           @click="emit('submit')"
         >
-          Update Character
+          Update {{ isMainCharacter(character) ? 'Character' : 'Partner' }}
         </v-btn>
       </v-col>
 
@@ -297,6 +299,8 @@
         />
       </v-col>
     </v-row>
+
+    <slot name="extra-actions" />
   </div>
 </template>
 
