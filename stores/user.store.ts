@@ -15,13 +15,13 @@ export const useUserStore = defineStore('user', () => {
   // type test = CartStoreState['prices'][keyof CartStoreState['prices']];
 
   const fetchAll = async () =>
-    await useFetch('/api/user', {
+    await useFetch<User[]>('/api/user', {
       method: 'GET',
       lazy: true,
     });
 
   const fetchOne = async (id: 'me' | NonNullable<WithId['_id']>) =>
-    await useFetch(`/api/user/${id}`, {
+    await useFetch<User>(`/api/user/${id}`, {
       method: 'GET',
       lazy: true,
     });
@@ -72,10 +72,11 @@ export const useUserStore = defineStore('user', () => {
   const updateCharacter = async (
     user: 'me' | User['name'] | NonNullable<User['_id']>,
     character: Partial<Character>,
+    quantities?: { [id: string]: { quantity: number; basePrice: number } },
   ) =>
     await useFetch(`/api/user/${user}/character/${character._id}`, {
       method: 'POST',
-      body: character,
+      body: { character, quantities },
     });
 
   const deleteCharacter = async (
