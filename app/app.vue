@@ -10,20 +10,20 @@
 
   const userStore = useUserStore();
 
-  if (!loggedIn.value) userStore.clearCart('sell');
-  else {
-    await fetch();
-    await userStore.fetchMe();
-  }
-
-  fetch();
+  onMounted(async () => {
+    if (!loggedIn.value) userStore.clearCart('sell');
+    else {
+      await fetch();
+      await userStore.fetchMe();
+    }
+  });
 
   watch(
     session,
-    (newSession) => {
+    async (newSession) => {
       if (loggedIn.value && (!newSession || !newSession.user)) {
-        clear();
-        userStore.clearCart('sell');
+        await clear();
+        await userStore.clearCart('sell');
       }
     },
     {
