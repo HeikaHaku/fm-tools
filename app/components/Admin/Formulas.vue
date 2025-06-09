@@ -54,7 +54,11 @@
             <MonacoEditor
               lang="typescript"
               class="w-full h-[90%]"
-              :options="{ theme: 'vs-dark', fixedOverflowWidgets: true }"
+              :options="{
+                theme: 'vs-dark',
+                fixedOverflowWidgets: true,
+                wordWrap: 'on',
+              }"
               v-model="editor"
               @load="onEditorMounted"
             />
@@ -178,6 +182,8 @@
                   delete param.left.typeAnnotation;
               }
             }
+            delete clone.trailingComments; // Strip trailing comments
+
             result.formula = generate(clone, {
               retainLines: true,
               comments: true,
@@ -370,7 +376,7 @@
             content += `// The result should be an array of the expected results for each test case.\n`;
             content += `// Example:\n`;
             content += `// const testData = [{ param1: value1, param2: value2 }, ...];\n`;
-            content += `// const result = [expectedResult1, expectedResult2, ...];\n`;
+            content += `// const result = [expectedResult1, expectedResult2, ...];\n\n`;
 
             content += `const testData = ${JSON.stringify(formula.testData, null, 2)};`;
           }
