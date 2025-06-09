@@ -151,19 +151,22 @@
     // route.meta.role is required to be one of the RoleType values
     // and so cannot be invalid, just undefined, in which case it
     // is a public route.
-    const requiredRole =
-      runtimeTypes.RoleType.findIndex(
-        (r) => r === (route.meta.role || 'Member'),
-      ) || 0;
+    const requiredRole = runtimeTypes.RoleType.findIndex(
+      (r) => r === (route.meta.role || 'Member'),
+    );
+
+    const requiredRoleIndex = requiredRole === -1 ? 0 : requiredRole; // Default to 0 if not found
 
     // If the user has no role, restrict them to public routes
     // For example, a user who has not logged in
     // Route middleware will handle requiring login for protected routes
     // but public routes will still be shown in the nav
-    const userRoleIndex =
-      runtimeTypes.RoleType.findIndex((r) => r === (user.role || 'Member')) ||
-      0;
-    return userRoleIndex >= requiredRole;
+    const userRole = runtimeTypes.RoleType.findIndex(
+      (r) => r === (user.role || 'Member'),
+    );
+
+    const userRoleIndex = userRole === -1 ? 0 : userRole; // Default to 0 if not found
+    return userRoleIndex >= requiredRoleIndex;
   }
 
   const navItems = computed(() =>

@@ -29,6 +29,8 @@
   const { data, error, pending, refresh } = await store.fetchAll({});
 
   const fetchDigimon = async () => {
+    if (pending.value || loading.value) return; // Prevent multiple fetches if already loading
+
     loading.value = true;
 
     await store.fetchAll({
