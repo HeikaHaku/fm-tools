@@ -2,10 +2,16 @@
 // import { fileURLToPath } from 'node:url';
 import { defineVitestConfig } from '@nuxt/test-utils/config';
 
-import { coverageConfigDefaults } from 'vitest/config';
+import { coverageConfigDefaults /*, configDefaults */ } from 'vitest/config';
+
+// console.log(
+//   'Using Vitest config:',
+//   fileURLToPath(new URL('.', import.meta.url)),
+// );
 
 export default defineVitestConfig({
   test: {
+    root: __dirname,
     environment: 'nuxt',
     // you can optionally set Nuxt-specific environment options
     // environmentOptions: {
@@ -20,15 +26,13 @@ export default defineVitestConfig({
     globals: true,
     coverage: {
       exclude: [
-        '~/pages/**',
-        '~/layouts/**',
         '*.config.*',
         '**/*.generated.*',
         'modules/runtime-types.codegen.ts',
         'shared/zod.ts',
         'shared/zod-typeguards.ts',
         'scripts/**',
-        'lib/utils.ts',
+        'app/lib/utils.ts',
         ...coverageConfigDefaults.exclude,
       ],
     },
