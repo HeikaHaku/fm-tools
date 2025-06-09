@@ -27,7 +27,7 @@ export async function getDefaultCurrencies() {
   ) as (keyof typeof config)[];
 
   const configCurrencies = await ConfigModel.find({ name: { $in: currencies } })
-    .lean<ConfigSetting[]>()
+    .lean<ConfigSetting<number>[]>()
     .exec();
 
   const dbValues = Object.fromEntries(
