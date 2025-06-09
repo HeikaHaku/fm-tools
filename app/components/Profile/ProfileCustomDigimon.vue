@@ -63,11 +63,13 @@
   const page = ref(1);
   const limit = 12;
 
-  const { data, pending, error } = await store.fetchAll({
+  const { data, pending, error, refresh } = await store.fetchAll({
     user: props.isMe ? 'me' : props.user.name,
     page: page.value,
     limit,
   });
+
+  refresh();
 
   const items = computed(() => data.value?.items || []);
 

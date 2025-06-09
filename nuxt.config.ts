@@ -118,6 +118,28 @@ export default defineNuxtConfig({
   },
 
   vite: {
-    plugins: [tailwindcss() as never],
+    plugins: [
+      tailwindcss() as never,
+      {
+        name: 'monaco-worker-path-normalizer',
+        enforce: 'pre',
+        resolveId(source) {
+          if (
+            source.includes('monaco-editor/esm/vs') &&
+            source.endsWith('.js')
+          ) {
+            return source
+              .replace('__skip_vite', '')
+              .replace(/\\/g, '/')
+              .replace(
+                process.env.NUXT_PUBLIC_BASE_URL || 'http://localhost:3000',
+                '/',
+              )
+              .replace(/\/\/+/g, '/')
+              .replace(/^\//, '');
+          }
+        },
+      },
+    ],
   },
 });

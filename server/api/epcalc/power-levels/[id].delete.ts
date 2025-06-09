@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
   const query = getQuery(event);
   const localized = query.localized === 'true';
 
-  const id = event.context.params?.id;
+  const id = getRouterParam(event, 'id', { decode: true });
 
   if (!id)
     throw createError({

@@ -2,6 +2,59 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.0.0-rc.0](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-beta.5...v2.0.0-rc.0) (2025-06-09)
+
+
+### Features
+
+* **admin:** Admin CP Initial empty page with route guard ([c9cb55c](https://github.com/HeikaHaku/fm-tools/commit/c9cb55cd44dd02685bb4a7712f8c9e919b383cf5))
+* **admin:** Allow staff to adjust item quantities without minutiae ([737810e](https://github.com/HeikaHaku/fm-tools/commit/737810e5751083b4db04067b5d14b88a86547f2a))
+* **admin:** Audit Viewer in Admin CP ([b7ab5ce](https://github.com/HeikaHaku/fm-tools/commit/b7ab5cea5ac8de86acad6c49ad6f78147dce8ee8))
+* **admin:** Class and Subclass Management for Admin CP ([6c747aa](https://github.com/HeikaHaku/fm-tools/commit/6c747aa351846b666be4731f0438b263057f6568))
+* **admin:** Config Setting Editor in Admin CP ([d53b158](https://github.com/HeikaHaku/fm-tools/commit/d53b15802b2bc048e3013f319b95433ba0c255c2))
+* **admin:** Custom Digimon editor for Admin CP ([ffd4181](https://github.com/HeikaHaku/fm-tools/commit/ffd4181ac8be9e4ddc62b50f2100544d0191a637))
+* **admin:** Initial Formulas Control Panel in Admin CP, with enhancements, better security, and typescript support which is stripped before sending to the back-end ([f21ceb6](https://github.com/HeikaHaku/fm-tools/commit/f21ceb689449bf7e561395134497461b4dc4f42d))
+* **admin:** Power Level editor in Admin CP ([515e067](https://github.com/HeikaHaku/fm-tools/commit/515e067250d16fd4d2f444698193b4a066888435))
+* **admin:** Refresh data on tab switch, making sure data is fresh ([b44c11a](https://github.com/HeikaHaku/fm-tools/commit/b44c11a6e7cccb3326be704f02a03881798444bd))
+* **admin:** Shop Editor in Admin CP ([ccd7fb5](https://github.com/HeikaHaku/fm-tools/commit/ccd7fb55fb25313da87430db5cc660ed0f72cc39))
+* **admin:** User and Character Editor for Admin CP ([b45da7e](https://github.com/HeikaHaku/fm-tools/commit/b45da7eccb954016831a4b66453597a1de70eb5f))
+* **custom-digimon:** Split up Custom Digimon for easier reuse in admin cp ([fdfce74](https://github.com/HeikaHaku/fm-tools/commit/fdfce74b6b274dd8440096487bcd1ae4e1fe9844))
+
+
+### Bug Fixes
+
+* **admin:** Add try-catch blocks for error handling ([854771d](https://github.com/HeikaHaku/fm-tools/commit/854771dbbfac0f80ded6f45a770b5cf586f4ce97))
+* **admin:** Allow word wrap in monaco for formulas ([9b4ae57](https://github.com/HeikaHaku/fm-tools/commit/9b4ae578e0124e501af07c92dcca2b561b99d535))
+* **admin:** Dispose of monaco marker as requested by coderabbit ([a8a9e97](https://github.com/HeikaHaku/fm-tools/commit/a8a9e9702b7ac0ac567f10b243bbb522e3025b0d))
+* **admin:** Don't show 404 errors in audits, table already handles that ([a4cba84](https://github.com/HeikaHaku/fm-tools/commit/a4cba84a119210c36662584edd8b06283a8f3d0a))
+* **admin:** Fix capitalization of newFormula and add comment for CodeRabbit ([f6c11b4](https://github.com/HeikaHaku/fm-tools/commit/f6c11b4a6c7da72f3bad89d3c1803860b013a03e))
+* **admin:** Hide Add Custom Digimon Button in Admin CP ([8bf0111](https://github.com/HeikaHaku/fm-tools/commit/8bf011132ca2a15fce6c7bff3cf42dbcc833db9c))
+* **api:** Adjusted Shop endpoints ([56a5333](https://github.com/HeikaHaku/fm-tools/commit/56a53335622d53e6107a035f2e0d2f9f0bd5dac9))
+* **api:** Allow sending more category than just name on creation, since category now allows more data ([f47165f](https://github.com/HeikaHaku/fm-tools/commit/f47165fda030bd35bda03111766a979b689325c5))
+* **api:** Missed a few router params ([c7da31e](https://github.com/HeikaHaku/fm-tools/commit/c7da31e27a4ab92de9d33abff165cdb6d43516b3))
+* **api:** Switch to getRouterParams(..., ..., { decode: true }) for route params instead of event.context.params.whatever ([cb62558](https://github.com/HeikaHaku/fm-tools/commit/cb625589e55a03baebeff3d348234088d925bbe3))
+* **auth:** Fix role guard in nav ([fd7e176](https://github.com/HeikaHaku/fm-tools/commit/fd7e176d35ce6e9f314abdb7d5b11a767f9128c4))
+* **auth:** Hide app bar login button on login page ([2044070](https://github.com/HeikaHaku/fm-tools/commit/2044070f642d34a7f16e3498da37e0da923edc92))
+* **auth:** Invalid redirect in login for magic links ([3ea04a7](https://github.com/HeikaHaku/fm-tools/commit/3ea04a7c28cb50613c1dee39abc7cf5ac37e3128))
+* **auth:** Redirect from login page when logged in ([05bc240](https://github.com/HeikaHaku/fm-tools/commit/05bc24033fc5bbb7ad6c9a470162534fdef21f06))
+* CodeRabbit suggestions ([34eb5d4](https://github.com/HeikaHaku/fm-tools/commit/34eb5d49aab5897b5571c18d48f7af00357a6fec))
+* **custom-digimon:** Close delete dialog after deletion ([217ff9f](https://github.com/HeikaHaku/fm-tools/commit/217ff9f037ec9005a2ddc6913c3a056a1c3697c5))
+* **custom-digimon:** Fix output of custom digimon with empty forms ([7678e1b](https://github.com/HeikaHaku/fm-tools/commit/7678e1bc6ea2fefca3edcccf7099f4d331a01a00))
+* **db:** Fix typescript inference ([863d08f](https://github.com/HeikaHaku/fm-tools/commit/863d08fe3c319d4bd453d367513c3a8a40145ee1))
+* **db:** Remove unnecessary seed data for users ([4fbd684](https://github.com/HeikaHaku/fm-tools/commit/4fbd6845629a3a9b4b7f402a1e50fa4050cda416))
+* **epcalc:** Add more disallowed identifiers ([1a54036](https://github.com/HeikaHaku/fm-tools/commit/1a54036c0435329117f1a5da1dbd40ee078868aa))
+* **epcalc:** CodeRabbit suggestion ([fa9d6e3](https://github.com/HeikaHaku/fm-tools/commit/fa9d6e354b69b62e01cf29e589f487fad179128e))
+* **epcalc:** Fix type inference bounding ([553ca72](https://github.com/HeikaHaku/fm-tools/commit/553ca72a34a8a86ca47a5601a4287b33a95cb3be))
+* **epcalc:** Replace eval with JSON.parse for better safety ([8f7c88c](https://github.com/HeikaHaku/fm-tools/commit/8f7c88c6173fc5285b3e01acb7db38cd137231e9))
+* **schema:** Fix image property in zod schemas to allow empty strings as valid values ([bd68047](https://github.com/HeikaHaku/fm-tools/commit/bd68047bcb858aaa5aa4d5afedaa76909d2cca70))
+* **schema:** Use imageLink in other schemas ([e28ee65](https://github.com/HeikaHaku/fm-tools/commit/e28ee6501a599e5bf4a0f38e2725c4f80da932f4))
+* **shop:** Fix switch width in shop ([e147127](https://github.com/HeikaHaku/fm-tools/commit/e147127da12625d11da1889a1653fcd8ca4c4d8f))
+
+
+### Miscellaneous Chores
+
+* release v2.0.0-beta.5 ([2f4e5cb](https://github.com/HeikaHaku/fm-tools/commit/2f4e5cb6e0f5b8de7e98f0f1f06ed613b7b712ad))
+
 ## [2.0.0-beta.5](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-beta.4...v2.0.0-beta.5) (2025-05-31)
 
 

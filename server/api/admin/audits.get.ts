@@ -66,17 +66,17 @@ export default defineEventHandler(async (event) => {
     });
 
   return {
-    audits,
+    items: audits,
     pagination:
       limit > 0
         ? {
             page,
             limit,
-            totalAudits,
+            totalItems: totalAudits,
             totalPages: Math.ceil(totalAudits / limit),
             hasNextPage: page * limit < totalAudits,
             hasPrevPage: page > 1,
           }
         : null,
-  };
+  } satisfies PaginatedResult<Audit>;
 });

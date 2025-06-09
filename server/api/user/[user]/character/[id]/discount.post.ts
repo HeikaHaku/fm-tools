@@ -5,7 +5,9 @@ export default defineEventHandler(async (event) => {
 
   const { user: sessionUser } = await requireRole('Staff', event);
 
-  const { user: userId, id } = event.context.params!;
+  const userId = getRouterParam(event, 'user', { decode: true });
+  const id = getRouterParam(event, 'id', { decode: true });
+
   if (!userId || !id)
     throw createError({
       statusCode: 400,

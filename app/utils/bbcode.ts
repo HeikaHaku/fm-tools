@@ -141,7 +141,7 @@ function _customDigimonToBBCode(character: CustomDigimon) {
     );
   }
 
-  return bbcode.join('\n[hr]\n');
+  return bbcode.filter(Boolean).join('\n[hr]\n');
 }
 
 export function getBBCode(

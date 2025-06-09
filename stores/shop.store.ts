@@ -11,11 +11,12 @@ export const useShopStore = defineStore('shop', () => {
     await useFetch(`/api/shop/${shop}`, { method: 'GET', lazy: true });
 
   // TODO: Strip inventory and categories
-  const update = async (shop: string, body: Partial<Shop>) =>
+  const update = async (shop: string, body: Partial<Shop>, deep?: boolean) =>
     await useFetch(`/api/shop/${shop}`, {
       method: 'POST',
       lazy: true,
       body,
+      query: { deep },
     });
 
   /**
@@ -74,21 +75,22 @@ export const useShopStore = defineStore('shop', () => {
       lazy: true,
     });
 
-  const addCategory = async (shop: string, category: string) =>
-    await useFetch(`/api/shop/${shop}/category/${category}`, {
+  const addCategory = async (shop: string, category: Category) =>
+    await useFetch(`/api/shop/${shop}/category`, {
       method: 'POST',
       lazy: true,
+      body: category,
     });
 
   const updateCategory = async (
     shop: string,
-    category: string,
-    newName: string,
+    id: NonNullable<Category['_id']>,
+    category: Category,
   ) =>
-    await useFetch(`/api/shop/${shop}/category/${category}/update`, {
+    await useFetch(`/api/shop/${shop}/category/${id}`, {
       method: 'POST',
       lazy: true,
-      body: { name: newName },
+      body: category,
     });
 
   const deleteCategory = async (

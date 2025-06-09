@@ -2,7 +2,7 @@ import type { Types } from 'mongoose';
 import { CustomDigimonModel, Audits } from '~~/server/models';
 
 export default defineEventHandler(async (event) => {
-  const { id } = event.context.params as { id: string };
+  const id = getRouterParam(event, 'id', { decode: true });
 
   const { user } = await getUserSession(event);
 

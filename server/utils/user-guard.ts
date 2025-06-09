@@ -6,7 +6,7 @@ import type { H3Event } from 'h3';
 export async function resolveUser(event: H3Event) {
   await connectMongoose();
 
-  const userId = event.context.params?.user;
+  const userId = getRouterParam(event, 'user', { decode: true });
   if (!userId)
     throw createError({
       statusCode: 400,

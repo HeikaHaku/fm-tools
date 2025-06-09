@@ -1,5 +1,5 @@
 export default defineEventHandler(async (event) => {
-  const path = event.context.params?.path;
+  const path = getRouterParam(event, 'path', { decode: true });
 
   // Check if the path starts with 'class'
   if (Array.isArray(path) && path[0] === 'class') {

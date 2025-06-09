@@ -2,12 +2,14 @@ import ShopModel from '~~/server/models/shop';
 import Audits from '~~/server/models/audit';
 import { shopSchema } from '~~/shared/zod';
 
+const shopSchemaWithId = shopSchema.extend({ _id: z.string() });
+
 export default defineEventHandler(async (event) => {
   await connectMongoose();
 
   const { user } = await requireRole('Staff', event);
 
-  const id = event.context.params?.id;
+  const id = getRouterParam(event, 'id', { decode: true });
   if (!id)
     throw createError({
       statusCode: 400,
@@ -15,7 +17,9 @@ export default defineEventHandler(async (event) => {
       message: 'ID is required',
     });
 
-  const result = shopSchema.safeParse(await readBody<Shop>(event));
+  const deep = getQuery(event).deep === 'true';
+
+  const result = shopSchemaWithId.safeParse(await readBody<Shop>(event));
   if (!result.success)
     return createError({
       statusCode: 400,
@@ -27,7 +31,7 @@ export default defineEventHandler(async (event) => {
 
   const shop = await ShopModel.findOneAndUpdate(
     { $or: idOrNameQuery(id, 'name') },
-    body,
+    deep ? { categories, ...body } : body,
     {
       new: true,
     },

@@ -110,6 +110,9 @@
 </template>
 
 <script lang="ts" setup>
+  import type { User } from '#auth-utils';
+  import type { RouteRecordNormalized } from 'vue-router';
+
   const drawer = ref(true);
   const mini = ref(false);
   const copiedTooltip = ref(false);
@@ -132,14 +135,45 @@
 
   const { copy } = useClipboard();
 
+  // Check if the user is authorized to access the route based on their role
+  // Note: This is only hiding the nav items, not preventing access to the route.
+  // All staff can access all routes, this is only for hiding unfinished features
+  // from staff who may not want to see unfinished features.
+  // Actual route prevention is handled in middleware, which, as noted,
+  // does not block staff access to any routes.
+  function isAuthorized(
+    route: RouteRecordNormalized,
+    user: User | null,
+  ): boolean {
+    if (!route.meta.role) return true;
+    if (!user) return false;
+    // If no role is specified, it's public, therefore index 0
+    // route.meta.role is required to be one of the RoleType values
+    // and so cannot be invalid, just undefined, in which case it
+    // is a public route.
+    const requiredRole = runtimeTypes.RoleType.findIndex(
+      (r) => r === (route.meta.role || 'Member'),
+    );
+
+    const requiredRoleIndex = requiredRole === -1 ? 0 : requiredRole; // Default to 0 if not found
+
+    // If the user has no role, restrict them to public routes
+    // For example, a user who has not logged in
+    // Route middleware will handle requiring login for protected routes
+    // but public routes will still be shown in the nav
+    const userRole = runtimeTypes.RoleType.findIndex(
+      (r) => r === (user.role || 'Member'),
+    );
+
+    const userRoleIndex = userRole === -1 ? 0 : userRole; // Default to 0 if not found
+    return userRoleIndex >= requiredRoleIndex;
+  }
+
   const navItems = computed(() =>
     router
       .getRoutes()
       .filter(
-        (r) =>
-          r.meta.icon &&
-          (!r.meta.role ||
-            (user.value?.role && r.meta.role === user.value?.role)),
+        (r) => r.meta.icon && (!r.meta.role || isAuthorized(r, user.value)),
       )
       .map((r) => ({
         title: r.name,

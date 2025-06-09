@@ -11,10 +11,24 @@
 
   const { verifyMagicLink } = useUserStore();
 
+  const { loggedIn } = useUserSession();
+
   const route = useRoute();
 
   if (route.query.token)
     verifyMagicLink(route.query.token as string).then(() => {
-      navigateTo('/me');
+      navigateTo('/profile/me');
     });
+
+  onMounted(() => {
+    if (loggedIn.value) {
+      navigateTo('/profile/me');
+    }
+  });
+
+  watch(loggedIn, (val) => {
+    if (val) {
+      navigateTo('/profile/me');
+    }
+  });
 </script>

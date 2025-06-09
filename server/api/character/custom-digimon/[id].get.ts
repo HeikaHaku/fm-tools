@@ -2,7 +2,7 @@ import { CustomDigimonModel } from '~~/server/models';
 
 // Is this even necessary?
 export default defineEventHandler(async (event) => {
-  const { id } = event.context.params as { id: string };
+  const id = getRouterParam(event, 'id', { decode: true });
 
   const customDigimon = await CustomDigimonModel.findById(id)
     .populate('creator', 'name')

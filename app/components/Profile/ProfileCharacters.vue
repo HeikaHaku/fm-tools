@@ -75,10 +75,6 @@
 
   const props = defineProps<{ user: User; isMe: boolean }>();
 
-  watch(props.user, (newUser) => console.log('User updated:', newUser), {
-    immediate: true,
-  });
-
   const characters = computed(() => {
     return props.user.characters.flatMap((character) => {
       if (!showPartners.value) return character;

@@ -2,7 +2,7 @@ import ShopModel from '~~/server/models/shop';
 
 export default defineEventHandler(async (event) => {
   await connectMongoose();
-  const id = event.context.params?.id;
+  const id = getRouterParam(event, 'id', { decode: true });
 
   if (!id)
     throw createError({

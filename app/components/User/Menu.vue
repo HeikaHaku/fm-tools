@@ -3,7 +3,7 @@
     <UserDropdown v-bind="{ user, logout: clear }" />
   </template>
   <template v-else>
-    <v-dialog class="max-w-[420px]">
+    <v-dialog v-if="route.name !== 'Login'" class="max-w-[420px]">
       <template #activator="{ props }">
         <v-btn
           v-bind="props"
@@ -11,10 +11,8 @@
           color="primary"
           variant="text"
           rounded="1"
+          prepend-icon="mdi-login"
         >
-          <template #prepend>
-            <v-icon icon="mdi-login" />
-          </template>
           Login
         </v-btn>
       </template>
@@ -26,6 +24,8 @@
 
 <script langs="ts" setup>
   const { user, clear, loggedIn } = useUserSession();
+
+  const route = useRoute();
 </script>
 
 <style lang="scss" scoped></style>

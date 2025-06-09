@@ -71,6 +71,8 @@ declare interface Shop extends WithId {
 declare interface Formula extends WithId {
   formula: string;
   name: string;
+  testData: unknown[][];
+  result: unknown[]; // Result of the formula execution
 }
 
 declare interface PowerLevel extends WithId {
@@ -218,11 +220,14 @@ declare interface User extends WithId {
   created?: Date;
 }
 
-declare interface ConfigSetting extends WithId {
+declare interface ConfigSetting<T extends string | number = string>
+  extends WithId {
   name: string;
   display: string;
-  value: string | number;
+  value: T;
   description?: string;
+  options?: T[] | string; // string = runtimeTypes key, T[] = array of values
+  inputOptions?: Record<string, unknown>; // Used for prop binding on input components (e.g. min: 1, max: 5)
   // More as needed
 }
 

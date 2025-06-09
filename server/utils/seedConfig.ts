@@ -6,7 +6,8 @@ export async function seedConfig() {
 
   console.log('Seeding config...');
 
-  const settings: ConfigSetting[] = Object.values(config);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const settings: ConfigSetting<any>[] = Object.values(config);
 
   for (const setting of settings) {
     const seeded = await ConfigModel.updateOne(
@@ -26,7 +27,7 @@ export async function getDefaultCurrencies() {
   ) as (keyof typeof config)[];
 
   const configCurrencies = await ConfigModel.find({ name: { $in: currencies } })
-    .lean<ConfigSetting[]>()
+    .lean<ConfigSetting<number>[]>()
     .exec();
 
   const dbValues = Object.fromEntries(

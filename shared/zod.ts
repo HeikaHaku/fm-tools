@@ -11,6 +11,7 @@ import {
   customDigimonForms,
   inventoryItemSchema,
   categorySchema,
+  imageLink,
 } from '~~/shared/zod-helpers';
 
 export const webauthnSchema = z.object({ identity: emailOrUsername });
@@ -40,13 +41,15 @@ export const shopSchema = z.object({
   categories: z.array(categorySchema),
   visibility: z.string().optional(),
   currency: z.enum(runtimeTypes.Currency),
-  image: z.url().optional(),
+  image: imageLink.optional(),
   hidden: z.boolean().optional(),
 }) satisfies ZodType<Shop>;
 
 export const formulaSchema = z.object({
   formula: z.string(),
   name: z.string(),
+  testData: z.array(z.array(z.unknown())),
+  result: z.array(z.unknown()),
 }) satisfies ZodType<Formula>;
 
 export const powerLevelSchema = z.object({
@@ -85,7 +88,7 @@ export const characterSchema = human.or(digimon).and(
 export const userSchema = z.object({
   name: z.string(),
   email: email,
-  avatar: z.url().optional(),
+  avatar: imageLink.optional(),
   role: z.enum(runtimeTypes.RoleType),
   characters: z.array(characterSchema),
   currencies: z.record(z.enum(runtimeTypes.Currency), z.int().nonnegative()),
@@ -102,4 +105,10 @@ export const configSettingSchema = z.object({
   display: z.string(),
   value: z.union([z.string(), z.number()]),
   description: z.string().optional(),
-}) satisfies ZodType<ConfigSetting>;
+  options: z
+    .array(z.union([z.string(), z.number()]))
+    .or(z.string())
+    .optional(),
+  inputOptions: z.object().optional(),
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+}) satisfies ZodType<ConfigSetting<any>>;

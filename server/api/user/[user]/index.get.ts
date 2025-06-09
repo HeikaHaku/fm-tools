@@ -3,7 +3,7 @@ import { Users } from '~~/server/models';
 export default defineEventHandler(async (event) => {
   await connectMongoose();
 
-  const id = event.context.params?.user;
+  const id = getRouterParam(event, 'user', { decode: true });
   if (!id)
     throw createError({
       statusCode: 400,
