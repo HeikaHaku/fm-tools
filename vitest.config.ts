@@ -2,12 +2,7 @@
 // import { fileURLToPath } from 'node:url';
 import { defineVitestConfig } from '@nuxt/test-utils/config';
 
-import { coverageConfigDefaults /*, configDefaults */ } from 'vitest/config';
-
-// console.log(
-//   'Using Vitest config:',
-//   fileURLToPath(new URL('.', import.meta.url)),
-// );
+import { coverageConfigDefaults } from 'vitest/config';
 
 export default defineVitestConfig({
   test: {
