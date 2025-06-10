@@ -33,6 +33,29 @@ function inferTypeFromValue(value: unknown): string {
 
   if (Array.isArray(value)) {
     if (value.length === 0) return 'any[]';
+
+    // Special case: array of objects with similar keys
+    const allObjects = value.every(
+      (v) => typeof v === 'object' && v !== null && !Array.isArray(v),
+    );
+
+    if (allObjects) {
+      const merged: Record<string, Set<string>> = {};
+
+      for (const obj of value as Record<string, unknown>[]) {
+        for (const [key, val] of Object.entries(obj)) {
+          if (!merged[key]) merged[key] = new Set();
+          merged[key].add(inferTypeFromValue(val));
+        }
+      }
+
+      const entries = Object.entries(merged)
+        .map(([key, types]) => `${key}: ${[...types].join(' | ')}`)
+        .join('; ');
+
+      return `{ ${entries} }[]`;
+    }
+
     const types = new Set(value.map((v) => inferTypeFromValue(v)));
     if (types.size === 1) return `${[...types][0]}[]`;
     else return `(${[...types].join(' | ')})[]`;

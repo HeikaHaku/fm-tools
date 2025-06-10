@@ -35,14 +35,16 @@ function _rpgCharacterToBBCode(
   );
 
   if (character.line) {
-    let line = !isTamer ? 'Egg' : '';
-    line += Object.entries(character.line).reduce((ln, [level, forms]) => {
-      if (!forms.length) return ln;
-      const sep = level === 'Armor' ? '//' : '→';
-      const list = forms.length > 1 ? `[${forms.join(', ')}]` : forms[0];
-      return `${ln} ${sep} ${level}: ${list}`;
-    }, '');
-    bbcode.push(`[b]Line:[/b] ${line}`);
+    const line = Object.entries(character.line).reduce(
+      (ln, [level, forms]) => {
+        if (!forms.length) return ln;
+        const sep = level === 'Armor' ? '//' : '→';
+        const list = forms.length > 1 ? `[${forms.join(', ')}]` : forms[0];
+        return `${ln} ${ln ? sep : ''} ${level}: ${list}`;
+      },
+      !isTamer ? 'Egg' : '',
+    );
+    bbcode.push(`[b]Line:[/b] ${line.trim()}`);
   }
 
   bbcode.push(
@@ -158,16 +160,17 @@ export function getBBCode(
         return _customDigimonToBBCode(character as CustomDigimon);
       case 'Human':
       case 'Digimon':
-        return _rpgCharacterToBBCode(
-          character as Character,
-          (character as Character).veteran,
-        ) + partners
-          ? (character as Character).partners
-              .map((partner) => _rpgCharacterToBBCode(partner))
-              .join('\n[hr]\n')
-          : '';
-      default:
-        throw new Error('Invalid character type');
+        return [
+          _rpgCharacterToBBCode(
+            character as RPGCharacter,
+            (character as Character).veteran,
+          ),
+          ...(partners
+            ? (character as Character).partners.map((partner) =>
+                _rpgCharacterToBBCode(partner),
+              )
+            : []),
+        ].join('\n[hr]\n');
     }
 }
 

@@ -66,7 +66,7 @@ function getLines<T>(value: T) {
 }
 
 export const line = z.object(
-  getLines(z.array(z.string())),
+  getLines(z.array(z.string()).optional()),
 ) satisfies ZodType<Line>;
 
 export const rpgCharacter = z.object({
@@ -104,7 +104,7 @@ export const customDigimonSingleForm = z.object({
 }) satisfies ZodType<CustomDigimonSingleForm>;
 
 export const customDigimonForms = z
-  .object(getLines(z.array(customDigimonSingleForm)))
+  .object(getLines(z.array(customDigimonSingleForm).optional()))
   .partial()
   .refine((data) => Object.values(data).some((forms) => forms.length > 0), {
     error: 'You must set at least one form.',

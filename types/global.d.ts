@@ -141,7 +141,7 @@ type Veteran =
   | { value: false };
 
 type Line = {
-  [key in SelectableLevel]: string[];
+  [key in SelectableLevel]?: string[];
 };
 
 declare interface RPGCharacter extends WithId {
@@ -186,7 +186,7 @@ declare type CustomDigimonSingleForm = WithId & {
 };
 
 declare type CustomDigimonForms = {
-  [key in SelectableLevel]: CustomDigimonSingleForm[];
+  [key in SelectableLevel]?: CustomDigimonSingleForm[];
 };
 
 declare interface CustomDigimon extends Pick<Digimon, '_id' | 'type'> {
