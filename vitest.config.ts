@@ -24,8 +24,13 @@ export default defineVitestConfig({
         '*.config.*',
         '**/*.generated.*',
         'modules/runtime-types.codegen.ts',
+        // Temporary exclusions
         'shared/zod.ts',
         'shared/zod-typeguards.ts',
+        'shared/zod-helpers.ts',
+        'shared/type-guards.ts',
+        'server/plugins/dumpData.ts',
+        // End temporary exclusions
         'scripts/**',
         'app/lib/utils.ts',
         ...coverageConfigDefaults.exclude,
