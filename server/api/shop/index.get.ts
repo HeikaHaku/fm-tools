@@ -80,21 +80,6 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  // const findQuery = ShopModel.find({
-  //   ...searchQuery,
-  //   ...(isStaff ? {} : { hidden: false }),
-  // });
-
-  // if (limit > 0) {
-  //   const skip = (page - 1) * limit;
-  //   findQuery.skip(skip).limit(limit);
-  // }
-
-  // const [shops, totalItems] = await Promise.all([
-  //   findQuery.lean<Shop[]>({ defaults: true }).exec(),
-  //   ShopModel.countDocuments(searchQuery).exec(),
-  // ]);
-
   if (limit > 0) {
     const skip = (page - 1) * limit;
     pipeline.push({ $skip: skip }, { $limit: limit });
