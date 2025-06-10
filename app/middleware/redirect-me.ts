@@ -2,7 +2,7 @@ export default defineNuxtRouteMiddleware(() => {
   const { loggedIn, user } = useUserSession();
 
   if (!loggedIn.value) {
-    return navigateTo('/login');
+    return navigateTo('/login', { redirectCode: 302 });
   }
 
   if (user.value?.name) {

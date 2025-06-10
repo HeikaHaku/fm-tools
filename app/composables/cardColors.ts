@@ -55,5 +55,5 @@ export const useCardColors = (character: Ref<Character | Partner>) => {
     return { front: front!, back };
   });
 
-  return { cardColor };
+  return { cardColor, colors: cardColors };
 };
