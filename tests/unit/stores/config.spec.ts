@@ -1,14 +1,14 @@
 import { setActivePinia, createPinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { mockNuxtImport } from '@nuxt/test-utils/runtime';
 
-vi.mock('#app/composables/fetch', () => ({
-  useFetch: vi.fn().mockResolvedValue({ data: { value: null } }),
-}));
+const { mockedUseFetch } = vi.hoisted(() => {
+  return {
+    mockedUseFetch: vi.fn().mockResolvedValue({ data: { value: null } }),
+  };
+});
 
-const mockedUseFetch = vi.mocked(
-  await import('#app/composables/fetch').then((m) => m.useFetch),
-  true,
-);
+mockNuxtImport('useFetch', () => mockedUseFetch);
 
 describe('config store', () => {
   let store: ReturnType<typeof useConfigStore>;
