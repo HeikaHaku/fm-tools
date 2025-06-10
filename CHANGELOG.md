@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.0.1-rc.0](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-rc.0...v2.0.1-rc.0) (2025-06-10)
+
+
+### Bug Fixes
+
+* Move async stuff into onMounted, make watch async and properly await async functions ([0c1783c](https://github.com/HeikaHaku/fm-tools/commit/0c1783c24b0bb28a00f2e35082ca28d127cfb606))
+* **test:** Fix vitest config ([aa9ca28](https://github.com/HeikaHaku/fm-tools/commit/aa9ca28181424f0c997b7c563881a217afa7e629))
+
 ## [2.0.0-rc.0](https://github.com/HeikaHaku/fm-tools/compare/v2.0.0-beta.5...v2.0.0-rc.0) (2025-06-09)
 
 
