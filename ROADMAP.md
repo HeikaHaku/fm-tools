@@ -16,7 +16,7 @@ Here's a roadmap to the next stable build.
 | 2.0.0-beta.3    | Shop enhancements                                             | :white_check_mark: |
 | 2.0.0-beta.4    | User Profiles, including characters, currencies, etc.         | :white_check_mark: |
 | 2.0.0-beta.5    | Stats Page (wealthiest, most popular item, etc.)              | :white_check_mark: |
-| 2.0.0-rc.0      | Admin CP Enhancements                                         | :x:                |
+| 2.0.0-rc.0      | Admin CP Enhancements                                         | :white_check_mark: |
 | 2.0.0-rc.1      | Unit Tests                                                    | :x:                |
 | 2.0.0-rc.2      | OAuth Hooked up and Passkey Management                        | :x:                |
 | 2.0.0-rc.2      | Code cleanup/refactoring, if needed                           | :x:                |
