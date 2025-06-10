@@ -132,7 +132,7 @@
     "playwright-core": "^1.52.0",
     "prettier": "^3.5.3",
     "release-please": "^17.1.0",
-    "sass": "^1.89.1",
+    "sass": "^1.89.2",
     "semver": "^7.7.2",
     "standard-version": "^9.5.0",
     "ts-morph": "^26.0.0",
