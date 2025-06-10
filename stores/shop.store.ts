@@ -10,7 +10,6 @@ export const useShopStore = defineStore('shop', () => {
     // @ts-expect-error This route exists, but throws an error anyway
     await useFetch(`/api/shop/${shop}`, { method: 'GET', lazy: true });
 
-  // TODO: Strip inventory and categories
   const update = async (shop: string, body: Partial<Shop>, deep?: boolean) =>
     await useFetch(`/api/shop/${shop}`, {
       method: 'POST',
