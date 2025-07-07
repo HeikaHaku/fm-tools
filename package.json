@@ -90,7 +90,7 @@
     "vue": "^3.5.16",
     "vue-router": "^4.5.1",
     "vuetify-nuxt-module": "^0.18.7",
-    "zod": "^3.25.56"
+    "zod": "^3.25.74"
   },
   "packageManager": "pnpm@10.12.1",
   "pnpm": {
