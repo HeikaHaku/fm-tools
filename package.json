@@ -129,7 +129,7 @@
     "eslint-plugin-vuetify": "^2.5.2",
     "happy-dom": "^17.6.3",
     "mongodb-memory-server": "^10.1.4",
-    "playwright-core": "^1.52.0",
+    "playwright-core": "^1.56.0",
     "prettier": "^3.5.3",
     "release-please": "^17.1.0",
     "sass": "^1.89.2",
